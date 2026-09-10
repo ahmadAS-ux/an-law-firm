@@ -1,0 +1,4 @@
+Read-only staging diagnostics; no new deployment is claimed.
+/login status=200 json=false emailField=false passwordField=true
+/api/tasks status=401 json=true
+/uploads/x.pdf status=404 json=false

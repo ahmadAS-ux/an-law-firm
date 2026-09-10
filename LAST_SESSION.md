@@ -119,3 +119,38 @@ STATUS: partial — local implementation verified; staging backup/migration/depl
 Ahmad's account setup: after a backed-up deployment, bootstrap the first existing active Partner using scripts/bootstrap-partner.ts with DATABASE_URL, CONFIRM_FIRST_PARTNER=yes, INITIAL_ADMIN_EMAIL and INITIAL_ADMIN_PASSWORD supplied privately as process variables. The script hashes and audits the temporary password without printing it. Sign in and change it, then Settings > Users to create remaining real users or reset existing users. Copy each displayed temporary password privately once. Never seed real passwords. Keep SYSTEM_ADMIN_TASK_CONTEXT off before real client data. Run the Part B restore rehearsal for pilot gate 6.
 
 Assumptions: the retired picker endpoint always returns 404, including local development; demo users use individual passwords. Legacy authority files remain inert because the standing no-file-deletion rule applies. AuthenticationEvent records failed unknown-email attempts without identity/password material because AuditLog requires an existing actor. Continue independent v0.9.0 work locally while deployment prerequisites are missing.
+
+## v0.9.0 final local checkpoint — 2026-09-10
+
+Implemented all task-workflow phases locally. New tasks are pending approval; only Partner/Admin Staff can approve/reject tasks or review changes. All six roles may propose changes within their task scope. Changes retain previous/new values, request/reviewer identities, notes and revision. One pending request is enforced by PostgreSQL; row locks serialize review and task changes; audit failure rolls back task updates and notifications. Soft deletion preserves history while excluding task consumers. Added bilingual large task forms, Riyadh datetime input, status filters, detail approval/diff panels, and paginated two-tab approvals with sidebar count. Corrected inherited dialog width and Settings' stale version label.
+
+Verification: 65 Vitest tests, 17 fresh-PostgreSQL workflow HTTP groups, all 16 authentication/authorization regression groups against v0.9.0, 316-key EN/AR parity, lint and TypeScript checks, isolated production build. Evidence: docs/verification/v090-*.log. Migration SQL preserves existing statuses and leaves existing approver/rejector identities/dates null. The audit-failure test trigger is confined to the disposable local test database.
+
+Release status: partial. v0.8.0 commit c54b14c is local; v0.9.0 is committed locally after final checks. Neither migration-bearing version is pushed because this process lacks DATABASE_URL and RENDER_API_KEY and cannot take the mandatory new staging backup. Read-only staging diagnostics show /login 200 with password but no email field, /api/tasks 401 JSON and /uploads/x.pdf 404; these are not v0.8/v0.9 post-deploy verification. Phase A commit 71e4776 was pushed, but its specific Render deployment was not confirmed. Existing successful v0.7 staging-recovery evidence is retained as historical evidence. Gate 4 remains partial under the explicit Next 14.2.x restriction; no pilot-ready claim.
+
+### Assumptions
+
+- One approveTasks key governs task approval and change review, with immutable six-role policy and an independent server role check.
+- Direct edits by approvers are an implementation convenience, not a new client requirement; audit details attribute approvedBy to the actor.
+- submittedById is a response alias of existing createdById. Existing Task rows are not assigned fabricated approval facts.
+- Rejected/cancelled tasks are final. Stale requests must be withdrawn and proposed again. Task deletion hides pending review queues but retains requests.
+- Legacy module files remain inert rather than deleted under the standing no-file-deletion rule. The picker endpoint is retired in all environments; local demos use individual passwords.
+- Unknown-email authentication failures use the dedicated actor-free event table; real accounts are never seeded with default passwords.
+
+### Ahmad's remaining manual actions
+
+1. Supply valid staging credentials to the execution process privately. Deploy v0.8.0 at c54b14c first, with a new ignored custom-format pg_dump, local disposable shadow diff, migrate deploy and reference seed. Verify it before repeating the backup/deploy procedure for v0.9.0. No .env fallback.
+2. Bootstrap the first existing active Partner with the explicit audited scripts/bootstrap-partner.ts procedure described above. Change its temporary password on first login. Use Settings > Users to create real users or set/reset their temporary passwords; distribute each shown-once value privately.
+3. Keep SYSTEM_ADMIN_TASK_CONTEXT off before real client data. A Partner may enable it only if the firm still wants the limited testing selector exception.
+4. Perform docs/MIGRATION_BASELINE.md Part B restore rehearsal for gate 6, resolve the documented dependency gate, and complete pilot gate review.
+
+### Antigravity visual acceptance checklist (not yet executed)
+
+- [ ] Add Task: wide dialog, six-row EN/AR descriptions growing to twelve, Radix selectors, no creation status selector, Riyadh datetime input.
+- [ ] Five status badges and legacy Cancelled, gold outlined pending and red rejected; filters and empty/loading/error states in both languages.
+- [ ] Task details: creator/approval/rejection identities, dates and note; regular-user submit banner; pending edit lock; previous/new diff in RTL and LTR.
+- [ ] Approvals page: both tabs, count, pagination, approve/reject note flow, requester withdrawal and refresh.
+- [ ] Email/password login, forced first-password change, user administration and shown-once temporary password.
+- [ ] Latin fragments, mobile layout, keyboard focus and dialog/select interaction in RTL/LTR.
+
+STATUS v0.7.0-review: partial — deployment confirmation unavailable | v0.8.0: partial — staging credentials/backup and dependency gate | v0.9.0: partial — staging deployment and visual acceptance pending

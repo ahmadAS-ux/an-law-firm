@@ -1,8 +1,11 @@
-import {withPermissionCache} from "@/lib/permissions.server";
-import {NextResponse} from "next/server";import {Prisma} from "@prisma/client";import {prisma} from "@/lib/prisma";import {access,safeJson,identitySelect} from "@/lib/api-access";import {taskScope} from "@/lib/scope";import {validateTaskInput} from "@/lib/task-input";
-export const dynamic="force-dynamic";type Ctx={params:{id:string}};
-async function handleGET(_r:Request,{params}:Ctx){const a=await access("viewTasks");if(a instanceof Response)return a;const task=await prisma.task.findFirst({where:{AND:[{id:params.id},taskScope(a.user,a.snapshot.keys.viewTasks)]},include:{assignedTo:{select:identitySelect},createdBy:{select:identitySelect},case:true}});return task?safeJson({task}):NextResponse.json({error:"Not found"},{status:404});}
-async function handlePATCH(r:Request,{params}:Ctx){const a=await access("editTasks");if(a instanceof Response)return a;const prev=await prisma.task.findFirst({where:{AND:[{id:params.id},taskScope(a.user,a.snapshot.keys.editTasks)]}});if(!prev)return NextResponse.json({error:"Not found"},{status:404});try{const data=await validateTaskInput(await r.json(),a.user);const task=await prisma.$transaction(async tx=>{const t=await tx.task.update({where:{id:params.id},data:{...data,...(data.status?{completedAt:data.status==="COMPLETED"?new Date():null}:{})} as Prisma.TaskUncheckedUpdateInput});await tx.auditLog.create({data:{userId:a.user.id,action:"UPDATE",entityType:"Task",entityId:t.id,details:JSON.stringify({before:prev,after:t})}});return t;});return safeJson({task});}catch(e){return NextResponse.json({error:e instanceof Error&&e.message.startsWith("tasks.")?e.message:"tasks.invalidField"},{status:400});}}
+import {withPermissionCache} from '@/lib/permissions.server';
+import {access} from '@/lib/api-access';
+import {prisma} from '@/lib/prisma';
+import {taskScope} from '@/lib/scope';
+import {taskResponse,taskInclude,patchTask,deleteTask,TaskError} from '@/lib/task-workflow';
+export const dynamic='force-dynamic';
+type Ctx={params:{id:string}};
 
-export const GET=withPermissionCache(handleGET);
-export const PATCH=withPermissionCache(handlePATCH);
+export const GET=withPermissionCache(async(_r:Request,{params}:Ctx)=>{const a=await access('viewTasks');if(a instanceof Response)return a;return taskResponse(async()=>{const task=await prisma.task.findFirst({where:{AND:[{id:params.id},taskScope(a.user,a.snapshot.keys.viewTasks)]},include:taskInclude});if(!task)throw new TaskError(404,'tasks.notFound');return {task:{...task,submittedById:task.createdById}};});});
+export const PATCH=withPermissionCache(async(r:Request,{params}:Ctx)=>{const a=await access('editTasks');if(a instanceof Response)return a;return taskResponse(async()=>patchTask(a,params.id,await r.json()));});
+export const DELETE=withPermissionCache(async(_r:Request,{params}:Ctx)=>{const a=await access('deleteTasks');if(a instanceof Response)return a;return taskResponse(()=>deleteTask(a,params.id));});

@@ -20,9 +20,9 @@ export function caseScope(user: Actor, grant?: Grant): Prisma.CaseWhereInput {
 }
 export function taskScope(user: Actor, grant?: Grant): Prisma.TaskWhereInput {
   if (!grant?.granted) return denied;
-  if (grant.scope === "ALL") return {};
-  if (grant.scope === "OWN") return { OR: [{ assignedToId: user.id }, { createdById: user.id }] };
-  if (grant.scope === "OWN_DEPARTMENT" && user.departmentId) return { OR: [{ assignedTo: { departmentId: user.departmentId } }, { case: { departmentId: user.departmentId, deletedAt: null } }] };
+  if (grant.scope === "ALL") return { deletedAt: null };
+  if (grant.scope === "OWN") return { deletedAt: null, OR: [{ assignedToId: user.id }, { createdById: user.id }] };
+  if (grant.scope === "OWN_DEPARTMENT" && user.departmentId) return { deletedAt: null, OR: [{ assignedTo: { departmentId: user.departmentId } }, { case: { departmentId: user.departmentId, deletedAt: null } }] };
   return denied;
 }
 export function clientScope(user: Actor, grant?: Grant): Prisma.ClientWhereInput {

@@ -17,7 +17,9 @@ async function handleGET(request: Request) {
   );
   const unreadOnly = searchParams.get("unread") === "1";
 
-  const where = {
+  const deletedLinks=(await prisma.task.findMany({where:{deletedAt:{not:null}},select:{id:true}})).map(t=>'/tasks/'+t.id);
+  const visibleNotification={OR:[{link:null},{link:{notIn:deletedLinks}}]};
+  const where = {...visibleNotification,
     userId: user.id,
     ...(unreadOnly ? { isRead: false } : {}),
   };
@@ -28,7 +30,7 @@ async function handleGET(request: Request) {
       orderBy: { createdAt: "desc" },
       take: limit,
     }),
-    prisma.notification.count({ where: { userId: user.id, isRead: false } }),
+    prisma.notification.count({ where: { ...visibleNotification, userId: user.id, isRead: false } }),
   ]);
 
   return safeJson({ items, unreadCount });

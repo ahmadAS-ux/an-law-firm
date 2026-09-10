@@ -1,0 +1,4 @@
+
+> an-law-firm@0.9.0 typecheck
+> node node_modules/typescript/bin/tsc --noEmit
+

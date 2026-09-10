@@ -21,7 +21,7 @@ export async function seedReference(db: PrismaClient) {
       await db.rolePermission.upsert({
         where: { roleId_permissionId: { roleId: roles[role.name], permissionId: permission.id } },
         create: { roleId: roles[role.name], permissionId: permission.id, ...policy },
-        update: grant.isLocked && ["PARTNER", "SYSTEM_ADMIN"].includes(role.name) ? policy : {},
+        update: grant.isLocked && (["PARTNER", "SYSTEM_ADMIN"].includes(role.name) || definition.key === "approveTasks") ? policy : {},
       });
     }
   }

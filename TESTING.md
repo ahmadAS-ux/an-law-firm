@@ -86,3 +86,9 @@ npm run test:run
 ```
 
 Final results: 52 unit tests, TypeScript and lint passed. Build isolation used an unreachable local DATABASE_URL with auth credentials cleared. The local production harness scripts/test-v070-integration.ts passed 15 grouped database/HTTP checks after fresh migrations and reference seed. It requires a disposable PostgreSQL database at 127.0.0.1:55437 and starts its own localhost app servers. Use a new database for each run: tests deliberately leave protected business fixtures and audit history. Never target shared or remote databases. Evidence is in docs/verification; manual staging and restore steps are in docs/MIGRATION_BASELINE.md.
+
+## v0.9.0 local verification
+
+Run explicit Node Prisma migrate deploy against a fresh disposable PostgreSQL database on 127.0.0.1:55437. scripts/test-v090-integration.ts seeds reference/demo fixtures, starts an isolated production server, and checks six-role decisions, unchanged proposals, concurrency, stale revisions, DB uniqueness, audit rollback, transition validation, soft-delete consumers and report scopes. It must never run against staging. The test's audit-failure trigger exists only in its disposable database and is disabled after the rollback check.
+
+Evidence: 65 Vitest tests; 17 v0.9 HTTP integration groups; 16 v0.8 authentication/authorization groups rerun against v0.9; 316-key parity; lint/typecheck and isolated production build. Browser visual acceptance is a separate checklist in LAST_SESSION.md, not claimed by these API tests.

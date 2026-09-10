@@ -137,3 +137,9 @@ Undefined PARTIAL grants now fail closed. Review and subsequent verification: do
 ## v0.8.0 — Individual logins, DB-enforced authorization, Next.js upgrade
 
 Status: local implementation; staging and current advisory closure partial. Added individual bcrypt logins, lockout, versioned sessions, password-change flow, audited admin account/password management, explicit six-role DB policy, scoped resource access, nested response filtering and default-off Partner-controlled selector exception. Next.js upgraded to 14.2.35; newer advisories remain outside the permitted release line. Key-parity script is part of lint. See LAST_SESSION.md for evidence and remaining gates.
+
+## v0.9.0 — Task approval workflow and change requests (2026-09-10)
+
+New tasks await Partner/Admin Staff approval. All six roles can create tasks and propose governed-field changes within their DB scope. Proposals preserve approved values until reviewed; revision checks and row locks serialize decisions, and a partial unique database index permits one pending proposal per task. Rejection is final; withdrawal retains history. All mutations and audits share a transaction. Tasks are soft-deleted and excluded from task, dashboard, notification and report consumers.
+
+Bilingual task forms include large EN/AR descriptions and Riyadh date/time controls; task detail shows approval identities, dates, notes and previous/new values. Added a paginated two-tab approvals page and sidebar count. Existing task statuses/approval facts are preserved by the additive migration. Local verification passed; staging deployment is blocked by missing process credentials and mandatory backup prerequisites.

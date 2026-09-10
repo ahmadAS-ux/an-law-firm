@@ -46,3 +46,19 @@ Every business route uses DB permissions through access/requirePermission, file 
 | src/app/api/work-types/route.ts | GET, POST, PUT | viewWorkTypes, manageWorkTypes |
 
 No server business route imports the legacy matrix or reads User.role. Legacy column filtering is retained only in reference-seed backfill; source stubs retain no legacy authority. HTTP evidence: docs/verification/v080-http.log; six-role group results include data partition and nested-leak assertions.
+
+## v0.9.0 task API additions
+
+| Route | Methods | DB key / predicate |
+|---|---|---|
+| /api/tasks | GET / POST | viewTasks scoped / createTasks |
+| /api/tasks/[id] | GET / PATCH / DELETE | viewTasks / editTasks / deleteTasks, scoped and non-deleted |
+| /api/tasks/[id]/approve | POST | approveTasks AND Partner/Admin Staff |
+| /api/tasks/[id]/reject | POST | approveTasks AND Partner/Admin Staff |
+| /api/tasks/[id]/change-requests | GET | viewTasks scoped and non-deleted |
+| /api/tasks/approvals | GET | approveTasks AND Partner/Admin Staff |
+| /api/tasks/change-requests/[id]/approve | POST | approveTasks AND Partner/Admin Staff |
+| /api/tasks/change-requests/[id]/reject | POST | approveTasks AND Partner/Admin Staff |
+| /api/tasks/change-requests/[id]/withdraw | POST | editTasks scoped AND request owner |
+
+All are force-dynamic and use request-cached DB permissions. TaskChangeRequest JSON contains governed values only; hidden case titles are never resolved in a caller's diff/selector. Task deletion retains all history and hides linked notifications. Reports and dashboard task queries explicitly exclude deletedAt.

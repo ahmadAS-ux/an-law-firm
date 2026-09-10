@@ -37,7 +37,7 @@ async function handleGET(request: Request) {
 
   if (metric === "tasksCompleted") {
     const tasks = await prisma.task.findMany({
-      where: {
+      where: { deletedAt:null,
         assignedToId: { in: userIds },
         status: "COMPLETED",
         completedAt: { gte: p.utcFrom, lt: p.utcTo },
@@ -52,10 +52,10 @@ async function handleGET(request: Request) {
   if (metric === "overdueTasks") {
     const today = riyadhToday();
     const tasks = await prisma.task.findMany({
-      where: {
+      where: { deletedAt:null,
         assignedToId: { in: userIds },
         dueDate: { lt: today },
-        status: { notIn: ["COMPLETED", "CANCELLED"] },
+        status: { in: ["TODO", "IN_PROGRESS"] },
       },
       include: { assignedTo: { select: { name: true, nameAr: true } } },
       orderBy: { dueDate: "asc" },

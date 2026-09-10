@@ -3,3 +3,4 @@
 > node node_modules/tsx/dist/cli.mjs scripts/check-i18n-parity.ts && node node_modules/next/dist/bin/next lint
 
 i18n parity passed: 242 keys
+✔ No ESLint warnings or errors

@@ -114,7 +114,7 @@ Copy this template and paste at the top of the relevant section:
 - **Reported by:** Partner
 - **Date:** 2026-09-09
 - **Priority:** High
-- **Status:** Scheduled for v0.9.0
+- **Status:** Done in v0.9.0 locally — workflow and bilingual UI implemented; staging deployment and Antigravity visual acceptance pending
 - **Client feedback verbatim:**
 
 > **Task Management – Required Changes**

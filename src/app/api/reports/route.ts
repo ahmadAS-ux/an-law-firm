@@ -203,7 +203,7 @@ async function handleGET(request: Request) {
 
   if (report === "overdueTasks") {
     const tasks = await prisma.task.findMany({
-      where: { status: { not: "COMPLETED" }, dueDate: { lt: new Date() } },
+      where: { deletedAt:null, status: { not: "COMPLETED" }, dueDate: { lt: new Date() } },
       include: { assignedTo: true },
     });
     return safeJson({ tasks });

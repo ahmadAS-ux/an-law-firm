@@ -1,4 +1,5 @@
 "use client";
+import packageInfo from "../../../../package.json";
 
 import * as React from "react";
 import { useI18n } from "@/contexts/language-context";
@@ -63,7 +64,7 @@ export default function SettingsPage() {
 
         {/* Section 2 — System Information */}
         <SectionCard title={t("settings.systemInfo")}>
-          <InfoRow label={t("settings.version")} value={<bdi dir="ltr">v0.5.0</bdi>} />
+          <InfoRow label={t("settings.version")} value={<bdi dir="ltr">v{packageInfo.version}</bdi>} />
           <InfoRow label={t("settings.environment")} value={env} />
           <InfoRow
             label={t("settings.dbStatus")}

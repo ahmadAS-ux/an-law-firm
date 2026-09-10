@@ -228,3 +228,15 @@ Pilot gates 1–3: implemented locally; real accounts, staging migration/configu
 Individual login uses bcrypt cost 12, five-failure/15-minute lockout, 12-hour versioned HMAC sessions, forced password changes, one-time admin passwords, and session revocation on reset/deactivation. Unknown-account failure auditing uses AuthenticationEvent because AuditLog requires a real actor FK; no guessed/synthetic actor and no email/password material are stored. User credential fields are excluded from public DTOs and recursively stripped from nested legacy responses.
 
 Private write destinations are now checked for symlink containment before file creation. System Admin task context is default off, Partner-only audited, and must remain off before real client data. STAGING_BASIC_AUTH remains required as the shared staging boundary.
+
+## v0.9.0 verification — 2026-09-10
+
+Pilot gates 1–3: implemented with local evidence only (65 unit tests, 17 workflow integration groups plus the authentication regression suite, production build, lint and 316-key EN/AR parity). No new staging acceptance is claimed. Gate 4 remains partial: Next 14.2.35 satisfies the requested patch line, but newer advisories require leaving that line. See docs/dependency-review-2026-09.md. Storage, restore rehearsal and visual acceptance remain separate gates.
+
+| Permission | Partner | System Admin | Department Manager | Employee | Admin Staff | Accountant |
+|---|---|---|---|---|---|---|
+| approveTasks (also reviews changes) | ON locked / ALL | OFF locked | OFF locked | OFF locked | ON locked / ALL | OFF locked |
+| createTasks | ON / ALL | ON / ALL | ON / ALL | ON / ALL | ON / ALL | ON / ALL |
+| editTasks (propose within scope) | ON / ALL | ON / OWN | ON / OWN_DEPARTMENT | ON / OWN | ON / ALL | ON / OWN |
+
+Approval requires both the DB grant and actual Partner/Admin Staff role membership. Reference seed reasserts the approval invariant for all six roles; the matrix cannot edit locked rows. Direct approver edits are a documented implementation convenience, attributed by approvedBy in audit details. Change JSON is reconstructed from the allow-list before update. Task row locks serialize approval, rejection, revision increments and soft deletion; audit failure rolls back the operation. SYSTEM_ADMIN_TASK_CONTEXT must remain off before real client data.

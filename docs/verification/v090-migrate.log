@@ -1,0 +1,27 @@
+warn The configuration property `package.json#prisma` is deprecated and will be removed in Prisma 7. Please migrate to a Prisma config file (e.g., `prisma.config.ts`).
+For more information, see: https://pris.ly/prisma-config
+
+Environment variables loaded from .env
+Prisma schema loaded from prisma\schema.prisma
+Datasource "db": PostgreSQL database "v090_first", schema "public" at "127.0.0.1:55437"
+
+4 migrations found in prisma/migrations
+
+Applying migration `0_init`
+Applying migration `20260909000000_v070_baseline_additions`
+Applying migration `20260910000000_v080_auth`
+Applying migration `20260910010000_v090_task_approvals`
+
+The following migration(s) have been applied:
+
+migrations/
+  └─ 0_init/
+    └─ migration.sql
+  └─ 20260909000000_v070_baseline_additions/
+    └─ migration.sql
+  └─ 20260910000000_v080_auth/
+    └─ migration.sql
+  └─ 20260910010000_v090_task_approvals/
+    └─ migration.sql
+      
+All migrations have been successfully applied.

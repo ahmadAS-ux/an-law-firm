@@ -1,4 +1,5 @@
 import { prisma } from "@/lib/prisma";
+import type { Prisma } from "@prisma/client";
 
 export async function createAuditLog(
   userId: string,
@@ -8,6 +9,7 @@ export async function createAuditLog(
   details?: unknown,
   ipAddressOrCategory?: string | null,
   category?: string | null,
+  transaction?: Prisma.TransactionClient,
 ) {
   // Support both old callers (6 args, ipAddress) and new callers (7 args with category)
   const ipAddress = typeof ipAddressOrCategory === "string" && !["AUTH","MATTER","BILLING","PERMISSION","SYSTEM"].includes(ipAddressOrCategory)
@@ -17,7 +19,7 @@ export async function createAuditLog(
     ? (ipAddressOrCategory as string)
     : (category ?? null);
 
-  await prisma.auditLog.create({
+  await (transaction ?? prisma).auditLog.create({
     data: {
       userId,
       action,

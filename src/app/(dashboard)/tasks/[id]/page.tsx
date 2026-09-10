@@ -1,75 +1,13 @@
 "use client";
+import {useEffect,useState,useCallback} from 'react';
+import {useI18n} from '@/contexts/language-context';
+import {useAuth} from '@/contexts/auth-provider';
+import {Button} from '@/components/ui/button';
+import {TaskBadge,TaskDate,TaskForm,ChangePanel,NoteDialog,taskFetch,useApprover,type TaskView,type ChangeView} from '@/components/task-workflow';
 
-import * as React from "react";
-import Link from "next/link";
-import { useParams } from "next/navigation";
-import { Badge } from "@/components/ui/badge";
-import { Button } from "@/components/ui/button";
-import { useI18n } from "@/contexts/language-context";
-
-export default function TaskDetailPage() {
-  const { id } = useParams<{ id: string }>();
-  const { t } = useI18n();
-  const [data, setData] = React.useState<{
-    task: {
-      title: string;
-      description: string;
-      status: string;
-      priority: string;
-      dueDate: string | null;
-      case: { id: string; caseNumber: string } | null;
-      assignedTo: { name: string };
-    };
-  } | null>(null);
-
-  React.useEffect(() => {
-    void fetch(`/api/tasks/${id}`)
-      .then((r) => r.json())
-      .then(setData);
-  }, [id]);
-
-  if (!data?.task) {
-    return <div>{t("common.loading")}</div>;
-  }
-
-  const x = data.task;
-
-  return (
-    <div className="space-y-3">
-      <h2 className="text-xl font-semibold">{x.title}</h2>
-      <div className="flex gap-2">
-        <Badge>{x.status}</Badge>
-        <Badge variant="outline">{x.priority}</Badge>
-      </div>
-      {x.case && (
-        <p>
-          Case:{" "}
-          <Link href={`/cases/${x.case.id}`} className="text-heritage-gold">
-            {x.case.caseNumber}
-          </Link>
-        </p>
-      )}
-      <p className="text-sm text-muted-foreground">{x.description}</p>
-      <p>Assigned: {x.assignedTo.name}</p>
-      {x.dueDate && (
-        <p>
-          Due: {new Date(x.dueDate).toLocaleString()}
-        </p>
-      )}
-      <Button
-        onClick={async () => {
-          await fetch(`/api/tasks/${id}`, {
-            method: "PATCH",
-            headers: { "Content-Type": "application/json" },
-            body: JSON.stringify({ status: "COMPLETED" }),
-          });
-          void fetch(`/api/tasks/${id}`)
-            .then((r) => r.json())
-            .then(setData);
-        }}
-      >
-        Mark completed
-      </Button>
-    </div>
-  );
-}
+import {useRouter} from 'next/navigation';
+export default function TaskDetail({params}:{params:{id:string}}){const {t,lang}=useI18n();const {can}=useAuth();const approver=useApprover();const router=useRouter();const [task,setTask]=useState<TaskView>();const [changes,setChanges]=useState<ChangeView[]>([]);const [error,setError]=useState('');const [edit,setEdit]=useState(false);const [reject,setReject]=useState(false);const [busy,setBusy]=useState(false);
+const load=useCallback(()=>{setError('');Promise.all([taskFetch('/'+params.id),taskFetch('/'+params.id+'/change-requests')]).then(([a,b])=>{setTask(a.task);setChanges(b.changeRequests);}).catch(e=>setError(e.message));},[params.id]);useEffect(load,[load]);
+async function act(action:string,note?:string){setBusy(true);try{await taskFetch('/'+params.id+'/'+action,'POST',{note});window.dispatchEvent(new Event('tasks-updated'));load();}finally{setBusy(false);}}
+if(!task)return <p role={error?'alert':undefined}>{t(error||'tasks.loading')}</p>;const pending=changes.some(c=>c.status==='PENDING');
+return <main className="space-y-5"><h1 className="text-2xl font-semibold">{lang==='ar'?task.titleAr||task.title:<bdi dir="ltr">{task.title}</bdi>}</h1><TaskBadge status={task.status}/>{error&&<p role="alert">{t(error)}</p>}<p className="whitespace-pre-wrap">{lang==='ar'?task.descriptionAr:<bdi dir="ltr">{task.description}</bdi>}</p><dl className="grid gap-3 rounded border p-4 sm:grid-cols-2"><div><dt>{t('tasks.createdBy')}</dt><dd>{lang==='ar'?task.createdBy.nameAr:task.createdBy.name} · <TaskDate value={task.createdAt}/></dd></div><div><dt>{t('tasks.field.assignedToId')}</dt><dd>{lang==='ar'?task.assignedTo.nameAr:task.assignedTo.name}</dd></div><div><dt>{t('tasks.field.dueDate')}</dt><dd><TaskDate value={task.dueDate}/> · {t('tasks.riyadh')}</dd></div><div><dt>{t('tasks.field.priority')}</dt><dd>{t('tasks.priority.'+task.priority)}</dd></div>{task.approvedBy&&<div><dt>{t('tasks.approvedBy')}</dt><dd>{lang==='ar'?task.approvedBy.nameAr:task.approvedBy.name} · <TaskDate value={task.approvedAt}/></dd></div>}{task.rejectedBy&&<div><dt>{t('tasks.rejectedBy')}</dt><dd>{lang==='ar'?task.rejectedBy.nameAr:task.rejectedBy.name} · <TaskDate value={task.rejectedAt}/><p>{task.rejectionNote}</p></dd></div>}</dl><div className="flex flex-wrap gap-2">{approver&&task.status==='PENDING_APPROVAL'&&<><Button disabled={busy} onClick={()=>act('approve').catch(e=>setError(e.message))}>{t('tasks.approve')}</Button><Button variant="outline" disabled={busy} onClick={()=>setReject(true)}>{t('tasks.reject')}</Button></>}{can('editTasks')&&!['REJECTED','CANCELLED'].includes(task.status)&&<Button disabled={pending||busy} variant="outline" onClick={()=>setEdit(true)}>{t(approver?'tasks.edit':'tasks.submit')}</Button>}{can('deleteTasks')&&<Button disabled={busy} variant="outline" onClick={async()=>{setBusy(true);try{await taskFetch('/'+task.id,'DELETE');window.dispatchEvent(new Event('tasks-updated'));router.push('/tasks');}catch(e){setError((e as Error).message);setBusy(false);}}}>{t('tasks.delete')}</Button>}</div>{pending&&<p>{t('tasks.pendingBanner')}</p>}{!approver&&<p>{t('tasks.proposalBanner')}</p>}{changes.map(c=><ChangePanel key={c.id} change={c} onChanged={load}/>)}<TaskForm task={task} open={edit} onClose={()=>setEdit(false)} onSaved={load}/><NoteDialog open={reject} onClose={()=>setReject(false)} onConfirm={note=>act('reject',note)}/></main>;}

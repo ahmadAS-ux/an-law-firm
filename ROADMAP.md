@@ -170,3 +170,7 @@ Real users and real client data may enter staging only when **all** of these are
 ## v0.8.0 execution status
 
 Local individual authentication, DB route authorization, default-off testing exception and the requested December-advisory patch are implemented. Staging migration and real-account setup are pending; new security advisories prevent closing pilot gate 4 within the permitted 14.2 series. v0.9.0 task workflow implementation proceeds locally; pilot gate review still requires all eight gates and restore/persistent storage evidence.
+
+## v0.9.0 checkpoint — 2026-09-10
+
+Task workflow implementation is complete locally, with additive migration, locked approver policy, transactional audits, conflict tests, bilingual UI and deleted-task filtering. Next: staging deployment under the mandatory per-version backup procedure, Antigravity visual review, then pilot gate review. v0.8.0 and v0.9.0 remain partial releases until remote verification succeeds; unresolved dependency gate 4 prevents pilot-ready sign-off.

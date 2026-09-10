@@ -1,8 +1,10 @@
-import {withPermissionCache} from "@/lib/permissions.server";
-import {NextResponse} from "next/server";import {Prisma} from "@prisma/client";import {prisma} from "@/lib/prisma";import {access,safeJson,identitySelect} from "@/lib/api-access";import {taskScope} from "@/lib/scope";import {validateTaskInput} from "@/lib/task-input";
-export const dynamic="force-dynamic";
-async function handleGET(r:Request){const a=await access("viewTasks");if(a instanceof Response)return a;const status=new URL(r.url).searchParams.get("status");const tasks=await prisma.task.findMany({where:{AND:[taskScope(a.user,a.snapshot.keys.viewTasks),status?{status}:{}]},include:{assignedTo:{select:identitySelect},createdBy:{select:identitySelect},case:{include:{client:true}}},orderBy:{dueDate:"asc"},take:500});return safeJson({tasks});}
-async function handlePOST(r:Request){const a=await access("createTasks");if(a instanceof Response)return a;try{const b=await r.json();const data=await validateTaskInput(b,a.user,true);const task=await prisma.$transaction(async tx=>{const t=await tx.task.create({data:{...data,title:String(data.title),titleAr:String(data.titleAr??""),priority:String(data.priority??"MEDIUM"),status:"TODO",assignedToId:String(data.assignedToId??a.user.id),createdById:a.user.id} as Prisma.TaskUncheckedCreateInput});await tx.auditLog.create({data:{userId:a.user.id,action:"CREATE",entityType:"Task",entityId:t.id,details:JSON.stringify({title:t.title})}});return t;});return safeJson({task},{status:201});}catch(e){return NextResponse.json({error:e instanceof Error&&e.message.startsWith("tasks.")?e.message:"tasks.invalidField"},{status:400});}}
+import {withPermissionCache} from '@/lib/permissions.server';
+import {access} from '@/lib/api-access';
+import {prisma} from '@/lib/prisma';
+import {taskScope} from '@/lib/scope';
+import {taskResponse,taskInclude,createTask} from '@/lib/task-workflow';
+export const dynamic='force-dynamic';
 
-export const GET=withPermissionCache(handleGET);
-export const POST=withPermissionCache(handlePOST);
+
+export const GET=withPermissionCache(async(r:Request)=>{const a=await access('viewTasks');if(a instanceof Response)return a;const status=new URL(r.url).searchParams.get('status');return taskResponse(async()=>({tasks:await prisma.task.findMany({where:{AND:[taskScope(a.user,a.snapshot.keys.viewTasks),status?{status}:{}]},include:taskInclude,orderBy:{createdAt:'desc'},take:500})}));});
+export const POST=withPermissionCache(async(r:Request)=>{const a=await access('createTasks');if(a instanceof Response)return a;return taskResponse(async()=>({task:await createTask(a,await r.json())}),201);});

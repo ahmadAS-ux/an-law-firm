@@ -1,0 +1,16 @@
+PASS 1: PARTNER creation, approval/rejection, edit/review permissions and final rejection
+PASS 2: SYSTEM_ADMIN creation, approval/rejection, edit/review permissions and final rejection
+PASS 3: DEPARTMENT_MANAGER creation, approval/rejection, edit/review permissions and final rejection
+PASS 4: EMPLOYEE creation, approval/rejection, edit/review permissions and final rejection
+PASS 5: ADMIN_STAFF creation, approval/rejection, edit/review permissions and final rejection
+PASS 6: ACCOUNTANT creation, approval/rejection, edit/review permissions and final rejection
+PASS 7: concurrent approval/rejection: exactly one review and one audit
+PASS 8: stale revision blocks application; requester withdrawal preserves history
+PASS 9: database partial unique index rejects concurrent second pending insert
+PASS 10: HTTP audit failure rolls back task, revision, approver and notifications
+PASS 11: transition rules, completed timestamp and reopen audit
+PASS 12: stored JSON is revalidated and cannot update ungoverned fields
+PASS 13: role invariant survives forged DB grant; all approval rows locked and seed-reasserted; technical context off
+PASS 14: soft delete excludes task/detail/calendar feed/dashboard/notifications/approval queues while retaining history
+PASS 15: anonymous and legacy upload boundaries preserved
+All 15 v0.9 integration groups passed

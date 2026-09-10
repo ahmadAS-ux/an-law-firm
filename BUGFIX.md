@@ -355,3 +355,7 @@ Fixed: undefined PARTIAL scope previously returned granted without a resource pr
 - No-file-deletion instruction takes precedence over removing legacy module files; their authority/exports are removed, and stubs remain.
 - Newer Next.js advisories have no 14.2 fix. December-specific upgrade is complete; overall pilot gate 4 remains partial under the no-15 instruction.
 - Staging process URL remains unavailable. No version-specific staging backup, shadow diff or migration occurred. To avoid an unbacked migration through auto-deploy, v0.8.0 and dependent migration commits remain local until the required backup is available; independent v0.9.0 code proceeds.
+
+## v0.9.0 — 2026-09-10
+
+Fixed immediate application of regular-user task edits: changes now remain proposals until approved. Prevented repeated approval resetting completed tasks, concurrent double review, multiple pending requests, stale JSON application, and audit/task partial writes. Soft deletion now removes tasks from dashboard, notifications, calendar data and reports while retaining change history. Regression evidence: docs/verification/v090-http-final.log (17 groups), v090-tests-final.log (65 tests).

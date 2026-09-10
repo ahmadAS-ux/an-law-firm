@@ -201,3 +201,7 @@ Build: npm ci && npm run build. Reference seed: npm run db:seed:reference. Relea
 Use permissions.server.ts as the only server authority. Client useAuth().can(key) reads a request-fresh DB snapshot; legacy matrix/hook files are inert retained stubs. Do not read User.role; only the reference migration backfill filters that deprecated column. SessionUser is a selected server record; ClientUserDTO never includes hashes, counters or sessionVersion. Change passwords via the audited endpoints. Real accounts are created in Settings > Users after an explicitly audited first-Partner bootstrap; reference seed never creates passwords.
 
 Run npm run lint (includes scripts/check-i18n-parity.ts), typecheck, unit tests and the local integration harness before push. No staging migration without the version-specific dump plus shadow diff. Keep the selector flag off before real client data. Next.js is 14.2.35 by scope, with newer unresolved advisories documented; this is not pilot approval.
+
+## v0.9.0 task workflow
+
+Task status defaults to PENDING_APPROVAL. Use src/lib/task-workflow.ts for mutations: row locking, revision control, allow-list validation, transactional audit and notifications. A single approveTasks DB key plus Partner/Admin Staff role invariant governs both approvals and change reviews. Never hard-delete tasks or change requests. Every consumer must exclude Task.deletedAt. All task UI strings use tasks.*; dates are UTC in storage and Riyadh in UI.

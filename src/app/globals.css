@@ -39,6 +39,7 @@
   }
   /* ── A&N Light Theme (default v0.5.0) ──────────────────────────────────── */
   :root {
+    --task-pending: #9A741C;
     --background: #FAFAFA;
     --foreground: #1A1A1A;
     --card: #FFFFFF;

@@ -47,6 +47,10 @@ model User {
   casesCreated     Case[]         @relation("CaseCreatedBy")
   tasksAssigned    Task[]         @relation("TaskAssigned")
   tasksCreated     Task[]         @relation("TaskCreatedBy")
+  tasksApproved    Task[]         @relation("TaskApprovedBy")
+  tasksRejected    Task[]         @relation("TaskRejectedBy")
+  taskChangesRequested TaskChangeRequest[] @relation("TaskChangeRequester")
+  taskChangesReviewed TaskChangeRequest[] @relation("TaskChangeReviewer")
   workLogs         WorkLog[]
   workLogsApproved WorkLog[]      @relation("WorkLogApprovedBy")
   filesUploaded    File[]
@@ -373,6 +377,16 @@ model Client {
 // status: TODO | IN_PROGRESS | COMPLETED | CANCELLED
 // priority: LOW | MEDIUM | HIGH | URGENT
 model Task {
+  revision Int @default(1)
+  approvedById String?
+  approvedBy User? @relation("TaskApprovedBy", fields: [approvedById], references: [id])
+  approvedAt DateTime?
+  rejectedById String?
+  rejectedBy User? @relation("TaskRejectedBy", fields: [rejectedById], references: [id])
+  rejectedAt DateTime?
+  rejectionNote String?
+  deletedAt DateTime?
+  changeRequests TaskChangeRequest[]
   isDemo Boolean @default(false)
 
   id            String    @id @default(cuid())
@@ -380,7 +394,7 @@ model Task {
   titleAr       String
   description   String    @default("")
   descriptionAr String    @default("")
-  status        String
+  status        String @default("PENDING_APPROVAL")
   priority      String
   dueDate       DateTime?
   caseId        String?
@@ -396,6 +410,34 @@ model Task {
   @@index([assignedToId, status])
   @@index([assignedToId, status, dueDate])
   @@index([assignedToId, completedAt])
+}
+
+enum TaskChangeStatus {
+  PENDING
+  APPROVED
+  REJECTED
+  WITHDRAWN
+}
+
+model TaskChangeRequest {
+  id String @id @default(cuid())
+  taskId String
+  task Task @relation(fields: [taskId], references: [id], onDelete: Restrict)
+  requestedById String
+  requestedBy User @relation("TaskChangeRequester", fields: [requestedById], references: [id])
+  baseRevision Int
+  status TaskChangeStatus @default(PENDING)
+  payloadVersion Int @default(1)
+  previousValues Json
+  newValues Json
+  reviewedById String?
+  reviewedBy User? @relation("TaskChangeReviewer", fields: [reviewedById], references: [id])
+  reviewedAt DateTime?
+  reviewNote String?
+  createdAt DateTime @default(now())
+  @@index([taskId, status])
+  @@index([status, createdAt])
+  @@index([requestedById])
 }
 
 model WorkType {

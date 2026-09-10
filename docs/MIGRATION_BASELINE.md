@@ -113,3 +113,9 @@ Then set the requested four environment variables with merge semantics, set Buil
 The first restricted-shell reconciliation attempt failed Windows TLS P1011. The authorized elevated retry succeeded. DATABASE_URL and RENDER_API_KEY came only from process environment. Prisma reports automatic dotenv loading, but its database credential was the already-present process value; no credential was read from .env by the recovery scripts.
 
 Ahmad: dev-login secret path is docs/backups/.dev-login-secret.local (gitignored). No secret value is included in evidence.
+
+## Subsequent version deployment checkpoint — 2026-09-10
+
+The completed v0.7.0 Part C evidence above is historical and is not a v0.8.0/v0.9.0 deployment sign-off. New version backups, shadow diffs, migrations, reference seeds, deployments and post-deploy verification are **not done** in this execution process: DATABASE_URL and RENDER_API_KEY are absent. Evidence: docs/verification/staging-v080.md, staging-v090.md and v090-staging-diagnostic.log. Public diagnostics still show the old password picker (no email field), while anonymous task 401 JSON and legacy upload 404 remain intact.
+
+Resume v0.8.0 at its commit first, with a new ignored pg_dump custom backup and local disposable shadow DB; execute scripts/migrate-staging-safely.ts v080 there. Verify the v0.8.0 deployment before repeating the backup/diff/migration/release/deploy procedure for v0.9.0. Do not push migration-bearing commits into auto-deploy before satisfying these prerequisites. Never derive credentials from .env.

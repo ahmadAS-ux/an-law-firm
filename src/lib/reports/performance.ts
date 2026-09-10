@@ -90,14 +90,14 @@ export async function avgHoursPerMatter({ userIds, from, to }: QueryRange): Prom
 export async function tasksCompleted({ userIds, from, to }: QueryRange): Promise<MetricResult> {
   const [completed, active] = await Promise.all([
     prisma.task.count({
-      where: {
+      where: { deletedAt:null,
         assignedToId: { in: userIds },
         status: "COMPLETED",
         completedAt: { gte: from, lt: to },
       },
     }),
     prisma.task.count({
-      where: {
+      where: { deletedAt:null,
         assignedToId: { in: userIds },
         status: { in: ["TODO", "IN_PROGRESS"] },
         createdAt: { gte: from, lt: to },
@@ -118,10 +118,10 @@ export async function tasksCompleted({ userIds, from, to }: QueryRange): Promise
 export async function overdueTasks({ userIds }: Pick<QueryRange, "userIds">): Promise<MetricResult> {
   const today = riyadhToday(); // CRITICAL: Riyadh calendar today, not server UTC now()
   const count = await prisma.task.count({
-    where: {
+    where: { deletedAt:null,
       assignedToId: { in: userIds },
       dueDate: { lt: today },
-      status: { notIn: ["COMPLETED", "CANCELLED"] },
+      status: { in: ["TODO", "IN_PROGRESS"] },
     },
   });
   return { value: count, formatted: `${count}`, unit: "count", drilldownAvailable: true };

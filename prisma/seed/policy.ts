@@ -221,3 +221,8 @@ for(const role of ROLES_DEF){for(const key of ["viewClients","manageClients","vi
 ROLE_MATRIX.ADMIN_STAFF.addTimeEntry={granted:true,scope:"OWN"};
 ROLE_MATRIX.ACCOUNTANT.viewOthersTimeEntries={granted:true,scope:"ALL"};
 for(const permission of PERMISSIONS){ROLE_MATRIX.PARTNER[permission.key]={granted:true,scope:"ALL",isLocked:true,lockedDirection:"ON"};const g=ROLE_MATRIX.SYSTEM_ADMIN[permission.key]??{granted:false};ROLE_MATRIX.SYSTEM_ADMIN[permission.key]={...g,isLocked:true,lockedDirection:g.granted?"ON":"OFF"};}
+PERMISSIONS.push({key:"approveTasks",description:"Approve tasks and review task changes",descriptionAr:"اعتماد المهام ومراجعة تعديلاتها",category:"task"});
+for (const role of ROLES_DEF) {
+ const granted = ["PARTNER","ADMIN_STAFF"].includes(role.name);
+ ROLE_MATRIX[role.name].approveTasks = {granted,scope:"ALL",isLocked:true,lockedDirection:granted?"ON":"OFF"};
+}
