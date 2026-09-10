@@ -1,0 +1,51 @@
+{
+  "existingAccountWrongPassword": "401 auth.failed",
+  "accountsWithPassword": 1,
+  "mustChangePassword": false,
+  "passwordChangeAudited": true,
+  "approvalPolicy": [
+    {
+      "isLocked": true,
+      "granted": true,
+      "role": {
+        "name": "PARTNER"
+      }
+    },
+    {
+      "isLocked": true,
+      "granted": false,
+      "role": {
+        "name": "SYSTEM_ADMIN"
+      }
+    },
+    {
+      "isLocked": true,
+      "granted": false,
+      "role": {
+        "name": "DEPARTMENT_MANAGER"
+      }
+    },
+    {
+      "isLocked": true,
+      "granted": false,
+      "role": {
+        "name": "EMPLOYEE"
+      }
+    },
+    {
+      "isLocked": true,
+      "granted": true,
+      "role": {
+        "name": "ADMIN_STAFF"
+      }
+    },
+    {
+      "isLocked": true,
+      "granted": false,
+      "role": {
+        "name": "ACCOUNTANT"
+      }
+    }
+  ],
+  "systemAdminTaskContext": "off"
+}

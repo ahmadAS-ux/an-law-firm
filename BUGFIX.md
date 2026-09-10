@@ -4,8 +4,9 @@
 
 - Found by: Codex, Render deployment `dep-dah91hjncjis73fbsudg`.
 - Problem: dashboard `npm run build` reused cached v0.7 dependencies without installing the current lockfile. Build reported Next.js 14.2.15 and failed to resolve `bcryptjs`.
-- Fix in progress: install locked dependencies, including build-time dependencies, in the npm prebuild lifecycle while retaining dashboard Build `npm run build` and Pre-Deploy `npm run release`.
+- Fixed in v0.9.1, commit `b509aab`: `prebuild` runs `npm ci --include=dev` while retaining dashboard Build `npm run build` and Pre-Deploy `npm run release`. Second deployment `dep-dah94f3ncjis73fc01eg` is live with Next.js 14.2.35; public and authenticated browser smoke passed.
 - Evidence: `docs/verification/staging-v080-v090-dep-dah91hjncjis73fbsudg-logs.json`.
+- Local tooling: initial Prisma/Git TLS operations needed the authorized unsandboxed Windows context. The first reference seed exceeded the helper's three-minute timeout; the idempotent `npm run db:seed:reference` retry completed successfully. Clean npm installation passed; Windows PowerShell 5 rejected the existing `&&` build separator, so the equivalent separate generation/build commands completed the isolated production build successfully. Both local build logs are retained. No application fix was needed for these local tooling errors.
 
 > Every bug goes here immediately when found. Nothing gets fixed from memory.
 

@@ -1,0 +1,44 @@
+
+[+] Added enums
+  - TaskChangeStatus
+
+[+] Added tables
+  - AuthenticationEvent
+  - TaskChangeRequest
+
+[*] Changed the `SystemFlag` table
+  [+] Added column `value`
+
+[*] Changed the `Task` table
+  [+] Added column `approvedAt`
+  [+] Added column `approvedById`
+  [+] Added column `deletedAt`
+  [+] Added column `rejectedAt`
+  [+] Added column `rejectedById`
+  [+] Added column `rejectionNote`
+  [+] Added column `revision`
+  [*] Altered column `status` (default changed from `None` to `Some(Value(String("PENDING_APPROVAL")))`)
+  [+] Added foreign key on columns (approvedById)
+  [+] Added foreign key on columns (rejectedById)
+
+[*] Changed the `TaskChangeRequest` table
+  [+] Added index on columns (requestedById)
+  [+] Added index on columns (status, createdAt)
+  [+] Added index on columns (taskId, status)
+  [+] Added foreign key on columns (requestedById)
+  [+] Added foreign key on columns (reviewedById)
+  [+] Added foreign key on columns (taskId)
+
+[*] Changed the `User` table
+  [+] Added column `failedLoginCount`
+  [+] Added column `lastLoginAt`
+  [+] Added column `lockedUntil`
+  [+] Added column `mustChangePassword`
+  [+] Added column `passwordChangedAt`
+  [+] Added column `passwordHash`
+  [+] Added column `sessionVersion`
+warn The configuration property `package.json#prisma` is deprecated and will be removed in Prisma 7. Please migrate to a Prisma config file (e.g., `prisma.config.ts`).
+For more information, see: https://pris.ly/prisma-config
+
+
+Exit: 2

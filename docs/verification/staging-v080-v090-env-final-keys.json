@@ -1,0 +1,38 @@
+[
+  {
+    "key": "UPLOAD_DIR",
+    "present": true
+  },
+  {
+    "key": "STAGING_BASIC_AUTH",
+    "present": true
+  },
+  {
+    "key": "NEXTAUTH_SECRET",
+    "present": true
+  },
+  {
+    "key": "NEXT_PUBLIC_APP_ENV",
+    "present": true
+  },
+  {
+    "key": "PORT",
+    "present": true
+  },
+  {
+    "key": "NEXT_TELEMETRY_DISABLED",
+    "present": true
+  },
+  {
+    "key": "DATABASE_URL",
+    "present": true
+  },
+  {
+    "key": "NODE_ENV",
+    "present": true
+  },
+  {
+    "key": "NEXTAUTH_URL",
+    "present": true
+  }
+]

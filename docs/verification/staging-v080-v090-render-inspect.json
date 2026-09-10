@@ -1,0 +1,45 @@
+{
+  "id": "srv-d79p63fkijhs7391qj30",
+  "name": "an-law-firm",
+  "branch": "main",
+  "autoDeploy": "yes",
+  "serviceDetails": {
+    "buildPlan": "starter",
+    "cache": {
+      "profile": "no-cache"
+    },
+    "env": "node",
+    "envSpecificDetails": {
+      "buildCommand": "npm run build",
+      "preDeployCommand": "npm run release",
+      "startCommand": "npm run start"
+    },
+    "healthCheckPath": "",
+    "ipAllowList": [
+      {
+        "cidrBlock": "0.0.0.0/0",
+        "description": "everywhere"
+      }
+    ],
+    "maintenanceMode": {
+      "enabled": false,
+      "uri": ""
+    },
+    "numInstances": 1,
+    "openPorts": [
+      {
+        "port": 10000,
+        "protocol": "TCP"
+      }
+    ],
+    "plan": "starter",
+    "previews": {
+      "generation": "off"
+    },
+    "pullRequestPreviewsEnabled": "no",
+    "region": "oregon",
+    "runtime": "node",
+    "sshAddress": "srv-d79p63fkijhs7391qj30@ssh.oregon.render.com",
+    "url": "https://an-law-firm.onrender.com"
+  }
+}

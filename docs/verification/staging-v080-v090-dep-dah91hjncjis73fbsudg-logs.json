@@ -1,0 +1,807 @@
+[
+  {
+    "hasMore": false,
+    "logs": [
+      {
+        "id": "207162da-c8b9-4d07-aa1c-85d9f7c3a441",
+        "labels": [
+          {
+            "name": "resource",
+            "value": "srv-d79p63fkijhs7391qj30"
+          },
+          {
+            "name": "level",
+            "value": "info"
+          },
+          {
+            "name": "type",
+            "value": "app"
+          }
+        ],
+        "message": "\u001b[34m\u001b[1m==>\u001b(B\u001b[m \u001b[1mDownloading cache...\u001b(B\u001b[m",
+        "timestamp": "2026-09-10T11:13:12.740331136Z"
+      },
+      {
+        "id": "8a347a4e-9659-4d51-a397-aa68670b4edf",
+        "labels": [
+          {
+            "name": "resource",
+            "value": "srv-d79p63fkijhs7391qj30"
+          },
+          {
+            "name": "level",
+            "value": "info"
+          },
+          {
+            "name": "type",
+            "value": "app"
+          }
+        ],
+        "message": "\u001b[34m\u001b[1m==>\u001b(B\u001b[m \u001b[1mCloning from https://github.com/ahmadAS-ux/an-law-firm\u001b(B\u001b[m",
+        "timestamp": "2026-09-10T11:13:12.768194237Z"
+      },
+      {
+        "id": "7f5b024e-b3b3-4c3c-b57f-011d09fe8d20",
+        "labels": [
+          {
+            "name": "resource",
+            "value": "srv-d79p63fkijhs7391qj30"
+          },
+          {
+            "name": "level",
+            "value": "info"
+          },
+          {
+            "name": "type",
+            "value": "app"
+          }
+        ],
+        "message": "\u001b[34m\u001b[1m==>\u001b(B\u001b[m \u001b[1mChecking out commit 200a882eaa981d7fbc8e27f61b7b296ad0007fe3 in branch main\u001b(B\u001b[m",
+        "timestamp": "2026-09-10T11:13:18.679532493Z"
+      },
+      {
+        "id": "fc1c9057-43ea-42cd-8fe1-5d9ea5b56a1e",
+        "labels": [
+          {
+            "name": "resource",
+            "value": "srv-d79p63fkijhs7391qj30"
+          },
+          {
+            "name": "level",
+            "value": "info"
+          },
+          {
+            "name": "type",
+            "value": "app"
+          }
+        ],
+        "message": "\u001b[34m\u001b[1m==>\u001b(B\u001b[m \u001b[1mDownloaded 525MB in 10s. Extraction took 10s.\u001b(B\u001b[m",
+        "timestamp": "2026-09-10T11:13:32.678149737Z"
+      },
+      {
+        "id": "352e8dda-396a-4f78-b677-dfa3d3259aaa",
+        "labels": [
+          {
+            "name": "resource",
+            "value": "srv-d79p63fkijhs7391qj30"
+          },
+          {
+            "name": "level",
+            "value": "info"
+          },
+          {
+            "name": "type",
+            "value": "app"
+          }
+        ],
+        "message": "\u001b[34;1m==>\u001b[0;22m \u001b[1mRequesting Node.js version >=20.0.0\u001b[22m",
+        "timestamp": "2026-09-10T11:13:35.645381825Z"
+      },
+      {
+        "id": "b0674fa9-9f37-4915-98e0-226b12fc4bf2",
+        "labels": [
+          {
+            "name": "resource",
+            "value": "srv-d79p63fkijhs7391qj30"
+          },
+          {
+            "name": "level",
+            "value": "info"
+          },
+          {
+            "name": "type",
+            "value": "app"
+          }
+        ],
+        "message": "\u001b[34;1m==>\u001b[0;22m \u001b[1mUsing Node.js version 26.8.2 via /opt/render/project/src/package.json\u001b[22m",
+        "timestamp": "2026-09-10T11:13:35.836951457Z"
+      },
+      {
+        "id": "bb411b48-d200-4c34-a20c-7b45cf0b5955",
+        "labels": [
+          {
+            "name": "resource",
+            "value": "srv-d79p63fkijhs7391qj30"
+          },
+          {
+            "name": "level",
+            "value": "info"
+          },
+          {
+            "name": "type",
+            "value": "app"
+          }
+        ],
+        "message": "\u001b[34;1m==>\u001b[0;22m \u001b[1mDocs on specifying a Node.js version: https://render.com/docs/node-version\u001b[22m",
+        "timestamp": "2026-09-10T11:13:35.836960103Z"
+      },
+      {
+        "id": "8a697b7b-8e5f-41ea-a3ac-662ef301c45a",
+        "labels": [
+          {
+            "name": "resource",
+            "value": "srv-d79p63fkijhs7391qj30"
+          },
+          {
+            "name": "level",
+            "value": "info"
+          },
+          {
+            "name": "type",
+            "value": "app"
+          }
+        ],
+        "message": "\u001b[34;1m==>\u001b[0;22m \u001b[1mInstalling Node.js version 26.8.2...\u001b[22m",
+        "timestamp": "2026-09-10T11:13:35.837117634Z"
+      },
+      {
+        "id": "b58d9640-4d4b-491a-9c56-c3dd8ae0f7d1",
+        "labels": [
+          {
+            "name": "resource",
+            "value": "srv-d79p63fkijhs7391qj30"
+          },
+          {
+            "name": "level",
+            "value": "info"
+          },
+          {
+            "name": "type",
+            "value": "app"
+          }
+        ],
+        "message": "\u001b[34m\u001b[1m==>\u001b(B\u001b[m \u001b[1mRunning build command 'npm run build'...\u001b(B\u001b[m",
+        "timestamp": "2026-09-10T11:13:37.540461426Z"
+      },
+      {
+        "id": "57a13612-6017-4337-a928-c16aee9f0be5",
+        "labels": [
+          {
+            "name": "resource",
+            "value": "srv-d79p63fkijhs7391qj30"
+          },
+          {
+            "name": "level",
+            "value": "info"
+          },
+          {
+            "name": "type",
+            "value": "app"
+          }
+        ],
+        "message": "",
+        "timestamp": "2026-09-10T11:13:37.671803822Z"
+      },
+      {
+        "id": "bd3f9e5f-7e33-442b-84a5-74ac9a078c9f",
+        "labels": [
+          {
+            "name": "resource",
+            "value": "srv-d79p63fkijhs7391qj30"
+          },
+          {
+            "name": "level",
+            "value": "info"
+          },
+          {
+            "name": "type",
+            "value": "app"
+          }
+        ],
+        "message": "> an-law-firm@0.9.0 build",
+        "timestamp": "2026-09-10T11:13:37.671822503Z"
+      },
+      {
+        "id": "2e2c6afb-8374-4ed1-9010-ab8f73cfcf06",
+        "labels": [
+          {
+            "name": "resource",
+            "value": "srv-d79p63fkijhs7391qj30"
+          },
+          {
+            "name": "level",
+            "value": "info"
+          },
+          {
+            "name": "type",
+            "value": "app"
+          }
+        ],
+        "message": "> node node_modules/prisma/build/index.js generate && node node_modules/next/dist/bin/next build",
+        "timestamp": "2026-09-10T11:13:37.67182624Z"
+      },
+      {
+        "id": "9d98828c-582b-4203-a213-46d438861c4e",
+        "labels": [
+          {
+            "name": "resource",
+            "value": "srv-d79p63fkijhs7391qj30"
+          },
+          {
+            "name": "level",
+            "value": "info"
+          },
+          {
+            "name": "type",
+            "value": "app"
+          }
+        ],
+        "message": "",
+        "timestamp": "2026-09-10T11:13:37.671828495Z"
+      },
+      {
+        "id": "780cb4c7-8406-4d3d-8402-54a6d26af2b0",
+        "labels": [
+          {
+            "name": "resource",
+            "value": "srv-d79p63fkijhs7391qj30"
+          },
+          {
+            "name": "level",
+            "value": "warning"
+          },
+          {
+            "name": "type",
+            "value": "app"
+          }
+        ],
+        "message": "warn The configuration property `package.json#prisma` is deprecated and will be removed in Prisma 7. Please migrate to a Prisma config file (e.g., `prisma.config.ts`).",
+        "timestamp": "2026-09-10T11:13:38.290137103Z"
+      },
+      {
+        "id": "211acbd0-2c45-4d94-b202-d37bde5e4ed5",
+        "labels": [
+          {
+            "name": "resource",
+            "value": "srv-d79p63fkijhs7391qj30"
+          },
+          {
+            "name": "level",
+            "value": "info"
+          },
+          {
+            "name": "type",
+            "value": "app"
+          }
+        ],
+        "message": "For more information, see: https://pris.ly/prisma-config",
+        "timestamp": "2026-09-10T11:13:38.290144591Z"
+      },
+      {
+        "id": "5d5e8038-c056-4db8-a2af-3cdabf2488fc",
+        "labels": [
+          {
+            "name": "resource",
+            "value": "srv-d79p63fkijhs7391qj30"
+          },
+          {
+            "name": "level",
+            "value": "info"
+          },
+          {
+            "name": "type",
+            "value": "app"
+          }
+        ],
+        "message": "",
+        "timestamp": "2026-09-10T11:13:38.290146089Z"
+      },
+      {
+        "id": "827d24fd-7ebc-4f89-987d-6cb46b6796ef",
+        "labels": [
+          {
+            "name": "resource",
+            "value": "srv-d79p63fkijhs7391qj30"
+          },
+          {
+            "name": "level",
+            "value": "info"
+          },
+          {
+            "name": "type",
+            "value": "app"
+          }
+        ],
+        "message": "Prisma schema loaded from prisma/schema.prisma",
+        "timestamp": "2026-09-10T11:13:38.429427108Z"
+      },
+      {
+        "id": "e0b97d3e-57a0-4114-b7b9-00e2de9e3089",
+        "labels": [
+          {
+            "name": "resource",
+            "value": "srv-d79p63fkijhs7391qj30"
+          },
+          {
+            "name": "level",
+            "value": "info"
+          },
+          {
+            "name": "type",
+            "value": "app"
+          }
+        ],
+        "message": "",
+        "timestamp": "2026-09-10T11:13:38.926562278Z"
+      },
+      {
+        "id": "147a7bbc-a765-41b7-bf1e-090f6d17f275",
+        "labels": [
+          {
+            "name": "resource",
+            "value": "srv-d79p63fkijhs7391qj30"
+          },
+          {
+            "name": "level",
+            "value": "info"
+          },
+          {
+            "name": "type",
+            "value": "app"
+          }
+        ],
+        "message": "✔ Generated Prisma Client (v6.19.3) to ./node_modules/@prisma/client in 211ms",
+        "timestamp": "2026-09-10T11:13:38.926584328Z"
+      },
+      {
+        "id": "5d2ff935-20f3-4c8b-8e68-a4e488c50b9c",
+        "labels": [
+          {
+            "name": "resource",
+            "value": "srv-d79p63fkijhs7391qj30"
+          },
+          {
+            "name": "level",
+            "value": "info"
+          },
+          {
+            "name": "type",
+            "value": "app"
+          }
+        ],
+        "message": "",
+        "timestamp": "2026-09-10T11:13:38.92658641Z"
+      },
+      {
+        "id": "ff765ad6-23a0-4478-a1bf-03fcec8c3775",
+        "labels": [
+          {
+            "name": "resource",
+            "value": "srv-d79p63fkijhs7391qj30"
+          },
+          {
+            "name": "level",
+            "value": "info"
+          },
+          {
+            "name": "type",
+            "value": "app"
+          }
+        ],
+        "message": "Start by importing your Prisma Client (See: https://pris.ly/d/importing-client)",
+        "timestamp": "2026-09-10T11:13:38.926588185Z"
+      },
+      {
+        "id": "a569ed82-9fa8-4f57-8b28-09a9ec5e94ed",
+        "labels": [
+          {
+            "name": "resource",
+            "value": "srv-d79p63fkijhs7391qj30"
+          },
+          {
+            "name": "level",
+            "value": "info"
+          },
+          {
+            "name": "type",
+            "value": "app"
+          }
+        ],
+        "message": "",
+        "timestamp": "2026-09-10T11:13:38.926589636Z"
+      },
+      {
+        "id": "d1ccfd53-8d8d-4aed-8a9d-1013078ff66f",
+        "labels": [
+          {
+            "name": "resource",
+            "value": "srv-d79p63fkijhs7391qj30"
+          },
+          {
+            "name": "level",
+            "value": "info"
+          },
+          {
+            "name": "type",
+            "value": "app"
+          }
+        ],
+        "message": "Tip: Interested in query caching in just a few lines of code? Try Accelerate today! https://pris.ly/tip-3-accelerate",
+        "timestamp": "2026-09-10T11:13:38.92659154Z"
+      },
+      {
+        "id": "fdb7ed83-9fb5-45b6-9f1d-327992e354ac",
+        "labels": [
+          {
+            "name": "resource",
+            "value": "srv-d79p63fkijhs7391qj30"
+          },
+          {
+            "name": "level",
+            "value": "info"
+          },
+          {
+            "name": "type",
+            "value": "app"
+          }
+        ],
+        "message": "",
+        "timestamp": "2026-09-10T11:13:38.926593165Z"
+      },
+      {
+        "id": "75a2a452-c389-4ff4-badb-98ec7cb54cd3",
+        "labels": [
+          {
+            "name": "resource",
+            "value": "srv-d79p63fkijhs7391qj30"
+          },
+          {
+            "name": "level",
+            "value": "info"
+          },
+          {
+            "name": "type",
+            "value": "app"
+          }
+        ],
+        "message": "  ▲ Next.js 14.2.15",
+        "timestamp": "2026-09-10T11:13:39.475443181Z"
+      },
+      {
+        "id": "e69aaf3b-7f3b-4d66-a961-4d7ae2ad9917",
+        "labels": [
+          {
+            "name": "resource",
+            "value": "srv-d79p63fkijhs7391qj30"
+          },
+          {
+            "name": "level",
+            "value": "info"
+          },
+          {
+            "name": "type",
+            "value": "app"
+          }
+        ],
+        "message": "",
+        "timestamp": "2026-09-10T11:13:39.475789092Z"
+      },
+      {
+        "id": "a1173394-98b0-46ed-984f-00f3e0898b7e",
+        "labels": [
+          {
+            "name": "resource",
+            "value": "srv-d79p63fkijhs7391qj30"
+          },
+          {
+            "name": "level",
+            "value": "info"
+          },
+          {
+            "name": "type",
+            "value": "app"
+          }
+        ],
+        "message": "   Creating an optimized production build ...",
+        "timestamp": "2026-09-10T11:13:39.498744519Z"
+      },
+      {
+        "id": "dc9f15a3-dce4-4e94-a319-19aa590a4be8",
+        "labels": [
+          {
+            "name": "resource",
+            "value": "srv-d79p63fkijhs7391qj30"
+          },
+          {
+            "name": "level",
+            "value": "info"
+          },
+          {
+            "name": "type",
+            "value": "app"
+          }
+        ],
+        "message": "Failed to compile.",
+        "timestamp": "2026-09-10T11:13:45.718837645Z"
+      },
+      {
+        "id": "8f5a01d5-09a0-43e6-9a46-4d18a83f1b2d",
+        "labels": [
+          {
+            "name": "resource",
+            "value": "srv-d79p63fkijhs7391qj30"
+          },
+          {
+            "name": "level",
+            "value": "info"
+          },
+          {
+            "name": "type",
+            "value": "app"
+          }
+        ],
+        "message": "",
+        "timestamp": "2026-09-10T11:13:45.718854286Z"
+      },
+      {
+        "id": "7e231459-0db3-447b-9351-85f5e8b83c00",
+        "labels": [
+          {
+            "name": "resource",
+            "value": "srv-d79p63fkijhs7391qj30"
+          },
+          {
+            "name": "level",
+            "value": "info"
+          },
+          {
+            "name": "type",
+            "value": "app"
+          }
+        ],
+        "message": "./src/lib/password.ts",
+        "timestamp": "2026-09-10T11:13:45.719035454Z"
+      },
+      {
+        "id": "2d941cb2-2960-43cb-b55b-868d84b4d289",
+        "labels": [
+          {
+            "name": "resource",
+            "value": "srv-d79p63fkijhs7391qj30"
+          },
+          {
+            "name": "level",
+            "value": "info"
+          },
+          {
+            "name": "type",
+            "value": "app"
+          }
+        ],
+        "message": "Module not found: Can't resolve 'bcryptjs'",
+        "timestamp": "2026-09-10T11:13:45.719044353Z"
+      },
+      {
+        "id": "a8f21504-275f-4861-b22d-e26dc7adebd9",
+        "labels": [
+          {
+            "name": "resource",
+            "value": "srv-d79p63fkijhs7391qj30"
+          },
+          {
+            "name": "level",
+            "value": "info"
+          },
+          {
+            "name": "type",
+            "value": "app"
+          }
+        ],
+        "message": "",
+        "timestamp": "2026-09-10T11:13:45.71904671Z"
+      },
+      {
+        "id": "7b03c7f5-7b33-4da4-991b-eb515fd8f334",
+        "labels": [
+          {
+            "name": "resource",
+            "value": "srv-d79p63fkijhs7391qj30"
+          },
+          {
+            "name": "level",
+            "value": "info"
+          },
+          {
+            "name": "type",
+            "value": "app"
+          }
+        ],
+        "message": "https://nextjs.org/docs/messages/module-not-found",
+        "timestamp": "2026-09-10T11:13:45.719049365Z"
+      },
+      {
+        "id": "e88ae5d3-86d6-49ed-aaad-3821111ebff7",
+        "labels": [
+          {
+            "name": "resource",
+            "value": "srv-d79p63fkijhs7391qj30"
+          },
+          {
+            "name": "level",
+            "value": "info"
+          },
+          {
+            "name": "type",
+            "value": "app"
+          }
+        ],
+        "message": "",
+        "timestamp": "2026-09-10T11:13:45.719051226Z"
+      },
+      {
+        "id": "54524a7b-7ce5-4081-92e6-e2da7c6d515a",
+        "labels": [
+          {
+            "name": "resource",
+            "value": "srv-d79p63fkijhs7391qj30"
+          },
+          {
+            "name": "level",
+            "value": "debug"
+          },
+          {
+            "name": "type",
+            "value": "app"
+          }
+        ],
+        "message": "Import trace for requested module:",
+        "timestamp": "2026-09-10T11:13:45.719053375Z"
+      },
+      {
+        "id": "6f903428-450f-44bc-9f9f-93176047ef0a",
+        "labels": [
+          {
+            "name": "resource",
+            "value": "srv-d79p63fkijhs7391qj30"
+          },
+          {
+            "name": "level",
+            "value": "info"
+          },
+          {
+            "name": "type",
+            "value": "app"
+          }
+        ],
+        "message": "./src/lib/login.server.ts",
+        "timestamp": "2026-09-10T11:13:45.719055839Z"
+      },
+      {
+        "id": "ac30ae55-4a0a-41ed-a1cc-4ffdfbf9e7f2",
+        "labels": [
+          {
+            "name": "resource",
+            "value": "srv-d79p63fkijhs7391qj30"
+          },
+          {
+            "name": "level",
+            "value": "info"
+          },
+          {
+            "name": "type",
+            "value": "app"
+          }
+        ],
+        "message": "./src/app/api/auth/login/route.ts",
+        "timestamp": "2026-09-10T11:13:45.719058134Z"
+      },
+      {
+        "id": "b71e1f27-5cd0-4141-a832-fbe2d8044c72",
+        "labels": [
+          {
+            "name": "resource",
+            "value": "srv-d79p63fkijhs7391qj30"
+          },
+          {
+            "name": "level",
+            "value": "info"
+          },
+          {
+            "name": "type",
+            "value": "app"
+          }
+        ],
+        "message": "",
+        "timestamp": "2026-09-10T11:13:45.719059903Z"
+      },
+      {
+        "id": "4ba873d6-f861-459c-99d1-cac645e05d44",
+        "labels": [
+          {
+            "name": "resource",
+            "value": "srv-d79p63fkijhs7391qj30"
+          },
+          {
+            "name": "level",
+            "value": "info"
+          },
+          {
+            "name": "type",
+            "value": "app"
+          }
+        ],
+        "message": "",
+        "timestamp": "2026-09-10T11:13:45.727466259Z"
+      },
+      {
+        "id": "d50c6c74-5038-4c8e-98e4-c9ff8d26ab69",
+        "labels": [
+          {
+            "name": "resource",
+            "value": "srv-d79p63fkijhs7391qj30"
+          },
+          {
+            "name": "level",
+            "value": "info"
+          },
+          {
+            "name": "type",
+            "value": "app"
+          }
+        ],
+        "message": "> Build failed because of webpack errors",
+        "timestamp": "2026-09-10T11:13:45.727492071Z"
+      },
+      {
+        "id": "cc769206-3f5b-45fe-9d5a-cc76ec5c64d8",
+        "labels": [
+          {
+            "name": "resource",
+            "value": "srv-d79p63fkijhs7391qj30"
+          },
+          {
+            "name": "level",
+            "value": "info"
+          },
+          {
+            "name": "type",
+            "value": "app"
+          }
+        ],
+        "message": "\u001b[31m\u001b[1m==> Build failed 😞\u001b(B\u001b[m",
+        "timestamp": "2026-09-10T11:13:45.779009164Z"
+      },
+      {
+        "id": "a0ce0ff6-14f2-4e6b-af24-aae1106466d5",
+        "labels": [
+          {
+            "name": "resource",
+            "value": "srv-d79p63fkijhs7391qj30"
+          },
+          {
+            "name": "level",
+            "value": "info"
+          },
+          {
+            "name": "type",
+            "value": "app"
+          }
+        ],
+        "message": "\u001b[34m\u001b[1m==>\u001b(B\u001b[m \u001b[1mCommon ways to troubleshoot your deploy: https://render.com/docs/troubleshooting-deploys\u001b(B\u001b[m",
+        "timestamp": "2026-09-10T11:13:45.779022833Z"
+      }
+    ],
+    "nextEndTime": "2026-09-10T11:13:46.880118Z",
+    "nextStartTime": "2026-09-10T11:13:45.779022834Z"
+  }
+]

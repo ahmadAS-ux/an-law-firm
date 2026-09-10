@@ -1,0 +1,16 @@
+PASS /login 200: email and password fields
+PASS retired user-list endpoint 404
+PASS wrong password 401 with generic auth.failed
+PASS /api/tasks without cookie 401 JSON
+PASS /uploads/x.pdf 404
+PASS /approvals without session redirects to login
+PASS Basic auth gate enabled
+PASS browser login renders email/password and no picker
+PASS Partner login forces password change
+PASS temporary-password session denied task access
+PASS forced password change succeeds through browser form
+PASS Partner logs in again with changed password
+PASS created task cmtvfy8k40009mh2anxa6ps7j is Pending Approval
+PASS approved task transitions to TODO
+PASS Approvals page renders ar with two tabs and successful API response; screenshot saved
+PASS Approvals page renders en with two tabs and successful API response; screenshot saved

@@ -1,0 +1,14 @@
+{
+  "id": "dep-dah91hjncjis73fbsudg",
+  "commit": {
+    "id": "200a882eaa981d7fbc8e27f61b7b296ad0007fe3",
+    "message": "v0.9.0 — Task approval workflow and change requests",
+    "createdAt": "2026-09-10T10:48:26Z"
+  },
+  "status": "build_failed",
+  "trigger": "new_commit",
+  "createdAt": "2026-09-10T11:13:10.172089Z",
+  "updatedAt": "2026-09-10T11:13:46.880738Z",
+  "startedAt": "2026-09-10T11:13:10.146421Z",
+  "finishedAt": "2026-09-10T11:13:46.880118Z"
+}

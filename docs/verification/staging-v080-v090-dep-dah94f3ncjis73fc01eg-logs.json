@@ -1,0 +1,3745 @@
+[
+  {
+    "hasMore": true,
+    "logs": [
+      {
+        "id": "f75d9998-f109-4f19-9767-11c6288c74c2",
+        "labels": [
+          {
+            "name": "resource",
+            "value": "srv-d79p63fkijhs7391qj30"
+          },
+          {
+            "name": "level",
+            "value": "info"
+          },
+          {
+            "name": "type",
+            "value": "app"
+          }
+        ],
+        "message": "\u001b[34m\u001b[1m==>\u001b(B\u001b[m \u001b[1mDownloading cache...\u001b(B\u001b[m",
+        "timestamp": "2026-09-10T11:19:28.49294526Z"
+      },
+      {
+        "id": "f9ea84d2-f5ac-47ce-99e7-5cbe633f4b6f",
+        "labels": [
+          {
+            "name": "resource",
+            "value": "srv-d79p63fkijhs7391qj30"
+          },
+          {
+            "name": "level",
+            "value": "info"
+          },
+          {
+            "name": "type",
+            "value": "app"
+          }
+        ],
+        "message": "\u001b[34m\u001b[1m==>\u001b(B\u001b[m \u001b[1mCloning from https://github.com/ahmadAS-ux/an-law-firm\u001b(B\u001b[m",
+        "timestamp": "2026-09-10T11:19:28.521946142Z"
+      },
+      {
+        "id": "4d53bbc0-9d45-4c41-b0cf-f0230808ba5f",
+        "labels": [
+          {
+            "name": "resource",
+            "value": "srv-d79p63fkijhs7391qj30"
+          },
+          {
+            "name": "level",
+            "value": "info"
+          },
+          {
+            "name": "type",
+            "value": "app"
+          }
+        ],
+        "message": "\u001b[34m\u001b[1m==>\u001b(B\u001b[m \u001b[1mChecking out commit b509aabd0cad11b891c50e6b9c19a304381d60e8 in branch main\u001b(B\u001b[m",
+        "timestamp": "2026-09-10T11:19:34.607594809Z"
+      },
+      {
+        "id": "75358ce6-6bb0-4e07-a825-c719972372ae",
+        "labels": [
+          {
+            "name": "resource",
+            "value": "srv-d79p63fkijhs7391qj30"
+          },
+          {
+            "name": "level",
+            "value": "info"
+          },
+          {
+            "name": "type",
+            "value": "app"
+          }
+        ],
+        "message": "\u001b[34m\u001b[1m==>\u001b(B\u001b[m \u001b[1mDownloaded 527MB in 11s. Extraction took 9s.\u001b(B\u001b[m",
+        "timestamp": "2026-09-10T11:19:48.197205568Z"
+      },
+      {
+        "id": "411fb9ea-cf86-46a9-ab03-f98dfc728fbc",
+        "labels": [
+          {
+            "name": "resource",
+            "value": "srv-d79p63fkijhs7391qj30"
+          },
+          {
+            "name": "level",
+            "value": "info"
+          },
+          {
+            "name": "type",
+            "value": "app"
+          }
+        ],
+        "message": "\u001b[34;1m==>\u001b[0;22m \u001b[1mRequesting Node.js version >=20.0.0\u001b[22m",
+        "timestamp": "2026-09-10T11:19:49.111446926Z"
+      },
+      {
+        "id": "d2d2b3eb-40af-4ece-bc93-6eb73d321b14",
+        "labels": [
+          {
+            "name": "resource",
+            "value": "srv-d79p63fkijhs7391qj30"
+          },
+          {
+            "name": "level",
+            "value": "info"
+          },
+          {
+            "name": "type",
+            "value": "app"
+          }
+        ],
+        "message": "\u001b[34;1m==>\u001b[0;22m \u001b[1mUsing Node.js version 26.8.2 via /opt/render/project/src/package.json\u001b[22m",
+        "timestamp": "2026-09-10T11:19:49.214920406Z"
+      },
+      {
+        "id": "c021d0df-3fa2-419d-b5b0-bf8b0fa134ba",
+        "labels": [
+          {
+            "name": "resource",
+            "value": "srv-d79p63fkijhs7391qj30"
+          },
+          {
+            "name": "level",
+            "value": "info"
+          },
+          {
+            "name": "type",
+            "value": "app"
+          }
+        ],
+        "message": "\u001b[34;1m==>\u001b[0;22m \u001b[1mDocs on specifying a Node.js version: https://render.com/docs/node-version\u001b[22m",
+        "timestamp": "2026-09-10T11:19:49.214934414Z"
+      },
+      {
+        "id": "731ef311-de0e-4115-949d-3b7bd338f70b",
+        "labels": [
+          {
+            "name": "resource",
+            "value": "srv-d79p63fkijhs7391qj30"
+          },
+          {
+            "name": "level",
+            "value": "info"
+          },
+          {
+            "name": "type",
+            "value": "app"
+          }
+        ],
+        "message": "\u001b[34;1m==>\u001b[0;22m \u001b[1mInstalling Node.js version 26.8.2...\u001b[22m",
+        "timestamp": "2026-09-10T11:19:49.215076739Z"
+      },
+      {
+        "id": "b1b9cf1a-2ac0-460a-83fd-6e11b51e225b",
+        "labels": [
+          {
+            "name": "resource",
+            "value": "srv-d79p63fkijhs7391qj30"
+          },
+          {
+            "name": "level",
+            "value": "info"
+          },
+          {
+            "name": "type",
+            "value": "app"
+          }
+        ],
+        "message": "\u001b[34m\u001b[1m==>\u001b(B\u001b[m \u001b[1mRunning build command 'npm run build'...\u001b(B\u001b[m",
+        "timestamp": "2026-09-10T11:19:50.70579063Z"
+      },
+      {
+        "id": "95c24f21-7a95-4c0c-b3f5-e6184746ef3c",
+        "labels": [
+          {
+            "name": "resource",
+            "value": "srv-d79p63fkijhs7391qj30"
+          },
+          {
+            "name": "level",
+            "value": "info"
+          },
+          {
+            "name": "type",
+            "value": "app"
+          }
+        ],
+        "message": "",
+        "timestamp": "2026-09-10T11:19:50.8082521Z"
+      },
+      {
+        "id": "6feef7a5-bf8a-4490-aa14-550cf3497730",
+        "labels": [
+          {
+            "name": "resource",
+            "value": "srv-d79p63fkijhs7391qj30"
+          },
+          {
+            "name": "level",
+            "value": "info"
+          },
+          {
+            "name": "type",
+            "value": "app"
+          }
+        ],
+        "message": "> an-law-firm@0.9.1 prebuild",
+        "timestamp": "2026-09-10T11:19:50.80826247Z"
+      },
+      {
+        "id": "2da3fcc3-537c-43d8-9bf7-09d4d0e2d96f",
+        "labels": [
+          {
+            "name": "resource",
+            "value": "srv-d79p63fkijhs7391qj30"
+          },
+          {
+            "name": "level",
+            "value": "info"
+          },
+          {
+            "name": "type",
+            "value": "app"
+          }
+        ],
+        "message": "> npm ci --include=dev",
+        "timestamp": "2026-09-10T11:19:50.808266967Z"
+      },
+      {
+        "id": "0bfc1e94-83f0-445a-8c4a-4d7bc3a37ba4",
+        "labels": [
+          {
+            "name": "resource",
+            "value": "srv-d79p63fkijhs7391qj30"
+          },
+          {
+            "name": "level",
+            "value": "info"
+          },
+          {
+            "name": "type",
+            "value": "app"
+          }
+        ],
+        "message": "",
+        "timestamp": "2026-09-10T11:19:50.808268329Z"
+      },
+      {
+        "id": "3f00e1eb-54d7-4c2b-ab1d-eb30e7db4d99",
+        "labels": [
+          {
+            "name": "resource",
+            "value": "srv-d79p63fkijhs7391qj30"
+          },
+          {
+            "name": "level",
+            "value": "info"
+          },
+          {
+            "name": "type",
+            "value": "app"
+          }
+        ],
+        "message": "",
+        "timestamp": "2026-09-10T11:20:20.978254795Z"
+      },
+      {
+        "id": "238a707f-57f7-4d9a-a459-8c3b11f6e177",
+        "labels": [
+          {
+            "name": "resource",
+            "value": "srv-d79p63fkijhs7391qj30"
+          },
+          {
+            "name": "level",
+            "value": "info"
+          },
+          {
+            "name": "type",
+            "value": "app"
+          }
+        ],
+        "message": "added 896 packages, and audited 897 packages in 30s",
+        "timestamp": "2026-09-10T11:20:20.978271939Z"
+      },
+      {
+        "id": "ddf42d5d-c691-4ffd-ad89-b019e10ea3c4",
+        "labels": [
+          {
+            "name": "resource",
+            "value": "srv-d79p63fkijhs7391qj30"
+          },
+          {
+            "name": "level",
+            "value": "info"
+          },
+          {
+            "name": "type",
+            "value": "app"
+          }
+        ],
+        "message": "",
+        "timestamp": "2026-09-10T11:20:20.97828012Z"
+      },
+      {
+        "id": "dd27db19-f714-4105-b2d0-9db86cae06c0",
+        "labels": [
+          {
+            "name": "resource",
+            "value": "srv-d79p63fkijhs7391qj30"
+          },
+          {
+            "name": "level",
+            "value": "info"
+          },
+          {
+            "name": "type",
+            "value": "app"
+          }
+        ],
+        "message": "271 packages are looking for funding",
+        "timestamp": "2026-09-10T11:20:20.978372881Z"
+      },
+      {
+        "id": "c78f0aac-0c1f-4382-8305-27d3b1d2b724",
+        "labels": [
+          {
+            "name": "resource",
+            "value": "srv-d79p63fkijhs7391qj30"
+          },
+          {
+            "name": "level",
+            "value": "info"
+          },
+          {
+            "name": "type",
+            "value": "app"
+          }
+        ],
+        "message": "  run `npm fund` for details",
+        "timestamp": "2026-09-10T11:20:20.978447443Z"
+      },
+      {
+        "id": "bb738e53-651c-41d2-8bf0-546ea597c915",
+        "labels": [
+          {
+            "name": "resource",
+            "value": "srv-d79p63fkijhs7391qj30"
+          },
+          {
+            "name": "level",
+            "value": "info"
+          },
+          {
+            "name": "type",
+            "value": "app"
+          }
+        ],
+        "message": "",
+        "timestamp": "2026-09-10T11:20:21.201250647Z"
+      },
+      {
+        "id": "5558dd9a-e87b-4dd1-8a5e-0a55b014c12b",
+        "labels": [
+          {
+            "name": "resource",
+            "value": "srv-d79p63fkijhs7391qj30"
+          },
+          {
+            "name": "level",
+            "value": "critical"
+          },
+          {
+            "name": "type",
+            "value": "app"
+          }
+        ],
+        "message": "29 vulnerabilities (4 low, 8 moderate, 16 high, 1 critical)",
+        "timestamp": "2026-09-10T11:20:21.20126135Z"
+      },
+      {
+        "id": "965df0a0-f9d1-4c51-8290-6c73ac3d072f",
+        "labels": [
+          {
+            "name": "resource",
+            "value": "srv-d79p63fkijhs7391qj30"
+          },
+          {
+            "name": "level",
+            "value": "info"
+          },
+          {
+            "name": "type",
+            "value": "app"
+          }
+        ],
+        "message": "",
+        "timestamp": "2026-09-10T11:20:21.201262908Z"
+      },
+      {
+        "id": "b74219b6-1e46-4b96-acf1-9e32e5259557",
+        "labels": [
+          {
+            "name": "resource",
+            "value": "srv-d79p63fkijhs7391qj30"
+          },
+          {
+            "name": "level",
+            "value": "info"
+          },
+          {
+            "name": "type",
+            "value": "app"
+          }
+        ],
+        "message": "To address issues that do not require attention, run:",
+        "timestamp": "2026-09-10T11:20:21.201264225Z"
+      },
+      {
+        "id": "82cb999a-d1c7-485e-bbff-6bdf8290ba24",
+        "labels": [
+          {
+            "name": "resource",
+            "value": "srv-d79p63fkijhs7391qj30"
+          },
+          {
+            "name": "level",
+            "value": "info"
+          },
+          {
+            "name": "type",
+            "value": "app"
+          }
+        ],
+        "message": "  npm audit fix",
+        "timestamp": "2026-09-10T11:20:21.201265732Z"
+      },
+      {
+        "id": "65b01eea-cd11-405b-911b-4a114c84818d",
+        "labels": [
+          {
+            "name": "resource",
+            "value": "srv-d79p63fkijhs7391qj30"
+          },
+          {
+            "name": "level",
+            "value": "info"
+          },
+          {
+            "name": "type",
+            "value": "app"
+          }
+        ],
+        "message": "",
+        "timestamp": "2026-09-10T11:20:21.201267Z"
+      },
+      {
+        "id": "dd32f249-24dd-49cc-b87d-a0039013f775",
+        "labels": [
+          {
+            "name": "resource",
+            "value": "srv-d79p63fkijhs7391qj30"
+          },
+          {
+            "name": "level",
+            "value": "info"
+          },
+          {
+            "name": "type",
+            "value": "app"
+          }
+        ],
+        "message": "To address all issues (including breaking changes), run:",
+        "timestamp": "2026-09-10T11:20:21.201268468Z"
+      },
+      {
+        "id": "da29930f-ae2a-4d21-b7f2-0e6c95f264db",
+        "labels": [
+          {
+            "name": "resource",
+            "value": "srv-d79p63fkijhs7391qj30"
+          },
+          {
+            "name": "level",
+            "value": "info"
+          },
+          {
+            "name": "type",
+            "value": "app"
+          }
+        ],
+        "message": "  npm audit fix --force",
+        "timestamp": "2026-09-10T11:20:21.201270585Z"
+      },
+      {
+        "id": "110a618b-7f36-4f55-af92-ce8f3f465a66",
+        "labels": [
+          {
+            "name": "resource",
+            "value": "srv-d79p63fkijhs7391qj30"
+          },
+          {
+            "name": "level",
+            "value": "info"
+          },
+          {
+            "name": "type",
+            "value": "app"
+          }
+        ],
+        "message": "",
+        "timestamp": "2026-09-10T11:20:21.201271762Z"
+      },
+      {
+        "id": "04eb639c-402a-4201-a3cd-47324c550ddb",
+        "labels": [
+          {
+            "name": "resource",
+            "value": "srv-d79p63fkijhs7391qj30"
+          },
+          {
+            "name": "level",
+            "value": "info"
+          },
+          {
+            "name": "type",
+            "value": "app"
+          }
+        ],
+        "message": "Run `npm audit` for details.",
+        "timestamp": "2026-09-10T11:20:21.201273522Z"
+      },
+      {
+        "id": "b5d4b481-7fea-4209-adb9-c58f52d9cca0",
+        "labels": [
+          {
+            "name": "resource",
+            "value": "srv-d79p63fkijhs7391qj30"
+          },
+          {
+            "name": "level",
+            "value": "info"
+          },
+          {
+            "name": "type",
+            "value": "app"
+          }
+        ],
+        "message": "",
+        "timestamp": "2026-09-10T11:20:21.308043873Z"
+      },
+      {
+        "id": "3fcf3479-fe76-4445-903e-16ed9663cc9e",
+        "labels": [
+          {
+            "name": "resource",
+            "value": "srv-d79p63fkijhs7391qj30"
+          },
+          {
+            "name": "level",
+            "value": "info"
+          },
+          {
+            "name": "type",
+            "value": "app"
+          }
+        ],
+        "message": "> an-law-firm@0.9.1 build",
+        "timestamp": "2026-09-10T11:20:21.308056531Z"
+      },
+      {
+        "id": "d922af9e-ca29-4776-950a-f0dd07ea7a60",
+        "labels": [
+          {
+            "name": "resource",
+            "value": "srv-d79p63fkijhs7391qj30"
+          },
+          {
+            "name": "level",
+            "value": "info"
+          },
+          {
+            "name": "type",
+            "value": "app"
+          }
+        ],
+        "message": "> node node_modules/prisma/build/index.js generate && node node_modules/next/dist/bin/next build",
+        "timestamp": "2026-09-10T11:20:21.308059255Z"
+      },
+      {
+        "id": "853f66ee-23ee-4fc2-8f11-aadeb75ea364",
+        "labels": [
+          {
+            "name": "resource",
+            "value": "srv-d79p63fkijhs7391qj30"
+          },
+          {
+            "name": "level",
+            "value": "info"
+          },
+          {
+            "name": "type",
+            "value": "app"
+          }
+        ],
+        "message": "",
+        "timestamp": "2026-09-10T11:20:21.308061786Z"
+      },
+      {
+        "id": "42478995-5072-4093-ae34-5bf2881cdbf7",
+        "labels": [
+          {
+            "name": "resource",
+            "value": "srv-d79p63fkijhs7391qj30"
+          },
+          {
+            "name": "level",
+            "value": "warning"
+          },
+          {
+            "name": "type",
+            "value": "app"
+          }
+        ],
+        "message": "warn The configuration property `package.json#prisma` is deprecated and will be removed in Prisma 7. Please migrate to a Prisma config file (e.g., `prisma.config.ts`).",
+        "timestamp": "2026-09-10T11:20:21.871485826Z"
+      },
+      {
+        "id": "018baf45-ada0-47c8-9e1b-372784594592",
+        "labels": [
+          {
+            "name": "resource",
+            "value": "srv-d79p63fkijhs7391qj30"
+          },
+          {
+            "name": "level",
+            "value": "info"
+          },
+          {
+            "name": "type",
+            "value": "app"
+          }
+        ],
+        "message": "For more information, see: https://pris.ly/prisma-config",
+        "timestamp": "2026-09-10T11:20:21.871499254Z"
+      },
+      {
+        "id": "2feefde2-c4f1-4c32-861f-8c83c0d23b45",
+        "labels": [
+          {
+            "name": "resource",
+            "value": "srv-d79p63fkijhs7391qj30"
+          },
+          {
+            "name": "level",
+            "value": "info"
+          },
+          {
+            "name": "type",
+            "value": "app"
+          }
+        ],
+        "message": "",
+        "timestamp": "2026-09-10T11:20:21.871501572Z"
+      },
+      {
+        "id": "cc744095-2b60-4c0c-a2e4-638de0171528",
+        "labels": [
+          {
+            "name": "resource",
+            "value": "srv-d79p63fkijhs7391qj30"
+          },
+          {
+            "name": "level",
+            "value": "info"
+          },
+          {
+            "name": "type",
+            "value": "app"
+          }
+        ],
+        "message": "Prisma schema loaded from prisma/schema.prisma",
+        "timestamp": "2026-09-10T11:20:21.998959928Z"
+      },
+      {
+        "id": "23da2c0c-eb92-4818-9356-cdff6677ee56",
+        "labels": [
+          {
+            "name": "resource",
+            "value": "srv-d79p63fkijhs7391qj30"
+          },
+          {
+            "name": "level",
+            "value": "info"
+          },
+          {
+            "name": "type",
+            "value": "app"
+          }
+        ],
+        "message": "┌─────────────────────────────────────────────────────────┐",
+        "timestamp": "2026-09-10T11:20:22.420678583Z"
+      },
+      {
+        "id": "3da3f08f-6f0c-4b9a-97c5-652a8103b27b",
+        "labels": [
+          {
+            "name": "resource",
+            "value": "srv-d79p63fkijhs7391qj30"
+          },
+          {
+            "name": "level",
+            "value": "info"
+          },
+          {
+            "name": "type",
+            "value": "app"
+          }
+        ],
+        "message": "│  Update available 6.19.3 -> 8.0.0-rc.13                 │",
+        "timestamp": "2026-09-10T11:20:22.420695224Z"
+      },
+      {
+        "id": "77125791-4538-4410-a344-b89fb7cd6c97",
+        "labels": [
+          {
+            "name": "resource",
+            "value": "srv-d79p63fkijhs7391qj30"
+          },
+          {
+            "name": "level",
+            "value": "info"
+          },
+          {
+            "name": "type",
+            "value": "app"
+          }
+        ],
+        "message": "│                                                         │",
+        "timestamp": "2026-09-10T11:20:22.42069695Z"
+      },
+      {
+        "id": "057b8ae3-1498-47d5-89af-83f5653d32af",
+        "labels": [
+          {
+            "name": "resource",
+            "value": "srv-d79p63fkijhs7391qj30"
+          },
+          {
+            "name": "level",
+            "value": "info"
+          },
+          {
+            "name": "type",
+            "value": "app"
+          }
+        ],
+        "message": "│  This is a major update - please follow the guide at    │",
+        "timestamp": "2026-09-10T11:20:22.420698359Z"
+      },
+      {
+        "id": "fb0cd144-2222-4fe1-94d5-40c9434c90b5",
+        "labels": [
+          {
+            "name": "resource",
+            "value": "srv-d79p63fkijhs7391qj30"
+          },
+          {
+            "name": "level",
+            "value": "info"
+          },
+          {
+            "name": "type",
+            "value": "app"
+          }
+        ],
+        "message": "│  https://pris.ly/d/major-version-upgrade                │",
+        "timestamp": "2026-09-10T11:20:22.420699853Z"
+      },
+      {
+        "id": "1f3079bc-a339-47dc-93ed-a9228d57e6b3",
+        "labels": [
+          {
+            "name": "resource",
+            "value": "srv-d79p63fkijhs7391qj30"
+          },
+          {
+            "name": "level",
+            "value": "info"
+          },
+          {
+            "name": "type",
+            "value": "app"
+          }
+        ],
+        "message": "│                                                         │",
+        "timestamp": "2026-09-10T11:20:22.420710793Z"
+      },
+      {
+        "id": "e0924a72-5f1f-4e57-b08a-00b6e109e02f",
+        "labels": [
+          {
+            "name": "resource",
+            "value": "srv-d79p63fkijhs7391qj30"
+          },
+          {
+            "name": "level",
+            "value": "info"
+          },
+          {
+            "name": "type",
+            "value": "app"
+          }
+        ],
+        "message": "",
+        "timestamp": "2026-09-10T11:20:22.420711861Z"
+      },
+      {
+        "id": "5727e58e-4676-4f21-ab68-5a3e3097df37",
+        "labels": [
+          {
+            "name": "resource",
+            "value": "srv-d79p63fkijhs7391qj30"
+          },
+          {
+            "name": "level",
+            "value": "info"
+          },
+          {
+            "name": "type",
+            "value": "app"
+          }
+        ],
+        "message": "│  Run the following to update                            │",
+        "timestamp": "2026-09-10T11:20:22.420712392Z"
+      },
+      {
+        "id": "c3aaaa15-c9ae-4415-8b3a-4b4c3707baca",
+        "labels": [
+          {
+            "name": "resource",
+            "value": "srv-d79p63fkijhs7391qj30"
+          },
+          {
+            "name": "level",
+            "value": "info"
+          },
+          {
+            "name": "type",
+            "value": "app"
+          }
+        ],
+        "message": "│    npm i --save-dev prisma@latest                       │",
+        "timestamp": "2026-09-10T11:20:22.420713722Z"
+      },
+      {
+        "id": "4587e91c-88ab-435d-8025-7cefa3fa72b5",
+        "labels": [
+          {
+            "name": "resource",
+            "value": "srv-d79p63fkijhs7391qj30"
+          },
+          {
+            "name": "level",
+            "value": "info"
+          },
+          {
+            "name": "type",
+            "value": "app"
+          }
+        ],
+        "message": "✔ Generated Prisma Client (v6.19.3) to ./node_modules/@prisma/client in 180ms",
+        "timestamp": "2026-09-10T11:20:22.420725159Z"
+      },
+      {
+        "id": "f7efeee4-0cfb-46e7-a2d0-65b52c30d4f6",
+        "labels": [
+          {
+            "name": "resource",
+            "value": "srv-d79p63fkijhs7391qj30"
+          },
+          {
+            "name": "level",
+            "value": "info"
+          },
+          {
+            "name": "type",
+            "value": "app"
+          }
+        ],
+        "message": "",
+        "timestamp": "2026-09-10T11:20:22.42072665Z"
+      },
+      {
+        "id": "ef230908-9491-4bd9-a76f-2610fd9c75c0",
+        "labels": [
+          {
+            "name": "resource",
+            "value": "srv-d79p63fkijhs7391qj30"
+          },
+          {
+            "name": "level",
+            "value": "info"
+          },
+          {
+            "name": "type",
+            "value": "app"
+          }
+        ],
+        "message": "Start by importing your Prisma Client (See: https://pris.ly/d/importing-client)",
+        "timestamp": "2026-09-10T11:20:22.420728454Z"
+      },
+      {
+        "id": "d79aea1a-18ca-46bb-b8a2-4a88cb3dae00",
+        "labels": [
+          {
+            "name": "resource",
+            "value": "srv-d79p63fkijhs7391qj30"
+          },
+          {
+            "name": "level",
+            "value": "info"
+          },
+          {
+            "name": "type",
+            "value": "app"
+          }
+        ],
+        "message": "│    npm i @prisma/client@latest                          │",
+        "timestamp": "2026-09-10T11:20:22.420730773Z"
+      },
+      {
+        "id": "11f8acb6-e775-4aa0-96d1-773d5b9ba20e",
+        "labels": [
+          {
+            "name": "resource",
+            "value": "srv-d79p63fkijhs7391qj30"
+          },
+          {
+            "name": "level",
+            "value": "info"
+          },
+          {
+            "name": "type",
+            "value": "app"
+          }
+        ],
+        "message": "└─────────────────────────────────────────────────────────┘",
+        "timestamp": "2026-09-10T11:20:22.420732314Z"
+      },
+      {
+        "id": "b1bb164c-33a0-43ce-9c55-651b88f16122",
+        "labels": [
+          {
+            "name": "resource",
+            "value": "srv-d79p63fkijhs7391qj30"
+          },
+          {
+            "name": "level",
+            "value": "info"
+          },
+          {
+            "name": "type",
+            "value": "app"
+          }
+        ],
+        "message": "",
+        "timestamp": "2026-09-10T11:20:22.420736412Z"
+      },
+      {
+        "id": "832d704f-848c-4e02-a7ea-9d8dc7944d68",
+        "labels": [
+          {
+            "name": "resource",
+            "value": "srv-d79p63fkijhs7391qj30"
+          },
+          {
+            "name": "level",
+            "value": "info"
+          },
+          {
+            "name": "type",
+            "value": "app"
+          }
+        ],
+        "message": "Tip: Need your database queries to be 1000x faster? Accelerate offers you that and more: https://pris.ly/tip-2-accelerate",
+        "timestamp": "2026-09-10T11:20:22.42073824Z"
+      },
+      {
+        "id": "9c0bd40f-0493-4690-85db-324c33f276e3",
+        "labels": [
+          {
+            "name": "resource",
+            "value": "srv-d79p63fkijhs7391qj30"
+          },
+          {
+            "name": "level",
+            "value": "info"
+          },
+          {
+            "name": "type",
+            "value": "app"
+          }
+        ],
+        "message": "",
+        "timestamp": "2026-09-10T11:20:22.420739563Z"
+      },
+      {
+        "id": "9d6f4645-068a-4c12-984b-5ec43d1120b2",
+        "labels": [
+          {
+            "name": "resource",
+            "value": "srv-d79p63fkijhs7391qj30"
+          },
+          {
+            "name": "level",
+            "value": "info"
+          },
+          {
+            "name": "type",
+            "value": "app"
+          }
+        ],
+        "message": "  ▲ Next.js 14.2.35",
+        "timestamp": "2026-09-10T11:20:22.950352628Z"
+      },
+      {
+        "id": "5fbb59ba-4651-4a93-90be-bae1c018d660",
+        "labels": [
+          {
+            "name": "resource",
+            "value": "srv-d79p63fkijhs7391qj30"
+          },
+          {
+            "name": "level",
+            "value": "info"
+          },
+          {
+            "name": "type",
+            "value": "app"
+          }
+        ],
+        "message": "",
+        "timestamp": "2026-09-10T11:20:22.950605991Z"
+      },
+      {
+        "id": "af488bac-358e-4139-825a-7aa086e694c4",
+        "labels": [
+          {
+            "name": "resource",
+            "value": "srv-d79p63fkijhs7391qj30"
+          },
+          {
+            "name": "level",
+            "value": "info"
+          },
+          {
+            "name": "type",
+            "value": "app"
+          }
+        ],
+        "message": "   Creating an optimized production build ...",
+        "timestamp": "2026-09-10T11:20:22.964794207Z"
+      },
+      {
+        "id": "6e1f1943-a7b1-4d89-b38d-05db2767d60d",
+        "labels": [
+          {
+            "name": "resource",
+            "value": "srv-d79p63fkijhs7391qj30"
+          },
+          {
+            "name": "level",
+            "value": "info"
+          },
+          {
+            "name": "type",
+            "value": "app"
+          }
+        ],
+        "message": " ✓ Compiled successfully",
+        "timestamp": "2026-09-10T11:20:41.236142499Z"
+      },
+      {
+        "id": "e98efb66-2fb8-4b0b-8366-6aafbeac1030",
+        "labels": [
+          {
+            "name": "resource",
+            "value": "srv-d79p63fkijhs7391qj30"
+          },
+          {
+            "name": "level",
+            "value": "info"
+          },
+          {
+            "name": "type",
+            "value": "app"
+          }
+        ],
+        "message": "   Linting and checking validity of types ...",
+        "timestamp": "2026-09-10T11:20:41.23678395Z"
+      },
+      {
+        "id": "fbd2647e-d473-444a-840a-4baf01c7c56d",
+        "labels": [
+          {
+            "name": "resource",
+            "value": "srv-d79p63fkijhs7391qj30"
+          },
+          {
+            "name": "level",
+            "value": "info"
+          },
+          {
+            "name": "type",
+            "value": "app"
+          }
+        ],
+        "message": "   Collecting page data ...",
+        "timestamp": "2026-09-10T11:20:50.698832168Z"
+      },
+      {
+        "id": "b2e18648-1b5d-4288-a26e-507c692ebc91",
+        "labels": [
+          {
+            "name": "resource",
+            "value": "srv-d79p63fkijhs7391qj30"
+          },
+          {
+            "name": "level",
+            "value": "info"
+          },
+          {
+            "name": "type",
+            "value": "app"
+          }
+        ],
+        "message": "   Generating static pages (0/27) ...",
+        "timestamp": "2026-09-10T11:21:00.462731021Z"
+      },
+      {
+        "id": "ab043c01-a7c0-4cb0-9199-c535a9bede5e",
+        "labels": [
+          {
+            "name": "resource",
+            "value": "srv-d79p63fkijhs7391qj30"
+          },
+          {
+            "name": "level",
+            "value": "info"
+          },
+          {
+            "name": "type",
+            "value": "app"
+          }
+        ],
+        "message": "   Generating static pages (6/27) ",
+        "timestamp": "2026-09-10T11:21:02.049214552Z"
+      },
+      {
+        "id": "e5b890a3-fabd-4b5b-810b-a5fae4e085d2",
+        "labels": [
+          {
+            "name": "resource",
+            "value": "srv-d79p63fkijhs7391qj30"
+          },
+          {
+            "name": "level",
+            "value": "info"
+          },
+          {
+            "name": "type",
+            "value": "app"
+          }
+        ],
+        "message": "   Generating static pages (13/27) ",
+        "timestamp": "2026-09-10T11:21:02.477433915Z"
+      },
+      {
+        "id": "8c28dc90-5fe2-4c02-b7a1-400956d724ef",
+        "labels": [
+          {
+            "name": "resource",
+            "value": "srv-d79p63fkijhs7391qj30"
+          },
+          {
+            "name": "level",
+            "value": "info"
+          },
+          {
+            "name": "type",
+            "value": "app"
+          }
+        ],
+        "message": "   Generating static pages (20/27) ",
+        "timestamp": "2026-09-10T11:21:02.520899058Z"
+      },
+      {
+        "id": "4b509fee-0ba7-4e82-875e-0618528ac083",
+        "labels": [
+          {
+            "name": "resource",
+            "value": "srv-d79p63fkijhs7391qj30"
+          },
+          {
+            "name": "level",
+            "value": "info"
+          },
+          {
+            "name": "type",
+            "value": "app"
+          }
+        ],
+        "message": " ✓ Generating static pages (27/27)",
+        "timestamp": "2026-09-10T11:21:02.521068181Z"
+      },
+      {
+        "id": "8fab6b00-73c3-429c-9ab0-a4e8e806d1df",
+        "labels": [
+          {
+            "name": "resource",
+            "value": "srv-d79p63fkijhs7391qj30"
+          },
+          {
+            "name": "level",
+            "value": "info"
+          },
+          {
+            "name": "type",
+            "value": "app"
+          }
+        ],
+        "message": "   Finalizing page optimization ...",
+        "timestamp": "2026-09-10T11:21:03.497394317Z"
+      },
+      {
+        "id": "0721cccd-4310-4006-b4df-10050a9e00e3",
+        "labels": [
+          {
+            "name": "resource",
+            "value": "srv-d79p63fkijhs7391qj30"
+          },
+          {
+            "name": "level",
+            "value": "info"
+          },
+          {
+            "name": "type",
+            "value": "app"
+          }
+        ],
+        "message": "   Collecting build traces ...",
+        "timestamp": "2026-09-10T11:21:03.497406577Z"
+      },
+      {
+        "id": "b6580f8c-2e6f-4763-9cd7-bdb941817a41",
+        "labels": [
+          {
+            "name": "resource",
+            "value": "srv-d79p63fkijhs7391qj30"
+          },
+          {
+            "name": "level",
+            "value": "info"
+          },
+          {
+            "name": "type",
+            "value": "app"
+          }
+        ],
+        "message": "",
+        "timestamp": "2026-09-10T11:21:07.447789204Z"
+      },
+      {
+        "id": "717c3724-828b-461b-8c1e-c996fcd04708",
+        "labels": [
+          {
+            "name": "resource",
+            "value": "srv-d79p63fkijhs7391qj30"
+          },
+          {
+            "name": "level",
+            "value": "info"
+          },
+          {
+            "name": "type",
+            "value": "app"
+          }
+        ],
+        "message": "Route (app)                                   Size     First Load JS",
+        "timestamp": "2026-09-10T11:21:07.460145501Z"
+      },
+      {
+        "id": "f84e7cca-f945-4716-b8aa-d3f9bc3d8dcc",
+        "labels": [
+          {
+            "name": "resource",
+            "value": "srv-d79p63fkijhs7391qj30"
+          },
+          {
+            "name": "level",
+            "value": "info"
+          },
+          {
+            "name": "type",
+            "value": "app"
+          }
+        ],
+        "message": "┌ ○ /                                         4.06 kB         121 kB",
+        "timestamp": "2026-09-10T11:21:07.460149378Z"
+      },
+      {
+        "id": "613efd93-beaa-499e-9e10-bc51042a3ff9",
+        "labels": [
+          {
+            "name": "resource",
+            "value": "srv-d79p63fkijhs7391qj30"
+          },
+          {
+            "name": "level",
+            "value": "info"
+          },
+          {
+            "name": "type",
+            "value": "app"
+          }
+        ],
+        "message": "├ ○ /_not-found                               880 B          88.4 kB",
+        "timestamp": "2026-09-10T11:21:07.460150847Z"
+      },
+      {
+        "id": "d30e017a-fa0f-47b1-bf0c-65dd61d137c5",
+        "labels": [
+          {
+            "name": "resource",
+            "value": "srv-d79p63fkijhs7391qj30"
+          },
+          {
+            "name": "level",
+            "value": "info"
+          },
+          {
+            "name": "type",
+            "value": "app"
+          }
+        ],
+        "message": "├ ƒ /api/audit-log                            0 B                0 B",
+        "timestamp": "2026-09-10T11:21:07.460152107Z"
+      },
+      {
+        "id": "3440cd66-18f3-4045-a18b-ca6216718e4c",
+        "labels": [
+          {
+            "name": "resource",
+            "value": "srv-d79p63fkijhs7391qj30"
+          },
+          {
+            "name": "level",
+            "value": "info"
+          },
+          {
+            "name": "type",
+            "value": "app"
+          }
+        ],
+        "message": "├ ƒ /api/auth/change-password                 0 B                0 B",
+        "timestamp": "2026-09-10T11:21:07.460153728Z"
+      },
+      {
+        "id": "fafc6ebc-2c1c-4e01-af07-96cc822be3ba",
+        "labels": [
+          {
+            "name": "resource",
+            "value": "srv-d79p63fkijhs7391qj30"
+          },
+          {
+            "name": "level",
+            "value": "info"
+          },
+          {
+            "name": "type",
+            "value": "app"
+          }
+        ],
+        "message": "├ ƒ /api/auth/login                           0 B                0 B",
+        "timestamp": "2026-09-10T11:21:07.460154964Z"
+      },
+      {
+        "id": "3a52d03d-2013-4216-9d5f-53dd602ec0c6",
+        "labels": [
+          {
+            "name": "resource",
+            "value": "srv-d79p63fkijhs7391qj30"
+          },
+          {
+            "name": "level",
+            "value": "info"
+          },
+          {
+            "name": "type",
+            "value": "app"
+          }
+        ],
+        "message": "├ ƒ /api/auth/logout-all                      0 B                0 B",
+        "timestamp": "2026-09-10T11:21:07.460156212Z"
+      },
+      {
+        "id": "a85fd370-34a5-4e3e-81c8-dcfd41682ece",
+        "labels": [
+          {
+            "name": "resource",
+            "value": "srv-d79p63fkijhs7391qj30"
+          },
+          {
+            "name": "level",
+            "value": "info"
+          },
+          {
+            "name": "type",
+            "value": "app"
+          }
+        ],
+        "message": "├ ƒ /api/auth/me                              0 B                0 B",
+        "timestamp": "2026-09-10T11:21:07.460157584Z"
+      },
+      {
+        "id": "3ed0997d-d729-4329-80e6-4e9ef5dd242e",
+        "labels": [
+          {
+            "name": "resource",
+            "value": "srv-d79p63fkijhs7391qj30"
+          },
+          {
+            "name": "level",
+            "value": "info"
+          },
+          {
+            "name": "type",
+            "value": "app"
+          }
+        ],
+        "message": "├ ƒ /api/auth/users                           0 B                0 B",
+        "timestamp": "2026-09-10T11:21:07.4601589Z"
+      },
+      {
+        "id": "fa85dbf5-897f-4700-9b2e-b88a768f0b81",
+        "labels": [
+          {
+            "name": "resource",
+            "value": "srv-d79p63fkijhs7391qj30"
+          },
+          {
+            "name": "level",
+            "value": "info"
+          },
+          {
+            "name": "type",
+            "value": "app"
+          }
+        ],
+        "message": "├ ƒ /api/cases                                0 B                0 B",
+        "timestamp": "2026-09-10T11:21:07.460160193Z"
+      },
+      {
+        "id": "490c7372-2f50-43ae-8374-00ea1db9e3f7",
+        "labels": [
+          {
+            "name": "resource",
+            "value": "srv-d79p63fkijhs7391qj30"
+          },
+          {
+            "name": "level",
+            "value": "info"
+          },
+          {
+            "name": "type",
+            "value": "app"
+          }
+        ],
+        "message": "├ ƒ /api/cases/[id]                           0 B                0 B",
+        "timestamp": "2026-09-10T11:21:07.460161518Z"
+      },
+      {
+        "id": "b31c05d8-ddd9-488e-bbf2-978560278ac3",
+        "labels": [
+          {
+            "name": "resource",
+            "value": "srv-d79p63fkijhs7391qj30"
+          },
+          {
+            "name": "level",
+            "value": "info"
+          },
+          {
+            "name": "type",
+            "value": "app"
+          }
+        ],
+        "message": "├ ƒ /api/clients                              0 B                0 B",
+        "timestamp": "2026-09-10T11:21:07.460162782Z"
+      },
+      {
+        "id": "1fe83c6b-698a-4ea3-926e-1732be1f0c4a",
+        "labels": [
+          {
+            "name": "resource",
+            "value": "srv-d79p63fkijhs7391qj30"
+          },
+          {
+            "name": "level",
+            "value": "info"
+          },
+          {
+            "name": "type",
+            "value": "app"
+          }
+        ],
+        "message": "├ ƒ /api/clients/[id]                         0 B                0 B",
+        "timestamp": "2026-09-10T11:21:07.460164085Z"
+      },
+      {
+        "id": "a7372351-ab7d-4b49-ade9-0b26801d6f1b",
+        "labels": [
+          {
+            "name": "resource",
+            "value": "srv-d79p63fkijhs7391qj30"
+          },
+          {
+            "name": "level",
+            "value": "info"
+          },
+          {
+            "name": "type",
+            "value": "app"
+          }
+        ],
+        "message": "├ ƒ /api/conflict-check                       0 B                0 B",
+        "timestamp": "2026-09-10T11:21:07.460165354Z"
+      },
+      {
+        "id": "edb5cd0d-57ba-493c-9da7-e91dfc888e61",
+        "labels": [
+          {
+            "name": "resource",
+            "value": "srv-d79p63fkijhs7391qj30"
+          },
+          {
+            "name": "level",
+            "value": "info"
+          },
+          {
+            "name": "type",
+            "value": "app"
+          }
+        ],
+        "message": "├ ƒ /api/dashboard/summary                    0 B                0 B",
+        "timestamp": "2026-09-10T11:21:07.460166618Z"
+      },
+      {
+        "id": "b84a6c40-2d74-4816-921d-e8815cebb2ca",
+        "labels": [
+          {
+            "name": "resource",
+            "value": "srv-d79p63fkijhs7391qj30"
+          },
+          {
+            "name": "level",
+            "value": "info"
+          },
+          {
+            "name": "type",
+            "value": "app"
+          }
+        ],
+        "message": "├ ƒ /api/departments                          0 B                0 B",
+        "timestamp": "2026-09-10T11:21:07.460171167Z"
+      },
+      {
+        "id": "a4831034-d2ec-4aff-8466-daebc8c1177c",
+        "labels": [
+          {
+            "name": "resource",
+            "value": "srv-d79p63fkijhs7391qj30"
+          },
+          {
+            "name": "level",
+            "value": "info"
+          },
+          {
+            "name": "type",
+            "value": "app"
+          }
+        ],
+        "message": "├ ƒ /api/departments/[id]                     0 B                0 B",
+        "timestamp": "2026-09-10T11:21:07.460172457Z"
+      },
+      {
+        "id": "2f6b84b3-e954-4c7b-9df6-cc2274dd6618",
+        "labels": [
+          {
+            "name": "resource",
+            "value": "srv-d79p63fkijhs7391qj30"
+          },
+          {
+            "name": "level",
+            "value": "info"
+          },
+          {
+            "name": "type",
+            "value": "app"
+          }
+        ],
+        "message": "├ ƒ /api/files                                0 B                0 B",
+        "timestamp": "2026-09-10T11:21:07.460173824Z"
+      },
+      {
+        "id": "7640f1a9-3a2b-4e69-9683-2e18e4cc31c4",
+        "labels": [
+          {
+            "name": "resource",
+            "value": "srv-d79p63fkijhs7391qj30"
+          },
+          {
+            "name": "level",
+            "value": "info"
+          },
+          {
+            "name": "type",
+            "value": "app"
+          }
+        ],
+        "message": "├ ƒ /api/files/[id]                           0 B                0 B",
+        "timestamp": "2026-09-10T11:21:07.460181271Z"
+      },
+      {
+        "id": "6b07d109-55f7-4625-bfd1-8eb30e693fe3",
+        "labels": [
+          {
+            "name": "resource",
+            "value": "srv-d79p63fkijhs7391qj30"
+          },
+          {
+            "name": "level",
+            "value": "info"
+          },
+          {
+            "name": "type",
+            "value": "app"
+          }
+        ],
+        "message": "├ ƒ /api/files/[id]/download                  0 B                0 B",
+        "timestamp": "2026-09-10T11:21:07.460182731Z"
+      },
+      {
+        "id": "da61e193-48af-49ee-8419-cb929d6329dc",
+        "labels": [
+          {
+            "name": "resource",
+            "value": "srv-d79p63fkijhs7391qj30"
+          },
+          {
+            "name": "level",
+            "value": "info"
+          },
+          {
+            "name": "type",
+            "value": "app"
+          }
+        ],
+        "message": "├ ƒ /api/health                               0 B                0 B",
+        "timestamp": "2026-09-10T11:21:07.460183992Z"
+      },
+      {
+        "id": "7c40f1ad-b136-4998-a5e7-8cc1ded8c08c",
+        "labels": [
+          {
+            "name": "resource",
+            "value": "srv-d79p63fkijhs7391qj30"
+          },
+          {
+            "name": "level",
+            "value": "info"
+          },
+          {
+            "name": "type",
+            "value": "app"
+          }
+        ],
+        "message": "├ ƒ /api/matters                              0 B                0 B",
+        "timestamp": "2026-09-10T11:21:07.460185334Z"
+      },
+      {
+        "id": "75d4d9f4-3a56-4f0f-9d28-68b67e1f00c3",
+        "labels": [
+          {
+            "name": "resource",
+            "value": "srv-d79p63fkijhs7391qj30"
+          },
+          {
+            "name": "level",
+            "value": "info"
+          },
+          {
+            "name": "type",
+            "value": "app"
+          }
+        ],
+        "message": "├ ƒ /api/matters/[id]                         0 B                0 B",
+        "timestamp": "2026-09-10T11:21:07.460186657Z"
+      },
+      {
+        "id": "4b7ba05d-7001-462b-ad96-b561b49980cf",
+        "labels": [
+          {
+            "name": "resource",
+            "value": "srv-d79p63fkijhs7391qj30"
+          },
+          {
+            "name": "level",
+            "value": "info"
+          },
+          {
+            "name": "type",
+            "value": "app"
+          }
+        ],
+        "message": "├ ƒ /api/notifications                        0 B                0 B",
+        "timestamp": "2026-09-10T11:21:07.460187914Z"
+      },
+      {
+        "id": "fb6851ed-c3de-4113-9a85-afbc9138f2c3",
+        "labels": [
+          {
+            "name": "resource",
+            "value": "srv-d79p63fkijhs7391qj30"
+          },
+          {
+            "name": "level",
+            "value": "info"
+          },
+          {
+            "name": "type",
+            "value": "app"
+          }
+        ],
+        "message": "├ ƒ /api/permissions/matrix                   0 B                0 B",
+        "timestamp": "2026-09-10T11:21:07.460189232Z"
+      },
+      {
+        "id": "782ad732-5f77-4fb8-89fc-b40fcf7b26da",
+        "labels": [
+          {
+            "name": "resource",
+            "value": "srv-d79p63fkijhs7391qj30"
+          },
+          {
+            "name": "level",
+            "value": "info"
+          },
+          {
+            "name": "type",
+            "value": "app"
+          }
+        ],
+        "message": "├ ƒ /api/permissions/task-context             0 B                0 B",
+        "timestamp": "2026-09-10T11:21:07.460190636Z"
+      },
+      {
+        "id": "969e552c-85d1-4dd3-9f22-614739bd9171",
+        "labels": [
+          {
+            "name": "resource",
+            "value": "srv-d79p63fkijhs7391qj30"
+          },
+          {
+            "name": "level",
+            "value": "info"
+          },
+          {
+            "name": "type",
+            "value": "app"
+          }
+        ],
+        "message": "├ ƒ /api/reports                              0 B                0 B",
+        "timestamp": "2026-09-10T11:21:07.460191924Z"
+      },
+      {
+        "id": "538d807a-8686-4b8a-9662-3d6bd713b0cd",
+        "labels": [
+          {
+            "name": "resource",
+            "value": "srv-d79p63fkijhs7391qj30"
+          },
+          {
+            "name": "level",
+            "value": "info"
+          },
+          {
+            "name": "type",
+            "value": "app"
+          }
+        ],
+        "message": "├ ƒ /api/reports/config                       0 B                0 B",
+        "timestamp": "2026-09-10T11:21:07.460193185Z"
+      },
+      {
+        "id": "2e66c5e7-786c-4a30-8c84-e5f4ad03553b",
+        "labels": [
+          {
+            "name": "resource",
+            "value": "srv-d79p63fkijhs7391qj30"
+          },
+          {
+            "name": "level",
+            "value": "info"
+          },
+          {
+            "name": "type",
+            "value": "app"
+          }
+        ],
+        "message": "├ ƒ /api/reports/performance                  0 B                0 B",
+        "timestamp": "2026-09-10T11:21:07.460194481Z"
+      },
+      {
+        "id": "844fc0f4-2705-4add-b2ab-27564a2d805e",
+        "labels": [
+          {
+            "name": "resource",
+            "value": "srv-d79p63fkijhs7391qj30"
+          },
+          {
+            "name": "level",
+            "value": "info"
+          },
+          {
+            "name": "type",
+            "value": "app"
+          }
+        ],
+        "message": "├ ƒ /api/reports/performance/drilldown        0 B                0 B",
+        "timestamp": "2026-09-10T11:21:07.460195746Z"
+      },
+      {
+        "id": "f1599e6d-9289-483e-8914-4e3c617683f5",
+        "labels": [
+          {
+            "name": "resource",
+            "value": "srv-d79p63fkijhs7391qj30"
+          },
+          {
+            "name": "level",
+            "value": "info"
+          },
+          {
+            "name": "type",
+            "value": "app"
+          }
+        ],
+        "message": "├ ƒ /api/reports/performance/export           0 B                0 B",
+        "timestamp": "2026-09-10T11:21:07.460197009Z"
+      },
+      {
+        "id": "2e19cca9-1123-4225-a25e-7b8d1fcd6d4f",
+        "labels": [
+          {
+            "name": "resource",
+            "value": "srv-d79p63fkijhs7391qj30"
+          },
+          {
+            "name": "level",
+            "value": "info"
+          },
+          {
+            "name": "type",
+            "value": "app"
+          }
+        ],
+        "message": "├ ƒ /api/reports/utilization                  0 B                0 B",
+        "timestamp": "2026-09-10T11:21:07.460198269Z"
+      },
+      {
+        "id": "38ecd72e-1a55-432a-97ae-cf7151cfa466",
+        "labels": [
+          {
+            "name": "resource",
+            "value": "srv-d79p63fkijhs7391qj30"
+          },
+          {
+            "name": "level",
+            "value": "info"
+          },
+          {
+            "name": "type",
+            "value": "app"
+          }
+        ],
+        "message": "├ ƒ /api/reports/utilization/drilldown        0 B                0 B",
+        "timestamp": "2026-09-10T11:21:07.460199548Z"
+      }
+    ],
+    "nextEndTime": "2026-09-10T11:23:45.308875Z",
+    "nextStartTime": "2026-09-10T11:21:07.460199549Z"
+  },
+  {
+    "hasMore": false,
+    "logs": [
+      {
+        "id": "c149e29b-60c9-4e7e-b6e4-1122e77f4476",
+        "labels": [
+          {
+            "name": "resource",
+            "value": "srv-d79p63fkijhs7391qj30"
+          },
+          {
+            "name": "level",
+            "value": "info"
+          },
+          {
+            "name": "type",
+            "value": "app"
+          }
+        ],
+        "message": "├ ƒ /api/reports/utilization/export           0 B                0 B",
+        "timestamp": "2026-09-10T11:21:07.460200814Z"
+      },
+      {
+        "id": "915800fd-fd59-49ef-9511-0438a28e851f",
+        "labels": [
+          {
+            "name": "resource",
+            "value": "srv-d79p63fkijhs7391qj30"
+          },
+          {
+            "name": "level",
+            "value": "info"
+          },
+          {
+            "name": "type",
+            "value": "app"
+          }
+        ],
+        "message": "├ ƒ /api/tasks                                0 B                0 B",
+        "timestamp": "2026-09-10T11:21:07.460202019Z"
+      },
+      {
+        "id": "1c4c1a35-00f7-46c4-aec4-e8002c5a9b8a",
+        "labels": [
+          {
+            "name": "resource",
+            "value": "srv-d79p63fkijhs7391qj30"
+          },
+          {
+            "name": "level",
+            "value": "info"
+          },
+          {
+            "name": "type",
+            "value": "app"
+          }
+        ],
+        "message": "├ ƒ /api/tasks/[id]                           0 B                0 B",
+        "timestamp": "2026-09-10T11:21:07.460203278Z"
+      },
+      {
+        "id": "385fb7a6-9125-43b2-92a0-214a01b0a6b2",
+        "labels": [
+          {
+            "name": "resource",
+            "value": "srv-d79p63fkijhs7391qj30"
+          },
+          {
+            "name": "level",
+            "value": "info"
+          },
+          {
+            "name": "type",
+            "value": "app"
+          }
+        ],
+        "message": "├ ƒ /api/tasks/[id]/approve                   0 B                0 B",
+        "timestamp": "2026-09-10T11:21:07.460204568Z"
+      },
+      {
+        "id": "77fac523-c7eb-4660-af97-0b801bb6062a",
+        "labels": [
+          {
+            "name": "resource",
+            "value": "srv-d79p63fkijhs7391qj30"
+          },
+          {
+            "name": "level",
+            "value": "info"
+          },
+          {
+            "name": "type",
+            "value": "app"
+          }
+        ],
+        "message": "├ ƒ /api/tasks/[id]/change-requests           0 B                0 B",
+        "timestamp": "2026-09-10T11:21:07.460205827Z"
+      },
+      {
+        "id": "2d0e3969-f29f-439a-8007-fff04aded80f",
+        "labels": [
+          {
+            "name": "resource",
+            "value": "srv-d79p63fkijhs7391qj30"
+          },
+          {
+            "name": "level",
+            "value": "info"
+          },
+          {
+            "name": "type",
+            "value": "app"
+          }
+        ],
+        "message": "├ ƒ /api/tasks/[id]/reject                    0 B                0 B",
+        "timestamp": "2026-09-10T11:21:07.460207079Z"
+      },
+      {
+        "id": "977b10d6-1486-4893-868e-dd68f78c219d",
+        "labels": [
+          {
+            "name": "resource",
+            "value": "srv-d79p63fkijhs7391qj30"
+          },
+          {
+            "name": "level",
+            "value": "info"
+          },
+          {
+            "name": "type",
+            "value": "app"
+          }
+        ],
+        "message": "├ ƒ /api/tasks/approvals                      0 B                0 B",
+        "timestamp": "2026-09-10T11:21:07.46020834Z"
+      },
+      {
+        "id": "76cfc721-2011-4e97-97d7-7bed550d0b4c",
+        "labels": [
+          {
+            "name": "resource",
+            "value": "srv-d79p63fkijhs7391qj30"
+          },
+          {
+            "name": "level",
+            "value": "info"
+          },
+          {
+            "name": "type",
+            "value": "app"
+          }
+        ],
+        "message": "├ ƒ /api/tasks/change-requests/[id]/approve   0 B                0 B",
+        "timestamp": "2026-09-10T11:21:07.460209612Z"
+      },
+      {
+        "id": "1f38db51-cf18-4fd5-858a-f939df3b5fab",
+        "labels": [
+          {
+            "name": "resource",
+            "value": "srv-d79p63fkijhs7391qj30"
+          },
+          {
+            "name": "level",
+            "value": "info"
+          },
+          {
+            "name": "type",
+            "value": "app"
+          }
+        ],
+        "message": "├ ƒ /api/tasks/change-requests/[id]/reject    0 B                0 B",
+        "timestamp": "2026-09-10T11:21:07.460210899Z"
+      },
+      {
+        "id": "b73e059c-7649-46dc-b268-e27b6af7579a",
+        "labels": [
+          {
+            "name": "resource",
+            "value": "srv-d79p63fkijhs7391qj30"
+          },
+          {
+            "name": "level",
+            "value": "info"
+          },
+          {
+            "name": "type",
+            "value": "app"
+          }
+        ],
+        "message": "├ ƒ /api/tasks/change-requests/[id]/withdraw  0 B                0 B",
+        "timestamp": "2026-09-10T11:21:07.460212265Z"
+      },
+      {
+        "id": "e41e08bd-aa81-41ea-b62e-c9aa2552f02a",
+        "labels": [
+          {
+            "name": "resource",
+            "value": "srv-d79p63fkijhs7391qj30"
+          },
+          {
+            "name": "level",
+            "value": "info"
+          },
+          {
+            "name": "type",
+            "value": "app"
+          }
+        ],
+        "message": "├ ƒ /api/tasks/context                        0 B                0 B",
+        "timestamp": "2026-09-10T11:21:07.460213572Z"
+      },
+      {
+        "id": "2d175aa3-35db-4080-a05e-d7243d919b03",
+        "labels": [
+          {
+            "name": "resource",
+            "value": "srv-d79p63fkijhs7391qj30"
+          },
+          {
+            "name": "level",
+            "value": "info"
+          },
+          {
+            "name": "type",
+            "value": "app"
+          }
+        ],
+        "message": "├ ƒ /api/uploads-denied                       0 B                0 B",
+        "timestamp": "2026-09-10T11:21:07.460214871Z"
+      },
+      {
+        "id": "206d6140-920b-45c7-ab3c-1f2ca4d67afd",
+        "labels": [
+          {
+            "name": "resource",
+            "value": "srv-d79p63fkijhs7391qj30"
+          },
+          {
+            "name": "level",
+            "value": "info"
+          },
+          {
+            "name": "type",
+            "value": "app"
+          }
+        ],
+        "message": "├ ƒ /api/users                                0 B                0 B",
+        "timestamp": "2026-09-10T11:21:07.460216156Z"
+      },
+      {
+        "id": "17f7a0cc-d239-45b3-a8e8-97aa7f1f910f",
+        "labels": [
+          {
+            "name": "resource",
+            "value": "srv-d79p63fkijhs7391qj30"
+          },
+          {
+            "name": "level",
+            "value": "info"
+          },
+          {
+            "name": "type",
+            "value": "app"
+          }
+        ],
+        "message": "├ ƒ /api/users/assignable                     0 B                0 B",
+        "timestamp": "2026-09-10T11:21:07.460217416Z"
+      },
+      {
+        "id": "f15bc1ea-68ad-41ca-a327-cb416306b357",
+        "labels": [
+          {
+            "name": "resource",
+            "value": "srv-d79p63fkijhs7391qj30"
+          },
+          {
+            "name": "level",
+            "value": "info"
+          },
+          {
+            "name": "type",
+            "value": "app"
+          }
+        ],
+        "message": "├ ƒ /api/work-logs                            0 B                0 B",
+        "timestamp": "2026-09-10T11:21:07.460218672Z"
+      },
+      {
+        "id": "c4b401a2-a777-4f68-8194-a42876b75f0a",
+        "labels": [
+          {
+            "name": "resource",
+            "value": "srv-d79p63fkijhs7391qj30"
+          },
+          {
+            "name": "level",
+            "value": "info"
+          },
+          {
+            "name": "type",
+            "value": "app"
+          }
+        ],
+        "message": "├ ƒ /api/work-logs/[id]                       0 B                0 B",
+        "timestamp": "2026-09-10T11:21:07.460219931Z"
+      },
+      {
+        "id": "0469798e-6f15-4e17-aa09-9d8c584ebfca",
+        "labels": [
+          {
+            "name": "resource",
+            "value": "srv-d79p63fkijhs7391qj30"
+          },
+          {
+            "name": "level",
+            "value": "info"
+          },
+          {
+            "name": "type",
+            "value": "app"
+          }
+        ],
+        "message": "├ ƒ /api/work-types                           0 B                0 B",
+        "timestamp": "2026-09-10T11:21:07.460221192Z"
+      },
+      {
+        "id": "002a2b3a-a254-4f9a-9038-14e8a9fd54e6",
+        "labels": [
+          {
+            "name": "resource",
+            "value": "srv-d79p63fkijhs7391qj30"
+          },
+          {
+            "name": "level",
+            "value": "info"
+          },
+          {
+            "name": "type",
+            "value": "app"
+          }
+        ],
+        "message": "├ ○ /approvals                                981 B           180 kB",
+        "timestamp": "2026-09-10T11:21:07.460222447Z"
+      },
+      {
+        "id": "40582327-2121-406c-8af8-227054fc38f7",
+        "labels": [
+          {
+            "name": "resource",
+            "value": "srv-d79p63fkijhs7391qj30"
+          },
+          {
+            "name": "level",
+            "value": "info"
+          },
+          {
+            "name": "type",
+            "value": "app"
+          }
+        ],
+        "message": "├ ○ /audit-log                                1.81 kB        97.7 kB",
+        "timestamp": "2026-09-10T11:21:07.460223699Z"
+      },
+      {
+        "id": "8f78eb1a-d47b-4ced-98e6-076384063e2f",
+        "labels": [
+          {
+            "name": "resource",
+            "value": "srv-d79p63fkijhs7391qj30"
+          },
+          {
+            "name": "level",
+            "value": "info"
+          },
+          {
+            "name": "type",
+            "value": "app"
+          }
+        ],
+        "message": "├ ○ /calendar                                 561 B            96 kB",
+        "timestamp": "2026-09-10T11:21:07.460225018Z"
+      },
+      {
+        "id": "c707ce85-b2cd-4b10-973f-be0046be8ef8",
+        "labels": [
+          {
+            "name": "resource",
+            "value": "srv-d79p63fkijhs7391qj30"
+          },
+          {
+            "name": "level",
+            "value": "info"
+          },
+          {
+            "name": "type",
+            "value": "app"
+          }
+        ],
+        "message": "├ ○ /cases                                    5.51 kB         188 kB",
+        "timestamp": "2026-09-10T11:21:07.460226278Z"
+      },
+      {
+        "id": "2b6cf60b-6a77-48fb-b65e-03d94391bc0d",
+        "labels": [
+          {
+            "name": "resource",
+            "value": "srv-d79p63fkijhs7391qj30"
+          },
+          {
+            "name": "level",
+            "value": "info"
+          },
+          {
+            "name": "type",
+            "value": "app"
+          }
+        ],
+        "message": "├ ƒ /cases/[id]                               2.77 kB         132 kB",
+        "timestamp": "2026-09-10T11:21:07.460229405Z"
+      },
+      {
+        "id": "ca4d84ea-9abd-459d-ae82-ccf82a525051",
+        "labels": [
+          {
+            "name": "resource",
+            "value": "srv-d79p63fkijhs7391qj30"
+          },
+          {
+            "name": "level",
+            "value": "info"
+          },
+          {
+            "name": "type",
+            "value": "app"
+          }
+        ],
+        "message": "├ ○ /change-password                          1.46 kB        96.9 kB",
+        "timestamp": "2026-09-10T11:21:07.460230867Z"
+      },
+      {
+        "id": "f68c189e-5cae-43b2-829c-55e777420182",
+        "labels": [
+          {
+            "name": "resource",
+            "value": "srv-d79p63fkijhs7391qj30"
+          },
+          {
+            "name": "level",
+            "value": "info"
+          },
+          {
+            "name": "type",
+            "value": "app"
+          }
+        ],
+        "message": "├ ○ /clients                                  3.97 kB         161 kB",
+        "timestamp": "2026-09-10T11:21:07.460239449Z"
+      },
+      {
+        "id": "7af28445-fd5b-4462-b31c-799dac4790de",
+        "labels": [
+          {
+            "name": "resource",
+            "value": "srv-d79p63fkijhs7391qj30"
+          },
+          {
+            "name": "level",
+            "value": "info"
+          },
+          {
+            "name": "type",
+            "value": "app"
+          }
+        ],
+        "message": "├ ƒ /clients/[id]                             3.61 kB         133 kB",
+        "timestamp": "2026-09-10T11:21:07.460240738Z"
+      },
+      {
+        "id": "03b40c0a-04e1-4b29-a591-299f7a8592c6",
+        "labels": [
+          {
+            "name": "resource",
+            "value": "srv-d79p63fkijhs7391qj30"
+          },
+          {
+            "name": "level",
+            "value": "info"
+          },
+          {
+            "name": "type",
+            "value": "app"
+          }
+        ],
+        "message": "├ ○ /conflict-check                           4.05 kB         115 kB",
+        "timestamp": "2026-09-10T11:21:07.460241992Z"
+      },
+      {
+        "id": "9358b15f-7f58-40fe-8af3-778b53ed0282",
+        "labels": [
+          {
+            "name": "resource",
+            "value": "srv-d79p63fkijhs7391qj30"
+          },
+          {
+            "name": "level",
+            "value": "info"
+          },
+          {
+            "name": "type",
+            "value": "app"
+          }
+        ],
+        "message": "├ ○ /files                                    1.41 kB        88.9 kB",
+        "timestamp": "2026-09-10T11:21:07.46024384Z"
+      },
+      {
+        "id": "13e52e73-e1de-46fc-8d49-ed42107db0d7",
+        "labels": [
+          {
+            "name": "resource",
+            "value": "srv-d79p63fkijhs7391qj30"
+          },
+          {
+            "name": "level",
+            "value": "info"
+          },
+          {
+            "name": "type",
+            "value": "app"
+          }
+        ],
+        "message": "├ ○ /hr-reports                               27.9 kB         283 kB",
+        "timestamp": "2026-09-10T11:21:07.460245124Z"
+      },
+      {
+        "id": "83a54ef4-f1f8-4487-b54a-9d0fb78bda98",
+        "labels": [
+          {
+            "name": "resource",
+            "value": "srv-d79p63fkijhs7391qj30"
+          },
+          {
+            "name": "level",
+            "value": "info"
+          },
+          {
+            "name": "type",
+            "value": "app"
+          }
+        ],
+        "message": "├ ○ /login                                    1.45 kB        96.8 kB",
+        "timestamp": "2026-09-10T11:21:07.460246438Z"
+      },
+      {
+        "id": "9ac914ef-5724-456f-bd2d-958b67cfe2f2",
+        "labels": [
+          {
+            "name": "resource",
+            "value": "srv-d79p63fkijhs7391qj30"
+          },
+          {
+            "name": "level",
+            "value": "info"
+          },
+          {
+            "name": "type",
+            "value": "app"
+          }
+        ],
+        "message": "├ ○ /matters                                  6.05 kB         179 kB",
+        "timestamp": "2026-09-10T11:21:07.460247728Z"
+      },
+      {
+        "id": "7305e7ab-71e6-4a78-84a2-70de09d91460",
+        "labels": [
+          {
+            "name": "resource",
+            "value": "srv-d79p63fkijhs7391qj30"
+          },
+          {
+            "name": "level",
+            "value": "info"
+          },
+          {
+            "name": "type",
+            "value": "app"
+          }
+        ],
+        "message": "├ ○ /notifications                            1.89 kB         119 kB",
+        "timestamp": "2026-09-10T11:21:07.460249043Z"
+      },
+      {
+        "id": "7deae3d2-9ff6-4d89-89fa-30a4c9a1de37",
+        "labels": [
+          {
+            "name": "resource",
+            "value": "srv-d79p63fkijhs7391qj30"
+          },
+          {
+            "name": "level",
+            "value": "info"
+          },
+          {
+            "name": "type",
+            "value": "app"
+          }
+        ],
+        "message": "├ ○ /services                                 4.42 kB         153 kB",
+        "timestamp": "2026-09-10T11:21:07.460250303Z"
+      },
+      {
+        "id": "8182fcd8-f6b9-4dcc-90ae-491a9d083bbe",
+        "labels": [
+          {
+            "name": "resource",
+            "value": "srv-d79p63fkijhs7391qj30"
+          },
+          {
+            "name": "level",
+            "value": "info"
+          },
+          {
+            "name": "type",
+            "value": "app"
+          }
+        ],
+        "message": "├ ○ /settings                                 3.26 kB         111 kB",
+        "timestamp": "2026-09-10T11:21:07.460251512Z"
+      },
+      {
+        "id": "36f4d31a-7bf6-4235-b4d4-0dcec9b0d0ed",
+        "labels": [
+          {
+            "name": "resource",
+            "value": "srv-d79p63fkijhs7391qj30"
+          },
+          {
+            "name": "level",
+            "value": "info"
+          },
+          {
+            "name": "type",
+            "value": "app"
+          }
+        ],
+        "message": "├ ○ /settings/departments                     5.52 kB         117 kB",
+        "timestamp": "2026-09-10T11:21:07.460252772Z"
+      },
+      {
+        "id": "c9169ec5-531a-4cea-a040-b3177e487b65",
+        "labels": [
+          {
+            "name": "resource",
+            "value": "srv-d79p63fkijhs7391qj30"
+          },
+          {
+            "name": "level",
+            "value": "info"
+          },
+          {
+            "name": "type",
+            "value": "app"
+          }
+        ],
+        "message": "├ ○ /settings/permissions                     4.86 kB         113 kB",
+        "timestamp": "2026-09-10T11:21:07.460254085Z"
+      },
+      {
+        "id": "16fcf24d-1959-4bcd-af42-bf8ee1022182",
+        "labels": [
+          {
+            "name": "resource",
+            "value": "srv-d79p63fkijhs7391qj30"
+          },
+          {
+            "name": "level",
+            "value": "info"
+          },
+          {
+            "name": "type",
+            "value": "app"
+          }
+        ],
+        "message": "├ ○ /settings/users                           192 B           134 kB",
+        "timestamp": "2026-09-10T11:21:07.460255345Z"
+      },
+      {
+        "id": "713e47bc-ce49-4195-b397-2c60397b1a95",
+        "labels": [
+          {
+            "name": "resource",
+            "value": "srv-d79p63fkijhs7391qj30"
+          },
+          {
+            "name": "level",
+            "value": "info"
+          },
+          {
+            "name": "type",
+            "value": "app"
+          }
+        ],
+        "message": "├ ○ /tasks                                    864 B           180 kB",
+        "timestamp": "2026-09-10T11:21:07.460256603Z"
+      },
+      {
+        "id": "cd4b2222-dd7a-40ec-b8d1-0d86d83e3de9",
+        "labels": [
+          {
+            "name": "resource",
+            "value": "srv-d79p63fkijhs7391qj30"
+          },
+          {
+            "name": "level",
+            "value": "info"
+          },
+          {
+            "name": "type",
+            "value": "app"
+          }
+        ],
+        "message": "├ ƒ /tasks/[id]                               1.48 kB         181 kB",
+        "timestamp": "2026-09-10T11:21:07.460257907Z"
+      },
+      {
+        "id": "341c199b-18bc-47b8-ada6-f553ed87299a",
+        "labels": [
+          {
+            "name": "resource",
+            "value": "srv-d79p63fkijhs7391qj30"
+          },
+          {
+            "name": "level",
+            "value": "info"
+          },
+          {
+            "name": "type",
+            "value": "app"
+          }
+        ],
+        "message": "├ ○ /users                                    192 B           134 kB",
+        "timestamp": "2026-09-10T11:21:07.460259217Z"
+      },
+      {
+        "id": "2cb38224-5be2-40e0-a2f4-935d53ec94e2",
+        "labels": [
+          {
+            "name": "resource",
+            "value": "srv-d79p63fkijhs7391qj30"
+          },
+          {
+            "name": "level",
+            "value": "info"
+          },
+          {
+            "name": "type",
+            "value": "app"
+          }
+        ],
+        "message": "├ ○ /work-logs                                3.74 kB         176 kB",
+        "timestamp": "2026-09-10T11:21:07.460260471Z"
+      },
+      {
+        "id": "ead046cb-48aa-4b0f-80ce-7fbb33cf2cc1",
+        "labels": [
+          {
+            "name": "resource",
+            "value": "srv-d79p63fkijhs7391qj30"
+          },
+          {
+            "name": "level",
+            "value": "info"
+          },
+          {
+            "name": "type",
+            "value": "app"
+          }
+        ],
+        "message": "├ ○ /work-logs/dashboard                      1.48 kB         187 kB",
+        "timestamp": "2026-09-10T11:21:07.460261732Z"
+      },
+      {
+        "id": "423656fd-f8f0-4e94-b9a1-c15a4da39e2b",
+        "labels": [
+          {
+            "name": "resource",
+            "value": "srv-d79p63fkijhs7391qj30"
+          },
+          {
+            "name": "level",
+            "value": "info"
+          },
+          {
+            "name": "type",
+            "value": "app"
+          }
+        ],
+        "message": "└ ○ /work-logs/my-logs                        1.12 kB         105 kB",
+        "timestamp": "2026-09-10T11:21:07.460263004Z"
+      },
+      {
+        "id": "c84f172a-d5e9-40d9-979f-f1cdf52af00d",
+        "labels": [
+          {
+            "name": "resource",
+            "value": "srv-d79p63fkijhs7391qj30"
+          },
+          {
+            "name": "level",
+            "value": "info"
+          },
+          {
+            "name": "type",
+            "value": "app"
+          }
+        ],
+        "message": "+ First Load JS shared by all                 87.5 kB",
+        "timestamp": "2026-09-10T11:21:07.460264657Z"
+      },
+      {
+        "id": "b03184f8-2710-48ec-acb3-b4aabc053e18",
+        "labels": [
+          {
+            "name": "resource",
+            "value": "srv-d79p63fkijhs7391qj30"
+          },
+          {
+            "name": "level",
+            "value": "info"
+          },
+          {
+            "name": "type",
+            "value": "app"
+          }
+        ],
+        "message": "  ├ chunks/2117-43f1182250e2647f.js           31.9 kB",
+        "timestamp": "2026-09-10T11:21:07.460267705Z"
+      },
+      {
+        "id": "f60c021b-9a51-41d7-8c42-40faf410309d",
+        "labels": [
+          {
+            "name": "resource",
+            "value": "srv-d79p63fkijhs7391qj30"
+          },
+          {
+            "name": "level",
+            "value": "info"
+          },
+          {
+            "name": "type",
+            "value": "app"
+          }
+        ],
+        "message": "  ├ chunks/fd9d1056-641436fadb5dd0aa.js       53.6 kB",
+        "timestamp": "2026-09-10T11:21:07.460269056Z"
+      },
+      {
+        "id": "9466a988-5905-49c5-92d2-6c27b7ceefc9",
+        "labels": [
+          {
+            "name": "resource",
+            "value": "srv-d79p63fkijhs7391qj30"
+          },
+          {
+            "name": "level",
+            "value": "info"
+          },
+          {
+            "name": "type",
+            "value": "app"
+          }
+        ],
+        "message": "  └ other shared chunks (total)               1.97 kB",
+        "timestamp": "2026-09-10T11:21:07.460270378Z"
+      },
+      {
+        "id": "ff598a69-f60e-4b92-bb79-ba229d08d2b7",
+        "labels": [
+          {
+            "name": "resource",
+            "value": "srv-d79p63fkijhs7391qj30"
+          },
+          {
+            "name": "level",
+            "value": "info"
+          },
+          {
+            "name": "type",
+            "value": "app"
+          }
+        ],
+        "message": "",
+        "timestamp": "2026-09-10T11:21:07.460271523Z"
+      },
+      {
+        "id": "a477f923-473e-4817-985f-f1d8c67f8afc",
+        "labels": [
+          {
+            "name": "resource",
+            "value": "srv-d79p63fkijhs7391qj30"
+          },
+          {
+            "name": "level",
+            "value": "info"
+          },
+          {
+            "name": "type",
+            "value": "app"
+          }
+        ],
+        "message": "",
+        "timestamp": "2026-09-10T11:21:07.460272664Z"
+      },
+      {
+        "id": "2cd16a29-9c41-4440-9b39-bfe0e8fa27fa",
+        "labels": [
+          {
+            "name": "resource",
+            "value": "srv-d79p63fkijhs7391qj30"
+          },
+          {
+            "name": "level",
+            "value": "info"
+          },
+          {
+            "name": "type",
+            "value": "app"
+          }
+        ],
+        "message": "ƒ Middleware                                  27.4 kB",
+        "timestamp": "2026-09-10T11:21:07.460274029Z"
+      },
+      {
+        "id": "03adb6b0-dcf2-4b03-aa58-2640e5f7c8fd",
+        "labels": [
+          {
+            "name": "resource",
+            "value": "srv-d79p63fkijhs7391qj30"
+          },
+          {
+            "name": "level",
+            "value": "info"
+          },
+          {
+            "name": "type",
+            "value": "app"
+          }
+        ],
+        "message": "",
+        "timestamp": "2026-09-10T11:21:07.46028065Z"
+      },
+      {
+        "id": "98553918-57b0-4182-b89c-70622c7f4283",
+        "labels": [
+          {
+            "name": "resource",
+            "value": "srv-d79p63fkijhs7391qj30"
+          },
+          {
+            "name": "level",
+            "value": "info"
+          },
+          {
+            "name": "type",
+            "value": "app"
+          }
+        ],
+        "message": "○  (Static)   prerendered as static content",
+        "timestamp": "2026-09-10T11:21:07.460282445Z"
+      },
+      {
+        "id": "c7388b68-ba82-4595-a982-59d20a513f10",
+        "labels": [
+          {
+            "name": "resource",
+            "value": "srv-d79p63fkijhs7391qj30"
+          },
+          {
+            "name": "level",
+            "value": "info"
+          },
+          {
+            "name": "type",
+            "value": "app"
+          }
+        ],
+        "message": "ƒ  (Dynamic)  server-rendered on demand",
+        "timestamp": "2026-09-10T11:21:07.460283658Z"
+      },
+      {
+        "id": "a737d1a1-b728-4c88-b812-509d9a085f31",
+        "labels": [
+          {
+            "name": "resource",
+            "value": "srv-d79p63fkijhs7391qj30"
+          },
+          {
+            "name": "level",
+            "value": "info"
+          },
+          {
+            "name": "type",
+            "value": "app"
+          }
+        ],
+        "message": "",
+        "timestamp": "2026-09-10T11:21:07.460284855Z"
+      },
+      {
+        "id": "ebd46e16-7122-4957-8ac6-495bc7b1ad6d",
+        "labels": [
+          {
+            "name": "resource",
+            "value": "srv-d79p63fkijhs7391qj30"
+          },
+          {
+            "name": "level",
+            "value": "info"
+          },
+          {
+            "name": "type",
+            "value": "app"
+          }
+        ],
+        "message": "\u001b[34;1m==>\u001b[0;22m \u001b[1mUploading build...\u001b[22m",
+        "timestamp": "2026-09-10T11:21:09.240653052Z"
+      },
+      {
+        "id": "56cb76d6-d5af-4234-9f91-2b44f3b4a03e",
+        "labels": [
+          {
+            "name": "resource",
+            "value": "srv-d79p63fkijhs7391qj30"
+          },
+          {
+            "name": "level",
+            "value": "info"
+          },
+          {
+            "name": "type",
+            "value": "app"
+          }
+        ],
+        "message": "\u001b[34;1m==>\u001b[0;22m \u001b[1mUploaded in 8.5s. Compression took 4.6s\u001b[22m",
+        "timestamp": "2026-09-10T11:21:22.374744836Z"
+      },
+      {
+        "id": "8caaeb10-d94a-4ed6-973e-04031b8b72f7",
+        "labels": [
+          {
+            "name": "resource",
+            "value": "srv-d79p63fkijhs7391qj30"
+          },
+          {
+            "name": "level",
+            "value": "info"
+          },
+          {
+            "name": "type",
+            "value": "app"
+          }
+        ],
+        "message": "\u001b[32;1m==>\u001b[0;22m \u001b[1mBuild successful 🎉\u001b[22m",
+        "timestamp": "2026-09-10T11:21:22.384585185Z"
+      },
+      {
+        "id": "dah973bl550s73e4hf80",
+        "labels": [
+          {
+            "name": "resource",
+            "value": "srv-d79p63fkijhs7391qj30"
+          },
+          {
+            "name": "type",
+            "value": "app"
+          }
+        ],
+        "message": "\u001b[0;34m\u001b[1m==> \u001b[0m\u001b[1mStarting pre-deploy: npm run release\u001b[0m",
+        "timestamp": "2026-09-10T11:21:23.459658884Z"
+      },
+      {
+        "id": "cab4b206-f5a9-4b71-b48a-c0281c8ec6cd",
+        "labels": [
+          {
+            "name": "resource",
+            "value": "srv-d79p63fkijhs7391qj30"
+          },
+          {
+            "name": "level",
+            "value": "info"
+          },
+          {
+            "name": "type",
+            "value": "app"
+          }
+        ],
+        "message": "\u001b[32m\u001b[1m==>\u001b(B\u001b[m \u001b[1mRunning 'npm run release'\u001b(B\u001b[m",
+        "timestamp": "2026-09-10T11:22:51.108109883Z"
+      },
+      {
+        "id": "a0eec2d5-09c6-4c51-ba4e-70d3ac53184e",
+        "labels": [
+          {
+            "name": "resource",
+            "value": "srv-d79p63fkijhs7391qj30"
+          },
+          {
+            "name": "level",
+            "value": "info"
+          },
+          {
+            "name": "type",
+            "value": "app"
+          }
+        ],
+        "message": "",
+        "timestamp": "2026-09-10T11:22:51.768441909Z"
+      },
+      {
+        "id": "891fd557-4905-4d9e-b1cc-b4eddb5dc525",
+        "labels": [
+          {
+            "name": "resource",
+            "value": "srv-d79p63fkijhs7391qj30"
+          },
+          {
+            "name": "level",
+            "value": "info"
+          },
+          {
+            "name": "type",
+            "value": "app"
+          }
+        ],
+        "message": "> an-law-firm@0.9.1 release",
+        "timestamp": "2026-09-10T11:22:51.76846301Z"
+      },
+      {
+        "id": "c5418158-394e-4d8f-b5bd-02b1a45ca2f2",
+        "labels": [
+          {
+            "name": "resource",
+            "value": "srv-d79p63fkijhs7391qj30"
+          },
+          {
+            "name": "level",
+            "value": "info"
+          },
+          {
+            "name": "type",
+            "value": "app"
+          }
+        ],
+        "message": "> npm run db:migrate && npm run db:seed:reference",
+        "timestamp": "2026-09-10T11:22:51.76847064Z"
+      },
+      {
+        "id": "63088489-1efa-4ad3-a19a-8c8abc126ad8",
+        "labels": [
+          {
+            "name": "resource",
+            "value": "srv-d79p63fkijhs7391qj30"
+          },
+          {
+            "name": "level",
+            "value": "info"
+          },
+          {
+            "name": "type",
+            "value": "app"
+          }
+        ],
+        "message": "",
+        "timestamp": "2026-09-10T11:22:51.768473931Z"
+      },
+      {
+        "id": "7d93a445-578e-45cd-b145-04998aeaa310",
+        "labels": [
+          {
+            "name": "resource",
+            "value": "srv-d79p63fkijhs7391qj30"
+          },
+          {
+            "name": "level",
+            "value": "info"
+          },
+          {
+            "name": "type",
+            "value": "app"
+          }
+        ],
+        "message": "",
+        "timestamp": "2026-09-10T11:22:51.900141329Z"
+      },
+      {
+        "id": "9c6ffb09-becc-4be3-835a-2cbe0117f378",
+        "labels": [
+          {
+            "name": "resource",
+            "value": "srv-d79p63fkijhs7391qj30"
+          },
+          {
+            "name": "level",
+            "value": "info"
+          },
+          {
+            "name": "type",
+            "value": "app"
+          }
+        ],
+        "message": "> an-law-firm@0.9.1 db:migrate",
+        "timestamp": "2026-09-10T11:22:51.900167431Z"
+      },
+      {
+        "id": "d4b947c9-8210-4d04-961c-d438299ce6af",
+        "labels": [
+          {
+            "name": "resource",
+            "value": "srv-d79p63fkijhs7391qj30"
+          },
+          {
+            "name": "level",
+            "value": "info"
+          },
+          {
+            "name": "type",
+            "value": "app"
+          }
+        ],
+        "message": "> node node_modules/prisma/build/index.js migrate deploy",
+        "timestamp": "2026-09-10T11:22:51.900172141Z"
+      },
+      {
+        "id": "0d89b893-0def-4907-a03a-a93f9afd5882",
+        "labels": [
+          {
+            "name": "resource",
+            "value": "srv-d79p63fkijhs7391qj30"
+          },
+          {
+            "name": "level",
+            "value": "info"
+          },
+          {
+            "name": "type",
+            "value": "app"
+          }
+        ],
+        "message": "",
+        "timestamp": "2026-09-10T11:22:51.900175451Z"
+      },
+      {
+        "id": "4854bed5-60d8-4a8d-b2c5-369899623304",
+        "labels": [
+          {
+            "name": "resource",
+            "value": "srv-d79p63fkijhs7391qj30"
+          },
+          {
+            "name": "level",
+            "value": "warning"
+          },
+          {
+            "name": "type",
+            "value": "app"
+          }
+        ],
+        "message": "warn The configuration property `package.json#prisma` is deprecated and will be removed in Prisma 7. Please migrate to a Prisma config file (e.g., `prisma.config.ts`).",
+        "timestamp": "2026-09-10T11:22:52.641929554Z"
+      },
+      {
+        "id": "85e4553b-e15b-4ba7-a56b-72157b56a576",
+        "labels": [
+          {
+            "name": "resource",
+            "value": "srv-d79p63fkijhs7391qj30"
+          },
+          {
+            "name": "level",
+            "value": "info"
+          },
+          {
+            "name": "type",
+            "value": "app"
+          }
+        ],
+        "message": "For more information, see: https://pris.ly/prisma-config",
+        "timestamp": "2026-09-10T11:22:52.641948815Z"
+      },
+      {
+        "id": "cdc03b06-2b5a-45a8-aa2d-23eea52c8e3b",
+        "labels": [
+          {
+            "name": "resource",
+            "value": "srv-d79p63fkijhs7391qj30"
+          },
+          {
+            "name": "level",
+            "value": "info"
+          },
+          {
+            "name": "type",
+            "value": "app"
+          }
+        ],
+        "message": "",
+        "timestamp": "2026-09-10T11:22:52.641951215Z"
+      },
+      {
+        "id": "85e7b0dc-72fd-4626-8043-6d706e8000be",
+        "labels": [
+          {
+            "name": "resource",
+            "value": "srv-d79p63fkijhs7391qj30"
+          },
+          {
+            "name": "level",
+            "value": "info"
+          },
+          {
+            "name": "type",
+            "value": "app"
+          }
+        ],
+        "message": "Prisma schema loaded from prisma/schema.prisma",
+        "timestamp": "2026-09-10T11:22:52.700521411Z"
+      },
+      {
+        "id": "bdb65c58-5c63-467a-b333-6284596b12df",
+        "labels": [
+          {
+            "name": "resource",
+            "value": "srv-d79p63fkijhs7391qj30"
+          },
+          {
+            "name": "level",
+            "value": "info"
+          },
+          {
+            "name": "type",
+            "value": "app"
+          }
+        ],
+        "message": "Datasource \"db\": PostgreSQL database \"an_law_firm_db\", schema \"public\" at \"dpg-d79ounk50q8c73fn5k8g-a\"",
+        "timestamp": "2026-09-10T11:22:52.705698494Z"
+      },
+      {
+        "id": "1138e3e9-37c5-491d-9566-a719a5d158f7",
+        "labels": [
+          {
+            "name": "resource",
+            "value": "srv-d79p63fkijhs7391qj30"
+          },
+          {
+            "name": "level",
+            "value": "info"
+          },
+          {
+            "name": "type",
+            "value": "app"
+          }
+        ],
+        "message": "",
+        "timestamp": "2026-09-10T11:22:52.820128217Z"
+      },
+      {
+        "id": "7d5aa246-42b1-4430-b62f-53e06941ceb6",
+        "labels": [
+          {
+            "name": "resource",
+            "value": "srv-d79p63fkijhs7391qj30"
+          },
+          {
+            "name": "level",
+            "value": "info"
+          },
+          {
+            "name": "type",
+            "value": "app"
+          }
+        ],
+        "message": "4 migrations found in prisma/migrations",
+        "timestamp": "2026-09-10T11:22:52.820163889Z"
+      },
+      {
+        "id": "7697a393-97fb-4640-85a6-8613a52d0c29",
+        "labels": [
+          {
+            "name": "resource",
+            "value": "srv-d79p63fkijhs7391qj30"
+          },
+          {
+            "name": "level",
+            "value": "info"
+          },
+          {
+            "name": "type",
+            "value": "app"
+          }
+        ],
+        "message": "",
+        "timestamp": "2026-09-10T11:22:52.820167719Z"
+      },
+      {
+        "id": "a7b0c243-80d3-4efd-afb5-680aded1829e",
+        "labels": [
+          {
+            "name": "resource",
+            "value": "srv-d79p63fkijhs7391qj30"
+          },
+          {
+            "name": "level",
+            "value": "info"
+          },
+          {
+            "name": "type",
+            "value": "app"
+          }
+        ],
+        "message": "",
+        "timestamp": "2026-09-10T11:22:52.94577271Z"
+      },
+      {
+        "id": "7ea34298-141d-4742-bfae-0673f1a1724e",
+        "labels": [
+          {
+            "name": "resource",
+            "value": "srv-d79p63fkijhs7391qj30"
+          },
+          {
+            "name": "level",
+            "value": "info"
+          },
+          {
+            "name": "type",
+            "value": "app"
+          }
+        ],
+        "message": "No pending migrations to apply.",
+        "timestamp": "2026-09-10T11:22:52.945913347Z"
+      },
+      {
+        "id": "bd4c3e73-b23a-414f-8b75-b54173c663ef",
+        "labels": [
+          {
+            "name": "resource",
+            "value": "srv-d79p63fkijhs7391qj30"
+          },
+          {
+            "name": "level",
+            "value": "info"
+          },
+          {
+            "name": "type",
+            "value": "app"
+          }
+        ],
+        "message": "",
+        "timestamp": "2026-09-10T11:22:53.102020178Z"
+      },
+      {
+        "id": "3aed9992-f3c4-4030-bbcd-0e91e731c951",
+        "labels": [
+          {
+            "name": "resource",
+            "value": "srv-d79p63fkijhs7391qj30"
+          },
+          {
+            "name": "level",
+            "value": "info"
+          },
+          {
+            "name": "type",
+            "value": "app"
+          }
+        ],
+        "message": "> an-law-firm@0.9.1 db:seed:reference",
+        "timestamp": "2026-09-10T11:22:53.102044909Z"
+      },
+      {
+        "id": "1dcf7365-6a6c-43bb-8c7a-3f71423aa73d",
+        "labels": [
+          {
+            "name": "resource",
+            "value": "srv-d79p63fkijhs7391qj30"
+          },
+          {
+            "name": "level",
+            "value": "info"
+          },
+          {
+            "name": "type",
+            "value": "app"
+          }
+        ],
+        "message": "> node node_modules/tsx/dist/cli.mjs prisma/seed/cli.ts reference",
+        "timestamp": "2026-09-10T11:22:53.102048849Z"
+      },
+      {
+        "id": "7b8c8878-eba8-40be-b3f3-b352ea2596c6",
+        "labels": [
+          {
+            "name": "resource",
+            "value": "srv-d79p63fkijhs7391qj30"
+          },
+          {
+            "name": "level",
+            "value": "info"
+          },
+          {
+            "name": "type",
+            "value": "app"
+          }
+        ],
+        "message": "",
+        "timestamp": "2026-09-10T11:22:53.102052169Z"
+      },
+      {
+        "id": "2cab8a37-0f9a-491b-91da-526db9e3f228",
+        "labels": [
+          {
+            "name": "resource",
+            "value": "srv-d79p63fkijhs7391qj30"
+          },
+          {
+            "name": "level",
+            "value": "info"
+          },
+          {
+            "name": "type",
+            "value": "app"
+          }
+        ],
+        "message": "(node:137) [DEP0205] DeprecationWarning: `module.register()` is deprecated. Use `module.registerHooks()` instead.",
+        "timestamp": "2026-09-10T11:22:53.505718307Z"
+      },
+      {
+        "id": "68a88d2d-d18f-4866-8a4e-9be71d226ea1",
+        "labels": [
+          {
+            "name": "resource",
+            "value": "srv-d79p63fkijhs7391qj30"
+          },
+          {
+            "name": "level",
+            "value": "debug"
+          },
+          {
+            "name": "type",
+            "value": "app"
+          }
+        ],
+        "message": "(Use `node --trace-deprecation ...` to show where the warning was created)",
+        "timestamp": "2026-09-10T11:22:53.505741058Z"
+      },
+      {
+        "id": "dah973bl550s73e4hf8g",
+        "labels": [
+          {
+            "name": "resource",
+            "value": "srv-d79p63fkijhs7391qj30"
+          },
+          {
+            "name": "type",
+            "value": "app"
+          }
+        ],
+        "message": "\u001b[0;32m\u001b[1m==> \u001b[0m\u001b[1mPre-deploy complete!\u001b[0m",
+        "timestamp": "2026-09-10T11:23:03.022692362Z"
+      },
+      {
+        "id": "dah973bl550s73e4hf90",
+        "labels": [
+          {
+            "name": "resource",
+            "value": "srv-d79p63fkijhs7391qj30"
+          },
+          {
+            "name": "type",
+            "value": "app"
+          }
+        ],
+        "message": "\u001b[0;34m\u001b[1m==> \u001b[0m\u001b[1mDeploying...\u001b[0m",
+        "timestamp": "2026-09-10T11:23:04.152486968Z"
+      },
+      {
+        "id": "dah973bl550s73e4hf9g",
+        "labels": [
+          {
+            "name": "resource",
+            "value": "srv-d79p63fkijhs7391qj30"
+          },
+          {
+            "name": "type",
+            "value": "app"
+          }
+        ],
+        "message": "\u001b[0;34m\u001b[1m==> \u001b[0m\u001b[1mSetting WEB_CONCURRENCY=1 by default, based on available CPUs in the instance\u001b[0m",
+        "timestamp": "2026-09-10T11:23:04.263019282Z"
+      },
+      {
+        "id": "11db77ec-d73b-4790-b962-301720ee56e5",
+        "labels": [
+          {
+            "name": "resource",
+            "value": "srv-d79p63fkijhs7391qj30"
+          },
+          {
+            "name": "instance",
+            "value": "srv-d79p63fkijhs7391qj30-phvnt"
+          },
+          {
+            "name": "level",
+            "value": "info"
+          },
+          {
+            "name": "type",
+            "value": "app"
+          }
+        ],
+        "message": "\u001b[32m\u001b[1m==>\u001b(B\u001b[m \u001b[1mRunning 'npm run start'\u001b(B\u001b[m",
+        "timestamp": "2026-09-10T11:23:39.608681718Z"
+      },
+      {
+        "id": "1839cfda-c4ea-4263-8854-425b5569aeca",
+        "labels": [
+          {
+            "name": "resource",
+            "value": "srv-d79p63fkijhs7391qj30"
+          },
+          {
+            "name": "instance",
+            "value": "srv-d79p63fkijhs7391qj30-phvnt"
+          },
+          {
+            "name": "level",
+            "value": "info"
+          },
+          {
+            "name": "type",
+            "value": "app"
+          }
+        ],
+        "message": "",
+        "timestamp": "2026-09-10T11:23:40.633742223Z"
+      },
+      {
+        "id": "f73538b9-266d-40e4-a43e-48305eef7e49",
+        "labels": [
+          {
+            "name": "resource",
+            "value": "srv-d79p63fkijhs7391qj30"
+          },
+          {
+            "name": "instance",
+            "value": "srv-d79p63fkijhs7391qj30-phvnt"
+          },
+          {
+            "name": "level",
+            "value": "info"
+          },
+          {
+            "name": "type",
+            "value": "app"
+          }
+        ],
+        "message": "> an-law-firm@0.9.1 start",
+        "timestamp": "2026-09-10T11:23:40.633767835Z"
+      },
+      {
+        "id": "8f73fbac-8090-442f-9d92-16d75928cc9e",
+        "labels": [
+          {
+            "name": "resource",
+            "value": "srv-d79p63fkijhs7391qj30"
+          },
+          {
+            "name": "instance",
+            "value": "srv-d79p63fkijhs7391qj30-phvnt"
+          },
+          {
+            "name": "level",
+            "value": "info"
+          },
+          {
+            "name": "type",
+            "value": "app"
+          }
+        ],
+        "message": "> node node_modules/next/dist/bin/next start",
+        "timestamp": "2026-09-10T11:23:40.633773455Z"
+      },
+      {
+        "id": "97ec1433-a4cb-4a63-8133-dc4ed1e135b3",
+        "labels": [
+          {
+            "name": "resource",
+            "value": "srv-d79p63fkijhs7391qj30"
+          },
+          {
+            "name": "instance",
+            "value": "srv-d79p63fkijhs7391qj30-phvnt"
+          },
+          {
+            "name": "level",
+            "value": "info"
+          },
+          {
+            "name": "type",
+            "value": "app"
+          }
+        ],
+        "message": "",
+        "timestamp": "2026-09-10T11:23:40.633776225Z"
+      },
+      {
+        "id": "f7647f97-94e0-4730-ae22-257d4741f1fa",
+        "labels": [
+          {
+            "name": "resource",
+            "value": "srv-d79p63fkijhs7391qj30"
+          },
+          {
+            "name": "instance",
+            "value": "srv-d79p63fkijhs7391qj30-phvnt"
+          },
+          {
+            "name": "level",
+            "value": "info"
+          },
+          {
+            "name": "type",
+            "value": "app"
+          }
+        ],
+        "message": "  ▲ Next.js 14.2.35",
+        "timestamp": "2026-09-10T11:23:41.116214473Z"
+      },
+      {
+        "id": "661f9094-067b-4c2c-9b17-fe2884709ab2",
+        "labels": [
+          {
+            "name": "resource",
+            "value": "srv-d79p63fkijhs7391qj30"
+          },
+          {
+            "name": "instance",
+            "value": "srv-d79p63fkijhs7391qj30-phvnt"
+          },
+          {
+            "name": "level",
+            "value": "info"
+          },
+          {
+            "name": "type",
+            "value": "app"
+          }
+        ],
+        "message": "  - Local:        http://localhost:10000",
+        "timestamp": "2026-09-10T11:23:41.116455746Z"
+      },
+      {
+        "id": "288f9d14-6fc4-4355-a6e9-69d851ff0b62",
+        "labels": [
+          {
+            "name": "resource",
+            "value": "srv-d79p63fkijhs7391qj30"
+          },
+          {
+            "name": "instance",
+            "value": "srv-d79p63fkijhs7391qj30-phvnt"
+          },
+          {
+            "name": "level",
+            "value": "info"
+          },
+          {
+            "name": "type",
+            "value": "app"
+          }
+        ],
+        "message": "",
+        "timestamp": "2026-09-10T11:23:41.116595704Z"
+      },
+      {
+        "id": "742b3610-8c1a-4316-8908-7b5404d54fd9",
+        "labels": [
+          {
+            "name": "resource",
+            "value": "srv-d79p63fkijhs7391qj30"
+          },
+          {
+            "name": "instance",
+            "value": "srv-d79p63fkijhs7391qj30-phvnt"
+          },
+          {
+            "name": "level",
+            "value": "info"
+          },
+          {
+            "name": "type",
+            "value": "app"
+          }
+        ],
+        "message": " ✓ Starting...",
+        "timestamp": "2026-09-10T11:23:41.116613895Z"
+      },
+      {
+        "id": "44211976-854b-40c0-9a3a-fb17a7dbb9b4",
+        "labels": [
+          {
+            "name": "resource",
+            "value": "srv-d79p63fkijhs7391qj30"
+          },
+          {
+            "name": "instance",
+            "value": "srv-d79p63fkijhs7391qj30-phvnt"
+          },
+          {
+            "name": "level",
+            "value": "info"
+          },
+          {
+            "name": "type",
+            "value": "app"
+          }
+        ],
+        "message": " ✓ Ready in 791ms",
+        "timestamp": "2026-09-10T11:23:41.515126964Z"
+      }
+    ],
+    "nextEndTime": "2026-09-10T11:23:45.308875Z",
+    "nextStartTime": "2026-09-10T11:23:41.515126965Z"
+  }
+]

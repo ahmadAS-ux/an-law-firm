@@ -1,0 +1,6 @@
+{
+  "bootstrap": "PASS: existing audited bootstrap script, shared hashPassword helper and USER_PASSWORD_SET audit path",
+  "accountsWithPassword": 1,
+  "partnerId": "cmnnb3t6e0000yt72bfxv6xeo",
+  "taskContext": "off"
+}

@@ -1,0 +1,14 @@
+{
+  "id": "dep-dah94f3ncjis73fc01eg",
+  "commit": {
+    "id": "b509aabd0cad11b891c50e6b9c19a304381d60e8",
+    "message": "fix: install locked dependencies before staging builds",
+    "createdAt": "2026-09-10T11:19:16Z"
+  },
+  "status": "live",
+  "trigger": "new_commit",
+  "createdAt": "2026-09-10T11:19:24.583327Z",
+  "updatedAt": "2026-09-10T11:24:15.101996Z",
+  "startedAt": "2026-09-10T11:19:24.556449Z",
+  "finishedAt": "2026-09-10T11:23:45.308875Z"
+}

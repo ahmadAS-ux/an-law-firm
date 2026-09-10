@@ -1,0 +1,5 @@
+
+> an-law-firm@0.9.0 db:seed:reference
+> node node_modules/tsx/dist/cli.mjs prisma/seed/cli.ts reference
+
+Exit: 0
