@@ -1,11 +1,16 @@
-import { NextRequest, NextResponse } from "next/server";
+import {withPermissionCache} from "@/lib/permissions.server";
+import {access,safeJson} from "@/lib/api-access";
+import { hasPermissionDb } from "@/lib/permissions.server";
+import { NextRequest } from "next/server";
 import { prisma } from "@/lib/prisma";
 import { requireUser } from "@/lib/api-permissions";
 import { createAuditLog } from "@/lib/audit";
 
 export const dynamic = "force-dynamic";
 
-export async function GET() {
+async function handleGET() {
+  const gate = await access("viewDepartments"); if (gate instanceof Response) return gate;
+
   const userOrErr = await requireUser();
   if (userOrErr instanceof Response) return userOrErr;
 
@@ -18,16 +23,18 @@ export async function GET() {
     orderBy: { name: "asc" },
   });
 
-  return NextResponse.json({ departments });
+  return safeJson({ departments });
 }
 
-export async function POST(request: NextRequest) {
+async function handlePOST(request: NextRequest) {
+  const gate = await access("manageDepartments"); if (gate instanceof Response) return gate;
+
   const userOrErr = await requireUser();
   if (userOrErr instanceof Response) return userOrErr;
   const user = userOrErr;
 
-  if (user.role !== "PARTNER") {
-    return NextResponse.json({ error: "Forbidden — Partner only" }, { status: 403 });
+  if (!(await hasPermissionDb(user.id,"manageDepartments"))) {
+    return safeJson({ error: "Forbidden — Partner only" }, { status: 403 });
   }
 
   const { name, nameAr, managerId } = await request.json() as {
@@ -35,7 +42,7 @@ export async function POST(request: NextRequest) {
   };
 
   if (!name || !nameAr) {
-    return NextResponse.json({ error: "name and nameAr are required" }, { status: 400 });
+    return safeJson({ error: "name and nameAr are required" }, { status: 400 });
   }
 
   const dept = await prisma.department.create({
@@ -43,5 +50,8 @@ export async function POST(request: NextRequest) {
   });
 
   await createAuditLog(user.id, "CREATE", "Department", dept.id, { name }, null, "SYSTEM");
-  return NextResponse.json({ department: dept }, { status: 201 });
+  return safeJson({ department: dept }, { status: 201 });
 }
+
+export const GET=withPermissionCache(handleGET);
+export const POST=withPermissionCache(handlePOST);

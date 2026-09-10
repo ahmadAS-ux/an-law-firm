@@ -1,24 +1,29 @@
-import { NextResponse } from "next/server";
+import {withPermissionCache} from "@/lib/permissions.server";
+import {access,safeJson} from "@/lib/api-access";
 import { prisma } from "@/lib/prisma";
 import { getCurrentUser } from "@/lib/auth";
 import { hasPermissionDb } from "@/lib/permissions.server";
 
 export const dynamic = "force-dynamic";
 
-export async function GET() {
+async function handleGET() {
+  const gate = await access("viewWorkTypes"); if (gate instanceof Response) return gate;
+
   const user = await getCurrentUser();
-  if (!user || !user.isActive) return NextResponse.json({ error: "Unauthorized" }, { status: 401 });
+  if (!user || !user.isActive) return safeJson({ error: "Unauthorized" }, { status: 401 });
 
   const cfg = await prisma.reportConfig.findUnique({ where: { id: "default" } });
-  return NextResponse.json(cfg ?? { id: "default" });
+  return safeJson(cfg ?? { id: "default" });
 }
 
-export async function PATCH(request: Request) {
+async function handlePATCH(request: Request) {
+  const gate = await access("systemSettings"); if (gate instanceof Response) return gate;
+
   const user = await getCurrentUser();
-  if (!user || !user.isActive) return NextResponse.json({ error: "Unauthorized" }, { status: 401 });
+  if (!user || !user.isActive) return safeJson({ error: "Unauthorized" }, { status: 401 });
 
   const allowed = await hasPermissionDb(user.id, "systemSettings");
-  if (!allowed) return NextResponse.json({ error: "Forbidden" }, { status: 403 });
+  if (!allowed) return safeJson({ error: "Forbidden" }, { status: 403 });
 
   const body = await request.json();
   const {
@@ -68,5 +73,8 @@ export async function PATCH(request: Request) {
     },
   });
 
-  return NextResponse.json(cfg);
+  return safeJson(cfg);
 }
+
+export const GET=withPermissionCache(handleGET);
+export const PATCH=withPermissionCache(handlePATCH);

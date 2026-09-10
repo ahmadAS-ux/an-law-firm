@@ -1,14 +1,19 @@
-import { NextResponse } from "next/server";
+import {withPermissionCache} from "@/lib/permissions.server";
+import {access,safeJson} from "@/lib/api-access";
+import {clientScope} from "@/lib/scope";
+import {getPermissionSnapshot} from "@/lib/permissions.server";
+import { hasPermissionDb } from "@/lib/permissions.server";
 import { prisma } from "@/lib/prisma";
 import { getCurrentUser } from "@/lib/auth";
-import { hasPermission } from "@/lib/permissions";
 import { createAuditLog } from "@/lib/audit";
 import { Prisma } from "@prisma/client";
 
-export async function GET(request: Request) {
+async function handleGET(request: Request) {
+  const gate = await access("viewClients"); if (gate instanceof Response) return gate;
+
   const user = await getCurrentUser();
   if (!user) {
-    return NextResponse.json({ error: "Unauthorized" }, { status: 401 });
+    return safeJson({ error: "Unauthorized" }, { status: 401 });
   }
   const { searchParams } = new URL(request.url);
   const search = searchParams.get("search") ?? "";
@@ -26,39 +31,29 @@ export async function GET(request: Request) {
     ];
   }
 
-  if (!hasPermission(user.role, "viewAllClients")) {
-    const caseRows = await prisma.case.findMany({
-      where: { assignedToId: user.id },
-      select: { clientId: true },
-    });
-    const ids = Array.from(new Set(caseRows.map((c) => c.clientId)));
-    if (ids.length === 0) {
-      return NextResponse.json({ clients: [] });
-    }
-    baseWhere.id = { in: ids };
-  }
-
   const clients = await prisma.client.findMany({
-    where: baseWhere,
+    where: {AND:[baseWhere,clientScope(user,(await getPermissionSnapshot(user.id)).keys.viewClients)]},
     orderBy: { createdAt: "desc" },
     include: {
       _count: { select: { cases: true } },
     },
   });
 
-  return NextResponse.json({ clients });
+  return safeJson({ clients });
 }
 
-export async function POST(request: Request) {
+async function handlePOST(request: Request) {
+  const gate = await access("manageClients"); if (gate instanceof Response) return gate;
+
   const user = await getCurrentUser();
-  if (!user || !hasPermission(user.role, "createClientCase")) {
-    return NextResponse.json({ error: "Forbidden" }, { status: 403 });
+  if (!user || !(await hasPermissionDb(user.id, "manageClients", {ownerId:user.id,departmentId:user.departmentId}))) {
+    return safeJson({ error: "Forbidden" }, { status: 403 });
   }
   const body = await request.json().catch(() => ({}));
 
   const name = String(body.name ?? "").trim();
   if (!name) {
-    return NextResponse.json({ error: "Name required" }, { status: 400 });
+    return safeJson({ error: "Name required" }, { status: 400 });
   }
 
   const dup = await prisma.client.findFirst({
@@ -70,7 +65,7 @@ export async function POST(request: Request) {
     },
   });
   if (dup) {
-    return NextResponse.json(
+    return safeJson(
       { error: "Possible duplicate client", code: "CONFLICT" },
       { status: 409 },
     );
@@ -95,5 +90,10 @@ export async function POST(request: Request) {
     name: client.name,
   });
 
-  return NextResponse.json({ client });
+  return safeJson({ client });
 }
+
+export const dynamic="force-dynamic";
+
+export const GET=withPermissionCache(handleGET);
+export const POST=withPermissionCache(handlePOST);

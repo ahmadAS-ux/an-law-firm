@@ -12,6 +12,13 @@ datasource db {
 
 // role: PARTNER | ADMIN | MANAGER | EMPLOYEE (legacy string — deprecated in v0.5.0, replaced by roleId)
 model User {
+  passwordHash String?
+  mustChangePassword Boolean @default(true)
+  failedLoginCount Int @default(0)
+  lockedUntil DateTime?
+  lastLoginAt DateTime?
+  passwordChangedAt DateTime?
+  sessionVersion Int @default(0)
   isDemo Boolean @default(false)
 
   id           String      @id @default(cuid())
@@ -531,6 +538,14 @@ model ReportConfig {
 }
 
 model SystemFlag {
+  value String @default("off")
   key String @id
   createdAt DateTime @default(now())
+}
+
+// Unknown-email failures cannot use AuditLog's required actor FK. No email/password material stored.
+model AuthenticationEvent {
+ id String @id @default(cuid())
+ action String
+ createdAt DateTime @default(now())
 }

@@ -195,3 +195,9 @@ overwriting the previous file each time.
 | NEXT_PUBLIC_APP_ENV | Presentation label only, never authentication |
 
 Build: npm ci && npm run build. Reference seed: npm run db:seed:reference. Release after baselining: npm run release. Paid Render pre-deploy availability and mounted disk must be verified by Ahmad; dashboard command changes are manual. See docs/MIGRATION_BASELINE.md.
+
+## v0.8.0 operating rules
+
+Use permissions.server.ts as the only server authority. Client useAuth().can(key) reads a request-fresh DB snapshot; legacy matrix/hook files are inert retained stubs. Do not read User.role; only the reference migration backfill filters that deprecated column. SessionUser is a selected server record; ClientUserDTO never includes hashes, counters or sessionVersion. Change passwords via the audited endpoints. Real accounts are created in Settings > Users after an explicitly audited first-Partner bootstrap; reference seed never creates passwords.
+
+Run npm run lint (includes scripts/check-i18n-parity.ts), typecheck, unit tests and the local integration harness before push. No staging migration without the version-specific dump plus shadow diff. Keep the selector flag off before real client data. Next.js is 14.2.35 by scope, with newer unresolved advisories documented; this is not pilot approval.

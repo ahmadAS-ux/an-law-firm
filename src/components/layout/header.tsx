@@ -160,7 +160,7 @@ export function AppHeader() {
           <DropdownMenuGroup>
             <DropdownMenuLabel>
               <div className="font-medium">{user?.name}</div>
-              <div className="text-xs text-muted-foreground">{user?.role}</div>
+              <div className="text-xs text-muted-foreground">{user?.roleName}</div>
             </DropdownMenuLabel>
           </DropdownMenuGroup>
           <DropdownMenuSeparator />

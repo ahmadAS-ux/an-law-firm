@@ -1,0 +1,112 @@
+
+> an-law-firm@0.8.0 build
+> node node_modules/prisma/build/index.js generate && node node_modules/next/dist/bin/next build
+
+warn The configuration property `package.json#prisma` is deprecated and will be removed in Prisma 7. Please migrate to a Prisma config file (e.g., `prisma.config.ts`).
+For more information, see: https://pris.ly/prisma-config
+
+Environment variables loaded from .env
+Prisma schema loaded from prisma\schema.prisma
+
+✔ Generated Prisma Client (v6.19.3) to .\node_modules\@prisma\client in 960ms
+
+Start by importing your Prisma Client (See: https://pris.ly/d/importing-client)
+
+Tip: Interested in query caching in just a few lines of code? Try Accelerate today! https://pris.ly/tip-3-accelerate
+
+  ▲ Next.js 14.2.35
+  - Environments: .env
+
+   Creating an optimized production build ...
+<w> [webpack.cache.PackFileCacheStrategy] Caching failed for pack: Error: Unable to snapshot resolve dependencies
+<w> [webpack.cache.PackFileCacheStrategy] Caching failed for pack: Error: Unable to snapshot resolve dependencies
+<w> [webpack.cache.PackFileCacheStrategy] Caching failed for pack: Error: Unable to snapshot resolve dependencies
+ ✓ Compiled successfully
+   Linting and checking validity of types ...
+   Collecting page data ...
+   Generating static pages (0/26) ...
+   Generating static pages (6/26) 
+   Generating static pages (12/26) 
+   Generating static pages (19/26) 
+ ✓ Generating static pages (26/26)
+   Finalizing page optimization ...
+   Collecting build traces ...
+
+Route (app)                              Size     First Load JS
+┌ ○ /                                    4.06 kB         119 kB
+├ ○ /_not-found                          880 B          88.4 kB
+├ ƒ /api/audit-log                       0 B                0 B
+├ ƒ /api/auth/change-password            0 B                0 B
+├ ƒ /api/auth/login                      0 B                0 B
+├ ƒ /api/auth/logout-all                 0 B                0 B
+├ ƒ /api/auth/me                         0 B                0 B
+├ ƒ /api/auth/users                      0 B                0 B
+├ ƒ /api/cases                           0 B                0 B
+├ ƒ /api/cases/[id]                      0 B                0 B
+├ ƒ /api/clients                         0 B                0 B
+├ ƒ /api/clients/[id]                    0 B                0 B
+├ ƒ /api/conflict-check                  0 B                0 B
+├ ƒ /api/dashboard/summary               0 B                0 B
+├ ƒ /api/departments                     0 B                0 B
+├ ƒ /api/departments/[id]                0 B                0 B
+├ ƒ /api/files                           0 B                0 B
+├ ƒ /api/files/[id]                      0 B                0 B
+├ ƒ /api/files/[id]/download             0 B                0 B
+├ ƒ /api/health                          0 B                0 B
+├ ƒ /api/matters                         0 B                0 B
+├ ƒ /api/matters/[id]                    0 B                0 B
+├ ƒ /api/notifications                   0 B                0 B
+├ ƒ /api/permissions/matrix              0 B                0 B
+├ ƒ /api/permissions/task-context        0 B                0 B
+├ ƒ /api/reports                         0 B                0 B
+├ ƒ /api/reports/config                  0 B                0 B
+├ ƒ /api/reports/performance             0 B                0 B
+├ ƒ /api/reports/performance/drilldown   0 B                0 B
+├ ƒ /api/reports/performance/export      0 B                0 B
+├ ƒ /api/reports/utilization             0 B                0 B
+├ ƒ /api/reports/utilization/drilldown   0 B                0 B
+├ ƒ /api/reports/utilization/export      0 B                0 B
+├ ƒ /api/tasks                           0 B                0 B
+├ ƒ /api/tasks/[id]                      0 B                0 B
+├ ƒ /api/tasks/context                   0 B                0 B
+├ ƒ /api/uploads-denied                  0 B                0 B
+├ ƒ /api/users                           0 B                0 B
+├ ƒ /api/users/assignable                0 B                0 B
+├ ƒ /api/work-logs                       0 B                0 B
+├ ƒ /api/work-logs/[id]                  0 B                0 B
+├ ƒ /api/work-types                      0 B                0 B
+├ ○ /audit-log                           1.81 kB        97.6 kB
+├ ○ /calendar                            562 B          94.2 kB
+├ ○ /cases                               5.47 kB         186 kB
+├ ƒ /cases/[id]                          2.77 kB         130 kB
+├ ○ /change-password                     1.46 kB        95.1 kB
+├ ○ /clients                             3.93 kB         160 kB
+├ ƒ /clients/[id]                        3.61 kB         131 kB
+├ ○ /conflict-check                      4.05 kB         113 kB
+├ ○ /files                               1.41 kB        88.9 kB
+├ ○ /hr-reports                          27.9 kB         281 kB
+├ ○ /login                               1.45 kB        95.1 kB
+├ ○ /matters                             6.01 kB         178 kB
+├ ○ /notifications                       1.88 kB         117 kB
+├ ○ /services                            4.38 kB         151 kB
+├ ○ /settings                            4.09 kB         110 kB
+├ ○ /settings/departments                5.52 kB         115 kB
+├ ○ /settings/permissions                4.87 kB         111 kB
+├ ○ /settings/users                      192 B           132 kB
+├ ○ /tasks                               5.64 kB         186 kB
+├ ƒ /tasks/[id]                          2.19 kB         117 kB
+├ ○ /users                               192 B           132 kB
+├ ○ /work-logs                           3.74 kB         174 kB
+├ ○ /work-logs/dashboard                 1.48 kB         187 kB
+└ ○ /work-logs/my-logs                   1.12 kB         103 kB
++ First Load JS shared by all            87.5 kB
+  ├ chunks/2117-43f1182250e2647f.js      31.9 kB
+  ├ chunks/fd9d1056-641436fadb5dd0aa.js  53.6 kB
+  └ other shared chunks (total)          1.97 kB
+
+
+ƒ Middleware                             27.4 kB
+
+○  (Static)   prerendered as static content
+ƒ  (Dynamic)  server-rendered on demand
+

@@ -7,9 +7,10 @@ import { useRouter } from "next/navigation";
 type AuthCtx = {
   user: ClientUserDTO | null;
   isLoading: boolean;
-  login: (userId: string, devSecret: string) => Promise<void>;
+  login: (email: string, password: string) => Promise<void>;
   logout: () => Promise<void>;
   refresh: () => Promise<void>;
+  can: (key: string) => boolean;
 };
 
 const Ctx = React.createContext<AuthCtx | null>(null);
@@ -34,17 +35,17 @@ export function AuthProvider({ children }: { children: React.ReactNode }) {
   }, [refresh]);
 
   const login = React.useCallback(
-    async (userId: string, devSecret: string) => {
+    async (email: string, password: string) => {
       const res = await fetch("/api/auth/login", {
         method: "POST",
         headers: { "Content-Type": "application/json" },
         credentials: "include",
-        body: JSON.stringify({ userId, devSecret }),
+        body: JSON.stringify({ email, password }),
       });
       if (!res.ok) throw new Error("Login failed");
       const data = await res.json();
       setUser(data.user);
-      router.replace("/");
+      router.replace(data.user.mustChangePassword ? "/change-password" : "/");
       router.refresh();
     },
     [router],
@@ -58,7 +59,7 @@ export function AuthProvider({ children }: { children: React.ReactNode }) {
   }, [router]);
 
   const value = React.useMemo(
-    () => ({ user, isLoading, login, logout, refresh }),
+    () => ({ user, isLoading, login, logout, refresh, can: (key: string) => !!user?.permissions.keys[key]?.granted }),
     [user, isLoading, login, logout, refresh],
   );
 

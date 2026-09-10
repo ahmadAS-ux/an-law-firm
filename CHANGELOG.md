@@ -133,3 +133,7 @@ Format follows [Keep a Changelog](https://keepachangelog.com).
 ### v0.7.0 implementation review
 
 Undefined PARTIAL grants now fail closed. Review and subsequent verification: docs/implementation-review-v0.7.0.md. Staging confirmation remains partial pending authenticated access.
+
+## v0.8.0 — Individual logins, DB-enforced authorization, Next.js upgrade
+
+Status: local implementation; staging and current advisory closure partial. Added individual bcrypt logins, lockout, versioned sessions, password-change flow, audited admin account/password management, explicit six-role DB policy, scoped resource access, nested response filtering and default-off Partner-controlled selector exception. Next.js upgraded to 14.2.35; newer advisories remain outside the permitted release line. Key-parity script is part of lint. See LAST_SESSION.md for evidence and remaining gates.

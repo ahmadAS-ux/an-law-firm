@@ -1,6 +1,7 @@
 "use client";
 
 import * as React from "react";
+import {TaskContextSetting} from "@/components/task-context-setting";
 import { Lock } from "lucide-react";
 import { useI18n } from "@/contexts/language-context";
 import { useAuth } from "@/contexts/auth-provider";
@@ -33,7 +34,7 @@ type MatrixState = Record<string, Record<string, { granted: boolean; scope: stri
 
 export default function PermissionsPage() {
   const { t, lang } = useI18n();
-  const { user } = useAuth();
+  const { refresh, can } = useAuth();
 
   const [roles, setRoles] = React.useState<RoleRow[]>([]);
   const [permissions, setPermissions] = React.useState<PermissionRow[]>([]);
@@ -69,7 +70,7 @@ export default function PermissionsPage() {
       .catch(() => { setError("Failed to load permissions"); setLoading(false); });
   }, []);
 
-  const isPartner = user?.role === "PARTNER";
+  const isPartner = can("editPermissions");
 
   function toggleGrant(roleId: string, permId: string) {
     const cell = dirty[roleId]?.[permId];
@@ -109,6 +110,7 @@ export default function PermissionsPage() {
 
     if (res.ok) {
       setMatrix(JSON.parse(JSON.stringify(dirty)));
+      await refresh();
       setSaved(true);
       setTimeout(() => setSaved(false), 3000);
     } else {
@@ -130,6 +132,7 @@ export default function PermissionsPage() {
     <div className="space-y-4">
       <div className="flex items-start justify-between gap-4">
         <div>
+          <TaskContextSetting/>
           <h2 className="font-semibold">{t("settings.permissions.title")}</h2>
           <p className="text-xs text-muted-foreground mt-0.5">{t("settings.permissions.subtitle")}</p>
         </div>

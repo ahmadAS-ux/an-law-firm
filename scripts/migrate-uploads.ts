@@ -1,9 +1,9 @@
 import { PrismaClient } from "@prisma/client";
 import { createHash } from "node:crypto";
 import { createReadStream, constants } from "node:fs";
-import { appendFile, copyFile, mkdir, readFile, realpath } from "node:fs/promises";
+import { appendFile, copyFile, readFile, realpath } from "node:fs/promises";
 import path from "node:path";
-import { legacyStoragePath, newStorageKey, readableFilePath, resolveStorageKey } from "../src/lib/file-storage";
+import { legacyStoragePath, newStorageKey, readableFilePath, resolveStorageKey, prepareStorageParent } from "../src/lib/file-storage";
 
 const db = new PrismaClient();
 const progress = path.resolve("scripts/migrate-uploads.progress.jsonl");
@@ -44,7 +44,7 @@ async function main() {
       const extension = path.extname(source).slice(1).toLowerCase();
       const key = newStorageKey(/^[a-z0-9]{1,8}$/.test(extension) ? extension : "bin");
       const destination = resolveStorageKey(key);
-      await mkdir(path.dirname(destination), { recursive: true });
+      await prepareStorageParent(key);
       await copyFile(source, destination, constants.COPYFILE_EXCL);
       if (await checksum(destination) !== expected) throw new Error("copy checksum mismatch");
       // Conditional update protects a simultaneous migration/operator edit.

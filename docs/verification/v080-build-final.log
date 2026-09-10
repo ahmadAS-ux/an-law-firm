@@ -1,0 +1,161 @@
+
+> an-law-firm@0.8.0 build
+> node node_modules/prisma/build/index.js generate && node node_modules/next/dist/bin/next build
+
+warn The configuration property `package.json#prisma` is deprecated and will be removed in Prisma 7. Please migrate to a Prisma config file (e.g., `prisma.config.ts`).
+For more information, see: https://pris.ly/prisma-config
+
+Environment variables loaded from .env
+Prisma schema loaded from prisma\schema.prisma
+
+✔ Generated Prisma Client (v6.19.3) to .\node_modules\@prisma\client in 1.83s
+
+Start by importing your Prisma Client (See: https://pris.ly/d/importing-client)
+
+Tip: Want to turn off tips and other hints? https://pris.ly/tip-4-nohints
+
+  ▲ Next.js 14.2.35
+  - Environments: .env
+
+   Creating an optimized production build ...
+<w> [webpack.cache.PackFileCacheStrategy] Caching failed for pack: Error: Unable to snapshot resolve dependencies
+<w> [webpack.cache.PackFileCacheStrategy] Caching failed for pack: Error: Unable to snapshot resolve dependencies
+request to https://fonts.googleapis.com/css2?family=Tajawal:wght@300;400;500;700&display=swap failed, reason: getaddrinfo ENOTFOUND fonts.googleapis.com
+
+Retrying 1/3...
+request to https://fonts.googleapis.com/css2?family=DM+Sans:wght@300;400;500;700&display=swap failed, reason: getaddrinfo ENOTFOUND fonts.googleapis.com
+
+Retrying 1/3...
+request to https://fonts.googleapis.com/css2?family=Tajawal:wght@300;400;500;700&display=swap failed, reason: getaddrinfo ENOTFOUND fonts.googleapis.com
+
+Retrying 2/3...
+request to https://fonts.googleapis.com/css2?family=DM+Sans:wght@300;400;500;700&display=swap failed, reason: getaddrinfo ENOTFOUND fonts.googleapis.com
+
+Retrying 2/3...
+request to https://fonts.googleapis.com/css2?family=Tajawal:wght@300;400;500;700&display=swap failed, reason: getaddrinfo ENOTFOUND fonts.googleapis.com
+
+Retrying 3/3...
+request to https://fonts.googleapis.com/css2?family=DM+Sans:wght@300;400;500;700&display=swap failed, reason: getaddrinfo ENOTFOUND fonts.googleapis.com
+
+Retrying 3/3...
+FetchError: request to https://fonts.googleapis.com/css2?family=Tajawal:wght@300;400;500;700&display=swap failed, reason: getaddrinfo ENOTFOUND fonts.googleapis.com
+    at ClientRequest.<anonymous> (C:\Users\Administrator\Documents\CLAUDE\A&N law firm\Sand\an-law-firm\node_modules\next\dist\compiled\node-fetch\index.js:1:66160)
+    at ClientRequest.emit (node:events:519:28)
+    at emitErrorEvent (node:_http_client:108:11)
+    at TLSSocket.socketErrorListener (node:_http_client:575:5)
+    at TLSSocket.emit (node:events:519:28)
+    at emitErrorNT (node:internal/streams/destroy:170:8)
+    at emitErrorCloseNT (node:internal/streams/destroy:129:3)
+    at process.processTicksAndRejections (node:internal/process/task_queues:89:21) {
+  type: 'system',
+  errno: 'ENOTFOUND',
+  code: 'ENOTFOUND'
+}
+FetchError: request to https://fonts.googleapis.com/css2?family=DM+Sans:wght@300;400;500;700&display=swap failed, reason: getaddrinfo ENOTFOUND fonts.googleapis.com
+    at ClientRequest.<anonymous> (C:\Users\Administrator\Documents\CLAUDE\A&N law firm\Sand\an-law-firm\node_modules\next\dist\compiled\node-fetch\index.js:1:66160)
+    at ClientRequest.emit (node:events:519:28)
+    at emitErrorEvent (node:_http_client:108:11)
+    at TLSSocket.socketErrorListener (node:_http_client:575:5)
+    at TLSSocket.emit (node:events:519:28)
+    at emitErrorNT (node:internal/streams/destroy:170:8)
+    at emitErrorCloseNT (node:internal/streams/destroy:129:3)
+    at process.processTicksAndRejections (node:internal/process/task_queues:89:21) {
+  type: 'system',
+  errno: 'ENOTFOUND',
+  code: 'ENOTFOUND'
+}
+<w> [webpack.cache.PackFileCacheStrategy] Caching failed for pack: Error: Unable to snapshot resolve dependencies
+Failed to compile.
+
+src\app\layout.tsx
+`next/font` error:
+Failed to fetch `DM Sans` from Google Fonts.
+
+src\app\layout.tsx
+`next/font` error:
+Failed to fetch `Tajawal` from Google Fonts.
+
+src\app\layout.tsx
+An error occurred in `next/font`.
+
+NextFontError: Failed to fetch `DM Sans` from Google Fonts.
+    at nextFontError (C:\Users\Administrator\Documents\CLAUDE\A&N law firm\Sand\an-law-firm\node_modules\next\dist\compiled\@next\font\dist\next-font-error.js:8:17)
+    at nextFontGoogleFontLoader (C:\Users\Administrator\Documents\CLAUDE\A&N law firm\Sand\an-law-firm\node_modules\next\dist\compiled\@next\font\dist\google\loader.js:87:49)
+    at process.processTicksAndRejections (node:internal/process/task_queues:103:5)
+    at async Span.traceAsyncFn (C:\Users\Administrator\Documents\CLAUDE\A&N law firm\Sand\an-law-firm\node_modules\next\dist\trace\trace.js:154:20)
+    at async C:\Users\Administrator\Documents\CLAUDE\A&N law firm\Sand\an-law-firm\node_modules\next\dist\build\webpack\loaders\next-font-loader\index.js:76:87
+    at async Span.traceAsyncFn (C:\Users\Administrator\Documents\CLAUDE\A&N law firm\Sand\an-law-firm\node_modules\next\dist\trace\trace.js:154:20)
+    at tryRunOrWebpackError (C:\Users\Administrator\Documents\CLAUDE\A&N law firm\Sand\an-law-firm\node_modules\next\dist\compiled\webpack\bundle5.js:28:312989)
+    at __webpack_require_module__ (C:\Users\Administrator\Documents\CLAUDE\A&N law firm\Sand\an-law-firm\node_modules\next\dist\compiled\webpack\bundle5.js:28:131165)
+    at __nested_webpack_require_153728__ (C:\Users\Administrator\Documents\CLAUDE\A&N law firm\Sand\an-law-firm\node_modules\next\dist\compiled\webpack\bundle5.js:28:130607)
+    at C:\Users\Administrator\Documents\CLAUDE\A&N law firm\Sand\an-law-firm\node_modules\next\dist\compiled\webpack\bundle5.js:28:131454
+    at symbolIterator (C:\Users\Administrator\Documents\CLAUDE\A&N law firm\Sand\an-law-firm\node_modules\next\dist\compiled\neo-async\async.js:1:14444)
+    at done (C:\Users\Administrator\Documents\CLAUDE\A&N law firm\Sand\an-law-firm\node_modules\next\dist\compiled\neo-async\async.js:1:14824)
+    at Hook.eval [as callAsync] (eval at create (C:\Users\Administrator\Documents\CLAUDE\A&N law firm\Sand\an-law-firm\node_modules\next\dist\compiled\webpack\bundle5.js:13:28858), <anonymous>:15:1)
+    at C:\Users\Administrator\Documents\CLAUDE\A&N law firm\Sand\an-law-firm\node_modules\next\dist\compiled\webpack\bundle5.js:28:130328
+    at symbolIterator (C:\Users\Administrator\Documents\CLAUDE\A&N law firm\Sand\an-law-firm\node_modules\next\dist\compiled\neo-async\async.js:1:14402)
+    at timesSync (C:\Users\Administrator\Documents\CLAUDE\A&N law firm\Sand\an-law-firm\node_modules\next\dist\compiled\neo-async\async.js:1:5027)
+-- inner error --
+NextFontError: Failed to fetch `DM Sans` from Google Fonts.
+    at nextFontError (C:\Users\Administrator\Documents\CLAUDE\A&N law firm\Sand\an-law-firm\node_modules\next\dist\compiled\@next\font\dist\next-font-error.js:8:17)
+    at nextFontGoogleFontLoader (C:\Users\Administrator\Documents\CLAUDE\A&N law firm\Sand\an-law-firm\node_modules\next\dist\compiled\@next\font\dist\google\loader.js:87:49)
+    at process.processTicksAndRejections (node:internal/process/task_queues:103:5)
+    at async Span.traceAsyncFn (C:\Users\Administrator\Documents\CLAUDE\A&N law firm\Sand\an-law-firm\node_modules\next\dist\trace\trace.js:154:20)
+    at async C:\Users\Administrator\Documents\CLAUDE\A&N law firm\Sand\an-law-firm\node_modules\next\dist\build\webpack\loaders\next-font-loader\index.js:76:87
+    at async Span.traceAsyncFn (C:\Users\Administrator\Documents\CLAUDE\A&N law firm\Sand\an-law-firm\node_modules\next\dist\trace\trace.js:154:20)
+    at Object.<anonymous> (C:\Users\Administrator\Documents\CLAUDE\A&N law firm\Sand\an-law-firm\node_modules\next\dist\build\webpack\loaders\css-loader\src\index.js??ruleSet[1].rules[14].oneOf[2].use[1]!C:\Users\Administrator\Documents\CLAUDE\A&N law firm\Sand\an-law-firm\node_modules\next\dist\build\webpack\loaders\next-font-loader\index.js??ruleSet[1].rules[14].oneOf[2].use[2]!C:\Users\Administrator\Documents\CLAUDE\A&N law firm\Sand\an-law-firm\node_modules\next\font\google\target.css?{"path":"src\\app\\layout.tsx","import":"DM_Sans","arguments":[{"weight":["300","400","500","700"],"subsets":["latin"],"variable":"--font-dm-sans","display":"swap"}],"variableName":"dmSans"}:1:7)
+    at C:\Users\Administrator\Documents\CLAUDE\A&N law firm\Sand\an-law-firm\node_modules\next\dist\compiled\webpack\bundle5.js:28:922493
+    at Hook.eval [as call] (eval at create (C:\Users\Administrator\Documents\CLAUDE\A&N law firm\Sand\an-law-firm\node_modules\next\dist\compiled\webpack\bundle5.js:13:28636), <anonymous>:7:1)
+    at C:\Users\Administrator\Documents\CLAUDE\A&N law firm\Sand\an-law-firm\node_modules\next\dist\compiled\webpack\bundle5.js:28:131198
+    at tryRunOrWebpackError (C:\Users\Administrator\Documents\CLAUDE\A&N law firm\Sand\an-law-firm\node_modules\next\dist\compiled\webpack\bundle5.js:28:312943)
+    at __webpack_require_module__ (C:\Users\Administrator\Documents\CLAUDE\A&N law firm\Sand\an-law-firm\node_modules\next\dist\compiled\webpack\bundle5.js:28:131165)
+    at __nested_webpack_require_153728__ (C:\Users\Administrator\Documents\CLAUDE\A&N law firm\Sand\an-law-firm\node_modules\next\dist\compiled\webpack\bundle5.js:28:130607)
+    at C:\Users\Administrator\Documents\CLAUDE\A&N law firm\Sand\an-law-firm\node_modules\next\dist\compiled\webpack\bundle5.js:28:131454
+    at symbolIterator (C:\Users\Administrator\Documents\CLAUDE\A&N law firm\Sand\an-law-firm\node_modules\next\dist\compiled\neo-async\async.js:1:14444)
+    at done (C:\Users\Administrator\Documents\CLAUDE\A&N law firm\Sand\an-law-firm\node_modules\next\dist\compiled\neo-async\async.js:1:14824)
+
+Generated code for C:\Users\Administrator\Documents\CLAUDE\A&N law firm\Sand\an-law-firm\node_modules\next\dist\build\webpack\loaders\css-loader\src\index.js??ruleSet[1].rules[14].oneOf[2].use[1]!C:\Users\Administrator\Documents\CLAUDE\A&N law firm\Sand\an-law-firm\node_modules\next\dist\build\webpack\loaders\next-font-loader\index.js??ruleSet[1].rules[14].oneOf[2].use[2]!C:\Users\Administrator\Documents\CLAUDE\A&N law firm\Sand\an-law-firm\node_modules\next\font\google\target.css?{"path":"src\\app\\layout.tsx","import":"DM_Sans","arguments":[{"weight":["300","400","500","700"],"subsets":["latin"],"variable":"--font-dm-sans","display":"swap"}],"variableName":"dmSans"}
+
+src\app\layout.tsx
+An error occurred in `next/font`.
+
+NextFontError: Failed to fetch `Tajawal` from Google Fonts.
+    at nextFontError (C:\Users\Administrator\Documents\CLAUDE\A&N law firm\Sand\an-law-firm\node_modules\next\dist\compiled\@next\font\dist\next-font-error.js:8:17)
+    at nextFontGoogleFontLoader (C:\Users\Administrator\Documents\CLAUDE\A&N law firm\Sand\an-law-firm\node_modules\next\dist\compiled\@next\font\dist\google\loader.js:87:49)
+    at process.processTicksAndRejections (node:internal/process/task_queues:103:5)
+    at async Span.traceAsyncFn (C:\Users\Administrator\Documents\CLAUDE\A&N law firm\Sand\an-law-firm\node_modules\next\dist\trace\trace.js:154:20)
+    at async C:\Users\Administrator\Documents\CLAUDE\A&N law firm\Sand\an-law-firm\node_modules\next\dist\build\webpack\loaders\next-font-loader\index.js:76:87
+    at async Span.traceAsyncFn (C:\Users\Administrator\Documents\CLAUDE\A&N law firm\Sand\an-law-firm\node_modules\next\dist\trace\trace.js:154:20)
+    at tryRunOrWebpackError (C:\Users\Administrator\Documents\CLAUDE\A&N law firm\Sand\an-law-firm\node_modules\next\dist\compiled\webpack\bundle5.js:28:312989)
+    at __webpack_require_module__ (C:\Users\Administrator\Documents\CLAUDE\A&N law firm\Sand\an-law-firm\node_modules\next\dist\compiled\webpack\bundle5.js:28:131165)
+    at __nested_webpack_require_153728__ (C:\Users\Administrator\Documents\CLAUDE\A&N law firm\Sand\an-law-firm\node_modules\next\dist\compiled\webpack\bundle5.js:28:130607)
+    at C:\Users\Administrator\Documents\CLAUDE\A&N law firm\Sand\an-law-firm\node_modules\next\dist\compiled\webpack\bundle5.js:28:131454
+    at symbolIterator (C:\Users\Administrator\Documents\CLAUDE\A&N law firm\Sand\an-law-firm\node_modules\next\dist\compiled\neo-async\async.js:1:14444)
+    at done (C:\Users\Administrator\Documents\CLAUDE\A&N law firm\Sand\an-law-firm\node_modules\next\dist\compiled\neo-async\async.js:1:14824)
+    at Hook.eval [as callAsync] (eval at create (C:\Users\Administrator\Documents\CLAUDE\A&N law firm\Sand\an-law-firm\node_modules\next\dist\compiled\webpack\bundle5.js:13:28858), <anonymous>:15:1)
+    at Hook.CALL_ASYNC_DELEGATE [as _callAsync] (C:\Users\Administrator\Documents\CLAUDE\A&N law firm\Sand\an-law-firm\node_modules\next\dist\compiled\webpack\bundle5.js:13:26012)
+    at C:\Users\Administrator\Documents\CLAUDE\A&N law firm\Sand\an-law-firm\node_modules\next\dist\compiled\webpack\bundle5.js:28:130328
+    at symbolIterator (C:\Users\Administrator\Documents\CLAUDE\A&N law firm\Sand\an-law-firm\node_modules\next\dist\compiled\neo-async\async.js:1:14402)
+-- inner error --
+NextFontError: Failed to fetch `Tajawal` from Google Fonts.
+    at nextFontError (C:\Users\Administrator\Documents\CLAUDE\A&N law firm\Sand\an-law-firm\node_modules\next\dist\compiled\@next\font\dist\next-font-error.js:8:17)
+    at nextFontGoogleFontLoader (C:\Users\Administrator\Documents\CLAUDE\A&N law firm\Sand\an-law-firm\node_modules\next\dist\compiled\@next\font\dist\google\loader.js:87:49)
+    at process.processTicksAndRejections (node:internal/process/task_queues:103:5)
+    at async Span.traceAsyncFn (C:\Users\Administrator\Documents\CLAUDE\A&N law firm\Sand\an-law-firm\node_modules\next\dist\trace\trace.js:154:20)
+    at async C:\Users\Administrator\Documents\CLAUDE\A&N law firm\Sand\an-law-firm\node_modules\next\dist\build\webpack\loaders\next-font-loader\index.js:76:87
+    at async Span.traceAsyncFn (C:\Users\Administrator\Documents\CLAUDE\A&N law firm\Sand\an-law-firm\node_modules\next\dist\trace\trace.js:154:20)
+    at Object.<anonymous> (C:\Users\Administrator\Documents\CLAUDE\A&N law firm\Sand\an-law-firm\node_modules\next\dist\build\webpack\loaders\css-loader\src\index.js??ruleSet[1].rules[14].oneOf[2].use[1]!C:\Users\Administrator\Documents\CLAUDE\A&N law firm\Sand\an-law-firm\node_modules\next\dist\build\webpack\loaders\next-font-loader\index.js??ruleSet[1].rules[14].oneOf[2].use[2]!C:\Users\Administrator\Documents\CLAUDE\A&N law firm\Sand\an-law-firm\node_modules\next\font\google\target.css?{"path":"src\\app\\layout.tsx","import":"Tajawal","arguments":[{"weight":["300","400","500","700"],"subsets":["arabic"],"variable":"--font-tajawal","display":"swap"}],"variableName":"tajawal"}:1:7)
+    at C:\Users\Administrator\Documents\CLAUDE\A&N law firm\Sand\an-law-firm\node_modules\next\dist\compiled\webpack\bundle5.js:28:922493
+    at Hook.eval [as call] (eval at create (C:\Users\Administrator\Documents\CLAUDE\A&N law firm\Sand\an-law-firm\node_modules\next\dist\compiled\webpack\bundle5.js:13:28636), <anonymous>:7:1)
+    at Hook.CALL_DELEGATE [as _call] (C:\Users\Administrator\Documents\CLAUDE\A&N law firm\Sand\an-law-firm\node_modules\next\dist\compiled\webpack\bundle5.js:13:25906)
+    at C:\Users\Administrator\Documents\CLAUDE\A&N law firm\Sand\an-law-firm\node_modules\next\dist\compiled\webpack\bundle5.js:28:131198
+    at tryRunOrWebpackError (C:\Users\Administrator\Documents\CLAUDE\A&N law firm\Sand\an-law-firm\node_modules\next\dist\compiled\webpack\bundle5.js:28:312943)
+    at __webpack_require_module__ (C:\Users\Administrator\Documents\CLAUDE\A&N law firm\Sand\an-law-firm\node_modules\next\dist\compiled\webpack\bundle5.js:28:131165)
+    at __nested_webpack_require_153728__ (C:\Users\Administrator\Documents\CLAUDE\A&N law firm\Sand\an-law-firm\node_modules\next\dist\compiled\webpack\bundle5.js:28:130607)
+    at C:\Users\Administrator\Documents\CLAUDE\A&N law firm\Sand\an-law-firm\node_modules\next\dist\compiled\webpack\bundle5.js:28:131454
+    at symbolIterator (C:\Users\Administrator\Documents\CLAUDE\A&N law firm\Sand\an-law-firm\node_modules\next\dist\compiled\neo-async\async.js:1:14444)
+
+Generated code for C:\Users\Administrator\Documents\CLAUDE\A&N law firm\Sand\an-law-firm\node_modules\next\dist\build\webpack\loaders\css-loader\src\index.js??ruleSet[1].rules[14].oneOf[2].use[1]!C:\Users\Administrator\Documents\CLAUDE\A&N law firm\Sand\an-law-firm\node_modules\next\dist\build\webpack\loaders\next-font-loader\index.js??ruleSet[1].rules[14].oneOf[2].use[2]!C:\Users\Administrator\Documents\CLAUDE\A&N law firm\Sand\an-law-firm\node_modules\next\font\google\target.css?{"path":"src\\app\\layout.tsx","import":"Tajawal","arguments":[{"weight":["300","400","500","700"],"subsets":["arabic"],"variable":"--font-tajawal","display":"swap"}],"variableName":"tajawal"}
+
+
+> Build failed because of webpack errors

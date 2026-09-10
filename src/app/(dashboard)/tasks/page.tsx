@@ -31,7 +31,7 @@ import {
 } from "@/components/ui/select-radix";
 import { useI18n } from "@/contexts/language-context";
 import { useAuth } from "@/contexts/auth-provider";
-import { hasPermission } from "@/lib/permissions";
+import { canUser } from "@/lib/permissions-client";
 
 const STATUS_OPTIONS = ["TODO", "IN_PROGRESS", "COMPLETED", "CANCELLED"] as const;
 const PRIORITY_OPTIONS = ["LOW", "MEDIUM", "HIGH", "URGENT"] as const;
@@ -78,8 +78,8 @@ export default function TasksPage() {
 
   React.useEffect(() => {
     void loadTasks();
-    void fetch("/api/users").then((r) => r.json()).then((d) => setUsers(d.users ?? []));
-    void fetch("/api/cases").then((r) => r.json()).then((d) => setCases(d.cases ?? []));
+    void fetch("/api/users/assignable").then((r) => r.json()).then((d) => setUsers(d.users ?? []));
+    void fetch("/api/tasks/context").then((r) => r.json()).then((d) => setCases(d.cases ?? []));
   }, []);
 
   async function onSubmit(e: React.FormEvent) {
@@ -94,7 +94,7 @@ export default function TasksPage() {
       const body = {
         ...form,
         caseId: form.caseId || null,
-        dueDate: form.dueDate || null,
+        dueDate: form.dueDate ? new Date(form.dueDate + "T00:00:00+03:00").toISOString() : null,
       };
       const res = await fetch("/api/tasks", {
         method: "POST",
@@ -117,7 +117,7 @@ export default function TasksPage() {
     }
   }
 
-  const canCreate = user ? hasPermission(user.role, "createClientCase") : false;
+  const canCreate = user ? canUser(user, "createTasks") : false;
   const cols = ["TODO", "IN_PROGRESS", "COMPLETED", "CANCELLED"] as const;
 
   return (
@@ -325,3 +325,4 @@ export default function TasksPage() {
     </div>
   );
 }
+

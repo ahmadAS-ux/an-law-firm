@@ -1,5 +1,5 @@
 import path from "node:path";
-import { realpath } from "node:fs/promises";
+import { realpath, mkdir } from "node:fs/promises";
 import { randomBytes } from "node:crypto";
 export function storageRoot() { return path.resolve(process.env.UPLOAD_DIR || path.join(process.cwd(), ".uploads")); }
 export function resolveStorageKey(key: string, root = storageRoot()) {
@@ -27,3 +27,5 @@ export async function readableFilePath(file: { storageKey: string | null; url: s
   if (!relative || relative.startsWith("..") || path.isAbsolute(relative)) throw new Error("File escaped storage root");
   return actual;
 }
+
+export async function prepareStorageParent(key:string){const root=storageRoot();const destination=resolveStorageKey(key,root);await mkdir(root,{recursive:true});const actualRoot=await realpath(root);let current=root;for(const segment of path.relative(root,path.dirname(destination)).split(path.sep).filter(Boolean)){current=path.join(current,segment);await mkdir(current,{recursive:true});const actual=await realpath(current);const rel=path.relative(actualRoot,actual);if(rel.startsWith("..")||path.isAbsolute(rel))throw new Error("Storage directory escaped root");}return destination;}

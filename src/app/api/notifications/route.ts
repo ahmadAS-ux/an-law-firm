@@ -1,11 +1,14 @@
-import { NextResponse } from "next/server";
+import {withPermissionCache} from "@/lib/permissions.server";
+import {access,safeJson} from "@/lib/api-access";
 import { prisma } from "@/lib/prisma";
 import { getCurrentUser } from "@/lib/auth";
 
-export async function GET(request: Request) {
+async function handleGET(request: Request) {
+  const gate = await access("viewNotifications"); if (gate instanceof Response) return gate;
+
   const user = await getCurrentUser();
   if (!user) {
-    return NextResponse.json({ error: "Unauthorized" }, { status: 401 });
+    return safeJson({ error: "Unauthorized" }, { status: 401 });
   }
   const { searchParams } = new URL(request.url);
   const limit = Math.min(
@@ -28,13 +31,15 @@ export async function GET(request: Request) {
     prisma.notification.count({ where: { userId: user.id, isRead: false } }),
   ]);
 
-  return NextResponse.json({ items, unreadCount });
+  return safeJson({ items, unreadCount });
 }
 
-export async function PATCH(request: Request) {
+async function handlePATCH(request: Request) {
+  const gate = await access("viewNotifications"); if (gate instanceof Response) return gate;
+
   const user = await getCurrentUser();
   if (!user) {
-    return NextResponse.json({ error: "Unauthorized" }, { status: 401 });
+    return safeJson({ error: "Unauthorized" }, { status: 401 });
   }
   const body = await request.json().catch(() => ({}));
   const ids = body.ids as string[] | undefined;
@@ -45,7 +50,7 @@ export async function PATCH(request: Request) {
       where: { userId: user.id },
       data: { isRead: true },
     });
-    return NextResponse.json({ ok: true });
+    return safeJson({ ok: true });
   }
   if (ids?.length) {
     await prisma.notification.updateMany({
@@ -53,5 +58,10 @@ export async function PATCH(request: Request) {
       data: { isRead: true },
     });
   }
-  return NextResponse.json({ ok: true });
+  return safeJson({ ok: true });
 }
+
+export const dynamic="force-dynamic";
+
+export const GET=withPermissionCache(handleGET);
+export const PATCH=withPermissionCache(handlePATCH);

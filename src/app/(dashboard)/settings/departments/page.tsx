@@ -21,7 +21,7 @@ interface Department {
 export default function DepartmentsPage() {
   const { t, lang } = useI18n();
   const { user } = useAuth();
-  const isPartner = user?.role === "PARTNER";
+  const isPartner = user?.roleName === "PARTNER";
 
   const [departments, setDepartments] = React.useState<Department[]>([]);
   const [loading, setLoading] = React.useState(true);
@@ -80,7 +80,7 @@ export default function DepartmentsPage() {
     setShowAdd(false);
   }
 
-  if (!isPartner && user?.role !== "ADMIN") {
+  if (!isPartner && user?.roleName !== "SYSTEM_ADMIN") {
     return <p className="text-sm text-muted-foreground">{t("common.noData")}</p>;
   }
 

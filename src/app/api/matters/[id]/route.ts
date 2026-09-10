@@ -1,18 +1,23 @@
-import { NextResponse } from "next/server";
+import {withPermissionCache} from "@/lib/permissions.server";
+import {access,safeJson} from "@/lib/api-access";
+import {matterScope} from "@/lib/scope";
+import {getPermissionSnapshot} from "@/lib/permissions.server";
+import { hasPermissionDb } from "@/lib/permissions.server";
 import { prisma } from "@/lib/prisma";
 import { getCurrentUser } from "@/lib/auth";
-import { hasPermission } from "@/lib/permissions";
 import { createAuditLog } from "@/lib/audit";
 
-export async function GET(
+async function handleGET(
   _request: Request,
   { params }: { params: { id: string } },
 ) {
+  const gate = await access("viewMatterContent"); if (gate instanceof Response) return gate;
+
   const user = await getCurrentUser();
-  if (!user) return NextResponse.json({ error: "Unauthorized" }, { status: 401 });
+  if (!user) return safeJson({ error: "Unauthorized" }, { status: 401 });
 
   const matter = await prisma.matter.findFirst({
-    where: { id: params.id, deletedAt: null },
+    where: {AND:[{id:params.id},matterScope(user,(await getPermissionSnapshot(user.id)).keys[gate.key])]},
     include: {
       client: true,
       department: true,
@@ -20,32 +25,33 @@ export async function GET(
       approvedBy: { select: { id: true, name: true, nameAr: true } },
     },
   });
-  if (!matter) return NextResponse.json({ error: "Not found" }, { status: 404 });
-  return NextResponse.json({ matter });
+  if (!matter) return safeJson({ error: "Not found" }, { status: 404 });
+  return safeJson({ matter });
 }
 
-export async function PATCH(
+async function handlePATCH(
   request: Request,
   { params }: { params: { id: string } },
 ) {
+  const gate = await access("editApprovedMatter"); if (gate instanceof Response) return gate;
+
   const user = await getCurrentUser();
-  if (!user) return NextResponse.json({ error: "Unauthorized" }, { status: 401 });
+  if (!user) return safeJson({ error: "Unauthorized" }, { status: 401 });
 
   const matter = await prisma.matter.findFirst({
-    where: { id: params.id, deletedAt: null },
+    where: {AND:[{id:params.id},matterScope(user,(await getPermissionSnapshot(user.id)).keys[gate.key])]},
     include: { department: true },
   });
-  if (!matter) return NextResponse.json({ error: "Not found" }, { status: 404 });
+  if (!matter) return safeJson({ error: "Not found" }, { status: 404 });
 
   const body = await request.json().catch(() => ({}));
 
   // Approval action
   if (body.action === "approve") {
-    const isPartner = user.role === "PARTNER";
-    const isOwnDeptManager =
-      user.role === "MANAGER" && user.departmentId === matter.departmentId;
+    const isPartner = await hasPermissionDb(user.id,"approveMatter",{ownerId:matter.assignedToId,departmentId:matter.departmentId});
+    const isOwnDeptManager = false;
     if (!isPartner && !isOwnDeptManager) {
-      return NextResponse.json({ error: "Forbidden" }, { status: 403 });
+      return safeJson({ error: "Forbidden" }, { status: 403 });
     }
     const updated = await prisma.matter.update({
       where: { id: params.id },
@@ -60,15 +66,15 @@ export async function PATCH(
       from: "PENDING_APPROVAL",
       to: "ACTIVE",
     });
-    return NextResponse.json({ matter: updated });
+    return safeJson({ matter: updated });
   }
 
   // Status/field update — requires editApprovedMatter for ACTIVE matters
   if (
     matter.status !== "PENDING_APPROVAL" &&
-    !hasPermission(user.role, "editApprovedMatter")
+    !(await hasPermissionDb(user.id, "editApprovedMatter", {ownerId:user.id,departmentId:user.departmentId}))
   ) {
-    return NextResponse.json({ error: "Forbidden" }, { status: 403 });
+    return safeJson({ error: "Forbidden" }, { status: 403 });
   }
 
   const updated = await prisma.matter.update({
@@ -81,27 +87,35 @@ export async function PATCH(
     },
   });
   await createAuditLog(user.id, "UPDATE", "Matter", matter.id, { fields: Object.keys(body) });
-  return NextResponse.json({ matter: updated });
+  return safeJson({ matter: updated });
 }
 
-export async function DELETE(
+async function handleDELETE(
   _request: Request,
   { params }: { params: { id: string } },
 ) {
+  const gate = await access("deleteMatter"); if (gate instanceof Response) return gate;
+
   const user = await getCurrentUser();
-  if (!user || !hasPermission(user.role, "deleteMatter")) {
-    return NextResponse.json({ error: "Forbidden" }, { status: 403 });
+  if (!user || !(await hasPermissionDb(user.id, "deleteMatter", {ownerId:user.id,departmentId:user.departmentId}))) {
+    return safeJson({ error: "Forbidden" }, { status: 403 });
   }
 
   const matter = await prisma.matter.findFirst({
-    where: { id: params.id, deletedAt: null },
+    where: {AND:[{id:params.id},matterScope(user,(await getPermissionSnapshot(user.id)).keys[gate.key])]},
   });
-  if (!matter) return NextResponse.json({ error: "Not found" }, { status: 404 });
+  if (!matter) return safeJson({ error: "Not found" }, { status: 404 });
 
   await prisma.matter.update({
     where: { id: params.id },
     data: { deletedAt: new Date() },
   });
   await createAuditLog(user.id, "DELETE", "Matter", params.id, { soft: true });
-  return NextResponse.json({ ok: true });
+  return safeJson({ ok: true });
 }
+
+export const dynamic="force-dynamic";
+
+export const GET=withPermissionCache(handleGET);
+export const PATCH=withPermissionCache(handlePATCH);
+export const DELETE=withPermissionCache(handleDELETE);

@@ -344,3 +344,14 @@ Render dashboard command assumption was wrong: actual command was `npm install &
 ## v0.7.0 implementation review corrections — 2026-09-10
 
 Fixed: undefined PARTIAL scope previously returned granted without a resource predicate; now denies, with regression coverage. Build verification initially stalled in restricted execution; telemetry-disabled retry completed. A simultaneous retry could not open an in-use log file; separate retry log retained. npm view initially failed through restricted network/cache and its error text could not parse as JSON; successful registry retry used authorized network access and a local cache. No live credentials were printed.
+
+## Continuous v0.8.0 fixes / assumptions
+
+- React 18's ordinary runtime has no cache export: replaced attempted React cache use with AsyncLocalStorage per-route snapshots, avoiding both test failure and cross-request grants.
+- Undefined PARTIAL remains denied; reference policy now uses only explicit scopes. Editable existing settings are never automatically overwritten.
+- System Admin legal/file permissions are locked OFF; technical and own-task capabilities are explicit. Admin Staff can see case/client operational data to review task changes, but has no financial or matter-content key by default. These choices are fully listed in SECURITY.md.
+- Auditing unknown-email login failures uses AuthenticationEvent with no actor or identity material, since AuditLog requires an existing user FK. Known-account events remain AuditLog.
+- Existing null password hashes make UI-only first login impossible; scripts/bootstrap-partner.ts provides an explicit, process-secret, audited bootstrap for an existing active Partner with no hash. It does not create or reset seeded staging accounts.
+- No-file-deletion instruction takes precedence over removing legacy module files; their authority/exports are removed, and stubs remain.
+- Newer Next.js advisories have no 14.2 fix. December-specific upgrade is complete; overall pilot gate 4 remains partial under the no-15 instruction.
+- Staging process URL remains unavailable. No version-specific staging backup, shadow diff or migration occurred. To avoid an unbacked migration through auto-deploy, v0.8.0 and dependent migration commits remain local until the required backup is available; independent v0.9.0 code proceeds.

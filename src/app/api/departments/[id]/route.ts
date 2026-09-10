@@ -1,17 +1,22 @@
-import { NextRequest, NextResponse } from "next/server";
+import {withPermissionCache} from "@/lib/permissions.server";
+import {access,safeJson} from "@/lib/api-access";
+import { hasPermissionDb } from "@/lib/permissions.server";
+import { NextRequest } from "next/server";
 import { prisma } from "@/lib/prisma";
 import { requireUser } from "@/lib/api-permissions";
 import { createAuditLog } from "@/lib/audit";
 
 type Ctx = { params: Promise<{ id: string }> };
 
-export async function PATCH(request: NextRequest, ctx: Ctx) {
+async function handlePATCH(request: NextRequest, ctx: Ctx) {
+  const gate = await access("manageDepartments"); if (gate instanceof Response) return gate;
+
   const userOrErr = await requireUser();
   if (userOrErr instanceof Response) return userOrErr;
   const user = userOrErr;
 
-  if (user.role !== "PARTNER") {
-    return NextResponse.json({ error: "Forbidden — Partner only" }, { status: 403 });
+  if (!(await hasPermissionDb(user.id,"manageDepartments"))) {
+    return safeJson({ error: "Forbidden — Partner only" }, { status: 403 });
   }
 
   const { id } = await ctx.params;
@@ -27,20 +32,27 @@ export async function PATCH(request: NextRequest, ctx: Ctx) {
   });
 
   await createAuditLog(user.id, "UPDATE", "Department", id, body, null, "SYSTEM");
-  return NextResponse.json({ department: dept });
+  return safeJson({ department: dept });
 }
 
-export async function DELETE(_request: NextRequest, ctx: Ctx) {
+async function handleDELETE(_request: NextRequest, ctx: Ctx) {
+  const gate = await access("manageDepartments"); if (gate instanceof Response) return gate;
+
   const userOrErr = await requireUser();
   if (userOrErr instanceof Response) return userOrErr;
   const user = userOrErr;
 
-  if (user.role !== "PARTNER") {
-    return NextResponse.json({ error: "Forbidden — Partner only" }, { status: 403 });
+  if (!(await hasPermissionDb(user.id,"manageDepartments"))) {
+    return safeJson({ error: "Forbidden — Partner only" }, { status: 403 });
   }
 
   const { id } = await ctx.params;
   await prisma.department.update({ where: { id }, data: { deletedAt: new Date() } });
   await createAuditLog(user.id, "DELETE", "Department", id, {}, null, "SYSTEM");
-  return NextResponse.json({ ok: true });
+  return safeJson({ ok: true });
 }
+
+export const dynamic="force-dynamic";
+
+export const PATCH=withPermissionCache(handlePATCH);
+export const DELETE=withPermissionCache(handleDELETE);

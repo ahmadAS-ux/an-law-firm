@@ -35,7 +35,7 @@ Copy this template and paste at the top of the relevant section:
     - No common validation keys (required, invalid email, min length, phone format)
     - No common toast keys (saved, deleted, error, loading)
 - **Priority:** High (blocks Gate 5 and new Gate 12)
-- **Status:** Open — unverified; re-audit in v0.8.0
+- **Status:** Open — key parity verified by scripts/check-i18n-parity.ts in v0.8.0 (242 keys); remaining legacy hardcoded strings require coverage audit, separate from key parity
 
 ---
 

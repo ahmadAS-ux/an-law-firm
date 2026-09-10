@@ -41,7 +41,7 @@ export default function DashboardPage() {
     <div className="space-y-6">
       <div className="flex flex-wrap items-center justify-between gap-3">
         <p className="text-muted-foreground">
-          {user?.name} — {user?.role}
+          {user?.name} — {user?.roleName}
         </p>
         <Link
           href="/work-logs"

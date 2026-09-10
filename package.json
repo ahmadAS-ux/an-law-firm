@@ -1,6 +1,6 @@
 {
   "name": "an-law-firm",
-  "version": "0.7.0",
+  "version": "0.8.0",
   "private": true,
   "engines": {
     "node": ">=20.0.0"
@@ -9,7 +9,7 @@
     "dev": "node node_modules/next/dist/bin/next dev",
     "build": "node node_modules/prisma/build/index.js generate && node node_modules/next/dist/bin/next build",
     "start": "node node_modules/next/dist/bin/next start",
-    "lint": "node node_modules/next/dist/bin/next lint",
+    "lint": "node node_modules/tsx/dist/cli.mjs scripts/check-i18n-parity.ts && node node_modules/next/dist/bin/next lint",
     "db:generate": "node node_modules/prisma/build/index.js generate",
     "db:seed": "npm run db:seed:reference",
     "db:studio": "node node_modules/prisma/build/index.js studio",
@@ -38,12 +38,13 @@
     "@prisma/client": "^6.19.3",
     "@radix-ui/react-select": "^2.2.6",
     "@radix-ui/react-slot": "^1.2.4",
+    "bcryptjs": "3.0.3",
     "class-variance-authority": "^0.7.1",
     "clsx": "^2.1.1",
     "cmdk": "^1.1.1",
     "date-fns": "^4.1.0",
     "lucide-react": "^1.7.0",
-    "next": "14.2.15",
+    "next": "14.2.35",
     "next-themes": "^0.4.6",
     "prisma": "^6.19.3",
     "react": "^18",

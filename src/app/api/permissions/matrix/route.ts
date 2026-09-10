@@ -1,12 +1,16 @@
-import { NextRequest, NextResponse } from "next/server";
+import {withPermissionCache} from "@/lib/permissions.server";
+import {access,safeJson} from "@/lib/api-access";
+import { NextRequest } from "next/server";
 import { prisma } from "@/lib/prisma";
 import { requireUser } from "@/lib/api-permissions";
 import { hasPermissionDb } from "@/lib/permissions.server";
-import { createAuditLog } from "@/lib/audit";
+
 
 export const dynamic = "force-dynamic";
 
-export async function GET() {
+async function handleGET() {
+  const gate = await access("viewPermissions"); if (gate instanceof Response) return gate;
+
   const userOrErr = await requireUser();
   if (userOrErr instanceof Response) return userOrErr;
 
@@ -16,53 +20,33 @@ export async function GET() {
     prisma.rolePermission.findMany(),
   ]);
 
-  return NextResponse.json({ roles, permissions, rolePermissions });
+  return safeJson({ roles, permissions, rolePermissions });
 }
 
-export async function PATCH(request: NextRequest) {
+async function handlePATCH(request: NextRequest) {
+  const gate = await access("editPermissions"); if (gate instanceof Response) return gate;
+
   const userOrErr = await requireUser();
   if (userOrErr instanceof Response) return userOrErr;
   const user = userOrErr;
 
   const canEdit = await hasPermissionDb(user.id, "editPermissions");
   if (!canEdit) {
-    return NextResponse.json({ error: "Forbidden" }, { status: 403 });
+    return safeJson({ error: "Forbidden" }, { status: 403 });
   }
 
-  const body = await request.json() as Array<{ roleId: string; permissionId: string; granted: boolean; scope: string }>;
-
-  // Reject any attempt to modify locked permissions
-  const ids = body.map((u) => ({ roleId: u.roleId, permissionId: u.permissionId }));
-  const locked = await prisma.rolePermission.findMany({
-    where: { OR: ids.map((x) => ({ roleId: x.roleId, permissionId: x.permissionId })) },
-    select: { roleId: true, permissionId: true, isLocked: true },
-  });
-  const lockedSet = new Set(locked.filter((l) => l.isLocked).map((l) => `${l.roleId}:${l.permissionId}`));
-
-  const rejected = body.filter((u) => lockedSet.has(`${u.roleId}:${u.permissionId}`));
-  if (rejected.length > 0) {
-    await createAuditLog(user.id, "PERMISSION_LOCK_VIOLATION", "RolePermission", "matrix", { rejected }, null, "PERMISSION");
-    return NextResponse.json({ error: "Cannot modify locked permissions" }, { status: 409 });
-  }
-
-  // Capture before state for audit
-  const before = await prisma.rolePermission.findMany({
-    where: { OR: ids.map((x) => ({ roleId: x.roleId, permissionId: x.permissionId })) },
-  });
-
-  await prisma.$transaction(
-    body.map((u) =>
-      prisma.rolePermission.updateMany({
-        where: { roleId: u.roleId, permissionId: u.permissionId, isLocked: false },
-        data: { granted: u.granted, scope: u.scope },
-      })
-    )
-  );
-
-  await createAuditLog(user.id, "UPDATE", "RolePermission", "matrix", {
-    before: before.map((b) => ({ roleId: b.roleId, permissionId: b.permissionId, granted: b.granted })),
-    after: body,
-  }, null, "PERMISSION");
-
-  return NextResponse.json({ ok: true });
+  const body:unknown=await request.json().catch(()=>null);
+  if(!Array.isArray(body)||body.length>500||body.some(u=>!u||typeof u.roleId!=="string"||typeof u.permissionId!=="string"||typeof u.granted!=="boolean"||!["ALL","OWN","OWN_DEPARTMENT"].includes(u.scope)))return safeJson({error:"Invalid policy update"},{status:400});
+  const changes=body as Array<{roleId:string;permissionId:string;granted:boolean;scope:string}>;
+  const outcome=await prisma.$transaction(async tx=>{
+    const before=await tx.rolePermission.findMany({where:{OR:changes.map(u=>({roleId:u.roleId,permissionId:u.permissionId}))}});
+    if(changes.some(u=>!before.some(r=>r.roleId===u.roleId&&r.permissionId===u.permissionId)))return 400;
+    if(before.some(r=>r.isLocked)){await tx.auditLog.create({data:{userId:user.id,action:"PERMISSION_LOCK_VIOLATION",entityType:"RolePermission",entityId:"matrix",category:"PERMISSION",details:JSON.stringify({changes})}});return 409;}
+    for(const u of changes){const result=await tx.rolePermission.updateMany({where:{roleId:u.roleId,permissionId:u.permissionId,isLocked:false},data:{granted:u.granted,scope:u.scope}});if(result.count!==1)throw new Error("Policy changed concurrently");}
+    await tx.auditLog.create({data:{userId:user.id,action:"UPDATE",entityType:"RolePermission",entityId:"matrix",category:"PERMISSION",details:JSON.stringify({before,after:changes})}});return 200;
+  },{isolationLevel:"Serializable"});
+  return safeJson(outcome===200?{ok:true}:{error:"Policy update rejected"},{status:outcome});
 }
+
+export const GET=withPermissionCache(handleGET);
+export const PATCH=withPermissionCache(handlePATCH);

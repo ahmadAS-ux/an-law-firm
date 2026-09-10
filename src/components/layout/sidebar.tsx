@@ -71,28 +71,28 @@ const links = [
     key: "nav.services",
     icon: Scale,
     guard: "role" as const,
-    roles: ["ADMIN"] as const,
+    roles: ["SYSTEM_ADMIN"] as const,
   },
   {
     href: "/hr-reports",
     key: "nav.hrReports",
     icon: BarChart3,
     guard: "perm" as const,
-    perm: "viewHRReports" as const,
+    perm: "viewAllReports" as const,
   },
   {
     href: "/audit-log",
     key: "nav.auditLog",
     icon: ScrollText,
     guard: "role" as const,
-    roles: ["PARTNER", "ADMIN"] as const,
+    roles: ["PARTNER", "SYSTEM_ADMIN"] as const,
   },
   {
     href: "/conflict-check",
     key: "nav.conflictCheck",
     icon: GitMerge,
     guard: "role" as const,
-    roles: ["PARTNER", "ADMIN", "MANAGER"] as const,
+    roles: ["PARTNER", "SYSTEM_ADMIN", "DEPARTMENT_MANAGER"] as const,
   },
   {
     href: "/notifications",
@@ -201,7 +201,7 @@ export function AppSidebar() {
       <div className="space-y-2 border-t border-heritage-gold/20 p-3">
         <div className="text-xs">
           <div className="truncate font-medium text-sidebar-foreground">{user?.name}</div>
-          <div className="text-muted-foreground">{user?.role}</div>
+          <div className="text-muted-foreground">{user?.roleName}</div>
         </div>
         <LanguageSwitcher />
         <Button

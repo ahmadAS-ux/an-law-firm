@@ -31,7 +31,7 @@ import {
 import { useTheme } from "next-themes";
 import { useAuth } from "@/contexts/auth-provider";
 import { useI18n } from "@/contexts/language-context";
-import { hasPermission } from "@/lib/permissions";
+import { canUser } from "@/lib/permissions-client";
 import {
   ChevronDown,
   ChevronUp,
@@ -174,7 +174,7 @@ export default function HrReportsPage() {
 
   // Redirect employees
   React.useEffect(() => {
-    if (!isLoading && user && !hasPermission(user.role, "viewHRReports")) {
+    if (!isLoading && user && !canUser(user, "viewAllReports")) {
       router.replace("/");
     }
   }, [isLoading, user, router]);
@@ -234,7 +234,7 @@ export default function HrReportsPage() {
   }, [user, from, to, employeeId, billableFilter]);
 
   React.useEffect(() => {
-    if (!isLoading && user && hasPermission(user.role, "viewHRReports")) {
+    if (!isLoading && user && canUser(user, "viewAllReports")) {
       fetchReport();
     }
   }, [fetchReport, isLoading, user]);
@@ -267,9 +267,9 @@ export default function HrReportsPage() {
   }));
 
   if (isLoading || !user) return null;
-  if (!hasPermission(user.role, "viewHRReports")) return null;
+  if (!canUser(user, "viewAllReports")) return null;
 
-  const isPartnerOrAdmin = user.role === "PARTNER" || user.role === "ADMIN";
+  const isPartnerOrAdmin = user.roleName === "PARTNER" || user.roleName === "SYSTEM_ADMIN";
 
   const SortIcon = ({ col }: { col: SortableKey }) =>
     sortKey !== col ? (

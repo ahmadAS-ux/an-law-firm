@@ -1,3 +1,4 @@
+import {withPermissionCache} from "@/lib/permissions.server";
 import { createReadStream } from "node:fs";
 import { stat } from "node:fs/promises";
 import { Readable } from "node:stream";
@@ -9,11 +10,11 @@ import { readableFilePath } from "@/lib/file-storage";
 import { createAuditLog } from "@/lib/audit";
 export const dynamic = "force-dynamic";
 export const runtime = "nodejs";
-export async function GET(_request: Request, ctx: { params: { id: string } }) {
+async function handleGET(_request: Request, ctx: { params: { id: string } }) {
   const user = await getCurrentUser();
   if (!user) return NextResponse.json({ error: "Unauthorized" }, { status: 401 });
   const file = await prisma.file.findFirst({ where: { id: ctx.params.id, deletedAt: null }, include: { case: true } });
-  if (!file || !canReadFile(user, file)) return new NextResponse(null, { status: 404 });
+  if (!file || !await canReadFile(user, file)) return new NextResponse(null, { status: 404 });
   let disk: string;
   try { disk = await readableFilePath(file); if (!(await stat(disk)).isFile()) return new NextResponse(null, { status: 404 }); }
   catch { return new NextResponse(null, { status: 404 }); }
@@ -25,3 +26,5 @@ export async function GET(_request: Request, ctx: { params: { id: string } }) {
     "Cache-Control": "private, no-store", "X-Content-Type-Options": "nosniff",
   } });
 }
+
+export const GET=withPermissionCache(handleGET);

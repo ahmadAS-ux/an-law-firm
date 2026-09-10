@@ -35,7 +35,7 @@ export default function SettingsPage() {
       : t("settings.envStaging");
 
   return (
-    <RoleGuard roles={["PARTNER", "ADMIN"]}>
+    <RoleGuard roles={["PARTNER", "SYSTEM_ADMIN"]}>
       <div className="max-w-2xl space-y-6" style={{ marginTop: 0 }}>
         {/* Section 1 — Firm Information */}
         <SectionCard title={t("settings.firmInfo")}>

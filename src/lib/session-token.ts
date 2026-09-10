@@ -17,12 +17,12 @@ function decode(value: string): Uint8Array {
 async function key(secret: string) {
   return crypto.subtle.importKey("raw", encoder.encode(secret), { name: "HMAC", hash: "SHA-256" }, false, ["sign", "verify"]);
 }
-export async function signSession(uid: string, secret: string | undefined, now = Math.floor(Date.now() / 1000)) {
+export async function signSession(uid: string, secret: string | undefined, now = Math.floor(Date.now() / 1000), sessionVersion = 0) {
   if (!validSecret(secret) || !uid) throw new Error("Session configuration unavailable");
-  const payload = encode(encoder.encode(JSON.stringify({ uid, iat: now, exp: now + SESSION_SECONDS })));
+  const payload = encode(encoder.encode(JSON.stringify({ uid, sessionVersion, iat: now, exp: now + SESSION_SECONDS })));
   return `${payload}.${encode(new Uint8Array(await crypto.subtle.sign("HMAC", await key(secret), encoder.encode(payload))))}`;
 }
-export async function verifySession(token: string | undefined, secret: string | undefined, now = Math.floor(Date.now() / 1000)): Promise<string | null> {
+export async function verifySessionClaims(token: string | undefined, secret: string | undefined, now = Math.floor(Date.now() / 1000)): Promise<{ uid: string; sessionVersion: number } | null> {
   if (!validSecret(secret) || !token || token.length > 4096) return null;
   try {
     const parts = token.split(".");
@@ -31,9 +31,9 @@ export async function verifySession(token: string | undefined, secret: string | 
     const bytes = decode(signature);
     if (bytes.length !== 32 || !await crypto.subtle.verify("HMAC", await key(secret), bytes as BufferSource, encoder.encode(payload))) return null;
     const value = JSON.parse(decoder.decode(decode(payload))) as Record<string, unknown>;
-    if (typeof value.uid !== "string" || !value.uid || value.uid.length > 256 || typeof value.iat !== "number" || typeof value.exp !== "number" ||
+    if (typeof value.sessionVersion !== "number" || !Number.isSafeInteger(value.sessionVersion) || value.sessionVersion < 0 || typeof value.uid !== "string" || !value.uid || value.uid.length > 256 || typeof value.iat !== "number" || typeof value.exp !== "number" ||
       !Number.isSafeInteger(value.iat) || !Number.isSafeInteger(value.exp) || value.exp <= now || value.iat > now || value.exp - value.iat !== SESSION_SECONDS) return null;
-    return value.uid;
+    return { uid: value.uid, sessionVersion: value.sessionVersion as number };
   } catch { return null; }
 }
 export async function secretMatches(supplied: unknown, expected: string | undefined): Promise<boolean> {
@@ -44,3 +44,5 @@ export async function secretMatches(supplied: unknown, expected: string | undefi
   for (let i = 0; i < a.length; i++) difference |= a[i] ^ b[i];
   return difference === 0;
 }
+
+export async function verifySession(token: string | undefined, secret: string | undefined, now = Math.floor(Date.now() / 1000)) { return (await verifySessionClaims(token, secret, now))?.uid ?? null; }

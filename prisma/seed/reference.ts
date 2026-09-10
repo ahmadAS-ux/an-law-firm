@@ -5,6 +5,7 @@ export async function seedReference(db: PrismaClient) {
   for (const d of [{ name: "Litigation", nameAr: "التقاضي" }, { name: "Corporate", nameAr: "الشركات" }]) {
     await db.department.upsert({ where: { name: d.name }, create: d, update: {} });
   }
+  await db.systemFlag.upsert({where:{key:"SYSTEM_ADMIN_TASK_CONTEXT"},create:{key:"SYSTEM_ADMIN_TASK_CONTEXT",value:"off"},update:{}});
   const roles: Record<string, string> = {};
   for (const role of ROLES_DEF) {
     const row = await db.role.upsert({ where: { name: role.name }, create: role,

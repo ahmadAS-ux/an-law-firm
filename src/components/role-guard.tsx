@@ -3,7 +3,8 @@
 import * as React from "react";
 import { useAuth } from "@/contexts/auth-provider";
 import type { Role } from "@/lib/permissions";
-import { hasPermission, type Permission } from "@/lib/permissions";
+import {canUser} from "@/lib/permissions-client";
+import type {Permission} from "@/lib/permissions";
 
 export function RoleGuard({
   roles,
@@ -13,7 +14,7 @@ export function RoleGuard({
   children: React.ReactNode;
 }) {
   const { user } = useAuth();
-  if (!user || !roles.includes(user.role as Role)) return null;
+  if (!user || !roles.includes(user.roleName as Role)) return null;
   return <>{children}</>;
 }
 
@@ -25,6 +26,6 @@ export function PermissionGuard({
   children: React.ReactNode;
 }) {
   const { user } = useAuth();
-  if (!user || !hasPermission(user.role, permission)) return null;
+  if (!user || !canUser(user, permission)) return null;
   return <>{children}</>;
 }

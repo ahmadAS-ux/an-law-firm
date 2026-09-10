@@ -1,63 +1,19 @@
 import "server-only";
+import {AsyncLocalStorage} from "node:async_hooks";
+import { NextResponse } from "next/server";
 import { prisma } from "@/lib/prisma";
-import type { PermissionSnapshot } from "./reports/types";
-const missingKeys = new Set<string>();
-export interface PermissionContext {
-  departmentId?: string;
-  ownerId?: string;
+import { permits, type Actor, type Context, type Snapshot } from "./scope";
+export type PermissionContext = Context;
+async function loadSnapshot(userId:string):Promise<Snapshot> {
+ const user=await prisma.user.findUnique({where:{id:userId},select:{isActive:true,deletedAt:true,dbRole:{include:{permissions:{include:{permission:true}}}}}});
+ if(!user?.isActive || user.deletedAt || !user.dbRole)return {roleName:"",keys:{}};
+ return {roleName:user.dbRole.name,keys:Object.fromEntries(user.dbRole.permissions.map(rp=>[rp.permission.key,{granted:rp.granted,scope:rp.scope}]))};
 }
-
-export async function hasPermissionDb(
-  userId: string,
-  permissionKey: string,
-  context?: PermissionContext,
-): Promise<boolean> {
-  const user = await prisma.user.findUnique({
-    where: { id: userId },
-    select: { roleId: true, departmentId: true },
-  });
-  if (!user?.roleId) return false;
-
-  const permissionId = await getPermissionId(permissionKey);
-  if (!permissionId) return false;
-  const rp = await prisma.rolePermission.findUnique({
-    where: { roleId_permissionId: { roleId: user.roleId, permissionId } },
-  });
-  if (!rp || !rp.granted) return false;
-
-  if (rp.scope === "ALL") return true;
-  if (rp.scope === "OWN_DEPARTMENT") {
-    if (!context?.departmentId) return false;
-    return user.departmentId === context.departmentId;
-  }
-  if (rp.scope === "OWN") {
-    if (!context?.ownerId) return false;
-    return context.ownerId === userId;
-  }
-  // PARTIAL has no defined resource predicate; it must never grant unrestricted access.
-  return false;
-}
-
-export async function getPermissionId(key: string): Promise<string> {
-  const p = await prisma.permission.findUnique({ where: { key }, select: { id: true } });
-  if (!p && !missingKeys.has(key)) { missingKeys.add(key); console.warn("Unknown permission key:", key); } return p?.id ?? "";
-}
-
-export async function getRolePermissions(roleId: string) {
-  return prisma.rolePermission.findMany({
-    where: { roleId },
-    include: { permission: true },
-    orderBy: [{ permission: { category: "asc" } }, { permission: { key: "asc" } }],
-  });
-}
-
-export async function buildPermissionSnapshot(userId: string): Promise<PermissionSnapshot> {
-  const rolePerms = await prisma.rolePermission.findMany({
-    where: { role: { users: { some: { id: userId } } }, granted: true },
-    include: { permission: true },
-  });
-  const granted = new Set<string>(rolePerms.map((rp) => rp.permission.key));
-  const scopes = new Map<string, string>(rolePerms.map((rp) => [rp.permission.key, rp.scope]));
-  return { granted, scopes };
-}
-
+const requestSnapshots=new AsyncLocalStorage<Map<string,Promise<Snapshot>>>();
+export function withPermissionCache<A extends unknown[],R>(fn:(...args:A)=>R){return (...args:A)=>requestSnapshots.run(new Map(),()=>fn(...args));}
+export function getPermissionSnapshot(userId:string){const cache=requestSnapshots.getStore();if(!cache)return loadSnapshot(userId);let pending=cache.get(userId);if(!pending){pending=loadSnapshot(userId);cache.set(userId,pending);}return pending;}
+export async function hasPermissionDb(userId:string,key:string,ctx?:Context){const u=await prisma.user.findUnique({where:{id:userId},select:{id:true,departmentId:true}});return !!u&&permits(u,(await getPermissionSnapshot(userId)).keys[key],ctx);}
+export async function requirePermission(user:Actor,key:string,ctx?:Context){ return permits(user,(await getPermissionSnapshot(user.id)).keys[key],ctx)?null:NextResponse.json({error:"Forbidden"},{status:403}); }
+export async function getPermissionId(key:string){return (await prisma.permission.findUnique({where:{key},select:{id:true}}))?.id??"";}
+export async function getRolePermissions(roleId:string){return prisma.rolePermission.findMany({where:{roleId},include:{permission:true}});}
+export async function buildPermissionSnapshot(userId:string){const s=await getPermissionSnapshot(userId); const entries=Object.entries(s.keys).filter(([,g])=>g.granted && ["ALL","OWN","OWN_DEPARTMENT"].includes(g.scope));return {granted:new Set(entries.map(([k])=>k)),scopes:new Map(entries.map(([k,g])=>[k,g.scope]))};}

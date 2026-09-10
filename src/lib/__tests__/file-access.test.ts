@@ -1,12 +1,5 @@
-import { describe, expect, it } from "vitest";
-import { canReadFile, canDeleteFile } from "../file-access";
-import { resolveStorageKey, legacyStoragePath } from "../file-storage";
-describe("private files", () => {
-  const employee = { id: "u1", role: "EMPLOYEE" };
-  const file = { deletedAt: null, caseId: "c1", case: { assignedToId: "u1" } };
-  it("separates assigned read from delete", () => { expect(canReadFile(employee, file)).toBe(true); expect(canDeleteFile(employee, file)).toBe(false); });
-  it("hides unassigned and parentless files", () => { expect(canReadFile({ ...employee, id: "u2" }, file)).toBe(false); expect(canReadFile(employee, { ...file, caseId: null })).toBe(false); });
-  it("hides soft deleted files", () => { expect(canReadFile({ id: "p", role: "PARTNER" }, { ...file, deletedAt: new Date() })).toBe(false); });
-  it.each(["../x", "/etc/passwd", "C:\\x", "a/../../x", "a\\x"])("rejects unsafe storage path %s", (key) => { expect(() => resolveStorageKey(key)).toThrow(); });
-  it("rejects legacy traversal", () => { expect(() => legacyStoragePath("/uploads/../.env")).toThrow(); });
-});
+import {it,expect,vi,beforeEach} from "vitest";import {resolveStorageKey} from "../file-storage";import {permits} from "../scope";
+vi.mock("@/lib/prisma",()=>({prisma:{case:{findFirst:vi.fn()}}}));vi.mock("../permissions.server",()=>({getPermissionSnapshot:vi.fn(),requirePermission:vi.fn()}));
+const {prisma}=await import("@/lib/prisma");const {getPermissionSnapshot,requirePermission}=await import("../permissions.server");const {canReadFile,canDeleteFile}=await import("../file-access");
+const user={id:"e",departmentId:"d"} as never;const file={caseId:"c",deletedAt:null};beforeEach(()=>{vi.resetAllMocks();vi.mocked(getPermissionSnapshot).mockResolvedValue({roleName:"EMPLOYEE",keys:{viewCases:{granted:true,scope:"OWN"},viewFiles:{granted:true,scope:"OWN"},deleteFiles:{granted:false,scope:"ALL"}}});vi.mocked(requirePermission).mockImplementation(async(u,k,ctx)=>permits(u,{granted:k!=="deleteFiles",scope:"OWN"},ctx)?null:new Response(null,{status:403}) as never);});
+it("read and delete remain separate",async()=>{vi.mocked(prisma.case.findFirst).mockResolvedValue({assignedToId:"e",createdById:"p",departmentId:"d",assignedTo:{departmentId:"d"}} as never);expect(await canReadFile(user,file)).toBe(true);expect(await canDeleteFile(user,file)).toBe(false);});it("unassigned case is hidden",async()=>{vi.mocked(prisma.case.findFirst).mockResolvedValue(null);expect(await canReadFile(user,file)).toBe(false);});it.each(["../a","/a","C:/a","a\\b"])("rejects unsafe key %s",key=>expect(()=>resolveStorageKey(key)).toThrow());

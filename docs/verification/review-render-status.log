@@ -1,0 +1,4 @@
+render          https://mcp.render.com/mcp                                                                                                  -                     enabled  OAuth        
+/login: 200
+/api/tasks: 401
+/uploads/x.pdf: 404

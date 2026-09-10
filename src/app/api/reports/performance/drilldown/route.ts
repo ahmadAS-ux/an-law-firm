@@ -1,3 +1,4 @@
+import {withPermissionCache} from "@/lib/permissions.server";
 import { NextResponse } from "next/server";
 import { prisma } from "@/lib/prisma";
 import { reportGuard, parseReportParams } from "@/lib/reports/route-guard";
@@ -7,7 +8,7 @@ import type { ReportPeriodPreset } from "@/lib/reports";
 
 export const dynamic = "force-dynamic";
 
-export async function GET(request: Request) {
+async function handleGET(request: Request) {
   const url = new URL(request.url);
   const { scope, period, customFrom, customTo, userId, departmentId } = parseReportParams(url);
   const metric = url.searchParams.get("metric") ?? "mattersWorkedOn";
@@ -81,3 +82,5 @@ export async function GET(request: Request) {
 
   return NextResponse.json({ metric, data: [] });
 }
+
+export const GET=withPermissionCache(handleGET);

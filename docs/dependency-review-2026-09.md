@@ -64,3 +64,11 @@ Full machine evidence: verification/npm-audit.json. npm audit --omit=dev returne
 | ts-morph | moderate | false | true |
 | tsx | low | true | false |
 | update-browserslist-db | high | false | true |
+
+## v0.8.0 dependency review — 2026-09-10
+
+`npm view next versions --json` confirms 14.2.35 is the latest published stable 14.2 patch. Installed exactly 14.2.35 and bcryptjs; clean npm ci passed using the process-local PowerShell lifecycle shell. Package-lock-only synchronization changed the root version to 0.8.0.
+
+The [official December 11 advisory](https://nextjs.org/blog/security-update-2025-12-11) lists 14.2.35 as the 14.x fix. That specific advisory is addressed. Current npm audit still reports 20 production dependency findings (4 low, 4 moderate, 11 high, 1 critical aggregated package counts); detailed advisory entries are in verification/v080-audit.json. In particular, [the maintainer's Windows RCE advisory](https://github.com/vercel/next.js/security/advisories/GHSA-p293-qw3h-jr36) covers versions below 15.5.24 and supplies no 14.2 patch. Other newer advisories also affect the retained version; not all findings are Windows-only.
+
+The requested restriction prohibits jumping to Next.js 15. No current-security-clearance claim is made, and pilot gate 4 remains partial. Local test servers bind only to 127.0.0.1 and are stopped after tests. A reviewed upgrade beyond the requested 14.2 line remains necessary before pilot entry.

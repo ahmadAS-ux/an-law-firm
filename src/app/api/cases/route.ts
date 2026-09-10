@@ -1,7 +1,10 @@
-import { NextResponse } from "next/server";
+import {withPermissionCache} from "@/lib/permissions.server";
+import {access,safeJson,visibleClient} from "@/lib/api-access";
+import {caseScope} from "@/lib/scope";
+import {getPermissionSnapshot} from "@/lib/permissions.server";
+import { hasPermissionDb } from "@/lib/permissions.server";
 import { prisma } from "@/lib/prisma";
 import { getCurrentUser } from "@/lib/auth";
-import { hasPermission } from "@/lib/permissions";
 import { createAuditLog } from "@/lib/audit";
 import { Prisma } from "@prisma/client";
 
@@ -15,10 +18,12 @@ async function nextCaseNumber(): Promise<string> {
   return `AN-2026-${String(max + 1).padStart(4, "0")}`;
 }
 
-export async function GET(request: Request) {
+async function handleGET(request: Request) {
+  const gate = await access("viewCases"); if (gate instanceof Response) return gate;
+
   const user = await getCurrentUser();
   if (!user) {
-    return NextResponse.json({ error: "Unauthorized" }, { status: 401 });
+    return safeJson({ error: "Unauthorized" }, { status: 401 });
   }
   const { searchParams } = new URL(request.url);
   const search = searchParams.get("search") ?? "";
@@ -28,9 +33,7 @@ export async function GET(request: Request) {
   const assignedToId = searchParams.get("assignedToId");
 
   const where: Prisma.CaseWhereInput = {};
-  if (user.role === "EMPLOYEE") {
-    where.assignedToId = user.id;
-  }
+  
   if (search) {
     where.OR = [
       { caseNumber: { contains: search.toUpperCase() } },
@@ -41,32 +44,34 @@ export async function GET(request: Request) {
   if (status) where.status = status;
   if (priority) where.priority = priority;
   if (clientId) where.clientId = clientId;
-  if (assignedToId && hasPermission(user.role, "viewAllClients")) {
+  if (assignedToId && (await hasPermissionDb(user.id, "viewClients", {ownerId:user.id,departmentId:user.departmentId}))) {
     where.assignedToId = assignedToId;
   }
 
   const cases = await prisma.case.findMany({
-    where,
+    where:{AND:[where,caseScope(user,(await getPermissionSnapshot(user.id)).keys.viewCases)]},
     orderBy: { openDate: "desc" },
     include: { client: true, assignedTo: true, createdBy: true },
   });
-  return NextResponse.json({ cases });
+  return safeJson({ cases });
 }
 
-export async function POST(request: Request) {
+async function handlePOST(request: Request) {
+  const gate = await access("manageCases"); if (gate instanceof Response) return gate;
+
   const user = await getCurrentUser();
-  if (!user || !hasPermission(user.role, "createClientCase")) {
-    return NextResponse.json({ error: "Forbidden" }, { status: 403 });
+  if (!user || !(await hasPermissionDb(user.id, "manageCases", {ownerId:user.id,departmentId:user.departmentId}))) {
+    return safeJson({ error: "Forbidden" }, { status: 403 });
   }
   const body = await request.json().catch(() => ({}));
   const clientId = String(body.clientId ?? "");
   if (!clientId) {
-    return NextResponse.json({ error: "clientId required" }, { status: 400 });
+    return safeJson({ error: "clientId required" }, { status: 400 });
   }
 
   let assignedToId = String(body.assignedToId ?? user.id);
-  if (!hasPermission(user.role, "assignToAnyone")) {
-    if (hasPermission(user.role, "assignToTeam") && user.teamId) {
+  if (!(await hasPermissionDb(user.id, "viewAssignableUsers", {ownerId:user.id,departmentId:user.departmentId}))) {
+    if ((await hasPermissionDb(user.id, "viewAssignableUsers", {ownerId:user.id,departmentId:user.departmentId})) && user.teamId) {
       const assignee = await prisma.user.findUnique({
         where: { id: assignedToId },
       });
@@ -78,6 +83,8 @@ export async function POST(request: Request) {
     }
   }
 
+  if(!await visibleClient(user,clientId))return safeJson({error:"Not found"},{status:404});
+  const target=await prisma.user.findFirst({where:{id:assignedToId,isActive:true,deletedAt:null}});if(!target || !await hasPermissionDb(user.id,"viewAssignableUsers",{ownerId:target.id,departmentId:target.departmentId}))return safeJson({error:"Forbidden"},{status:403});
   const caseNumber = await nextCaseNumber();
   const c = await prisma.case.create({
     data: {
@@ -93,6 +100,7 @@ export async function POST(request: Request) {
       clientId,
       assignedToId,
       createdById: user.id,
+      departmentId: target.departmentId,
     },
   });
 
@@ -102,5 +110,10 @@ export async function POST(request: Request) {
     where: { id: c.id },
     include: { client: true, assignedTo: true },
   });
-  return NextResponse.json({ case: full });
+  return safeJson({ case: full });
 }
+
+export const dynamic="force-dynamic";
+
+export const GET=withPermissionCache(handleGET);
+export const POST=withPermissionCache(handlePOST);

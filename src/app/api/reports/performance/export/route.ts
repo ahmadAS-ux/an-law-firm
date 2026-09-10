@@ -1,3 +1,4 @@
+import {withPermissionCache} from "@/lib/permissions.server";
 import { reportGuard, parseReportParams } from "@/lib/reports/route-guard";
 import { getPerformanceReport } from "@/lib/reports";
 import type { ReportPeriodPreset } from "@/lib/reports";
@@ -12,7 +13,7 @@ function buildCsv(rows: string[][]): string {
   return BOM + csv;
 }
 
-export async function POST(request: Request) {
+async function handlePOST(request: Request) {
   const url = new URL(request.url);
   const { scope, period, customFrom, customTo, userId, departmentId } = parseReportParams(url);
   const lang = (url.searchParams.get("lang") ?? "ar") as "en" | "ar";
@@ -61,3 +62,5 @@ export async function POST(request: Request) {
     },
   });
 }
+
+export const POST=withPermissionCache(handlePOST);

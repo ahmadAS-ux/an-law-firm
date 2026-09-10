@@ -13,8 +13,7 @@ export async function middleware(request: NextRequest) {
     } catch { /* malformed credentials deny */ }
     if (!await secretMatches(credentials, process.env.STAGING_BASIC_AUTH)) return NextResponse.json({ error: "Unauthorized" }, { status: 401, headers: { "WWW-Authenticate": 'Basic realm="A&N staging", charset="UTF-8"', "Cache-Control": "no-store" } });
   }
-  const pickerPath = pathname === "/api/auth/users" || (pathname === "/api/auth/login" && request.method !== "DELETE");
-  if (pickerPath && process.env.DEV_LOGIN_PICKER_ENABLED !== "true") return new NextResponse(null, { status: 404 });
+  if (pathname === "/api/auth/users") return new NextResponse(null, { status: 404 });
   if (["/login", "/api/auth/login", "/api/auth/users", "/api/auth/me", "/api/uploads-denied", "/favicon.ico", "/logo.png"].includes(pathname)) return NextResponse.next();
   if (
     pathname.startsWith("/_next/") || pathname.startsWith("/fonts/") || pathname.startsWith("/images/")

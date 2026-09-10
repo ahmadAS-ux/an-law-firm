@@ -1,0 +1,13 @@
+
+> an-law-firm@0.8.0 test:run
+> node node_modules/vitest/vitest.mjs run
+
+
+ RUN  v4.1.5 C:/Users/Administrator/Documents/CLAUDE/A&N law firm/Sand/an-law-firm
+
+
+ Test Files  7 passed (7)
+      Tests  56 passed (56)
+   Start at  11:20:45
+   Duration  4.77s (transform 2.16s, setup 5.07s, import 3.35s, tests 2.75s, environment 5ms)
+

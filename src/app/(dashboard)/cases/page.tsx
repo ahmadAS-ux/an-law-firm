@@ -31,7 +31,7 @@ import {
 } from "@/components/ui/select-radix";
 import { useI18n } from "@/contexts/language-context";
 import { useAuth } from "@/contexts/auth-provider";
-import { hasPermission } from "@/lib/permissions";
+import { canUser } from "@/lib/permissions-client";
 
 function formatDate(dateStr: string): string {
   const d = new Date(dateStr);
@@ -117,7 +117,7 @@ export default function CasesPage() {
     }
   }
 
-  const canCreate = user ? hasPermission(user.role, "createClientCase") : false;
+  const canCreate = user ? canUser(user, "manageCases") : false;
 
   return (
     <div className="space-y-4">

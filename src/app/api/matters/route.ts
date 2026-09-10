@@ -1,7 +1,10 @@
-import { NextResponse } from "next/server";
+import {withPermissionCache} from "@/lib/permissions.server";
+import {access,safeJson,visibleClient} from "@/lib/api-access";
+import {matterScope} from "@/lib/scope";
+import {getPermissionSnapshot} from "@/lib/permissions.server";
+import { hasPermissionDb } from "@/lib/permissions.server";
 import { prisma } from "@/lib/prisma";
 import { getCurrentUser } from "@/lib/auth";
-import { hasPermission } from "@/lib/permissions";
 import { createAuditLog } from "@/lib/audit";
 import { Prisma } from "@prisma/client";
 
@@ -15,10 +18,12 @@ async function nextMatterNumber(): Promise<string> {
   return `MTR-2026-${String(max + 1).padStart(4, "0")}`;
 }
 
-export async function GET(request: Request) {
+async function handleGET(request: Request) {
+  const gate = await access("viewMatterContent"); if (gate instanceof Response) return gate;
+
   const user = await getCurrentUser();
   if (!user) {
-    return NextResponse.json({ error: "Unauthorized" }, { status: 401 });
+    return safeJson({ error: "Unauthorized" }, { status: 401 });
   }
   const { searchParams } = new URL(request.url);
   const search = searchParams.get("search") ?? "";
@@ -28,9 +33,7 @@ export async function GET(request: Request) {
 
   const where: Prisma.MatterWhereInput = { deletedAt: null };
 
-  if (user.role === "EMPLOYEE") {
-    where.assignedToId = user.id;
-  }
+  
   if (search) {
     where.OR = [
       { matterNumber: { contains: search.toUpperCase() } },
@@ -43,7 +46,7 @@ export async function GET(request: Request) {
   if (departmentId) where.departmentId = departmentId;
 
   const matters = await prisma.matter.findMany({
-    where,
+    where:{AND:[where,matterScope(user,(await getPermissionSnapshot(user.id)).keys.viewMatterContent)]},
     orderBy: { createdAt: "desc" },
     include: {
       client: true,
@@ -52,24 +55,27 @@ export async function GET(request: Request) {
       approvedBy: { select: { id: true, name: true, nameAr: true } },
     },
   });
-  return NextResponse.json({ matters });
+  return safeJson({ matters });
 }
 
-export async function POST(request: Request) {
+async function handlePOST(request: Request) {
+  const gate = await access("createMatter"); if (gate instanceof Response) return gate;
+
   const user = await getCurrentUser();
-  if (!user || !hasPermission(user.role, "createClientCase")) {
-    return NextResponse.json({ error: "Forbidden" }, { status: 403 });
+  if (!user || !(await hasPermissionDb(user.id, "createMatter", {ownerId:user.id,departmentId:user.departmentId}))) {
+    return safeJson({ error: "Forbidden" }, { status: 403 });
   }
   const body = await request.json().catch(() => ({}));
   const clientId = String(body.clientId ?? "");
   const departmentId = String(body.departmentId ?? "");
   if (!clientId || !departmentId) {
-    return NextResponse.json(
+    return safeJson(
       { error: "clientId and departmentId required" },
       { status: 400 },
     );
   }
 
+  if(!await visibleClient(user,clientId)||!await hasPermissionDb(user.id,"createMatter",{ownerId:user.id,departmentId}))return safeJson({error:"Forbidden"},{status:403});
   const matterNumber = await nextMatterNumber();
   const matter = await prisma.matter.create({
     data: {
@@ -91,5 +97,10 @@ export async function POST(request: Request) {
 
   await createAuditLog(user.id, "CREATE", "Matter", matter.id, { matterNumber });
 
-  return NextResponse.json({ matter });
+  return safeJson({ matter });
 }
+
+export const dynamic="force-dynamic";
+
+export const GET=withPermissionCache(handleGET);
+export const POST=withPermissionCache(handlePOST);

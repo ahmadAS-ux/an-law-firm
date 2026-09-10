@@ -17,6 +17,7 @@ export default function DashboardLayout({
 
   React.useEffect(() => {
     if (!isLoading && !user) router.replace("/login");
+    else if (user?.mustChangePassword) router.replace("/change-password");
   }, [isLoading, user, router]);
 
   if (isLoading) {
@@ -30,7 +31,7 @@ export default function DashboardLayout({
     );
   }
 
-  if (!user) return null;
+  if (!user || user.mustChangePassword) return null;
 
   return (
     <div className="flex min-h-screen flex-row bg-background">

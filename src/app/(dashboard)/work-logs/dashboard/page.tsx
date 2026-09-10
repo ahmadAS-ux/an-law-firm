@@ -28,7 +28,7 @@ export default function WorkLogsDashboardPage() {
   }, []);
 
   return (
-    <PermissionGuard permission="approveWorkLogs">
+    <PermissionGuard permission="approveTimeEntries">
       <div className="h-80 w-full">
         <ResponsiveContainer width="100%" height="100%">
           <BarChart data={data}>

@@ -1,24 +1,30 @@
-import { NextResponse } from "next/server";
+import {withPermissionCache} from "@/lib/permissions.server";
+import {access,safeJson} from "@/lib/api-access";
+import { hasPermissionDb } from "@/lib/permissions.server";
 import { prisma } from "@/lib/prisma";
 import { getCurrentUser } from "@/lib/auth";
 import { createAuditLog } from "@/lib/audit";
 
-export async function GET() {
+async function handleGET() {
+  const gate = await access("viewWorkTypes"); if (gate instanceof Response) return gate;
+
   const user = await getCurrentUser();
   if (!user) {
-    return NextResponse.json({ error: "Unauthorized" }, { status: 401 });
+    return safeJson({ error: "Unauthorized" }, { status: 401 });
   }
   const types = await prisma.workType.findMany({
     orderBy: { name: "asc" },
     include: { _count: { select: { workLogs: true } } },
   });
-  return NextResponse.json({ workTypes: types });
+  return safeJson({ workTypes: types });
 }
 
-export async function POST(request: Request) {
+async function handlePOST(request: Request) {
+  const gate = await access("manageWorkTypes"); if (gate instanceof Response) return gate;
+
   const user = await getCurrentUser();
-  if (!user || user.role !== "ADMIN") {
-    return NextResponse.json({ error: "Forbidden" }, { status: 403 });
+  if (!user || !(await hasPermissionDb(user.id,"manageWorkTypes"))) {
+    return safeJson({ error: "Forbidden" }, { status: 403 });
   }
   const body = await request.json().catch(() => ({}));
   const wt = await prisma.workType.create({
@@ -31,22 +37,24 @@ export async function POST(request: Request) {
     },
   });
   await createAuditLog(user.id, "CREATE", "WorkType", wt.id, { name: wt.name });
-  return NextResponse.json({ workType: wt });
+  return safeJson({ workType: wt });
 }
 
-export async function PUT(request: Request) {
+async function handlePUT(request: Request) {
+  const gate = await access("manageWorkTypes"); if (gate instanceof Response) return gate;
+
   const user = await getCurrentUser();
-  if (!user || user.role !== "ADMIN") {
-    return NextResponse.json({ error: "Forbidden" }, { status: 403 });
+  if (!user || !(await hasPermissionDb(user.id,"manageWorkTypes"))) {
+    return safeJson({ error: "Forbidden" }, { status: 403 });
   }
   const body = await request.json().catch(() => ({}));
   const id = String(body.id ?? "");
   if (!id) {
-    return NextResponse.json({ error: "id required" }, { status: 400 });
+    return safeJson({ error: "id required" }, { status: 400 });
   }
   const prev = await prisma.workType.findUnique({ where: { id } });
   if (!prev) {
-    return NextResponse.json({ error: "Not found" }, { status: 404 });
+    return safeJson({ error: "Not found" }, { status: 404 });
   }
   const wt = await prisma.workType.update({
     where: { id },
@@ -59,5 +67,11 @@ export async function PUT(request: Request) {
     },
   });
   await createAuditLog(user.id, "UPDATE", "WorkType", id, {});
-  return NextResponse.json({ workType: wt });
+  return safeJson({ workType: wt });
 }
+
+export const dynamic="force-dynamic";
+
+export const GET=withPermissionCache(handleGET);
+export const POST=withPermissionCache(handlePOST);
+export const PUT=withPermissionCache(handlePUT);

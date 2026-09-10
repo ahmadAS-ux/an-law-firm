@@ -1,41 +1,6 @@
-import { NextResponse } from "next/server";
-import { prisma } from "@/lib/prisma";
-import { getCurrentUser } from "@/lib/auth";
-import { hasPermission } from "@/lib/permissions";
+import {withPermissionCache} from "@/lib/permissions.server";
+import {NextResponse} from "next/server";import {access,identitySelect} from "@/lib/api-access";import {prisma} from "@/lib/prisma";
+export const dynamic="force-dynamic";
+async function handleGET(){const a=await access("viewAssignableUsers");if(a instanceof Response)return a;const scope=a.snapshot.keys.viewAssignableUsers.scope;const users=await prisma.user.findMany({where:{isActive:true,deletedAt:null,...(scope==="OWN"?{id:a.user.id}:scope==="OWN_DEPARTMENT"?{departmentId:a.user.departmentId??"__none__"}:{})},select:identitySelect,orderBy:{name:"asc"}});return NextResponse.json({users});}
 
-export async function GET() {
-  const user = await getCurrentUser();
-  if (!user) {
-    return NextResponse.json({ error: "Unauthorized" }, { status: 401 });
-  }
-
-  if (hasPermission(user.role, "assignToAnyone")) {
-    const users = await prisma.user.findMany({
-      where: { isActive: true },
-      orderBy: { name: "asc" },
-      select: { id: true, name: true, nameAr: true, role: true, teamId: true },
-    });
-    return NextResponse.json({ users });
-  }
-
-  if (hasPermission(user.role, "assignToTeam") && user.teamId) {
-    const users = await prisma.user.findMany({
-      where: { isActive: true, teamId: user.teamId },
-      orderBy: { name: "asc" },
-      select: { id: true, name: true, nameAr: true, role: true, teamId: true },
-    });
-    return NextResponse.json({ users });
-  }
-
-  return NextResponse.json({
-    users: [
-      {
-        id: user.id,
-        name: user.name,
-        nameAr: user.nameAr,
-        role: user.role,
-        teamId: user.teamId,
-      },
-    ],
-  });
-}
+export const GET=withPermissionCache(handleGET);

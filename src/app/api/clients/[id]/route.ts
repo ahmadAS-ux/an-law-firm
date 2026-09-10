@@ -1,19 +1,24 @@
-import { NextResponse } from "next/server";
+import {withPermissionCache} from "@/lib/permissions.server";
+import {access,safeJson} from "@/lib/api-access";
+import {clientScope} from "@/lib/scope";
+import {getPermissionSnapshot} from "@/lib/permissions.server";
+import { hasPermissionDb } from "@/lib/permissions.server";
 import { prisma } from "@/lib/prisma";
 import { getCurrentUser } from "@/lib/auth";
-import { hasPermission } from "@/lib/permissions";
 import { createAuditLog } from "@/lib/audit";
 
 type Ctx = { params: Promise<{ id: string }> };
 
-export async function GET(_request: Request, ctx: Ctx) {
+async function handleGET(_request: Request, ctx: Ctx) {
+  const gate = await access("viewClients"); if (gate instanceof Response) return gate;
+
   const user = await getCurrentUser();
   if (!user) {
-    return NextResponse.json({ error: "Unauthorized" }, { status: 401 });
+    return safeJson({ error: "Unauthorized" }, { status: 401 });
   }
   const { id } = await ctx.params;
   const client = await prisma.client.findUnique({
-    where: { id },
+    where: { id, AND: clientScope(user, (await getPermissionSnapshot(user.id)).keys[gate.key]) },
     include: {
       cases: { include: { assignedTo: true } },
       workLogs: {
@@ -24,12 +29,12 @@ export async function GET(_request: Request, ctx: Ctx) {
     },
   });
   if (!client) {
-    return NextResponse.json({ error: "Not found" }, { status: 404 });
+    return safeJson({ error: "Not found" }, { status: 404 });
   }
-  if (!hasPermission(user.role, "viewAllClients")) {
+  if (!(await hasPermissionDb(user.id, "viewClients", {ownerId:user.id,departmentId:user.departmentId}))) {
     const allowed = client.cases.some((c) => c.assignedToId === user.id);
     if (!allowed) {
-      return NextResponse.json({ error: "Forbidden" }, { status: 403 });
+      return safeJson({ error: "Forbidden" }, { status: 403 });
     }
   }
 
@@ -40,24 +45,26 @@ export async function GET(_request: Request, ctx: Ctx) {
     include: { uploadedBy: true, case: true },
   });
 
-  return NextResponse.json({ client, files });
+  return safeJson({ client, files });
 }
 
-export async function PUT(request: Request, ctx: Ctx) {
+async function handlePUT(request: Request, ctx: Ctx) {
+  const gate = await access("manageClients"); if (gate instanceof Response) return gate;
+
   const user = await getCurrentUser();
-  if (!user || !hasPermission(user.role, "createClientCase")) {
-    return NextResponse.json({ error: "Forbidden" }, { status: 403 });
+  if (!user || !(await hasPermissionDb(user.id, "manageClients", {ownerId:user.id,departmentId:user.departmentId}))) {
+    return safeJson({ error: "Forbidden" }, { status: 403 });
   }
   const { id } = await ctx.params;
   const body = await request.json().catch(() => ({}));
 
-  const prev = await prisma.client.findUnique({ where: { id } });
+  const prev = await prisma.client.findUnique({ where: {id,AND:clientScope(user,gate.snapshot.keys[gate.key])} });
   if (!prev) {
-    return NextResponse.json({ error: "Not found" }, { status: 404 });
+    return safeJson({ error: "Not found" }, { status: 404 });
   }
 
   const client = await prisma.client.update({
-    where: { id },
+    where: {id,AND:clientScope(user,gate.snapshot.keys[gate.key])},
     data: {
       name: body.name ?? prev.name,
       nameAr: body.nameAr ?? prev.nameAr,
@@ -76,5 +83,10 @@ export async function PUT(request: Request, ctx: Ctx) {
     after: client,
   });
 
-  return NextResponse.json({ client });
+  return safeJson({ client });
 }
+
+export const dynamic="force-dynamic";
+
+export const GET=withPermissionCache(handleGET);
+export const PUT=withPermissionCache(handlePUT);

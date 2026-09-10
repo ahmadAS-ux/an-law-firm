@@ -5,7 +5,7 @@ import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { useI18n } from "@/contexts/language-context";
 import { useAuth } from "@/contexts/auth-provider";
-import { hasPermission } from "@/lib/permissions";
+import { canUser } from "@/lib/permissions-client";
 import { cn } from "@/lib/utils";
 
 export default function SettingsLayout({ children }: { children: React.ReactNode }) {
@@ -15,9 +15,9 @@ export default function SettingsLayout({ children }: { children: React.ReactNode
 
   const tabs = [
     { key: "general",     label: t("settings.tabGeneral"),     href: "/settings",                 show: true },
-    { key: "permissions", label: t("settings.tabPermissions"), href: "/settings/permissions",     show: user ? hasPermission(user.role, "manageUsers") || user.role === "PARTNER" : false },
-    { key: "departments", label: t("settings.tabDepartments"), href: "/settings/departments",     show: user?.role === "PARTNER" || user?.role === "ADMIN" },
-    { key: "users",       label: t("settings.tabUsers"),       href: "/users",                    show: user ? hasPermission(user.role, "manageUsers") : false },
+    { key: "permissions", label: t("settings.tabPermissions"), href: "/settings/permissions",     show: user ? canUser(user, "manageUsers") || user.roleName === "PARTNER" : false },
+    { key: "departments", label: t("settings.tabDepartments"), href: "/settings/departments",     show: user?.roleName === "PARTNER" || user?.roleName === "SYSTEM_ADMIN" },
+    { key: "users",       label: t("settings.tabUsers"),       href: "/settings/users",                    show: user ? canUser(user, "manageUsers") : false },
   ].filter((t) => t.show);
 
   return (

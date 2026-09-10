@@ -79,12 +79,12 @@ export default function MattersPage() {
 
   const canApprove = (m: MatterRow) => {
     if (!user) return false;
-    if (user.role === "PARTNER") return true;
-    if (user.role === "MANAGER" && user.departmentId === m.department.id) return true;
+    if(user.permissions.keys.approveMatter?.granted && user.permissions.keys.approveMatter.scope === "ALL")return true;
+    if(user.permissions.keys.approveMatter?.granted && user.permissions.keys.approveMatter.scope === "OWN_DEPARTMENT" && user.departmentId===m.department.id)return true;
     return false;
   };
 
-  const canCreate = user && ["PARTNER", "ADMIN", "MANAGER", "EMPLOYEE"].includes(user.role);
+  const canCreate = !!user?.permissions.keys.createMatter?.granted;
 
   const load = React.useCallback(async () => {
     setLoading(true);

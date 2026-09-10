@@ -30,7 +30,7 @@ export default function AuditLogPage() {
   }, []);
 
   return (
-    <RoleGuard roles={["PARTNER", "ADMIN"]}>
+    <RoleGuard roles={["PARTNER", "SYSTEM_ADMIN"]}>
       <Table>
         <TableHeader>
           <TableRow>

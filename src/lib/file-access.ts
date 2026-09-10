@@ -1,11 +1,4 @@
-import { hasPermission } from "./permissions";
-type Actor = { id: string; role: string };
-type FileContext = { deletedAt: Date | null; caseId: string | null; case?: { assignedToId: string } | null };
-export function canReadFile(user: Actor, file: FileContext) {
-  if (file.deletedAt) return false;
-  if (hasPermission(user.role, "manageFiles")) return true;
-  return !!file.caseId && !!file.case && (user.role !== "EMPLOYEE" || file.case.assignedToId === user.id);
-}
-export function canDeleteFile(user: Actor, file: Pick<FileContext, "deletedAt">) {
-  return !file.deletedAt && hasPermission(user.role, "manageFiles");
-}
+import type { SessionUser } from "./auth";import { prisma } from "./prisma";import {getPermissionSnapshot,requirePermission} from "./permissions.server";import {caseScope} from "./scope";
+type FileRef={deletedAt?:Date|null;caseId?:string|null;uploadedById?:string};
+async function allowed(user:SessionUser,file:FileRef,key:string){if(file.deletedAt)return false;const snapshot=await getPermissionSnapshot(user.id);if(file.caseId){const c=await prisma.case.findFirst({where:{AND:[{id:file.caseId},caseScope(user,snapshot.keys.viewCases)]},include:{assignedTo:{select:{departmentId:true}}}});if(!c)return false;return !await requirePermission(user,key,{ownerIds:[c.assignedToId,c.createdById],departmentIds:[c.departmentId,c.assignedTo.departmentId].filter((x):x is string=>!!x)});}return snapshot.keys[key]?.granted===true&&snapshot.keys[key]?.scope==="ALL";}
+export const canReadFile=(u:SessionUser,f:FileRef)=>allowed(u,f,"viewFiles");export const canDeleteFile=(u:SessionUser,f:FileRef)=>allowed(u,f,"deleteFiles");

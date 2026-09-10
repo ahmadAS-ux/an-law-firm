@@ -1,34 +1,5 @@
-import { NextRequest } from "next/server";
-import { getCurrentUser } from "@/lib/auth";
-import { hasPermission, type Permission } from "@/lib/permissions";
-
-export async function checkApiPermission(
-  _request: NextRequest,
-  permission: Permission,
-) {
-  const user = await getCurrentUser();
-  if (!user || !user.isActive) {
-    return new Response(JSON.stringify({ error: "Unauthorized" }), {
-      status: 401,
-      headers: { "Content-Type": "application/json" },
-    });
-  }
-  if (!hasPermission(user.role, permission)) {
-    return new Response(JSON.stringify({ error: "Forbidden" }), {
-      status: 403,
-      headers: { "Content-Type": "application/json" },
-    });
-  }
-  return user;
-}
-
-export async function requireUser() {
-  const user = await getCurrentUser();
-  if (!user || !user.isActive) {
-    return new Response(JSON.stringify({ error: "Unauthorized" }), {
-      status: 401,
-      headers: { "Content-Type": "application/json" },
-    });
-  }
-  return user;
-}
+import { NextRequest, NextResponse } from "next/server";
+import { getCurrentUser } from "./auth";
+import { requirePermission } from "./permissions.server";
+export async function requireUser(){const u=await getCurrentUser();return u?.isActive?u:NextResponse.json({error:"Unauthorized"},{status:401});}
+export async function checkApiPermission(_request:NextRequest,key:string){const user=await requireUser();if(user instanceof Response)return user;return await requirePermission(user,key)??user;}

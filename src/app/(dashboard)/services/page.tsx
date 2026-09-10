@@ -82,7 +82,7 @@ export default function ServicesPage() {
   }
 
   return (
-    <RoleGuard roles={["ADMIN"]}>
+    <RoleGuard roles={["SYSTEM_ADMIN"]}>
       <div className="space-y-4">
         <div className="flex justify-end">
           <Button

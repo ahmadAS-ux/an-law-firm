@@ -10,7 +10,7 @@ function fakeClient() {
   const users = [{ id: "existing", role: "EMPLOYEE", roleId: "custom-role", departmentId: "custom-dept" }];
   const metadata = () => ({ upsert: vi.fn(async ({ create }: { create: Data }) => ({ ...create, id: create.name ?? create.key ?? create.id })) });
   const client = {
-    department: metadata(), role: metadata(), permission: metadata(), reportConfig: metadata(),
+    systemFlag: metadata(), department: metadata(), role: metadata(), permission: metadata(), reportConfig: metadata(),
     user: { updateMany: vi.fn(async ({ where, data }: { where: Data; data: Data }) => {
       for (const user of users) if (user.role === where.role && user.roleId === where.roleId) Object.assign(user, data);
       return { count: 0 };

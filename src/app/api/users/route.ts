@@ -1,46 +1,17 @@
-import { NextResponse } from "next/server";
-import { prisma } from "@/lib/prisma";
-import { getCurrentUser } from "@/lib/auth";
-import { hasPermission } from "@/lib/permissions";
-import { createAuditLog } from "@/lib/audit";
+import {withPermissionCache} from "@/lib/permissions.server";
+import { NextResponse } from "next/server";import { randomBytes } from "node:crypto";import { prisma } from "@/lib/prisma";import { access,identitySelect } from "@/lib/api-access";import { hashPassword } from "@/lib/password";
+export const dynamic="force-dynamic";
+const select={...identitySelect,email:true,roleId:true,dbRole:true,mustChangePassword:true,teamId:true};
+async function guard(){const a=await access("manageUsers");if(a instanceof Response)return a;return ["PARTNER","SYSTEM_ADMIN"].includes(a.snapshot.roleName)?a:NextResponse.json({error:"Forbidden"},{status:403});}
+async function handleGET(){const a=await guard();if(a instanceof Response)return a;const [users,roles,departments]=await Promise.all([prisma.user.findMany({where:{deletedAt:null},select,orderBy:{name:"asc"}}),prisma.role.findMany(),prisma.department.findMany({where:{deletedAt:null}})]);return NextResponse.json({users,roles,departments},{headers:{"Cache-Control":"no-store"}});}
+async function handlePOST(request:Request){const a=await guard();if(a instanceof Response)return a;const b=await request.json().catch(()=>null);if(!b||typeof b.email!=="string"||!/^\S+@\S+\.\S+$/.test(b.email)||typeof b.name!=="string"||!b.name.trim()||typeof b.nameAr!=="string"||!b.nameAr.trim())return NextResponse.json({error:"auth.failed"},{status:400});
+ const role=await prisma.role.findUnique({where:{id:String(b.roleId)}});const dept=await prisma.department.findFirst({where:{id:String(b.departmentId),deletedAt:null}});if(!role||!dept)return NextResponse.json({error:"Invalid role or department"},{status:400});
+ const email=b.email.trim().toLowerCase();if(await prisma.user.findFirst({where:{email:{equals:email,mode:"insensitive"}}}))return NextResponse.json({error:"User already exists"},{status:409});
+ const temporaryPassword=randomBytes(18).toString("base64url");const passwordHash=await hashPassword(temporaryPassword);
+ const user=await prisma.$transaction(async tx=>{const u=await tx.user.create({data:{email,name:b.name.trim(),nameAr:b.nameAr.trim(),role:"DEPRECATED",roleId:role.id,departmentId:dept.id,passwordHash,mustChangePassword:true},select});await tx.auditLog.create({data:{userId:a.user.id,action:"USER_PASSWORD_SET",entityType:"User",entityId:u.id,category:"AUTH",details:JSON.stringify({created:true,roleId:role.id})}});return u;});return NextResponse.json({user,temporaryPassword},{status:201,headers:{"Cache-Control":"no-store"}});}
+async function handlePUT(request:Request){const a=await guard();if(a instanceof Response)return a;const b=await request.json().catch(()=>null);if(!b||typeof b.id!=="string"||!["resetPassword","deactivate","activate"].includes(b.action))return NextResponse.json({error:"Invalid action"},{status:400});if(b.action==="deactivate"&&b.id===a.user.id)return NextResponse.json({error:"Cannot deactivate yourself"},{status:409});const temporaryPassword=b.action==="resetPassword"?randomBytes(18).toString("base64url"):null;const encoded=temporaryPassword?await hashPassword(temporaryPassword):null;
+ const result=await prisma.$transaction(async tx=>{const current=await tx.user.findFirst({where:{id:b.id,deletedAt:null}});if(!current)return null;const u=await tx.user.update({where:{id:b.id},data:encoded?{passwordHash:encoded,mustChangePassword:true,sessionVersion:{increment:1},failedLoginCount:0,lockedUntil:null}:{isActive:b.action==="activate",sessionVersion:{increment:1}},select});await tx.auditLog.create({data:{userId:a.user.id,action:encoded?"USER_PASSWORD_SET":"USER_"+b.action.toUpperCase(),entityType:"User",entityId:b.id,category:"AUTH"}});return u;});return NextResponse.json(result?{user:result,...(temporaryPassword?{temporaryPassword}:{})}:{error:"Not found"},{status:result?200:404,headers:{"Cache-Control":"no-store"}});}
 
-export async function GET() {
-  const user = await getCurrentUser();
-  if (!user || !hasPermission(user.role, "manageUsers")) {
-    return NextResponse.json({ error: "Forbidden" }, { status: 403 });
-  }
-  const users = await prisma.user.findMany({
-    orderBy: { name: "asc" },
-    include: { team: true },
-  });
-  return NextResponse.json({ users });
-}
-
-export async function PUT(request: Request) {
-  const user = await getCurrentUser();
-  if (!user || !hasPermission(user.role, "manageUsers")) {
-    return NextResponse.json({ error: "Forbidden" }, { status: 403 });
-  }
-  const body = await request.json().catch(() => ({}));
-  const id = String(body.id ?? "");
-  if (!id) {
-    return NextResponse.json({ error: "id required" }, { status: 400 });
-  }
-  const prev = await prisma.user.findUnique({ where: { id } });
-  if (!prev) {
-    return NextResponse.json({ error: "Not found" }, { status: 404 });
-  }
-
-  const updated = await prisma.user.update({
-    where: { id },
-    data: {
-      role: body.role ?? prev.role,
-      teamId: body.teamId === undefined ? prev.teamId : body.teamId || null,
-      isActive: body.isActive ?? prev.isActive,
-    },
-    include: { team: true },
-  });
-
-  await createAuditLog(user.id, "UPDATE", "User", id, { before: prev, after: updated });
-  return NextResponse.json({ user: updated });
-}
+export const GET=withPermissionCache(handleGET);
+export const POST=withPermissionCache(handlePOST);
+export const PUT=withPermissionCache(handlePUT);

@@ -5,6 +5,8 @@ vi.mock("@/lib/auth", () => ({
   getCurrentUser: vi.fn(),
 }));
 
+vi.mock("@/lib/permissions.server",()=>({requirePermission:vi.fn(async()=>new Response(null,{status:403}))}));
+const {requirePermission}=await import("@/lib/permissions.server");
 const { getCurrentUser } = await import("@/lib/auth");
 const { checkApiPermission, requireUser } = await import("@/lib/api-permissions");
 
@@ -45,6 +47,7 @@ describe("checkApiPermission", () => {
   });
 
   it("returns user object when permission granted (PARTNER viewAllClients)", async () => {
+    vi.mocked(requirePermission).mockResolvedValueOnce(null);
     const user = { id: "u1", role: "PARTNER", isActive: true };
     vi.mocked(getCurrentUser).mockResolvedValueOnce(user as never);
     const result = await checkApiPermission(makeRequest(), "viewAllClients");

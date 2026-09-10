@@ -1,3 +1,4 @@
+import {requirePermission} from "../permissions.server";
 import { prisma } from "@/lib/prisma";
 import type { ReportScope, ReportUser } from "./types";
 
@@ -8,6 +9,9 @@ export async function resolveReportScope(
   requestedScope: ReportScope,
   requestedDepartmentId?: string
 ): Promise<{ allowed: boolean; userIds: string[]; reason?: string }> {
+  const key=requestedScope==="OWN"?"viewOwnReports":requestedScope==="DEPARTMENT"?"viewDepartmentReports":"viewAllReports";
+  const ctx=requestedScope==="OWN"?{ownerId:currentUser.id,departmentId:currentUser.departmentId}:requestedScope==="DEPARTMENT"?{departmentId:requestedDepartmentId??currentUser.departmentId}:undefined;
+  if(await requirePermission(currentUser,key,ctx))return {allowed:false,userIds:[],reason:"Scoped permission denied"};
   if (requestedScope === "OWN") {
     if (!currentUser.permissions.granted.has("viewOwnReports")) {
       return { allowed: false, userIds: [], reason: "No viewOwnReports permission" };

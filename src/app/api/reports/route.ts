@@ -1,14 +1,22 @@
-import { NextResponse } from "next/server";
+import {withPermissionCache} from "@/lib/permissions.server";
+import {workScope} from "@/lib/scope";
+import {getPermissionSnapshot} from "@/lib/permissions.server";
+import {access,safeJson} from "@/lib/api-access";
+import { hasPermissionDb } from "@/lib/permissions.server";
 import { prisma } from "@/lib/prisma";
 import { getCurrentUser } from "@/lib/auth";
-import { hasPermission } from "@/lib/permissions";
 
 export const dynamic = "force-dynamic";
 
-export async function GET(request: Request) {
+async function handleGET(request: Request) {
+  const signed=await getCurrentUser();if(!signed)return safeJson({error:"Unauthorized"},{status:401});
+  const snapshot=await getPermissionSnapshot(signed.id);
+  const reportKey=snapshot.keys.viewAllReports?.granted?"viewAllReports":"viewDepartmentReports";
+  const gate=await access(reportKey);if(gate instanceof Response)return gate;
+
   const user = await getCurrentUser();
-  if (!user || !hasPermission(user.role, "viewHRReports")) {
-    return NextResponse.json({ error: "Forbidden" }, { status: 403 });
+  if (!user || !(await hasPermissionDb(user.id, reportKey, {ownerId:user.id,departmentId:user.departmentId}))) {
+    return safeJson({ error: "Forbidden" }, { status: 403 });
   }
 
   const { searchParams } = new URL(request.url);
@@ -38,14 +46,11 @@ export async function GET(request: Request) {
         : {};
 
   // Scope: MANAGER sees only their team
-  const teamFilter =
-    user.role === "MANAGER" && user.teamId
-      ? { user: { teamId: user.teamId } }
-      : {};
+  const teamFilter = {};
 
   // Employee filter (only applied when user has broad access)
   const empFilter =
-    employeeId && user.role !== "MANAGER" ? { userId: employeeId } : {};
+    employeeId ? { userId: employeeId } : {};
 
   if (report === "hr") {
     const where = {
@@ -57,9 +62,9 @@ export async function GET(request: Request) {
 
     // Fetch all matching logs with relations
     const logs = await prisma.workLog.findMany({
-      where,
+      where:{AND:[where,workScope(user,snapshot.keys[reportKey])]},
       include: {
-        user: { select: { id: true, name: true, nameAr: true, role: true, teamId: true } },
+        user: { select: { id: true, name: true, nameAr: true, dbRole: true, teamId: true } },
         case: { select: { id: true, caseNumber: true, title: true } },
         workType: { select: { name: true, nameAr: true } },
         client: { select: { name: true } },
@@ -74,7 +79,7 @@ export async function GET(request: Request) {
         userId: string;
         name: string;
         nameAr: string;
-        role: string;
+        roleName: string | null;
         totalHours: number;
         billableHours: number;
         nonBillableHours: number;
@@ -90,7 +95,7 @@ export async function GET(request: Request) {
           userId: uid,
           name: log.user.name,
           nameAr: log.user.nameAr,
-          role: log.user.role,
+          roleName: log.user.dbRole?.name ?? null,
           totalHours: 0,
           billableHours: 0,
           nonBillableHours: 0,
@@ -118,7 +123,7 @@ export async function GET(request: Request) {
         userId: e.userId,
         name: e.name,
         nameAr: e.nameAr,
-        role: e.role,
+        roleName: e.roleName,
         totalHours: Math.round(e.totalHours * 100) / 100,
         billableHours: Math.round(e.billableHours * 100) / 100,
         nonBillableHours: Math.round(e.nonBillableHours * 100) / 100,
@@ -145,7 +150,7 @@ export async function GET(request: Request) {
 
     rows.sort((a, b) => b.totalHours - a.totalHours);
 
-    return NextResponse.json({
+    return safeJson({
       rows,
       totals: {
         totalHours: Math.round(totalHours * 100) / 100,
@@ -169,7 +174,7 @@ export async function GET(request: Request) {
     const users = await prisma.user.findMany({
       where: { id: { in: logs.map((l) => l.userId) } },
     });
-    return NextResponse.json({
+    return safeJson({
       rows: logs.map((l) => ({
         userId: l.userId,
         totalHours: l._sum.hours ?? 0,
@@ -187,7 +192,7 @@ export async function GET(request: Request) {
     const clients = await prisma.client.findMany({
       where: { id: { in: logs.map((l) => l.clientId) } },
     });
-    return NextResponse.json({
+    return safeJson({
       rows: logs.map((l) => ({
         clientId: l.clientId,
         totalHours: l._sum.hours ?? 0,
@@ -201,8 +206,10 @@ export async function GET(request: Request) {
       where: { status: { not: "COMPLETED" }, dueDate: { lt: new Date() } },
       include: { assignedTo: true },
     });
-    return NextResponse.json({ tasks });
+    return safeJson({ tasks });
   }
 
-  return NextResponse.json({ ok: true });
+  return safeJson({ ok: true });
 }
+
+export const GET=withPermissionCache(handleGET);

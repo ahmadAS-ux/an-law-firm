@@ -165,3 +165,66 @@ Real users and real client data may enter staging only when **all** of these are
 | NEXT_PUBLIC_APP_ENV | Presentation label only, never authentication |
 
 Build: npm ci && npm run build. Reference seed: npm run db:seed:reference. Release after baselining: npm run release. Paid Render pre-deploy availability and mounted disk must be verified by Ahmad; dashboard command changes are manual. See docs/MIGRATION_BASELINE.md.
+
+## v0.8.0 authoritative six-role reference matrix
+
+Cells: OFF or scope; ! means locked. Existing editable rows remain create-only; inspect actual staging choices separately. No legacy ADMIN policy is inherited.
+
+| Key | PARTNER | SYSTEM_ADMIN | DEPARTMENT_MANAGER | EMPLOYEE | ADMIN_STAFF | ACCOUNTANT |
+|---|---|---|---|---|---|---|
+| createMatter | ALL ! | OFF ! | OWN_DEPARTMENT | ALL | OFF | OFF |
+| approveMatter | ALL ! | OFF ! | OWN_DEPARTMENT | OFF | OFF | OFF |
+| activateMatter | ALL ! | OFF ! | OWN_DEPARTMENT | OFF | OFF | OFF |
+| editApprovedMatter | ALL ! | OFF ! | OWN_DEPARTMENT | OFF | OFF | OFF |
+| deleteMatter | ALL ! | OFF ! | OFF | OFF | OFF | OFF |
+| assignTeamMembers | ALL ! | OFF ! | OWN_DEPARTMENT | OFF | OFF | OFF |
+| viewFinancialReports | ALL ! | OFF ! | OFF | OFF | OFF | ALL |
+| generateInvoices | ALL ! | OFF ! | OFF | OFF | OFF | ALL |
+| manageBilling | ALL ! | OFF ! | OFF | OFF | OFF | ALL |
+| managePermissions | ALL ! | ALL ! | OFF | OFF | OFF | OFF |
+| manageUsers | ALL ! | ALL ! | OFF | OFF | OFF | OFF |
+| systemSettings | ALL ! | ALL ! | OFF | OFF | OFF | OFF |
+| addTimeEntry | ALL ! | OFF ! | ALL | ALL | OWN | ALL |
+| viewOwnTimeEntries | ALL ! | OFF ! | ALL | ALL | ALL | ALL |
+| viewOthersTimeEntries | ALL ! | OFF ! | OWN_DEPARTMENT | OFF | OFF | ALL |
+| editOwnTimeEntries | ALL ! | OFF ! | ALL | ALL | ALL | ALL |
+| editOthersTimeEntries | ALL ! | OFF ! | OWN_DEPARTMENT | OFF | OFF | OFF |
+| approveTimeEntries | ALL ! | OFF ! | OWN_DEPARTMENT | OFF | OFF | OFF |
+| rejectTimeEntries | ALL ! | OFF ! | OWN_DEPARTMENT | OFF | OFF | OFF |
+| lockBilledEntries | ALL ! | OFF ! | OFF | OFF | OFF | ALL |
+| viewBillingRates | ALL ! | OFF ! | OWN_DEPARTMENT | OFF | OFF | ALL |
+| modifyBillingRates | ALL ! | OFF ! | OFF | OFF | OFF | ALL |
+| viewMatterContent | ALL ! | OFF ! | OWN_DEPARTMENT | OWN | OFF | OFF |
+| viewClientConfidential | ALL ! | OFF ! | OFF | OFF | OFF | OFF |
+| viewAuditLog | ALL ! | ALL ! | OFF | OFF | OFF | OFF |
+| editPermissions | ALL ! | ALL ! | OFF | OFF | OFF | OFF |
+| viewOwnReports | ALL ! | OFF ! | OWN | OWN | OFF | OWN |
+| viewDepartmentReports | ALL ! | OFF ! | OWN_DEPARTMENT | OFF | OFF | OFF ! |
+| viewAllReports | ALL ! | OFF ! | OFF | OFF | OFF | OFF ! |
+| viewClients | ALL ! | OFF ! | OWN_DEPARTMENT | OWN | ALL | OFF |
+| manageClients | ALL ! | OFF ! | OWN_DEPARTMENT | OFF | OFF | OFF |
+| viewCases | ALL ! | OFF ! | OWN_DEPARTMENT | OWN | ALL | OFF |
+| manageCases | ALL ! | OFF ! | OWN_DEPARTMENT | OFF | OFF | OFF |
+| viewTasks | ALL ! | OWN ! | OWN_DEPARTMENT | OWN | ALL | OWN |
+| createTasks | ALL ! | ALL ! | ALL | ALL | ALL | ALL |
+| editTasks | ALL ! | OWN ! | OWN_DEPARTMENT | OWN | ALL | OWN |
+| deleteTasks | ALL ! | OFF ! | OFF | OFF | ALL | OFF |
+| viewFiles | ALL ! | OFF ! | OWN_DEPARTMENT | OWN | OFF | OFF |
+| uploadFiles | ALL ! | OFF ! | OWN_DEPARTMENT | OWN | OFF | OFF |
+| deleteFiles | ALL ! | OFF ! | OFF | OFF | OFF | OFF |
+| viewNotifications | ALL ! | OWN ! | OWN | OWN | OWN | OWN |
+| viewConflictChecks | ALL ! | OFF ! | OWN_DEPARTMENT | OFF | OFF | OFF |
+| runConflictChecks | ALL ! | OFF ! | OWN_DEPARTMENT | OFF | OFF | OFF |
+| viewDashboard | ALL ! | OWN ! | OWN_DEPARTMENT | OWN | OWN | OWN |
+| viewDepartments | ALL ! | ALL ! | ALL | ALL | ALL | ALL |
+| manageDepartments | ALL ! | OFF ! | OFF | OFF | OFF | OFF |
+| viewWorkTypes | ALL ! | ALL ! | ALL | ALL | ALL | ALL |
+| manageWorkTypes | ALL ! | ALL ! | OFF | OFF | OFF | OFF |
+| viewAssignableUsers | ALL ! | ALL ! | OWN_DEPARTMENT | ALL | ALL | ALL |
+| viewPermissions | ALL ! | ALL ! | OFF | OFF | OFF | OFF |
+
+Pilot gates 1–3: implemented locally; real accounts, staging migration/configuration and acceptance remain pending. Gate 4: December-2025 issue patched with 14.2.35, but newer high/critical advisories remain with no published 14.2 fix. The explicit no-15 instruction is retained; pilot entry remains blocked. See docs/dependency-review-2026-09.md and docs/verification/v080-audit.json.
+
+Individual login uses bcrypt cost 12, five-failure/15-minute lockout, 12-hour versioned HMAC sessions, forced password changes, one-time admin passwords, and session revocation on reset/deactivation. Unknown-account failure auditing uses AuthenticationEvent because AuditLog requires a real actor FK; no guessed/synthetic actor and no email/password material are stored. User credential fields are excluded from public DTOs and recursively stripped from nested legacy responses.
+
+Private write destinations are now checked for symlink containment before file creation. System Admin task context is default off, Partner-only audited, and must remain off before real client data. STAGING_BASIC_AUTH remains required as the shared staging boundary.

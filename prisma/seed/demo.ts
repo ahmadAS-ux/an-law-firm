@@ -1,3 +1,5 @@
+import {hashPassword} from "../../src/lib/password";
+import {randomBytes} from "node:crypto";
 import { Prisma, type PrismaClient } from "@prisma/client";
 import { seedReference } from "./reference";
 
@@ -53,11 +55,14 @@ export async function seedDemo(db: PrismaClient) {
   const department = await db.department.findUniqueOrThrow({ where: { name: "Litigation" } });
   const stamp = Date.now();
   const users = [];
+  const temporaryPassword=process.env.DEMO_PASSWORD??randomBytes(24).toString("base64url");
+  const passwordHash=await hashPassword(temporaryPassword);
   for (const [name, roleId] of Object.entries(roles)) {
     users.push(await db.user.create({ data: { email: `${name.toLowerCase()}.${stamp}@example.invalid`, name: `Demo ${name}`, nameAr: `تجريبي ${name}`, roleId,
       role: name === "SYSTEM_ADMIN" ? "ADMIN" : name === "DEPARTMENT_MANAGER" ? "MANAGER" : name === "PARTNER" ? "PARTNER" : "EMPLOYEE",
-      departmentId: department.id, isDemo: true } }));
+      departmentId: department.id, isDemo: true, passwordHash, mustChangePassword:true } }));
   }
+  users.push(await db.user.create({data:{email:`partner.second.${stamp}@example.invalid`,name:"Second demo Partner",nameAr:"الشريك التجريبي الثاني",role:"DEPRECATED",roleId:roles.PARTNER,departmentId:department.id,isDemo:true,passwordHash,mustChangePassword:true}}));
   const partner = users.find((u) => u.role === "PARTNER")!;
   const employee = users.find((u) => u.roleId === roles.EMPLOYEE)!;
   const client = await db.client.create({ data: { name: "Demo client", nameAr: "عميل تجريبي", createdById: partner.id, isDemo: true } });
@@ -66,5 +71,5 @@ export async function seedDemo(db: PrismaClient) {
   await db.task.create({ data: { title: "Demo task", titleAr: "مهمة تجريبية", status: "TODO", priority: "MEDIUM", caseId: legalCase.id, assignedToId: employee.id, createdById: partner.id, isDemo: true } });
   const workType = await db.workType.findFirst() ?? await db.workType.create({ data: { name: "General", nameAr: "عام" } });
   await db.workLog.create({ data: { userId: employee.id, clientId: client.id, caseId: legalCase.id, matterId: matter.id, workTypeId: workType.id, hours: 0.1, isBillable: true, date: new Date(), isDemo: true } });
-  return { ...result, users, client, legalCase, matter };
+  return { ...result, users, client, legalCase, matter, temporaryPassword };
 }

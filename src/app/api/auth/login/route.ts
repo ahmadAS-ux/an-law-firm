@@ -1,30 +1,19 @@
+import {withPermissionCache} from "@/lib/permissions.server";
 import { NextResponse } from "next/server";
-import { prisma } from "@/lib/prisma";
+import { authenticate } from "@/lib/login.server";
 import { toClientUser } from "@/lib/auth";
-import { AUTH_COOKIE_NAME, signSession, validSecret, secretMatches, SESSION_SECONDS } from "@/lib/session-token";
-export const dynamic = "force-dynamic";
-export async function POST(request: Request) {
-  if (process.env.DEV_LOGIN_PICKER_ENABLED !== "true") return NextResponse.json({ error: "auth.unavailable" }, { status: 404 });
-  if (!validSecret(process.env.NEXTAUTH_SECRET)) {
-    console.error("Session signing secret is missing or too short");
-    return NextResponse.json({ error: "auth.unavailable" }, { status: 503 });
-  }
-  const body = await request.json().catch(() => null);
-  if (!body || !await secretMatches(body.devSecret, process.env.DEV_LOGIN_SECRET)) {
-    await new Promise((resolve) => setTimeout(resolve, 1000));
-    return NextResponse.json({ error: "auth.failed" }, { status: 401 });
-  }
-  if (typeof body.userId !== "string") return NextResponse.json({ error: "auth.failed" }, { status: 401 });
-  const user = await prisma.user.findUnique({ where: { id: body.userId }, include: { dbRole: true } });
-  if (!user?.isActive || user.deletedAt) return NextResponse.json({ error: "auth.failed" }, { status: 401 });
-  const res = NextResponse.json({ user: toClientUser(user) });
-  res.cookies.set(AUTH_COOKIE_NAME, await signSession(user.id, process.env.NEXTAUTH_SECRET), {
-    httpOnly: true, path: "/", sameSite: "lax", secure: process.env.NODE_ENV === "production", maxAge: SESSION_SECONDS,
-  });
-  return res;
+import { AUTH_COOKIE_NAME, signSession, validSecret, SESSION_SECONDS } from "@/lib/session-token";
+export const dynamic="force-dynamic";
+async function handlePOST(request:Request){
+ if(!validSecret(process.env.NEXTAUTH_SECRET))return NextResponse.json({error:"auth.unavailable"},{status:503});
+ const body=await request.json().catch(()=>null);
+ if(!body || typeof body.email!=="string" || typeof body.password!=="string" || body.email.length>254 || body.password.length>256)return NextResponse.json({error:"auth.failed"},{status:401});
+ const user=await authenticate(body.email,body.password);
+ if(!user)return NextResponse.json({error:"auth.failed"},{status:401});
+ const response=NextResponse.json({user:await toClientUser(user)},{headers:{"Cache-Control":"no-store"}});
+ response.cookies.set(AUTH_COOKIE_NAME,await signSession(user.id,process.env.NEXTAUTH_SECRET,undefined,user.sessionVersion),{httpOnly:true,path:"/",sameSite:"lax",secure:process.env.NODE_ENV==="production",maxAge:SESSION_SECONDS});return response;
 }
-export async function DELETE() {
-  const res = NextResponse.json({ ok: true });
-  res.cookies.set(AUTH_COOKIE_NAME, "", { httpOnly: true, path: "/", sameSite: "lax", secure: process.env.NODE_ENV === "production", maxAge: 0 });
-  return res;
-}
+async function handleDELETE(){const r=NextResponse.json({ok:true});r.cookies.set(AUTH_COOKIE_NAME,"",{httpOnly:true,path:"/",sameSite:"lax",secure:process.env.NODE_ENV==="production",maxAge:0});return r;}
+
+export const POST=withPermissionCache(handlePOST);
+export const DELETE=withPermissionCache(handleDELETE);

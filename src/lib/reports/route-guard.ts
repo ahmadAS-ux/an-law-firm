@@ -48,7 +48,7 @@ export async function reportGuard(
   const reportUser: ReportUser = {
     id: user.id,
     departmentId: user.departmentId,
-    roleName: user.role,
+    roleName: user.dbRole?.name ?? "",
     permissions,
   };
 

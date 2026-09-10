@@ -166,3 +166,7 @@ Real users and real client data may enter staging only when **all** of these are
 6. **Tested restore** — one full database + file restore rehearsal documented with evidence — runbook step in v0.7.0, executed by Ahmad before pilot.
 7. **Builds perform no database mutations. Reference seeding preserves editable settings and existing business records, while enforcing explicitly locked policy** — (v0.7.0).
 8. **No forgeable or indefinitely reusable sessions; no public file URLs** — (v0.7.0).
+
+## v0.8.0 execution status
+
+Local individual authentication, DB route authorization, default-off testing exception and the requested December-advisory patch are implemented. Staging migration and real-account setup are pending; new security advisories prevent closing pilot gate 4 within the permitted 14.2 series. v0.9.0 task workflow implementation proceeds locally; pilot gate review still requires all eight gates and restore/persistent storage evidence.

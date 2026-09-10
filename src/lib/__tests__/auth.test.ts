@@ -15,4 +15,7 @@ it.each([{ isActive: false, deletedAt: null }, { isActive: true, deletedAt: new 
   vi.mocked(prisma.user.findUnique).mockResolvedValue({ id: "u", ...user } as never);
   expect(await getCurrentUser()).toBeNull();
 });
-it("returns active user for verified identity", async () => { vi.mocked(prisma.user.findUnique).mockResolvedValue({ id: "u", isActive: true, deletedAt: null } as never); expect((await getCurrentUser())?.id).toBe("u"); });
+it("returns active user for verified identity", async () => { vi.mocked(prisma.user.findUnique).mockResolvedValue({ id: "u", isActive: true, deletedAt: null, sessionVersion:0, mustChangePassword:false } as never); expect((await getCurrentUser())?.id).toBe("u"); });
+
+it("rejects a revoked session version",async()=>{vi.mocked(prisma.user.findUnique).mockResolvedValue({id:"u",isActive:true,deletedAt:null,sessionVersion:1,mustChangePassword:false} as never);expect(await getCurrentUser()).toBeNull();});
+it("blocks business access until first password change",async()=>{vi.mocked(prisma.user.findUnique).mockResolvedValue({id:"u",isActive:true,deletedAt:null,sessionVersion:0,mustChangePassword:true} as never);expect(await getCurrentUser()).toBeNull();expect((await getCurrentUser({allowPasswordChange:true}))?.id).toBe("u");});

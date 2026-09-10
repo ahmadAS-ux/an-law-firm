@@ -1,3 +1,4 @@
+import {withPermissionCache} from "@/lib/permissions.server";
 import { NextResponse } from "next/server";
 import { getPerformanceReport } from "@/lib/reports";
 import { reportGuard, parseReportParams } from "@/lib/reports/route-guard";
@@ -5,7 +6,7 @@ import type { ReportPeriodPreset } from "@/lib/reports";
 
 export const dynamic = "force-dynamic";
 
-export async function GET(request: Request) {
+async function handleGET(request: Request) {
   const url = new URL(request.url);
   const { scope, period, customFrom, customTo, userId, departmentId } = parseReportParams(url);
 
@@ -26,3 +27,5 @@ export async function GET(request: Request) {
   }
   return NextResponse.json(result);
 }
+
+export const GET=withPermissionCache(handleGET);
