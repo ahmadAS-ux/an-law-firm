@@ -1,5 +1,12 @@
 # A&N LPMS — Bug Tracker
 
+## v0.9.1 staging deployment correction — 2026-09-10
+
+- Found by: Codex, Render deployment `dep-dah91hjncjis73fbsudg`.
+- Problem: dashboard `npm run build` reused cached v0.7 dependencies without installing the current lockfile. Build reported Next.js 14.2.15 and failed to resolve `bcryptjs`.
+- Fix in progress: install locked dependencies, including build-time dependencies, in the npm prebuild lifecycle while retaining dashboard Build `npm run build` and Pre-Deploy `npm run release`.
+- Evidence: `docs/verification/staging-v080-v090-dep-dah91hjncjis73fbsudg-logs.json`.
+
 > Every bug goes here immediately when found. Nothing gets fixed from memory.
 
 ---
