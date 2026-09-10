@@ -175,10 +175,11 @@ describe("hasPermissionDb — DB-driven", () => {
 
 describe("deny by default scopes", () => {
   beforeEach(() => vi.resetAllMocks());
-  it.each(["OWN", "OWN_DEPARTMENT", "UNKNOWN"])("denies %s without context", async (scope) => {
+  it.each(["OWN", "OWN_DEPARTMENT", "PARTIAL", "UNKNOWN"])("denies %s without context", async (scope) => {
     vi.mocked(prisma.user.findUnique).mockResolvedValue({ roleId: "r", departmentId: "d" } as never);
     vi.mocked(prisma.permission.findUnique).mockResolvedValue({ id: "p" } as never);
     vi.mocked(prisma.rolePermission.findUnique).mockResolvedValue({ granted: true, scope } as never);
     expect(await hasPermissionDb("u", "p")).toBe(false);
   });
 });
+

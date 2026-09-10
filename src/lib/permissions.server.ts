@@ -34,7 +34,7 @@ export async function hasPermissionDb(
     if (!context?.ownerId) return false;
     return context.ownerId === userId;
   }
-  if (rp.scope === "PARTIAL") return rp.granted;
+  // PARTIAL has no defined resource predicate; it must never grant unrestricted access.
   return false;
 }
 
@@ -60,3 +60,4 @@ export async function buildPermissionSnapshot(userId: string): Promise<Permissio
   const scopes = new Map<string, string>(rolePerms.map((rp) => [rp.permission.key, rp.scope]));
   return { granted, scopes };
 }
+

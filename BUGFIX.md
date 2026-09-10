@@ -340,3 +340,7 @@ Public diagnostics found /login 200, /uploads/anything.pdf 404 and /api/tasks 30
 ## 2026-09-10 — Staging recovery completed retry
 
 Render dashboard command assumption was wrong: actual command was `npm install && npx prisma generate && npx prisma migrate deploy && npm run build`. This attempted 0_init on an existing schema and failed P3018. Verified original-schema equality before baselining, applied additions, and moved release work to the paid pre-deploy command. REST now confirms `npm run build` and `npm run release`. Recovered: deployment live and all four HTTP assertions passed. See docs/verification/staging-recovery-2026-09-10.md.
+
+## v0.7.0 implementation review corrections — 2026-09-10
+
+Fixed: undefined PARTIAL scope previously returned granted without a resource predicate; now denies, with regression coverage. Build verification initially stalled in restricted execution; telemetry-disabled retry completed. A simultaneous retry could not open an in-use log file; separate retry log retained. npm view initially failed through restricted network/cache and its error text could not parse as JSON; successful registry retry used authorized network access and a local cache. No live credentials were printed.

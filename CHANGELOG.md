@@ -129,3 +129,7 @@ Format follows [Keep a Changelog](https://keepachangelog.com).
 - Next.js prerendering DB-hitting API routes — added `export const dynamic = 'force-dynamic'` (BUG-001)
 - Render.com ignoring `render.yaml` — dashboard overrides yaml; documented as source of truth (BUG-002)
 - Missing `prisma db push` in build sequence — added to deployment script (BUG-003)
+
+### v0.7.0 implementation review
+
+Undefined PARTIAL grants now fail closed. Review and subsequent verification: docs/implementation-review-v0.7.0.md. Staging confirmation remains partial pending authenticated access.

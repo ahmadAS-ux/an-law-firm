@@ -103,3 +103,9 @@ Steps 2b-g, configuration and deploy were not run because prerequisites failed. 
 ## Staging recovery 2026-09-10
 
 Recovered: deployment live and all four HTTP assertions passed. Baseline reconciled with an empty original diff, additions applied, migration history clean, final diff empty, reference-only seed completed. Render env updated via MCP with merge semantics; REST confirmed build npm run build and pre-deploy npm run release. Starter, auto-deploy and absent disk preserved. The configuration update started an intermediate deployment with the previous command; a subsequent explicit MCP deployment verifies the final configuration. Evidence: docs/verification/staging-recovery-2026-09-10.md. Ahmad’s dev secret is only in ignored docs/backups/.dev-login-secret.local. Storage/restore pilot gates remain.
+
+## Continuous review — 2026-09-10
+
+Phase A: PARTIAL unrestricted scope was a bypass and now denies; regression test added. Review verdict BLOCKED-THEN-FIXED. Local TypeScript, lint, 53 tests and isolated build passed; HTTP integration recorded separately. Remote migration/deploy confirmation remains blocked by absent process credentials and Render OAuth. Independent Phase B/C work is authorized to continue. Existing user edit to .env.example is not committed.
+
+Assumptions: broad no-file-deletion rule takes precedence over deleting legacy source files; obsolete modules will be retained as empty deprecated stubs with no legacy authority/export. Null password hashes need an explicit, audited first-Partner bootstrap rather than seeded/default staging passwords. PARTIAL has no safe predicate and denies until policy is explicitly changed to a defined scope. No staging migration runs without a new version-specific backup and shadow diff.
