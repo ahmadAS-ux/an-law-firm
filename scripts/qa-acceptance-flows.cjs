@@ -259,6 +259,40 @@ const badge = page => page.locator('main span.rounded-full').first().innerText()
     record('2c-storage', 'on Render without confirmed persistent disk, uploads are paused with a clear message (API 503)', banner && post.status === 503 && post.body.error === 'files.storageNotDurable', `POST ${post.status}`, [await shot(g.page, 'files-render-guard-ar')]);
     await g.context.close();
   }
+  // ── v0.10.1 checks: inline approval, calendar, no-permission page, search, console noise ─────────
+  {
+    const created = await api(emp.page, 'POST', '/api/tasks', {title: 'Inline approve ' + stamp, titleAr: 'اعتماد مباشر ' + stamp, dueDate: new Date().toISOString()});
+    const id = created.body?.task?.id;
+    const {page, t} = partner; const q = await api(page, 'GET', '/api/tasks/approvals'); const last = Math.max(1, Math.ceil(q.body.taskCount / 20));
+    await page.goto(base + '/approvals', {waitUntil: 'load'}); await settle(page);
+    for (let n = 1; n < last; n++) { await page.getByRole('button', {name: t('tasks.nextPage')}).click(); await page.waitForTimeout(700); await settle(page); }
+    const row = page.locator('main article', {has: page.locator(`a[href="/tasks/${id}"]`)});
+    const inlineShot = await shot(page, 'v0101-approvals-inline-ar');
+    await row.getByRole('button', {name: t('tasks.approve'), exact: true}).click(); await page.waitForTimeout(900);
+    const after = await api(page, 'GET', '/api/tasks/' + id);
+    record('v0.10.1', 'Approvals list: a pending task is approved inline (BUG-059)', after.body?.task?.status === 'TODO', after.body?.task?.status, [inlineShot]);
+    await page.goto(base + '/calendar', {waitUntil: 'load'}); await settle(page);
+    const onGrid = await page.locator(`[role=grid] a[href="/tasks/${id}"]`).count();
+    record('v0.10.1', 'Calendar shows the task on its due date in the month grid (BUG-052)', onGrid > 0, '', [await shot(page, 'v0101-calendar-ar')]);
+    const mob = await session(browser, 'PARTNER', 'ar', {width: 390, height: 844});
+    await mob.page.goto(base + '/calendar', {waitUntil: 'load'}); await settle(mob.page);
+    const onAgenda = await mob.page.locator(`a[href="/tasks/${id}"]`).count();
+    record('v0.10.1', 'Calendar agenda list on a 390 px screen shows the task (BUG-052)', onAgenda > 0, '', [await shot(mob.page, 'v0101-calendar-ar-390', true)]);
+    await mob.context.close();
+    await page.goto(base + '/settings/users?search=qa-accountant', {waitUntil: 'load'}); await settle(page);
+    const usersText = await page.locator('main').innerText();
+    record('v0.10.1', 'Users page search filters the list (BUG-061)', usersText.includes('qa-accountant@') && !usersText.includes('qa-employee@'), '', [await shot(page, 'v0101-users-search-ar')]);
+    const sa = await session(browser, 'SYSTEM_ADMIN', 'ar');
+    const shortcut = await sa.page.locator('main a[href="/work-logs"]').count();
+    await sa.page.goto(base + '/clients', {waitUntil: 'load'}); await settle(sa.page);
+    const denied = (await sa.page.locator('main').innerText()).includes(I.ar['common.noPermission']);
+    record('v0.10.1', 'System Admin: no work-log shortcut; Clients by URL shows a no-permission message (BUG-065, BUG-066)', shortcut === 0 && denied, `shortcut ${shortcut}`, [await shot(sa.page, 'v0101-no-permission-ar')]);
+    await sa.context.close();
+    const ctx = await browser.newContext({httpCredentials: {username: s.basicUser, password: s.basicPassword}}); const p = await ctx.newPage(); const errs = [];
+    p.on('console', m => { if (m.type() === 'error') errs.push(m.text()); });
+    await p.goto(base + '/login', {waitUntil: 'load'}); await settle(p); await ctx.close();
+    record('v0.10.1', 'Login page loads without console errors (BUG-055)', errs.length === 0, errs.join(' | ').slice(0, 200));
+  }
   // ── Performance on the 200-task fixture ──────────────────────────────────────────────────────
   {
     const {page} = partner; const timings = {};

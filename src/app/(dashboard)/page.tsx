@@ -12,7 +12,8 @@ import { Briefcase, ListTodo, Clock, Bell } from "lucide-react";
 
 export default function DashboardPage() {
   const { t, lang } = useI18n();
-  const { user } = useAuth();
+  const { user, can } = useAuth();
+  const [failed, setFailed] = React.useState(false);
   const [data, setData] = React.useState<{
     activeCases: number;
     pendingTasks: number;
@@ -24,9 +25,10 @@ export default function DashboardPage() {
     void fetch("/api/dashboard/summary")
       .then((r) => (r.ok ? r.json() : Promise.reject()))
       .then(setData)
-      .catch(() => setData(null));
+      .catch(() => { setData(null); setFailed(true); });
   }, []);
 
+  if (failed) return <p role="alert" className="text-destructive">{t("dashboard.loadFailed")}</p>;
   if (!data) {
     return (
       <div className="grid gap-4 md:grid-cols-2 lg:grid-cols-4">
@@ -43,7 +45,7 @@ export default function DashboardPage() {
         <p className="text-muted-foreground">
           <bdi dir="auto">{lang === "ar" ? user?.nameAr || user?.name : user?.name}</bdi> — {user?.roleName ? t("roles." + user.roleName) : ""}
         </p>
-        <Link
+        {can("viewOwnTimeEntries") && <Link
           href="/work-logs"
           className={cn(
             buttonVariants(),
@@ -51,7 +53,7 @@ export default function DashboardPage() {
           )}
         >
           {t("nav.workLogs")}
-        </Link>
+        </Link>}
       </div>
       <div className="grid gap-4 md:grid-cols-2 lg:grid-cols-4">
         <Card className="border-heritage-gold/40">

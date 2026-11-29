@@ -15,9 +15,10 @@ function metrics(r) {
   const tasksMs = visited.filter(p => p.route === '/tasks').map(p => p.ms);
   return {routes: visited.length, errors: pages.length - visited.length, httpErrors, consoleErrors, logo400, forbidden: [...forbidden], slow, overflow, latin: [...latin], tasksMax: Math.max(...tasksMs), tasksMedian: tasksMs.sort((a, b) => a - b)[Math.floor(tasksMs.length / 2)]};
 }
-const b = metrics(load('before')), a = metrics(load('after'));
+const [pa, pb] = [process.argv[2] || 'before', process.argv[3] || 'after'];
+const b = metrics(load(pa)), a = metrics(load(pb));
 const row = (k, x, y) => `| ${k} | ${x} | ${y} |`;
-console.log(['| Metric (all runs) | Before (v0.9.1) | After (v0.10.0) |', '|---|---|---|',
+console.log(['| Metric (all runs) | ' + pa + ' | ' + pb + ' |', '|---|---|---|',
   row('Page visits', b.routes, a.routes),
   row('HTTP ≥ 400 responses', b.httpErrors, a.httpErrors),
   row('Console errors', b.consoleErrors, a.consoleErrors),

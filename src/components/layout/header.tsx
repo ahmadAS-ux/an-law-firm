@@ -78,6 +78,9 @@ export function AppHeader() {
     e.preventDefault();
     if (!q.trim()) return;
     const encoded = encodeURIComponent(q.trim());
+    // Pages already open listen for this event; navigation alone would not re-read the query.
+    window.dispatchEvent(new CustomEvent("header-search", { detail: q.trim() }));
+    if (pathname.startsWith("/settings/users")) { router.push(`/settings/users?search=${encoded}`); return; }
     if (pathname.startsWith("/cases"))     { router.push(`/cases?search=${encoded}`);     return; }
     if (pathname.startsWith("/tasks"))     { router.push(`/tasks?search=${encoded}`);     return; }
     if (pathname.startsWith("/clients"))   { router.push(`/clients?search=${encoded}`);   return; }

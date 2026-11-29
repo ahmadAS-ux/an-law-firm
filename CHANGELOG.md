@@ -164,3 +164,21 @@ The firm's six Task Management requirements were re-proved as acceptance criteri
 
 ### Verification
 92 unit tests (27 new), v0.8 16/16 and v0.9 17/17 HTTP integration groups on fresh databases, lint, typecheck and production build. Browser sweeps before and after, plus acceptance scenarios: `docs/qa/evidence/`, `docs/acceptance/evidence/`. Staging was not browsed with credentials in this run (see LAST_SESSION.md).
+
+## v0.10.1 — QA follow-up: calendar, inline approvals, permission pages and polish (2026-11-30)
+
+Fixes 14 of the 15 items scheduled by the v0.10.0 audit. No schema change and no new dependency. Task notes (BUG-053) move to v0.11.0 because they need a migration. BUG-068 (Accountant time-entry permissions) awaits the firm's decision.
+
+### Fixed
+- **Calendar (BUG-052):** month view of task due dates in Riyadh time (Gregorian, weeks start on Sunday), with an agenda list on phones. Outlook sync remains v1.0.
+- **Approvals (BUG-059):** approve or reject (with a reason) pending tasks directly from the list, which also shows who submitted each task, when, the responsible person and the due date.
+- **Permissions in the UI (BUG-065, BUG-066):** one shared route-permission map drives the sidebar and a bilingual "no permission" message for pages opened by URL. The dashboard work-log shortcut is shown only to roles that log time.
+- **Search (BUG-061):** search boxes on Files and Users; the header search also filters a page that is already open.
+- **Dashboard (BUG-054):** a clear error message instead of endless loading placeholders.
+- **Tables and badges (BUG-063, BUG-064):** fixed column widths for previous/new values; the notification count reads "9+" in Arabic.
+- **Accessibility and Arabic text (BUG-056, BUG-057, BUG-067):** one `h1` per page; localized, direction-aware dialog close button; Latin fragments (CSV, PDF, Microsoft 365, UTC+3) isolated inside Arabic text; the Matters search placeholder fixed; the Settings firm-name labels corrected.
+- **No external font request (BUG-058):** Tajawal and DM Sans come only from the bundled `next/font` files.
+- **Login page console error (BUG-055):** the app shell asks `/api/auth/me?optional=1`, which answers 200 `{user: null}` when signed out. The plain call keeps its 401 contract.
+- **v0.7 integration harness (BUG-060):** moved from the retired shared-secret picker to password login, and runs green again.
+- **Arabic text with Latin words:** the shared `BidiStr` helper no longer pulls the trailing space into the left-to-right run (the Outlook banner read "Outlookستتوفر") and keeps "UTC+3" in one piece.
+- **Calendar speed:** `GET /api/tasks?from=&to=` (validated ISO dates, at most 62 days, same scope) loads only the visible six weeks. Task links no longer prefetch, so a month with 100+ tasks no longer fires 100+ background page requests. Desktop calendar load went from 3.6–8.4 s to 1.5–2.5 s locally.

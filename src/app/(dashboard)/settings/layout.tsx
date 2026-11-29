@@ -22,8 +22,8 @@ export default function SettingsLayout({ children }: { children: React.ReactNode
 
   return (
     <div className="space-y-6">
-      <h1 className="text-xl font-semibold">{t("settings.title")}</h1>
-      <nav className="flex gap-1 border-b border-border pb-0" aria-label="Settings navigation">
+      <h2 className="text-xl font-semibold">{t("settings.title")}</h2>
+      <nav className="flex gap-1 border-b border-border pb-0" aria-label={t("settings.title")}>
         {tabs.map((tab) => {
           const isActive = tab.href === "/settings"
             ? pathname === "/settings"

@@ -6,12 +6,13 @@ import { useI18n } from "@/contexts/language-context";
 import { RoleGuard } from "@/components/role-guard";
 import { Badge } from "@/components/ui/badge";
 import { Button } from "@/components/ui/button";
+import { BidiStr } from "@/components/bidi";
 
 function SectionCard({ title, children }: { title: string; children: React.ReactNode }) {
   return (
     <div className="rounded-md border border-heritage-gold/20 overflow-hidden">
       <div className="bg-[#1A1A1A] px-4 py-2 border-b border-heritage-gold/50">
-        <h2 className="font-semibold text-white">{title}</h2>
+        <h2 className="font-semibold text-white"><BidiStr text={title} /></h2>
       </div>
       <div className="p-4 space-y-3 bg-card">{children}</div>
     </div>
@@ -41,16 +42,16 @@ export default function SettingsPage() {
         {/* Section 1 — Firm Information */}
         <SectionCard title={t("settings.firmInfo")}>
           <InfoRow
-            label={t("settings.firmNameEn")}
+            label={t("settings.firmNameEnLabel")}
             value={
               <bdi dir="ltr" className="font-medium">
-                Abdullah Alaamri &amp; Dr. Nawaf Alsheikh Law Firm
+                {t("settings.firmNameEn")}
               </bdi>
             }
           />
           <InfoRow
-            label={t("settings.firmNameAr")}
-            value="عبدالله العامري ود.نواف آل الشيخ للمحاماة والاستشارات القانونية"
+            label={t("settings.firmNameArLabel")}
+            value={<bdi dir="rtl">{t("settings.firmNameAr")}</bdi>}
           />
           <InfoRow
             label={t("settings.managingPartners")}
@@ -106,14 +107,14 @@ export default function SettingsPage() {
 
         {/* Section 4 — Microsoft 365 Integration */}
         <SectionCard title={t("settings.microsoft365")}>
-          <p className="text-sm text-muted-foreground">{t("settings.m365Status")}</p>
+          <p className="text-sm text-muted-foreground"><BidiStr text={t("settings.m365Status")} /></p>
           <Button
             disabled
             className="bg-heritage-gold text-white opacity-50 cursor-not-allowed"
           >
-            {t("settings.m365ConnectBtn")}
+            <BidiStr text={t("settings.m365ConnectBtn")} />
           </Button>
-          <p className="text-xs text-muted-foreground">{t("settings.m365Helper")}</p>
+          <p className="text-xs text-muted-foreground"><BidiStr text={t("settings.m365Helper")} /></p>
         </SectionCard>
       </div>
     </RoleGuard>

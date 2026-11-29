@@ -162,7 +162,7 @@ export default function MattersPage() {
   return (
     <div className="space-y-4 p-4">
       <div className="flex items-center justify-between">
-        <h1 className="text-xl font-semibold">{t("matter.title")}</h1>
+        <h2 className="text-xl font-semibold">{t("matter.title")}</h2>
         {canCreate && (
           <Button
             size="sm"
@@ -178,7 +178,7 @@ export default function MattersPage() {
       <div className="flex flex-wrap gap-2">
         <Input
           className="h-8 w-48 text-sm"
-          placeholder={t("search") ?? "Search"}
+          placeholder={t("common.search")}
           value={search}
           onChange={(e) => setSearch(e.target.value)}
         />

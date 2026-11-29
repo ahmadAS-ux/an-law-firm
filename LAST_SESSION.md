@@ -1,3 +1,42 @@
+# Session — v0.10.1 QA follow-up
+
+---
+SESSION SUMMARY — v0.10.1
+Date: 2026-11-30
+What was done: Fixed 14 of the 15 items scheduled by the v0.10.0 audit:
+- task due-date calendar;
+- inline approvals;
+- shared route-permission map with a "no permission" page;
+- search on Files and Users;
+- dashboard error state;
+- one h1 per page, a localized dialog close button, Arabic/Latin text isolation (including a fix to the shared BidiStr helper), no Google Fonts request, no login-page console error;
+- the v0.7 integration harness repaired.
+
+Task notes (BUG-053) move to v0.11.0 because they need a migration. Found BUG-068: the Accountant role's time-entry permissions contradict each other; the firm must decide.
+Files changed: src/lib/route-permissions.ts (new), src/lib/bidi-segments.ts (new), sidebar, dashboard layout/page, calendar, approvals, files, settings (users, layout, page), tasks (list, detail, workflow component), HR reports, matters, notification bell, dialog, auth provider, /api/auth/me, /api/tasks, globals.css, i18n (+14 key pairs, 444 keys), scripts/test-v070-integration.ts, QA scripts, docs.
+Decisions made: see Assumptions below.
+Next session should start with: Ahmad's actions from the v0.10.0 entry below (disk, accounts, staging re-run, restore rehearsal), the firm's answer on BUG-068, then v0.11.0 (task notes, with a fresh staging backup).
+---
+
+Verification (local production build behind Basic auth, disposable PostgreSQL):
+- **Unit tests:** 102 (10 new).
+- **HTTP integration:** v0.7 15/15 (repaired), v0.8 16/16, v0.9 17/17 (`docs/verification/v0101-*.log`).
+- **Acceptance flows:** 45/45 on the final build, including 6 new v0.10.1 checks: inline approval, calendar grid and 390 px agenda, users search, no-permission page with no work-log shortcut for System Admin, and no console error on the login page. Results: `docs/acceptance/evidence/acceptance-results.json`.
+- **Performance (local):** dashboard 0.72 s, 200-task list 1.19 s, approvals 0.84 s, quarterly HR API 0.24 s. Calendar 1.5–2.5 s across roles after windowing and turning off link prefetch (was 3.6–8.4 s).
+- **Full module sweep** (`docs/qa/evidence/v0101/`), v0.10.0 → v0.10.1: HTTP ≥ 400 responses 33 → 2, console errors 40 → 2, 403 calls 27 → 2 (both are BUG-068), English-only strings in Arabic mode 18 → 10 (remaining: demo-data names plus one Settings title, now isolated).
+- **Release state:** lint, typecheck and build pass. **Not committed or pushed:** waiting for Ahmad's go-ahead (global rule: ask before committing/pushing; the v0.10.0 standing approval covered that prompt only).
+
+### Assumptions (v0.10.1)
+1. **BUG-053 deferred.** It needs a schema migration, and Render's pre-deploy would apply it on push without the mandatory fresh `pg_dump` (no `DATABASE_URL` in this process).
+2. **BUG-068 not changed.** Granting Accountants client/case visibility, or removing their time-entry permission, is a confidentiality and policy decision for the firm.
+3. **Calendar:** Gregorian months in Riyadh time, Sunday week start, rejected and cancelled tasks hidden. Outlook sync stays v1.0.
+4. **One h1 per page:** the header title is the h1 and page titles became h2. Pages had duplicated the section name as a second h1.
+5. **`/api/auth/me?optional=1`:** returns 200 `{user:null}` for the app shell. The plain call keeps its 401 contract (asserted by the v0.8 harness).
+6. **v0.7 harness updated, not replaced:** each check keeps its purpose. The picker check now proves the retired body is refused, and the Accountant file list check accepts the v0.8 403.
+7. **Local test database restarts.** It was restarted twice after a killed background command left it recovering. The data was intact (only the disposable local cluster was affected).
+
+---
+
 # Session — v0.10.0 client acceptance verification, QA/UX audit and fixes
 
 ---

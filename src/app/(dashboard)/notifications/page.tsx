@@ -41,7 +41,7 @@ export default function NotificationsPage() {
   return (
     <div className="space-y-4">
       <div className="flex flex-wrap items-center justify-between gap-3">
-        <h1 className="text-2xl font-semibold">{t("nav.notifications")}</h1>
+        <h2 className="text-2xl font-semibold">{t("nav.notifications")}</h2>
         {items.some((n) => !n.isRead) && (
           <Button type="button" variant="outline" onClick={async () => { await markRead({ markAll: true }); await load(); }}>
             {t("notifications.markAll")}

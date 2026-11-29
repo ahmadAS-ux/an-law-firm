@@ -29,6 +29,8 @@ async function start(port: number, overrides: Record<string, string> = {}) {
 }
 async function main() {
   process.env.ALLOW_DEMO_SEED = "true";
+  // v0.10.1: the shared-secret picker was retired in v0.8; demo users sign in with this local-only test password.
+  process.env.DEMO_PASSWORD = "local-v070-demo-password-0001";
   await db.systemFlag.upsert({ where: { key: "DEMO_DATABASE" }, create: { key: "DEMO_DATABASE" }, update: {} });
   await seedReference(db);
   let fixture = await seedDemo(db);
@@ -46,6 +48,7 @@ async function main() {
   assert.equal(await db.task.count({ where: { isDemo: true } }), 0);
   pass("demo cleanup retains audited user and audit history, removes only demo targets");
   fixture = await seedDemo(db);
+  await db.user.updateMany({ where: { id: { in: fixture.users.map((u) => u.id) } }, data: { mustChangePassword: false } });
   const roles = await db.role.findMany();
   const employeeRole = roles.find((r) => r.name === "EMPLOYEE")!;
   const partnerRole = roles.find((r) => r.name === "PARTNER")!;
@@ -80,14 +83,16 @@ async function main() {
   assert.equal((await request("/api/tasks", await signSession(employee.id, secret, Math.floor(Date.now() / 1000) - 50000))).status, 401);
   pass("API rejects missing, forged and expired sessions as JSON 401");
   const login = (body: unknown) => request("/api/auth/login", undefined, { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify(body) });
+  // The retired picker body (userId + devSecret) must not sign anyone in, even with the old shared secret.
   assert.equal((await login({ userId: partner.id })).status, 401);
-  assert.equal((await login({ userId: partner.id, devSecret: "wrong" })).status, 401);
-  const accepted = await login({ userId: partner.id, devSecret: "test-secret" });
+  assert.equal((await login({ userId: partner.id, devSecret: "test-secret" })).status, 401);
+  assert.equal((await login({ email: partner.email, password: "wrong-password-value" })).status, 401);
+  const accepted = await login({ email: partner.email, password: process.env.DEMO_PASSWORD });
   assert.equal(accepted.status, 200);
   const dto = (await accepted.json()).user;
-  assert.equal(dto.mfaEnabled, undefined); assert.equal(dto.isDemo, undefined);
+  assert.equal(dto.mfaEnabled, undefined); assert.equal(dto.isDemo, undefined); assert.equal(dto.passwordHash, undefined);
   assert.deepEqual((await (await request("/api/auth/me", tokens.partner)).json()).user, dto);
-  pass("picker requires secret; login and me share safe DTO");
+  pass("retired picker body is refused; password login and me share the safe DTO");
   await db.user.update({ where: { id: employee.id }, data: { isActive: false } });
   assert.equal((await request("/api/tasks", tokens.employee)).status, 401);
   await db.user.update({ where: { id: employee.id }, data: { isActive: true, deletedAt: new Date() } });
@@ -101,7 +106,9 @@ async function main() {
   const download = `/api/files/${file.id}/download`;
   assert.equal((await request(download)).status, 401);
   assert.equal((await request(download, tokens.outsider)).status, 404);
-  assert.ok(!(await (await request("/api/files", tokens.outsider)).json()).files.some((f: { id: string }) => f.id === file.id));
+  // Since v0.8 the outsider role (Accountant) has no viewFiles grant: the list answers 403 rather than an empty list.
+  const outsiderList = await request("/api/files", tokens.outsider);
+  assert.ok(outsiderList.status === 403 || !(await outsiderList.json()).files.some((f: { id: string }) => f.id === file.id));
   const readable = await request(download, tokens.employee);
   assert.equal(readable.status, 200); assert.match(readable.headers.get("content-disposition")!, /^attachment;/);
   assert.equal(readable.headers.get("cache-control"), "private, no-store");
@@ -131,8 +138,8 @@ async function main() {
   pass("locked matrix edit rejected and audited");
   const disabled = await start(3318, { DEV_LOGIN_PICKER_ENABLED: "false" });
   assert.equal((await fetch(disabled + "/api/auth/users", { headers: { Authorization: basic } })).status, 404);
-  assert.equal((await fetch(disabled + "/api/auth/login", { method: "POST", headers: { Authorization: basic } })).status, 404);
-  pass("picker disabled by server flag");
+  assert.equal((await fetch(disabled + "/api/auth/login", { method: "POST", headers: { Authorization: basic } })).status, 401);
+  pass("retired picker user list is 404 and login without credentials is refused");
   const noSecret = await start(3319, { NEXTAUTH_SECRET: "" });
   assert.equal((await fetch(noSecret + "/api/auth/login", { method: "POST", headers: { Authorization: basic, "Content-Type": "application/json" }, body: JSON.stringify({ userId: partner.id, devSecret: "test-secret" }) })).status, 503);
   pass("missing signing secret fails closed");

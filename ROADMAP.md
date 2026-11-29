@@ -195,3 +195,12 @@ Limit: the evidence comes from a local production build behind Basic auth, not f
 | 8 No forgeable sessions / public file URLs | Met (unchanged) | v0.8 integration; `/uploads/*` 404 |
 
 Next: v0.10.1 for the deferred Medium/Low items (calendar of task due dates, task notes with migration, inline approvals, dashboard error state). Then the pilot gate review once gates 4–6 close.
+
+
+## v0.10.1 — QA follow-up (2026-11-30)
+
+14 of the 15 items scheduled by the v0.10.0 audit are fixed (CHANGELOG v0.10.1): a task due-date calendar, inline approvals, a shared route-permission map with a "no permission" page, search on Files and Users, the dashboard error state, accessibility, Arabic text and font fixes, and the repaired v0.7 harness. No schema change.
+
+- **BUG-053 (task notes)** moves to **v0.11.0**, the next migration-bearing release. It needs the per-version staging backup and shadow diff, which require `DATABASE_URL` in the executing process.
+- **BUG-068 (Accountant time-entry permissions contradict each other)** waits on a firm decision.
+- **Pilot gate status is unchanged from v0.10.0:** gate 4 partial; gates 5 and 6 open.

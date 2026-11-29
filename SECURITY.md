@@ -256,3 +256,17 @@ No schema change, no new dependency, no change to the role/permission policy or 
 - **Destructive actions** (delete task, delete file, reset password, deactivate user) now require confirmation in the UI. Server authorization is unchanged.
 
 Gate status after v0.10.0: gates 1–3 have local evidence plus staging smoke from 2026-09-10. Gate 4 remains partial (dependency advisories). Gate 5 remains open: uploads are paused, not durable. Gate 6 remains open (restore rehearsal). Gates 7–8 are unchanged.
+
+
+## v0.10.1 — 2026-11-30
+
+No schema, dependency, role-policy or approval-invariant change. Server authorization is unchanged; the items below are UI or contract-preserving:
+
+- **Route permission map** (`src/lib/route-permissions.ts`) decides sidebar visibility and shows a "no permission" message when a page is opened by URL. It is presentation only: every API still enforces its own DB grant and scope, and the map uses the same keys.
+- **`GET /api/auth/me?optional=1`** answers 200 `{user: null}` with no session (used by the app shell to avoid console noise). Without the parameter the 401 contract is unchanged and still asserted by the v0.8 harness. It reveals nothing beyond "not signed in".
+- **Inline approval** on the Approvals list calls the same `POST /api/tasks/[id]/approve|reject` endpoints (Partner/Admin Staff invariant unchanged; a rejection still requires a note).
+- **`GET /api/tasks?from=&to=`** adds an optional due-date window, used by the calendar. Bounds must be valid dates, `to > from`, and the span at most 62 days, otherwise the window is ignored. Task scope predicates and the response sanitiser are unchanged.
+- **No runtime request to fonts.googleapis.com** any more (fonts are bundled by `next/font`).
+- **v0.7 harness** now proves that the retired picker body `{userId, devSecret}` is refused (401) even with the old shared secret.
+
+Open security-relevant item: **BUG-068** (Accountant time-entry permissions are inconsistent). It is not a data leak (the APIs refuse), but the firm must decide which way to resolve it.

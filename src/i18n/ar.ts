@@ -432,5 +432,19 @@ Object.assign(ar,{
   "perm.scope.ALL": "جميع السجلات",
   "perm.scope.OWN_DEPARTMENT": "الإدارة نفسها",
   "perm.scope.OWN": "السجلات الخاصة",
-  "perm.scope.PARTIAL": "جزئي (مرفوض)"
+  "perm.scope.PARTIAL": "جزئي (مرفوض)",
+  "common.noPermission": "ليست لديك صلاحية لفتح هذه الصفحة.",
+  "common.backToDashboard": "العودة إلى لوحة التحكم",
+  "common.close": "إغلاق",
+  "calendar.dueTasks": "مواعيد استحقاق المهام",
+  "calendar.prev": "الشهر السابق",
+  "calendar.next": "الشهر التالي",
+  "calendar.today": "اليوم",
+  "calendar.empty": "لا توجد مهام مستحقة في هذا الشهر.",
+  "calendar.more": "أخرى",
+  "dashboard.loadFailed": "تعذر تحميل أرقام لوحة التحكم. حدّث الصفحة أو حاول لاحقاً.",
+  "users.search": "البحث في المستخدمين",
+  "files.search": "البحث في الملفات",
+  "settings.firmNameEnLabel": "اسم المكتب بالإنجليزية",
+  "settings.firmNameArLabel": "اسم المكتب بالعربية"
 });

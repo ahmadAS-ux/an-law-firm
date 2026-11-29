@@ -30,6 +30,9 @@ export default function FilesPage() {
   const [busy, setBusy] = React.useState(false);
   const [toDelete, setToDelete] = React.useState<FileRow | null>(null);
   const inputRef = React.useRef<HTMLInputElement>(null);
+  const [query, setQuery] = React.useState("");
+  React.useEffect(() => { const q = new URLSearchParams(window.location.search).get("search"); if (q) setQuery(q); }, []);
+  React.useEffect(()=>{const on=(e:Event)=>setQuery(String((e as CustomEvent).detail??""));window.addEventListener("header-search",on);return()=>window.removeEventListener("header-search",on);},[]);
   const caseLabel = (c: { caseNumber: string; title: string; titleAr: string }) => `${c.caseNumber} — ${lang === "ar" ? c.titleAr || c.title : c.title || c.titleAr}`;
 
   const load = React.useCallback(async () => {
@@ -78,7 +81,7 @@ export default function FilesPage() {
 
   return (
     <div className="space-y-5">
-      <h1 className="text-2xl font-semibold">{t("nav.files")}</h1>
+      <h2 className="text-2xl font-semibold">{t("nav.files")}</h2>
       {can("uploadFiles") && (
         <section className="space-y-3 rounded border p-4">
           <h2 className="text-lg font-semibold">{t("files.upload")}</h2>
@@ -106,8 +109,10 @@ export default function FilesPage() {
       ) : files.length === 0 ? (
         <p>{t("files.empty")}</p>
       ) : (
+        <>
+        <label className="block max-w-md space-y-1"><span>{t("files.search")}</span><input type="search" value={query} onChange={(e) => setQuery(e.target.value)} className="block w-full rounded border bg-background p-2" /></label>
         <ul className="space-y-3">
-          {files.map((f) => (
+          {files.filter((f) => { const q = query.trim().toLowerCase(); return !q || [f.originalName, f.name, f.case?.caseNumber, f.case?.title, f.case?.titleAr, f.case?.client?.name, f.case?.client?.nameAr].some((v) => (v ?? "").toLowerCase().includes(q)); }).map((f) => (
             <li key={f.id} className="flex flex-wrap items-center justify-between gap-3 rounded border p-4">
               <div className="flex min-w-0 items-start gap-3">
                 <FileIcon className="mt-1 h-6 w-6 shrink-0 text-heritage-gold" aria-hidden="true" />
@@ -129,6 +134,7 @@ export default function FilesPage() {
             </li>
           ))}
         </ul>
+        </>
       )}
       <ConfirmDialog open={!!toDelete} title={t("files.deleteConfirmTitle")} body={t("files.deleteConfirmBody")} confirmLabel={t("files.delete")} onClose={() => setToDelete(null)} onConfirm={async () => { if (toDelete) await remove(toDelete); }} />
     </div>

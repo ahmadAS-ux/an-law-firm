@@ -23,6 +23,7 @@ import {
   LogOut,
 } from "lucide-react";
 import { cn } from "@/lib/utils";
+import { mayOpen } from "@/lib/route-permissions";
 import { useI18n } from "@/contexts/language-context";
 import { LanguageSwitcher } from "@/components/layout/language-switcher";
 import { Button } from "@/components/ui/button";
@@ -56,24 +57,24 @@ function BrandLogo({ size = "sidebar" }: { size?: "sidebar" | "sheet" }) {
   );
 }
 
-// Each entry is shown only when the user holds the permission its page/API requires, so no role is offered a
-// module that answers 403 (v0.10.0 QA finding).
-const links: { href: string; key: string; icon: React.ComponentType<{ className?: string }>; perm?: string; roles?: string[] }[] = [
+// Visibility comes from the shared route rules (src/lib/route-permissions.ts): the same permission each page's API
+// requires, so no role is offered a module that answers 403.
+const links: { href: string; key: string; icon: React.ComponentType<{ className?: string }> }[] = [
   { href: "/", key: "nav.dashboard", icon: LayoutDashboard },
-  { href: "/clients", key: "nav.clients", icon: Users, perm: "viewClients" },
-  { href: "/cases", key: "nav.cases", icon: Briefcase, perm: "viewCases" },
-  { href: "/matters", key: "nav.matters", icon: FileText, perm: "viewMatterContent" },
-  { href: "/tasks", key: "nav.tasks", icon: ListTodo, perm: "viewTasks" },
-  { href: "/work-logs", key: "nav.workLogs", icon: Clock, perm: "viewOwnTimeEntries" },
-  { href: "/calendar", key: "nav.calendar", icon: Calendar, perm: "viewTasks" },
-  { href: "/files", key: "nav.files", icon: FolderOpen, perm: "viewFiles" },
-  { href: "/services", key: "nav.services", icon: Scale, perm: "manageWorkTypes" },
-  { href: "/hr-reports", key: "nav.hrReports", icon: BarChart3, perm: "viewAllReports" },
-  { href: "/audit-log", key: "nav.auditLog", icon: ScrollText, perm: "viewAuditLog" },
-  { href: "/conflict-check", key: "nav.conflictCheck", icon: GitMerge, perm: "runConflictChecks" },
-  { href: "/notifications", key: "nav.notifications", icon: Bell, perm: "viewNotifications" },
-  { href: "/users", key: "nav.users", icon: UserCog, perm: "manageUsers", roles: ["PARTNER", "SYSTEM_ADMIN"] },
-  { href: "/settings", key: "nav.settings", icon: Settings, perm: "systemSettings" },
+  { href: "/clients", key: "nav.clients", icon: Users },
+  { href: "/cases", key: "nav.cases", icon: Briefcase },
+  { href: "/matters", key: "nav.matters", icon: FileText },
+  { href: "/tasks", key: "nav.tasks", icon: ListTodo },
+  { href: "/work-logs", key: "nav.workLogs", icon: Clock },
+  { href: "/calendar", key: "nav.calendar", icon: Calendar },
+  { href: "/files", key: "nav.files", icon: FolderOpen },
+  { href: "/services", key: "nav.services", icon: Scale },
+  { href: "/hr-reports", key: "nav.hrReports", icon: BarChart3 },
+  { href: "/audit-log", key: "nav.auditLog", icon: ScrollText },
+  { href: "/conflict-check", key: "nav.conflictCheck", icon: GitMerge },
+  { href: "/notifications", key: "nav.notifications", icon: Bell },
+  { href: "/users", key: "nav.users", icon: UserCog },
+  { href: "/settings", key: "nav.settings", icon: Settings },
 ];
 
 function NavLink({
@@ -128,8 +129,7 @@ export function AppSidebarNav({ mobile }: { mobile?: boolean }) {
             active={active}
           />
         );
-        if (item.perm && !can(item.perm)) return null;
-        if (item.roles && !item.roles.includes(user?.roleName ?? "")) return null;
+        if (!mayOpen(item.href, user)) return null;
         return <div key={item.href}>{inner}</div>;
       })}
     </div>

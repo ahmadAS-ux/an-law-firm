@@ -28,6 +28,7 @@ import {
   SelectTrigger,
   SelectValue,
 } from "@/components/ui/select-radix";
+import { BidiStr } from "@/components/bidi";
 import { useTheme } from "next-themes";
 import { useAuth } from "@/contexts/auth-provider";
 import { useI18n } from "@/contexts/language-context";
@@ -287,7 +288,7 @@ export default function HrReportsPage() {
     <div className="flex flex-col gap-6 p-1">
       {/* ── Title + Export ───────────────────────────────────────────── */}
       <div className="flex flex-wrap items-center justify-between gap-3">
-        <h1 className="text-xl font-bold text-foreground">{t("hrReports.title")}</h1>
+        <h2 className="text-xl font-bold text-foreground">{t("hrReports.title")}</h2>
         <div className="flex gap-2">
           <Button
             size="sm"
@@ -296,7 +297,7 @@ export default function HrReportsPage() {
             onClick={() => exportCsv(sorted, lang)}
           >
             <Download className="me-1.5 h-4 w-4" />
-            {t("hr.exportCsv")}
+            <BidiStr text={t("hr.exportCsv")} />
           </Button>
           <Button
             size="sm"
@@ -305,7 +306,7 @@ export default function HrReportsPage() {
             onClick={() => window.print()}
           >
             <FileText className="me-1.5 h-4 w-4" />
-            {t("hr.exportPdf")}
+            <BidiStr text={t("hr.exportPdf")} />
           </Button>
         </div>
       </div>

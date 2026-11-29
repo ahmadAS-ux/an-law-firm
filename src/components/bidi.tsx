@@ -1,4 +1,6 @@
 import * as React from "react";
+import { bidiSegments } from "@/lib/bidi-segments";
+export { bidiSegments } from "@/lib/bidi-segments";
 
 /** Wrap an English/LTR fragment inside Arabic text */
 export function LTR({ children }: { children: React.ReactNode }) {
@@ -32,12 +34,11 @@ export function RTL({ children }: { children: React.ReactNode }) {
  *   → "وضع التطوير — تسجيل الدخول عبر <bdi>Microsoft</bdi> قريباً"
  */
 export function BidiStr({ text }: { text: string }) {
-  // Split on Latin runs (letters, digits, common punctuation used in brand names)
-  const parts = text.split(/([A-Za-z][A-Za-z0-9\s.,&/@():-]*)/g);
+  const parts = bidiSegments(text);
   return (
     <>
-      {parts.map((part, i) =>
-        /^[A-Za-z]/.test(part) ? (
+      {parts.map(({ text: part, latin }, i) =>
+        latin ? (
           <bdi key={i} dir="ltr" style={{ unicodeBidi: "isolate" }}>
             {part}
           </bdi>

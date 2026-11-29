@@ -1,0 +1,9 @@
+
+ RUN  v4.1.5 C:/Users/Administrator/Documents/CLAUDE/A&N law firm/Sand/an-law-firm
+
+
+ Test Files  9 passed (9)
+      Tests  102 passed (102)
+   Start at  01:13:48
+   Duration  6.01s (transform 6.20s, setup 10.62s, import 7.11s, tests 2.85s, environment 5ms)
+

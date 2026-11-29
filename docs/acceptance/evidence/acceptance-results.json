@@ -1,6 +1,6 @@
 {
  "base": "http://localhost:3340",
- "generatedAt": "2026-11-29T20:10:57.010Z",
+ "generatedAt": "2026-11-29T22:06:27.709Z",
  "results": [
   {
    "req": "onboarding",
@@ -107,7 +107,7 @@
    "req": "R3",
    "check": "five statuses visible as badges (AR)",
    "pass": true,
-   "detail": "للتنفيذ | قيد التنفيذ | مكتملة | مرفوضة | بانتظار الاعتماد",
+   "detail": "للتنفيذ | بانتظار الاعتماد | قيد التنفيذ | مكتملة | مرفوضة",
    "shots": [
     "docs/acceptance/evidence/r3-status-badges-ar.png"
    ]
@@ -132,7 +132,7 @@
    "req": "R3",
    "check": "five statuses visible as badges (EN)",
    "pass": true,
-   "detail": "To do | In progress | Completed | Rejected | Pending approval",
+   "detail": "To do | Pending approval | In progress | Completed | Rejected",
    "shots": [
     "docs/acceptance/evidence/r3-status-badges-en.png"
    ]
@@ -284,7 +284,7 @@
    "req": "2c-notifications",
    "check": "approver notified of pending task by name; link opens that task",
    "pass": true,
-   "detail": "/tasks/cmx29u7vu0007v2hwwoyzfsln",
+   "detail": "/tasks/cmx2dzb90000vv2vo8bqahpui",
    "shots": [
     "docs/acceptance/evidence/notifications-partner-ar.png"
    ]
@@ -312,7 +312,7 @@
    "req": "2c-session",
    "check": "expired session on navigation: redirect with message, return to the same page after sign-in",
    "pass": true,
-   "detail": "?next=%2Ftasks%2Fcmx29u7vu0007v2hwwoyzfsln&expired=1",
+   "detail": "?next=%2Ftasks%2Fcmx2dzb90000vv2vo8bqahpui&expired=1",
    "shots": [
     "docs/acceptance/evidence/session-expired-login-ar.png"
    ]
@@ -338,10 +338,62 @@
    ]
   },
   {
+   "req": "v0.10.1",
+   "check": "Approvals list: a pending task is approved inline (BUG-059)",
+   "pass": true,
+   "detail": "TODO",
+   "shots": [
+    "docs/acceptance/evidence/v0101-approvals-inline-ar.png"
+   ]
+  },
+  {
+   "req": "v0.10.1",
+   "check": "Calendar shows the task on its due date in the month grid (BUG-052)",
+   "pass": true,
+   "detail": "",
+   "shots": [
+    "docs/acceptance/evidence/v0101-calendar-ar.png"
+   ]
+  },
+  {
+   "req": "v0.10.1",
+   "check": "Calendar agenda list on a 390 px screen shows the task (BUG-052)",
+   "pass": true,
+   "detail": "",
+   "shots": [
+    "docs/acceptance/evidence/v0101-calendar-ar-390.png"
+   ]
+  },
+  {
+   "req": "v0.10.1",
+   "check": "Users page search filters the list (BUG-061)",
+   "pass": true,
+   "detail": "",
+   "shots": [
+    "docs/acceptance/evidence/v0101-users-search-ar.png"
+   ]
+  },
+  {
+   "req": "v0.10.1",
+   "check": "System Admin: no work-log shortcut; Clients by URL shows a no-permission message (BUG-065, BUG-066)",
+   "pass": true,
+   "detail": "shortcut 0",
+   "shots": [
+    "docs/acceptance/evidence/v0101-no-permission-ar.png"
+   ]
+  },
+  {
+   "req": "v0.10.1",
+   "check": "Login page loads without console errors (BUG-055)",
+   "pass": true,
+   "detail": "",
+   "shots": []
+  },
+  {
    "req": "2c-performance",
    "check": "dashboard, 200-task list, approvals and quarterly HR report each under 3 s locally",
    "pass": true,
-   "detail": "{\"dashboard\":831,\"tasks-200\":1454,\"approvals\":1006,\"hr-quarter-api\":256,\"tasks-api\":772}",
+   "detail": "{\"dashboard\":719,\"tasks-200\":1190,\"approvals\":836,\"hr-quarter-api\":244,\"tasks-api\":636}",
    "shots": []
   }
  ]

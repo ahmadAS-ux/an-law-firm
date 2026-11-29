@@ -13,7 +13,9 @@ const out = path.join(root, 'docs/qa/evidence', phase);
 fs.mkdirSync(out, {recursive: true});
 const ROLES = ['PARTNER', 'ADMIN_STAFF', 'SYSTEM_ADMIN', 'DEPARTMENT_MANAGER', 'EMPLOYEE', 'ACCOUNTANT'];
 const email = r => `qa-${r.toLowerCase().replace(/_/g, '-')}@test.anlawfirm.local`;
-const ROUTES = ['/', '/clients', '/cases', '/matters', '/tasks', '/approvals', '/work-logs', '/work-logs/my-logs', '/work-logs/dashboard', '/calendar', '/files', '/services', '/hr-reports', '/audit-log', '/conflict-check', '/notifications', '/settings', '/settings/users', '/settings/permissions', '/settings/departments', '/users'];
+const ALL_ROUTES = ['/', '/clients', '/cases', '/matters', '/tasks', '/approvals', '/work-logs', '/work-logs/my-logs', '/work-logs/dashboard', '/calendar', '/files', '/services', '/hr-reports', '/audit-log', '/conflict-check', '/notifications', '/settings', '/settings/users', '/settings/permissions', '/settings/departments', '/users'];
+// QA_ROUTES=/calendar,/settings limits a re-check to a few routes.
+const ROUTES = process.env.QA_ROUTES ? process.env.QA_ROUTES.split(',') : ALL_ROUTES;
 const report = {phase, base, generatedAt: new Date().toISOString(), runs: []};
 
 function latinScan() {

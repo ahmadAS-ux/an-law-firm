@@ -434,5 +434,19 @@ Object.assign(en,{
   "perm.scope.ALL": "All records",
   "perm.scope.OWN_DEPARTMENT": "Own department",
   "perm.scope.OWN": "Own records",
-  "perm.scope.PARTIAL": "Partial (denied)"
+  "perm.scope.PARTIAL": "Partial (denied)",
+  "common.noPermission": "You do not have permission to open this page.",
+  "common.backToDashboard": "Back to the dashboard",
+  "common.close": "Close",
+  "calendar.dueTasks": "Task due dates",
+  "calendar.prev": "Previous month",
+  "calendar.next": "Next month",
+  "calendar.today": "Today",
+  "calendar.empty": "No task is due this month.",
+  "calendar.more": "more",
+  "dashboard.loadFailed": "The dashboard figures could not be loaded. Refresh the page or try again later.",
+  "users.search": "Search users",
+  "files.search": "Search files",
+  "settings.firmNameEnLabel": "Firm name (English)",
+  "settings.firmNameArLabel": "Firm name (Arabic)"
 });

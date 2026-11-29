@@ -63,7 +63,7 @@ export function NotificationBell() {
         <Bell className="h-5 w-5" aria-hidden="true" />
         {count > 0 && (
           <Badge className="absolute -end-1 -top-1 h-5 min-w-5 px-1 text-[10px]">
-            {count > 9 ? "9+" : count}
+            <bdi dir="ltr">{count > 9 ? "9+" : count}</bdi>
           </Badge>
         )}
       </DropdownMenuTrigger>

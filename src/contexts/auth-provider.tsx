@@ -30,7 +30,7 @@ export function AuthProvider({ children }: { children: React.ReactNode }) {
   userRef.current = user;
 
   const refresh = React.useCallback(async () => {
-    const res = await fetch("/api/auth/me", { credentials: "include" });
+    const res = await fetch("/api/auth/me?optional=1", { credentials: "include" });
     if (!res.ok) {
       setUser(null);
       return;

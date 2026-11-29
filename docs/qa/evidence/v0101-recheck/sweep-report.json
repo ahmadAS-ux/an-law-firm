@@ -1,0 +1,1131 @@
+{
+ "phase": "v0101-recheck",
+ "base": "http://localhost:3340",
+ "generatedAt": "2026-11-29T21:47:08.101Z",
+ "runs": [
+  {
+   "role": "PARTNER",
+   "lang": "ar",
+   "viewport": {
+    "width": 1366,
+    "height": 860
+   },
+   "landing": {
+    "path": "/"
+   },
+   "sidebar": [
+    "/approvals",
+    "/",
+    "/clients",
+    "/cases",
+    "/matters",
+    "/tasks",
+    "/work-logs",
+    "/calendar",
+    "/files",
+    "/services",
+    "/hr-reports",
+    "/audit-log",
+    "/conflict-check",
+    "/notifications",
+    "/users",
+    "/settings"
+   ],
+   "pages": [
+    {
+     "route": "C:/Program Files/Git/calendar",
+     "error": "page.goto: Protocol error (Page.navigate): Cannot navigate to invalid URL\nCall log:\n\u001b[2m  - navigating to \"http://localhost:3340C:/Program Files/Git/calendar\", waiting until \"load\"\u001b[22m\n"
+    },
+    {
+     "route": "/settings",
+     "idle": true,
+     "status": 200,
+     "finalPath": "/settings",
+     "ms": 1406,
+     "lang": "ar",
+     "latin": [
+      "English",
+      "QA"
+     ],
+     "layout": {
+      "overflow": 0,
+      "unlabeledButtons": 0,
+      "unlabeledInputs": 0,
+      "h1": [
+       "الإعدادات"
+      ]
+     },
+     "consoleErrors": [],
+     "badResponses": []
+    },
+    {
+     "route": "/tasks",
+     "idle": true,
+     "status": 200,
+     "finalPath": "/tasks",
+     "ms": 1939,
+     "lang": "ar",
+     "latin": [
+      "English",
+      "QA",
+      "تجريبي EMPLOYEE"
+     ],
+     "layout": {
+      "overflow": 0,
+      "unlabeledButtons": 0,
+      "unlabeledInputs": 0,
+      "h1": [
+       "المهام"
+      ]
+     },
+     "consoleErrors": [],
+     "badResponses": []
+    },
+    {
+     "route": "/tasks/cmx2dd3m9005fv2ec9dvoxe72",
+     "idle": true,
+     "status": 200,
+     "finalPath": "/tasks/cmx2dd3m9005fv2ec9dvoxe72",
+     "ms": 1609,
+     "lang": "ar",
+     "latin": [
+      "English",
+      "QA"
+     ],
+     "layout": {
+      "overflow": 0,
+      "unlabeledButtons": 0,
+      "unlabeledInputs": 0,
+      "h1": [
+       "المهام"
+      ]
+     },
+     "consoleErrors": [],
+     "badResponses": []
+    }
+   ]
+  },
+  {
+   "role": "ADMIN_STAFF",
+   "lang": "ar",
+   "viewport": {
+    "width": 1366,
+    "height": 860
+   },
+   "landing": {
+    "path": "/"
+   },
+   "sidebar": [
+    "/approvals",
+    "/",
+    "/clients",
+    "/cases",
+    "/tasks",
+    "/work-logs",
+    "/calendar",
+    "/notifications"
+   ],
+   "pages": [
+    {
+     "route": "C:/Program Files/Git/calendar",
+     "error": "page.goto: Protocol error (Page.navigate): Cannot navigate to invalid URL\nCall log:\n\u001b[2m  - navigating to \"http://localhost:3340C:/Program Files/Git/calendar\", waiting until \"load\"\u001b[22m\n"
+    },
+    {
+     "route": "/settings",
+     "idle": true,
+     "status": 200,
+     "finalPath": "/settings",
+     "ms": 1262,
+     "lang": "ar",
+     "latin": [
+      "English",
+      "QA"
+     ],
+     "layout": {
+      "overflow": 0,
+      "unlabeledButtons": 0,
+      "unlabeledInputs": 0,
+      "h1": [
+       "الإعدادات"
+      ]
+     },
+     "consoleErrors": [],
+     "badResponses": []
+    },
+    {
+     "route": "/tasks",
+     "idle": true,
+     "status": 200,
+     "finalPath": "/tasks",
+     "ms": 1979,
+     "lang": "ar",
+     "latin": [
+      "English",
+      "QA",
+      "تجريبي EMPLOYEE"
+     ],
+     "layout": {
+      "overflow": 0,
+      "unlabeledButtons": 0,
+      "unlabeledInputs": 0,
+      "h1": [
+       "المهام"
+      ]
+     },
+     "consoleErrors": [],
+     "badResponses": []
+    },
+    {
+     "route": "/tasks/cmx2dd3m9005fv2ec9dvoxe72",
+     "idle": true,
+     "status": 200,
+     "finalPath": "/tasks/cmx2dd3m9005fv2ec9dvoxe72",
+     "ms": 1554,
+     "lang": "ar",
+     "latin": [
+      "English",
+      "QA"
+     ],
+     "layout": {
+      "overflow": 0,
+      "unlabeledButtons": 0,
+      "unlabeledInputs": 0,
+      "h1": [
+       "المهام"
+      ]
+     },
+     "consoleErrors": [],
+     "badResponses": []
+    }
+   ]
+  },
+  {
+   "role": "SYSTEM_ADMIN",
+   "lang": "ar",
+   "viewport": {
+    "width": 1366,
+    "height": 860
+   },
+   "landing": {
+    "path": "/"
+   },
+   "sidebar": [
+    "/",
+    "/tasks",
+    "/calendar",
+    "/services",
+    "/audit-log",
+    "/notifications",
+    "/users",
+    "/settings"
+   ],
+   "pages": [
+    {
+     "route": "C:/Program Files/Git/calendar",
+     "error": "page.goto: Protocol error (Page.navigate): Cannot navigate to invalid URL\nCall log:\n\u001b[2m  - navigating to \"http://localhost:3340C:/Program Files/Git/calendar\", waiting until \"load\"\u001b[22m\n"
+    },
+    {
+     "route": "/settings",
+     "idle": true,
+     "status": 200,
+     "finalPath": "/settings",
+     "ms": 1324,
+     "lang": "ar",
+     "latin": [
+      "English",
+      "QA"
+     ],
+     "layout": {
+      "overflow": 0,
+      "unlabeledButtons": 0,
+      "unlabeledInputs": 0,
+      "h1": [
+       "الإعدادات"
+      ]
+     },
+     "consoleErrors": [],
+     "badResponses": []
+    },
+    {
+     "route": "/tasks",
+     "idle": true,
+     "status": 200,
+     "finalPath": "/tasks",
+     "ms": 1526,
+     "lang": "ar",
+     "latin": [
+      "English",
+      "QA"
+     ],
+     "layout": {
+      "overflow": 0,
+      "unlabeledButtons": 0,
+      "unlabeledInputs": 0,
+      "h1": [
+       "المهام"
+      ]
+     },
+     "consoleErrors": [],
+     "badResponses": []
+    },
+    {
+     "route": "/tasks/cmx2dca34002ev2ectiukrt65",
+     "idle": true,
+     "status": 200,
+     "finalPath": "/tasks/cmx2dca34002ev2ectiukrt65",
+     "ms": 1706,
+     "lang": "ar",
+     "latin": [
+      "English",
+      "QA"
+     ],
+     "layout": {
+      "overflow": 0,
+      "unlabeledButtons": 0,
+      "unlabeledInputs": 0,
+      "h1": [
+       "المهام"
+      ]
+     },
+     "consoleErrors": [],
+     "badResponses": []
+    }
+   ]
+  },
+  {
+   "role": "DEPARTMENT_MANAGER",
+   "lang": "ar",
+   "viewport": {
+    "width": 1366,
+    "height": 860
+   },
+   "landing": {
+    "path": "/"
+   },
+   "sidebar": [
+    "/",
+    "/clients",
+    "/cases",
+    "/matters",
+    "/tasks",
+    "/work-logs",
+    "/calendar",
+    "/files",
+    "/conflict-check",
+    "/notifications"
+   ],
+   "pages": [
+    {
+     "route": "C:/Program Files/Git/calendar",
+     "error": "page.goto: Protocol error (Page.navigate): Cannot navigate to invalid URL\nCall log:\n\u001b[2m  - navigating to \"http://localhost:3340C:/Program Files/Git/calendar\", waiting until \"load\"\u001b[22m\n"
+    },
+    {
+     "route": "/settings",
+     "idle": true,
+     "status": 200,
+     "finalPath": "/settings",
+     "ms": 1548,
+     "lang": "ar",
+     "latin": [
+      "English",
+      "QA"
+     ],
+     "layout": {
+      "overflow": 0,
+      "unlabeledButtons": 0,
+      "unlabeledInputs": 0,
+      "h1": [
+       "الإعدادات"
+      ]
+     },
+     "consoleErrors": [],
+     "badResponses": []
+    },
+    {
+     "route": "/tasks",
+     "idle": true,
+     "status": 200,
+     "finalPath": "/tasks",
+     "ms": 1745,
+     "lang": "ar",
+     "latin": [
+      "English",
+      "QA",
+      "تجريبي EMPLOYEE"
+     ],
+     "layout": {
+      "overflow": 0,
+      "unlabeledButtons": 0,
+      "unlabeledInputs": 0,
+      "h1": [
+       "المهام"
+      ]
+     },
+     "consoleErrors": [],
+     "badResponses": []
+    },
+    {
+     "route": "/tasks/cmx2dd3m9005fv2ec9dvoxe72",
+     "idle": true,
+     "status": 200,
+     "finalPath": "/tasks/cmx2dd3m9005fv2ec9dvoxe72",
+     "ms": 1422,
+     "lang": "ar",
+     "latin": [
+      "English",
+      "QA"
+     ],
+     "layout": {
+      "overflow": 0,
+      "unlabeledButtons": 0,
+      "unlabeledInputs": 0,
+      "h1": [
+       "المهام"
+      ]
+     },
+     "consoleErrors": [],
+     "badResponses": []
+    }
+   ]
+  },
+  {
+   "role": "EMPLOYEE",
+   "lang": "ar",
+   "viewport": {
+    "width": 1366,
+    "height": 860
+   },
+   "landing": {
+    "path": "/"
+   },
+   "sidebar": [
+    "/",
+    "/clients",
+    "/cases",
+    "/matters",
+    "/tasks",
+    "/work-logs",
+    "/calendar",
+    "/files",
+    "/notifications"
+   ],
+   "pages": [
+    {
+     "route": "C:/Program Files/Git/calendar",
+     "error": "page.goto: Protocol error (Page.navigate): Cannot navigate to invalid URL\nCall log:\n\u001b[2m  - navigating to \"http://localhost:3340C:/Program Files/Git/calendar\", waiting until \"load\"\u001b[22m\n"
+    },
+    {
+     "route": "/settings",
+     "idle": true,
+     "status": 200,
+     "finalPath": "/settings",
+     "ms": 1151,
+     "lang": "ar",
+     "latin": [
+      "English",
+      "QA"
+     ],
+     "layout": {
+      "overflow": 0,
+      "unlabeledButtons": 0,
+      "unlabeledInputs": 0,
+      "h1": [
+       "الإعدادات"
+      ]
+     },
+     "consoleErrors": [],
+     "badResponses": []
+    },
+    {
+     "route": "/tasks",
+     "idle": true,
+     "status": 200,
+     "finalPath": "/tasks",
+     "ms": 1517,
+     "lang": "ar",
+     "latin": [
+      "English",
+      "QA"
+     ],
+     "layout": {
+      "overflow": 0,
+      "unlabeledButtons": 0,
+      "unlabeledInputs": 0,
+      "h1": [
+       "المهام"
+      ]
+     },
+     "consoleErrors": [],
+     "badResponses": []
+    },
+    {
+     "route": "/tasks/cmx2dd3m9005fv2ec9dvoxe72",
+     "idle": true,
+     "status": 200,
+     "finalPath": "/tasks/cmx2dd3m9005fv2ec9dvoxe72",
+     "ms": 1312,
+     "lang": "ar",
+     "latin": [
+      "English",
+      "QA"
+     ],
+     "layout": {
+      "overflow": 0,
+      "unlabeledButtons": 0,
+      "unlabeledInputs": 0,
+      "h1": [
+       "المهام"
+      ]
+     },
+     "consoleErrors": [],
+     "badResponses": []
+    }
+   ]
+  },
+  {
+   "role": "ACCOUNTANT",
+   "lang": "ar",
+   "viewport": {
+    "width": 1366,
+    "height": 860
+   },
+   "landing": {
+    "path": "/"
+   },
+   "sidebar": [
+    "/",
+    "/tasks",
+    "/work-logs",
+    "/calendar",
+    "/notifications"
+   ],
+   "pages": [
+    {
+     "route": "C:/Program Files/Git/calendar",
+     "error": "page.goto: Protocol error (Page.navigate): Cannot navigate to invalid URL\nCall log:\n\u001b[2m  - navigating to \"http://localhost:3340C:/Program Files/Git/calendar\", waiting until \"load\"\u001b[22m\n"
+    },
+    {
+     "route": "/settings",
+     "idle": true,
+     "status": 200,
+     "finalPath": "/settings",
+     "ms": 1142,
+     "lang": "ar",
+     "latin": [
+      "English",
+      "QA"
+     ],
+     "layout": {
+      "overflow": 0,
+      "unlabeledButtons": 0,
+      "unlabeledInputs": 0,
+      "h1": [
+       "الإعدادات"
+      ]
+     },
+     "consoleErrors": [],
+     "badResponses": []
+    },
+    {
+     "route": "/tasks",
+     "idle": true,
+     "status": 200,
+     "finalPath": "/tasks",
+     "ms": 1761,
+     "lang": "ar",
+     "latin": [
+      "English",
+      "QA"
+     ],
+     "layout": {
+      "overflow": 0,
+      "unlabeledButtons": 0,
+      "unlabeledInputs": 0,
+      "h1": [
+       "المهام"
+      ]
+     },
+     "consoleErrors": [],
+     "badResponses": []
+    },
+    {
+     "route": "/tasks/cmx2dcj660049v2ecljx2u9sm",
+     "idle": true,
+     "status": 200,
+     "finalPath": "/tasks/cmx2dcj660049v2ecljx2u9sm",
+     "ms": 2055,
+     "lang": "ar",
+     "latin": [
+      "English",
+      "QA"
+     ],
+     "layout": {
+      "overflow": 0,
+      "unlabeledButtons": 0,
+      "unlabeledInputs": 0,
+      "h1": [
+       "المهام"
+      ]
+     },
+     "consoleErrors": [],
+     "badResponses": []
+    }
+   ]
+  },
+  {
+   "role": "PARTNER",
+   "lang": "en",
+   "viewport": {
+    "width": 1366,
+    "height": 860
+   },
+   "landing": {
+    "path": "/"
+   },
+   "sidebar": [
+    "/approvals",
+    "/",
+    "/clients",
+    "/cases",
+    "/matters",
+    "/tasks",
+    "/work-logs",
+    "/calendar",
+    "/files",
+    "/services",
+    "/hr-reports",
+    "/audit-log",
+    "/conflict-check",
+    "/notifications",
+    "/users",
+    "/settings"
+   ],
+   "pages": [
+    {
+     "route": "C:/Program Files/Git/calendar",
+     "error": "page.goto: Protocol error (Page.navigate): Cannot navigate to invalid URL\nCall log:\n\u001b[2m  - navigating to \"http://localhost:3340C:/Program Files/Git/calendar\", waiting until \"load\"\u001b[22m\n"
+    },
+    {
+     "route": "/settings",
+     "idle": true,
+     "status": 200,
+     "finalPath": "/settings",
+     "ms": 1604,
+     "lang": "en",
+     "latin": [],
+     "layout": {
+      "overflow": 0,
+      "unlabeledButtons": 0,
+      "unlabeledInputs": 0,
+      "h1": [
+       "Settings"
+      ]
+     },
+     "consoleErrors": [],
+     "badResponses": []
+    },
+    {
+     "route": "/tasks",
+     "idle": true,
+     "status": 200,
+     "finalPath": "/tasks",
+     "ms": 1856,
+     "lang": "en",
+     "latin": [],
+     "layout": {
+      "overflow": 0,
+      "unlabeledButtons": 0,
+      "unlabeledInputs": 0,
+      "h1": [
+       "Tasks"
+      ]
+     },
+     "consoleErrors": [],
+     "badResponses": []
+    },
+    {
+     "route": "/tasks/cmx2dd3m9005fv2ec9dvoxe72",
+     "idle": true,
+     "status": 200,
+     "finalPath": "/tasks/cmx2dd3m9005fv2ec9dvoxe72",
+     "ms": 1603,
+     "lang": "en",
+     "latin": [],
+     "layout": {
+      "overflow": 0,
+      "unlabeledButtons": 0,
+      "unlabeledInputs": 0,
+      "h1": [
+       "Tasks"
+      ]
+     },
+     "consoleErrors": [],
+     "badResponses": []
+    }
+   ]
+  },
+  {
+   "role": "EMPLOYEE",
+   "lang": "en",
+   "viewport": {
+    "width": 1366,
+    "height": 860
+   },
+   "landing": {
+    "path": "/"
+   },
+   "sidebar": [
+    "/",
+    "/clients",
+    "/cases",
+    "/matters",
+    "/tasks",
+    "/work-logs",
+    "/calendar",
+    "/files",
+    "/notifications"
+   ],
+   "pages": [
+    {
+     "route": "C:/Program Files/Git/calendar",
+     "error": "page.goto: Protocol error (Page.navigate): Cannot navigate to invalid URL\nCall log:\n\u001b[2m  - navigating to \"http://localhost:3340C:/Program Files/Git/calendar\", waiting until \"load\"\u001b[22m\n"
+    },
+    {
+     "route": "/settings",
+     "idle": true,
+     "status": 200,
+     "finalPath": "/settings",
+     "ms": 1516,
+     "lang": "en",
+     "latin": [],
+     "layout": {
+      "overflow": 0,
+      "unlabeledButtons": 0,
+      "unlabeledInputs": 0,
+      "h1": [
+       "Settings"
+      ]
+     },
+     "consoleErrors": [],
+     "badResponses": []
+    },
+    {
+     "route": "/tasks",
+     "idle": true,
+     "status": 200,
+     "finalPath": "/tasks",
+     "ms": 2200,
+     "lang": "en",
+     "latin": [],
+     "layout": {
+      "overflow": 0,
+      "unlabeledButtons": 0,
+      "unlabeledInputs": 0,
+      "h1": [
+       "Tasks"
+      ]
+     },
+     "consoleErrors": [],
+     "badResponses": []
+    },
+    {
+     "route": "/tasks/cmx2dd3m9005fv2ec9dvoxe72",
+     "idle": true,
+     "status": 200,
+     "finalPath": "/tasks/cmx2dd3m9005fv2ec9dvoxe72",
+     "ms": 1571,
+     "lang": "en",
+     "latin": [],
+     "layout": {
+      "overflow": 0,
+      "unlabeledButtons": 0,
+      "unlabeledInputs": 0,
+      "h1": [
+       "Tasks"
+      ]
+     },
+     "consoleErrors": [],
+     "badResponses": []
+    }
+   ]
+  },
+  {
+   "role": "PARTNER",
+   "lang": "ar",
+   "viewport": {
+    "width": 390,
+    "height": 844
+   },
+   "landing": {
+    "path": "/"
+   },
+   "sidebar": [
+    "/approvals",
+    "/",
+    "/clients",
+    "/cases",
+    "/matters",
+    "/tasks",
+    "/work-logs",
+    "/calendar",
+    "/files",
+    "/services",
+    "/hr-reports",
+    "/audit-log",
+    "/conflict-check",
+    "/notifications",
+    "/users",
+    "/settings"
+   ],
+   "pages": [
+    {
+     "route": "C:/Program Files/Git/calendar",
+     "error": "page.goto: Protocol error (Page.navigate): Cannot navigate to invalid URL\nCall log:\n\u001b[2m  - navigating to \"http://localhost:3340C:/Program Files/Git/calendar\", waiting until \"load\"\u001b[22m\n"
+    },
+    {
+     "route": "/settings",
+     "idle": true,
+     "status": 200,
+     "finalPath": "/settings",
+     "ms": 1217,
+     "lang": "ar",
+     "latin": [
+      "English",
+      "QA"
+     ],
+     "layout": {
+      "overflow": 0,
+      "unlabeledButtons": 0,
+      "unlabeledInputs": 0,
+      "h1": [
+       "الإعدادات"
+      ]
+     },
+     "consoleErrors": [],
+     "badResponses": []
+    },
+    {
+     "route": "/tasks",
+     "idle": true,
+     "status": 200,
+     "finalPath": "/tasks",
+     "ms": 1480,
+     "lang": "ar",
+     "latin": [
+      "English",
+      "QA",
+      "تجريبي EMPLOYEE"
+     ],
+     "layout": {
+      "overflow": 0,
+      "unlabeledButtons": 0,
+      "unlabeledInputs": 0,
+      "h1": [
+       "المهام"
+      ]
+     },
+     "consoleErrors": [],
+     "badResponses": []
+    },
+    {
+     "route": "/tasks/cmx2dd3m9005fv2ec9dvoxe72",
+     "idle": true,
+     "status": 200,
+     "finalPath": "/tasks/cmx2dd3m9005fv2ec9dvoxe72",
+     "ms": 1481,
+     "lang": "ar",
+     "latin": [
+      "English",
+      "QA"
+     ],
+     "layout": {
+      "overflow": 0,
+      "unlabeledButtons": 0,
+      "unlabeledInputs": 0,
+      "h1": [
+       "المهام"
+      ]
+     },
+     "consoleErrors": [],
+     "badResponses": []
+    }
+   ]
+  },
+  {
+   "role": "PARTNER",
+   "lang": "en",
+   "viewport": {
+    "width": 390,
+    "height": 844
+   },
+   "landing": {
+    "path": "/"
+   },
+   "sidebar": [
+    "/approvals",
+    "/",
+    "/clients",
+    "/cases",
+    "/matters",
+    "/tasks",
+    "/work-logs",
+    "/calendar",
+    "/files",
+    "/services",
+    "/hr-reports",
+    "/audit-log",
+    "/conflict-check",
+    "/notifications",
+    "/users",
+    "/settings"
+   ],
+   "pages": [
+    {
+     "route": "C:/Program Files/Git/calendar",
+     "error": "page.goto: Protocol error (Page.navigate): Cannot navigate to invalid URL\nCall log:\n\u001b[2m  - navigating to \"http://localhost:3340C:/Program Files/Git/calendar\", waiting until \"load\"\u001b[22m\n"
+    },
+    {
+     "route": "/settings",
+     "idle": true,
+     "status": 200,
+     "finalPath": "/settings",
+     "ms": 1195,
+     "lang": "en",
+     "latin": [],
+     "layout": {
+      "overflow": 0,
+      "unlabeledButtons": 0,
+      "unlabeledInputs": 0,
+      "h1": [
+       "Settings"
+      ]
+     },
+     "consoleErrors": [],
+     "badResponses": []
+    },
+    {
+     "route": "/tasks",
+     "idle": true,
+     "status": 200,
+     "finalPath": "/tasks",
+     "ms": 2032,
+     "lang": "en",
+     "latin": [],
+     "layout": {
+      "overflow": 0,
+      "unlabeledButtons": 0,
+      "unlabeledInputs": 0,
+      "h1": [
+       "Tasks"
+      ]
+     },
+     "consoleErrors": [],
+     "badResponses": []
+    },
+    {
+     "route": "/tasks/cmx2dd3m9005fv2ec9dvoxe72",
+     "idle": true,
+     "status": 200,
+     "finalPath": "/tasks/cmx2dd3m9005fv2ec9dvoxe72",
+     "ms": 1297,
+     "lang": "en",
+     "latin": [],
+     "layout": {
+      "overflow": 0,
+      "unlabeledButtons": 0,
+      "unlabeledInputs": 0,
+      "h1": [
+       "Tasks"
+      ]
+     },
+     "consoleErrors": [],
+     "badResponses": []
+    }
+   ]
+  },
+  {
+   "role": "EMPLOYEE",
+   "lang": "ar",
+   "viewport": {
+    "width": 390,
+    "height": 844
+   },
+   "landing": {
+    "path": "/"
+   },
+   "sidebar": [
+    "/",
+    "/clients",
+    "/cases",
+    "/matters",
+    "/tasks",
+    "/work-logs",
+    "/calendar",
+    "/files",
+    "/notifications"
+   ],
+   "pages": [
+    {
+     "route": "C:/Program Files/Git/calendar",
+     "error": "page.goto: Protocol error (Page.navigate): Cannot navigate to invalid URL\nCall log:\n\u001b[2m  - navigating to \"http://localhost:3340C:/Program Files/Git/calendar\", waiting until \"load\"\u001b[22m\n"
+    },
+    {
+     "route": "/settings",
+     "idle": true,
+     "status": 200,
+     "finalPath": "/settings",
+     "ms": 1104,
+     "lang": "ar",
+     "latin": [
+      "English",
+      "QA"
+     ],
+     "layout": {
+      "overflow": 0,
+      "unlabeledButtons": 0,
+      "unlabeledInputs": 0,
+      "h1": [
+       "الإعدادات"
+      ]
+     },
+     "consoleErrors": [],
+     "badResponses": []
+    },
+    {
+     "route": "/tasks",
+     "idle": true,
+     "status": 200,
+     "finalPath": "/tasks",
+     "ms": 1961,
+     "lang": "ar",
+     "latin": [
+      "English",
+      "QA"
+     ],
+     "layout": {
+      "overflow": 0,
+      "unlabeledButtons": 0,
+      "unlabeledInputs": 0,
+      "h1": [
+       "المهام"
+      ]
+     },
+     "consoleErrors": [],
+     "badResponses": []
+    },
+    {
+     "route": "/tasks/cmx2dd3m9005fv2ec9dvoxe72",
+     "idle": true,
+     "status": 200,
+     "finalPath": "/tasks/cmx2dd3m9005fv2ec9dvoxe72",
+     "ms": 1413,
+     "lang": "ar",
+     "latin": [
+      "English",
+      "QA"
+     ],
+     "layout": {
+      "overflow": 0,
+      "unlabeledButtons": 0,
+      "unlabeledInputs": 0,
+      "h1": [
+       "المهام"
+      ]
+     },
+     "consoleErrors": [],
+     "badResponses": []
+    }
+   ]
+  },
+  {
+   "role": "EMPLOYEE",
+   "lang": "en",
+   "viewport": {
+    "width": 390,
+    "height": 844
+   },
+   "landing": {
+    "path": "/"
+   },
+   "sidebar": [
+    "/",
+    "/clients",
+    "/cases",
+    "/matters",
+    "/tasks",
+    "/work-logs",
+    "/calendar",
+    "/files",
+    "/notifications"
+   ],
+   "pages": [
+    {
+     "route": "C:/Program Files/Git/calendar",
+     "error": "page.goto: Protocol error (Page.navigate): Cannot navigate to invalid URL\nCall log:\n\u001b[2m  - navigating to \"http://localhost:3340C:/Program Files/Git/calendar\", waiting until \"load\"\u001b[22m\n"
+    },
+    {
+     "route": "/settings",
+     "idle": true,
+     "status": 200,
+     "finalPath": "/settings",
+     "ms": 2172,
+     "lang": "en",
+     "latin": [],
+     "layout": {
+      "overflow": 0,
+      "unlabeledButtons": 0,
+      "unlabeledInputs": 0,
+      "h1": [
+       "Settings"
+      ]
+     },
+     "consoleErrors": [],
+     "badResponses": []
+    },
+    {
+     "route": "/tasks",
+     "idle": true,
+     "status": 200,
+     "finalPath": "/tasks",
+     "ms": 2434,
+     "lang": "en",
+     "latin": [],
+     "layout": {
+      "overflow": 0,
+      "unlabeledButtons": 0,
+      "unlabeledInputs": 0,
+      "h1": [
+       "Tasks"
+      ]
+     },
+     "consoleErrors": [],
+     "badResponses": []
+    },
+    {
+     "route": "/tasks/cmx2dd3m9005fv2ec9dvoxe72",
+     "idle": true,
+     "status": 200,
+     "finalPath": "/tasks/cmx2dd3m9005fv2ec9dvoxe72",
+     "ms": 1554,
+     "lang": "en",
+     "latin": [],
+     "layout": {
+      "overflow": 0,
+      "unlabeledButtons": 0,
+      "unlabeledInputs": 0,
+      "h1": [
+       "Tasks"
+      ]
+     },
+     "consoleErrors": [],
+     "badResponses": []
+    }
+   ]
+  }
+ ],
+ "noBasicAuth": {
+  "status": 401,
+  "body": "عبدالله العامري ود.نواف آل الشيخ للمحاماة — موقع محميهذا الموقع محمي، ويتم الدخول إليه على خطوتين:دخول الموقع: عندما يطلب المتصفح اسم مستخدم وكلمة مرور، أدخل بيانات دخول الموقع التي زوّدك بها مسؤول ال",
+  "wwwAuthenticate": "Basic realm=\"A&N staging\", charset=\"UTF-8\""
+ }
+}

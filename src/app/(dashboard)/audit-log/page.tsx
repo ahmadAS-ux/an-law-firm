@@ -40,7 +40,7 @@ export default function AuditLogPage() {
   if (!can("viewAuditLog")) return <p>{t("tasks.forbidden")}</p>;
   return (
     <div className="space-y-4">
-      <h1 className="text-2xl font-semibold">{t("nav.auditLog")}</h1>
+      <h2 className="text-2xl font-semibold">{t("nav.auditLog")}</h2>
       {loading ? <p>{t("common.loading")}</p> : error ? <p role="alert" className="text-destructive">{t("users.error.failed")}</p> : items.length === 0 ? <p>{t("common.noData")}</p> : (
         <div className="overflow-x-auto">
           <Table>
