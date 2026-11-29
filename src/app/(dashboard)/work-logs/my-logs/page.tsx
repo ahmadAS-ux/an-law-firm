@@ -39,12 +39,12 @@ export default function MyLogsPage() {
       <Table>
         <TableHeader>
           <TableRow>
-            <TableHead>Date</TableHead>
-            <TableHead>Client</TableHead>
-            <TableHead>Case</TableHead>
-            <TableHead>Type</TableHead>
-            <TableHead>Hours</TableHead>
-            <TableHead>Approved</TableHead>
+            <TableHead>{t("workLog.date")}</TableHead>
+            <TableHead>{t("workLog.client")}</TableHead>
+            <TableHead>{t("workLog.case")}</TableHead>
+            <TableHead>{t("workLog.workType")}</TableHead>
+            <TableHead>{t("workLog.hours")}</TableHead>
+            <TableHead>{t("common.approved")}</TableHead>
           </TableRow>
         </TableHeader>
         <TableBody>
@@ -60,7 +60,7 @@ export default function MyLogsPage() {
           ))}
         </TableBody>
       </Table>
-      <p className="text-sm">Total hours: {total.toFixed(2)}</p>
+      <p className="text-sm">{t("workLog.totalHours")}: <bdi dir="ltr">{total.toFixed(2)}</bdi></p>
     </div>
   );
 }

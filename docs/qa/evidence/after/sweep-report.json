@@ -1,0 +1,6196 @@
+{
+ "phase": "after",
+ "base": "http://localhost:3340",
+ "generatedAt": "2026-11-29T20:10:58.269Z",
+ "runs": [
+  {
+   "role": "PARTNER",
+   "lang": "ar",
+   "viewport": {
+    "width": 1366,
+    "height": 860
+   },
+   "landing": {
+    "path": "/"
+   },
+   "sidebar": [
+    "/approvals",
+    "/",
+    "/clients",
+    "/cases",
+    "/matters",
+    "/tasks",
+    "/work-logs",
+    "/calendar",
+    "/files",
+    "/services",
+    "/hr-reports",
+    "/audit-log",
+    "/conflict-check",
+    "/notifications",
+    "/users",
+    "/settings"
+   ],
+   "pages": [
+    {
+     "route": "/",
+     "idle": true,
+     "status": 200,
+     "finalPath": "/",
+     "ms": 1880,
+     "lang": "ar",
+     "latin": [
+      "English",
+      "QA"
+     ],
+     "layout": {
+      "overflow": 0,
+      "unlabeledButtons": 0,
+      "unlabeledInputs": 0,
+      "h1": [
+       "لوحة التحكم"
+      ]
+     },
+     "consoleErrors": [],
+     "badResponses": []
+    },
+    {
+     "route": "/clients",
+     "idle": true,
+     "status": 200,
+     "finalPath": "/clients",
+     "ms": 1991,
+     "lang": "ar",
+     "latin": [
+      "English",
+      "QA"
+     ],
+     "layout": {
+      "overflow": 0,
+      "unlabeledButtons": 0,
+      "unlabeledInputs": 1,
+      "h1": [
+       "العملاء"
+      ]
+     },
+     "consoleErrors": [],
+     "badResponses": []
+    },
+    {
+     "route": "/cases",
+     "idle": true,
+     "status": 200,
+     "finalPath": "/cases",
+     "ms": 1937,
+     "lang": "ar",
+     "latin": [
+      "English",
+      "QA",
+      "QA-1795979768791",
+      "Commercial dispute — QA",
+      "Al-Fulani Trading & Contracting Holding Company",
+      "QA Employee",
+      "DEMO-1795979766987",
+      "Demo case",
+      "Demo client",
+      "Demo EMPLOYEE"
+     ],
+     "layout": {
+      "overflow": 0,
+      "unlabeledButtons": 0,
+      "unlabeledInputs": 0,
+      "h1": [
+       "القضايا"
+      ]
+     },
+     "consoleErrors": [],
+     "badResponses": []
+    },
+    {
+     "route": "/matters",
+     "idle": true,
+     "status": 200,
+     "finalPath": "/matters",
+     "ms": 2017,
+     "lang": "ar",
+     "latin": [
+      "English",
+      "QA",
+      "DEMO-M-1795979766987",
+      "placeholder: search"
+     ],
+     "layout": {
+      "overflow": 0,
+      "unlabeledButtons": 0,
+      "unlabeledInputs": 1,
+      "h1": [
+       "المسائل",
+       "المسائل"
+      ]
+     },
+     "consoleErrors": [],
+     "badResponses": []
+    },
+    {
+     "route": "/tasks",
+     "idle": true,
+     "status": 200,
+     "finalPath": "/tasks",
+     "ms": 2238,
+     "lang": "ar",
+     "latin": [
+      "English",
+      "QA",
+      "تجريبي EMPLOYEE"
+     ],
+     "layout": {
+      "overflow": 0,
+      "unlabeledButtons": 0,
+      "unlabeledInputs": 0,
+      "h1": [
+       "المهام",
+       "المهام"
+      ]
+     },
+     "consoleErrors": [],
+     "badResponses": []
+    },
+    {
+     "route": "/approvals",
+     "idle": true,
+     "status": 200,
+     "finalPath": "/approvals",
+     "ms": 2808,
+     "lang": "ar",
+     "latin": [
+      "English",
+      "QA"
+     ],
+     "layout": {
+      "overflow": 0,
+      "unlabeledButtons": 0,
+      "unlabeledInputs": 0,
+      "h1": [
+       "اعتمادات المهام",
+       "اعتمادات المهام"
+      ]
+     },
+     "consoleErrors": [],
+     "badResponses": []
+    },
+    {
+     "route": "/work-logs",
+     "idle": true,
+     "status": 200,
+     "finalPath": "/work-logs",
+     "ms": 3044,
+     "lang": "ar",
+     "latin": [
+      "English",
+      "QA"
+     ],
+     "layout": {
+      "overflow": 0,
+      "unlabeledButtons": 0,
+      "unlabeledInputs": 6,
+      "h1": [
+       "سجلات العمل"
+      ]
+     },
+     "consoleErrors": [],
+     "badResponses": []
+    },
+    {
+     "route": "/work-logs/my-logs",
+     "idle": true,
+     "status": 200,
+     "finalPath": "/work-logs/my-logs",
+     "ms": 4613,
+     "lang": "ar",
+     "latin": [
+      "English",
+      "QA"
+     ],
+     "layout": {
+      "overflow": 0,
+      "unlabeledButtons": 0,
+      "unlabeledInputs": 0,
+      "h1": [
+       "سجلات العمل"
+      ]
+     },
+     "consoleErrors": [],
+     "badResponses": []
+    },
+    {
+     "route": "/work-logs/dashboard",
+     "idle": true,
+     "status": 200,
+     "finalPath": "/work-logs/dashboard",
+     "ms": 3158,
+     "lang": "ar",
+     "latin": [
+      "English",
+      "QA",
+      "Demo EMPLOYEE"
+     ],
+     "layout": {
+      "overflow": 0,
+      "unlabeledButtons": 0,
+      "unlabeledInputs": 0,
+      "h1": [
+       "سجلات العمل"
+      ]
+     },
+     "consoleErrors": [],
+     "badResponses": []
+    },
+    {
+     "route": "/calendar",
+     "idle": true,
+     "status": 200,
+     "finalPath": "/calendar",
+     "ms": 2031,
+     "lang": "ar",
+     "latin": [
+      "English",
+      "QA"
+     ],
+     "layout": {
+      "overflow": 0,
+      "unlabeledButtons": 0,
+      "unlabeledInputs": 0,
+      "h1": [
+       "التقويم"
+      ]
+     },
+     "consoleErrors": [],
+     "badResponses": []
+    },
+    {
+     "route": "/files",
+     "idle": true,
+     "status": 200,
+     "finalPath": "/files",
+     "ms": 1980,
+     "lang": "ar",
+     "latin": [
+      "English",
+      "QA"
+     ],
+     "layout": {
+      "overflow": 0,
+      "unlabeledButtons": 0,
+      "unlabeledInputs": 1,
+      "h1": [
+       "الملفات",
+       "الملفات"
+      ]
+     },
+     "consoleErrors": [],
+     "badResponses": []
+    },
+    {
+     "route": "/services",
+     "idle": true,
+     "status": 200,
+     "finalPath": "/services",
+     "ms": 1992,
+     "lang": "ar",
+     "latin": [
+      "English",
+      "QA"
+     ],
+     "layout": {
+      "overflow": 0,
+      "unlabeledButtons": 0,
+      "unlabeledInputs": 0,
+      "h1": [
+       "أنواع العمل"
+      ]
+     },
+     "consoleErrors": [],
+     "badResponses": []
+    },
+    {
+     "route": "/hr-reports",
+     "idle": true,
+     "status": 200,
+     "finalPath": "/hr-reports",
+     "ms": 2529,
+     "lang": "ar",
+     "latin": [
+      "English",
+      "QA",
+      "تصدير CSV",
+      "تصدير PDF",
+      "تجريبي EMPLOYEE"
+     ],
+     "layout": {
+      "overflow": 0,
+      "unlabeledButtons": 0,
+      "unlabeledInputs": 2,
+      "h1": [
+       "تقارير الموارد البشرية",
+       "تقارير الموارد البشرية"
+      ]
+     },
+     "consoleErrors": [],
+     "badResponses": []
+    },
+    {
+     "route": "/audit-log",
+     "idle": true,
+     "status": 200,
+     "finalPath": "/audit-log",
+     "ms": 1769,
+     "lang": "ar",
+     "latin": [
+      "English",
+      "QA"
+     ],
+     "layout": {
+      "overflow": 0,
+      "unlabeledButtons": 0,
+      "unlabeledInputs": 0,
+      "h1": [
+       "سجل التدقيق",
+       "سجل التدقيق"
+      ]
+     },
+     "consoleErrors": [],
+     "badResponses": []
+    },
+    {
+     "route": "/conflict-check",
+     "idle": true,
+     "status": 200,
+     "finalPath": "/conflict-check",
+     "ms": 1765,
+     "lang": "ar",
+     "latin": [
+      "English",
+      "QA"
+     ],
+     "layout": {
+      "overflow": 0,
+      "unlabeledButtons": 0,
+      "unlabeledInputs": 1,
+      "h1": [
+       "فحص التعارض"
+      ]
+     },
+     "consoleErrors": [],
+     "badResponses": []
+    },
+    {
+     "route": "/notifications",
+     "idle": true,
+     "status": 200,
+     "finalPath": "/notifications",
+     "ms": 2048,
+     "lang": "ar",
+     "latin": [
+      "English",
+      "QA"
+     ],
+     "layout": {
+      "overflow": 0,
+      "unlabeledButtons": 0,
+      "unlabeledInputs": 0,
+      "h1": [
+       "الإشعارات",
+       "الإشعارات"
+      ]
+     },
+     "consoleErrors": [],
+     "badResponses": []
+    },
+    {
+     "route": "/settings",
+     "idle": true,
+     "status": 200,
+     "finalPath": "/settings",
+     "ms": 2149,
+     "lang": "ar",
+     "latin": [
+      "English",
+      "QA",
+      "Abdullah Alaamri & Dr. Nawaf Alsheikh Law Firm",
+      "تكامل Microsoft 365",
+      "غير متصل — في انتظار إعداد Azure",
+      "الاتصال بـ Microsoft 365",
+      "سيتم تفعيل تسجيل دخول Microsoft وتقويم Outlook بعد الانتقال إلى Azure."
+     ],
+     "layout": {
+      "overflow": 0,
+      "unlabeledButtons": 0,
+      "unlabeledInputs": 0,
+      "h1": [
+       "الإعدادات",
+       "الإعدادات"
+      ]
+     },
+     "consoleErrors": [],
+     "badResponses": []
+    },
+    {
+     "route": "/settings/users",
+     "idle": true,
+     "status": 200,
+     "finalPath": "/settings/users",
+     "ms": 2153,
+     "lang": "ar",
+     "latin": [
+      "English",
+      "QA"
+     ],
+     "layout": {
+      "overflow": 0,
+      "unlabeledButtons": 0,
+      "unlabeledInputs": 2,
+      "h1": [
+       "الإعدادات",
+       "الإعدادات",
+       "المستخدمون"
+      ]
+     },
+     "consoleErrors": [],
+     "badResponses": []
+    },
+    {
+     "route": "/settings/permissions",
+     "idle": true,
+     "status": 200,
+     "finalPath": "/settings/permissions",
+     "ms": 2287,
+     "lang": "ar",
+     "latin": [
+      "English",
+      "QA"
+     ],
+     "layout": {
+      "overflow": 0,
+      "unlabeledButtons": 0,
+      "unlabeledInputs": 0,
+      "h1": [
+       "الإعدادات",
+       "الإعدادات"
+      ]
+     },
+     "consoleErrors": [],
+     "badResponses": []
+    },
+    {
+     "route": "/settings/departments",
+     "idle": true,
+     "status": 200,
+     "finalPath": "/settings/departments",
+     "ms": 2003,
+     "lang": "ar",
+     "latin": [
+      "English",
+      "QA",
+      "تجريبي PARTNER",
+      "تجريبي SYSTEM_ADMIN",
+      "تجريبي DEPARTMENT_MANAGER",
+      "تجريبي EMPLOYEE",
+      "تجريبي ADMIN_STAFF",
+      "تجريبي ACCOUNTANT"
+     ],
+     "layout": {
+      "overflow": 0,
+      "unlabeledButtons": 4,
+      "unlabeledInputs": 0,
+      "h1": [
+       "الإعدادات",
+       "الإعدادات"
+      ]
+     },
+     "consoleErrors": [],
+     "badResponses": []
+    },
+    {
+     "route": "/users",
+     "idle": true,
+     "status": 200,
+     "finalPath": "/users",
+     "ms": 2188,
+     "lang": "ar",
+     "latin": [
+      "English",
+      "QA"
+     ],
+     "layout": {
+      "overflow": 0,
+      "unlabeledButtons": 0,
+      "unlabeledInputs": 2,
+      "h1": [
+       "المستخدمون",
+       "المستخدمون"
+      ]
+     },
+     "consoleErrors": [],
+     "badResponses": []
+    },
+    {
+     "route": "/tasks/cmx29x29x004wv2hwai9rnbgy",
+     "idle": true,
+     "status": 200,
+     "finalPath": "/tasks/cmx29x29x004wv2hwai9rnbgy",
+     "ms": 2414,
+     "lang": "ar",
+     "latin": [
+      "English",
+      "QA",
+      "توقيت الرياض (UTC+3)"
+     ],
+     "layout": {
+      "overflow": 0,
+      "unlabeledButtons": 0,
+      "unlabeledInputs": 0,
+      "h1": [
+       "المهام",
+       "جلسة منتهية mx29t7gu"
+      ]
+     },
+     "consoleErrors": [],
+     "badResponses": []
+    }
+   ]
+  },
+  {
+   "role": "ADMIN_STAFF",
+   "lang": "ar",
+   "viewport": {
+    "width": 1366,
+    "height": 860
+   },
+   "landing": {
+    "path": "/"
+   },
+   "sidebar": [
+    "/approvals",
+    "/",
+    "/clients",
+    "/cases",
+    "/tasks",
+    "/work-logs",
+    "/calendar",
+    "/notifications"
+   ],
+   "pages": [
+    {
+     "route": "/",
+     "idle": true,
+     "status": 200,
+     "finalPath": "/",
+     "ms": 1843,
+     "lang": "ar",
+     "latin": [
+      "English",
+      "QA"
+     ],
+     "layout": {
+      "overflow": 0,
+      "unlabeledButtons": 0,
+      "unlabeledInputs": 0,
+      "h1": [
+       "لوحة التحكم"
+      ]
+     },
+     "consoleErrors": [],
+     "badResponses": []
+    },
+    {
+     "route": "/clients",
+     "idle": true,
+     "status": 200,
+     "finalPath": "/clients",
+     "ms": 2123,
+     "lang": "ar",
+     "latin": [
+      "English",
+      "QA"
+     ],
+     "layout": {
+      "overflow": 0,
+      "unlabeledButtons": 0,
+      "unlabeledInputs": 1,
+      "h1": [
+       "العملاء"
+      ]
+     },
+     "consoleErrors": [],
+     "badResponses": []
+    },
+    {
+     "route": "/cases",
+     "idle": true,
+     "status": 200,
+     "finalPath": "/cases",
+     "ms": 2117,
+     "lang": "ar",
+     "latin": [
+      "English",
+      "QA",
+      "QA-1795979768791",
+      "Commercial dispute — QA",
+      "Al-Fulani Trading & Contracting Holding Company",
+      "QA Employee",
+      "DEMO-1795979766987",
+      "Demo case",
+      "Demo client",
+      "Demo EMPLOYEE"
+     ],
+     "layout": {
+      "overflow": 0,
+      "unlabeledButtons": 0,
+      "unlabeledInputs": 0,
+      "h1": [
+       "القضايا"
+      ]
+     },
+     "consoleErrors": [],
+     "badResponses": []
+    },
+    {
+     "route": "/matters",
+     "idle": true,
+     "status": 200,
+     "finalPath": "/matters",
+     "ms": 2876,
+     "lang": "ar",
+     "latin": [
+      "English",
+      "QA",
+      "placeholder: search"
+     ],
+     "layout": {
+      "overflow": 0,
+      "unlabeledButtons": 0,
+      "unlabeledInputs": 1,
+      "h1": [
+       "المسائل",
+       "المسائل"
+      ]
+     },
+     "consoleErrors": [
+      "Failed to load resource: the server responded with a status of 403 (Forbidden)"
+     ],
+     "badResponses": [
+      "403 GET /api/matters?"
+     ]
+    },
+    {
+     "route": "/tasks",
+     "idle": true,
+     "status": 200,
+     "finalPath": "/tasks",
+     "ms": 2533,
+     "lang": "ar",
+     "latin": [
+      "English",
+      "QA",
+      "تجريبي EMPLOYEE"
+     ],
+     "layout": {
+      "overflow": 0,
+      "unlabeledButtons": 0,
+      "unlabeledInputs": 0,
+      "h1": [
+       "المهام",
+       "المهام"
+      ]
+     },
+     "consoleErrors": [],
+     "badResponses": []
+    },
+    {
+     "route": "/approvals",
+     "idle": true,
+     "status": 200,
+     "finalPath": "/approvals",
+     "ms": 2089,
+     "lang": "ar",
+     "latin": [
+      "English",
+      "QA"
+     ],
+     "layout": {
+      "overflow": 0,
+      "unlabeledButtons": 0,
+      "unlabeledInputs": 0,
+      "h1": [
+       "اعتمادات المهام",
+       "اعتمادات المهام"
+      ]
+     },
+     "consoleErrors": [],
+     "badResponses": []
+    },
+    {
+     "route": "/work-logs",
+     "idle": true,
+     "status": 200,
+     "finalPath": "/work-logs",
+     "ms": 1992,
+     "lang": "ar",
+     "latin": [
+      "English",
+      "QA"
+     ],
+     "layout": {
+      "overflow": 0,
+      "unlabeledButtons": 0,
+      "unlabeledInputs": 6,
+      "h1": [
+       "سجلات العمل"
+      ]
+     },
+     "consoleErrors": [],
+     "badResponses": []
+    },
+    {
+     "route": "/work-logs/my-logs",
+     "idle": true,
+     "status": 200,
+     "finalPath": "/work-logs/my-logs",
+     "ms": 1796,
+     "lang": "ar",
+     "latin": [
+      "English",
+      "QA"
+     ],
+     "layout": {
+      "overflow": 0,
+      "unlabeledButtons": 0,
+      "unlabeledInputs": 0,
+      "h1": [
+       "سجلات العمل"
+      ]
+     },
+     "consoleErrors": [],
+     "badResponses": []
+    },
+    {
+     "route": "/work-logs/dashboard",
+     "idle": true,
+     "status": 200,
+     "finalPath": "/work-logs/dashboard",
+     "ms": 1746,
+     "lang": "ar",
+     "latin": [
+      "English",
+      "QA"
+     ],
+     "layout": {
+      "overflow": 0,
+      "unlabeledButtons": 0,
+      "unlabeledInputs": 0,
+      "h1": [
+       "سجلات العمل"
+      ]
+     },
+     "consoleErrors": [
+      "Failed to load resource: the server responded with a status of 403 (Forbidden)"
+     ],
+     "badResponses": [
+      "403 GET /api/reports?type=employee"
+     ]
+    },
+    {
+     "route": "/calendar",
+     "idle": true,
+     "status": 200,
+     "finalPath": "/calendar",
+     "ms": 1683,
+     "lang": "ar",
+     "latin": [
+      "English",
+      "QA"
+     ],
+     "layout": {
+      "overflow": 0,
+      "unlabeledButtons": 0,
+      "unlabeledInputs": 0,
+      "h1": [
+       "التقويم"
+      ]
+     },
+     "consoleErrors": [],
+     "badResponses": []
+    },
+    {
+     "route": "/files",
+     "idle": true,
+     "status": 200,
+     "finalPath": "/files",
+     "ms": 1530,
+     "lang": "ar",
+     "latin": [
+      "English",
+      "QA"
+     ],
+     "layout": {
+      "overflow": 0,
+      "unlabeledButtons": 0,
+      "unlabeledInputs": 0,
+      "h1": [
+       "الملفات",
+       "الملفات"
+      ]
+     },
+     "consoleErrors": [
+      "Failed to load resource: the server responded with a status of 403 (Forbidden)"
+     ],
+     "badResponses": [
+      "403 GET /api/files"
+     ]
+    },
+    {
+     "route": "/services",
+     "idle": true,
+     "status": 200,
+     "finalPath": "/services",
+     "ms": 1440,
+     "lang": "ar",
+     "latin": [
+      "English",
+      "QA"
+     ],
+     "layout": {
+      "overflow": 0,
+      "unlabeledButtons": 0,
+      "unlabeledInputs": 0,
+      "h1": [
+       "أنواع العمل"
+      ]
+     },
+     "consoleErrors": [],
+     "badResponses": []
+    },
+    {
+     "route": "/hr-reports",
+     "idle": true,
+     "status": 200,
+     "finalPath": "/",
+     "ms": 1501,
+     "lang": "ar",
+     "latin": [
+      "English",
+      "QA"
+     ],
+     "layout": {
+      "overflow": 0,
+      "unlabeledButtons": 0,
+      "unlabeledInputs": 0,
+      "h1": [
+       "لوحة التحكم"
+      ]
+     },
+     "consoleErrors": [],
+     "badResponses": []
+    },
+    {
+     "route": "/audit-log",
+     "idle": true,
+     "status": 200,
+     "finalPath": "/audit-log",
+     "ms": 1621,
+     "lang": "ar",
+     "latin": [
+      "English",
+      "QA"
+     ],
+     "layout": {
+      "overflow": 0,
+      "unlabeledButtons": 0,
+      "unlabeledInputs": 0,
+      "h1": [
+       "سجل التدقيق"
+      ]
+     },
+     "consoleErrors": [],
+     "badResponses": []
+    },
+    {
+     "route": "/conflict-check",
+     "idle": true,
+     "status": 200,
+     "finalPath": "/conflict-check",
+     "ms": 1389,
+     "lang": "ar",
+     "latin": [
+      "English",
+      "QA"
+     ],
+     "layout": {
+      "overflow": 0,
+      "unlabeledButtons": 0,
+      "unlabeledInputs": 1,
+      "h1": [
+       "فحص التعارض"
+      ]
+     },
+     "consoleErrors": [],
+     "badResponses": []
+    },
+    {
+     "route": "/notifications",
+     "idle": true,
+     "status": 200,
+     "finalPath": "/notifications",
+     "ms": 1587,
+     "lang": "ar",
+     "latin": [
+      "English",
+      "QA"
+     ],
+     "layout": {
+      "overflow": 0,
+      "unlabeledButtons": 0,
+      "unlabeledInputs": 0,
+      "h1": [
+       "الإشعارات",
+       "الإشعارات"
+      ]
+     },
+     "consoleErrors": [],
+     "badResponses": []
+    },
+    {
+     "route": "/settings",
+     "idle": true,
+     "status": 200,
+     "finalPath": "/settings",
+     "ms": 1367,
+     "lang": "ar",
+     "latin": [
+      "English",
+      "QA"
+     ],
+     "layout": {
+      "overflow": 0,
+      "unlabeledButtons": 0,
+      "unlabeledInputs": 0,
+      "h1": [
+       "الإعدادات",
+       "الإعدادات"
+      ]
+     },
+     "consoleErrors": [],
+     "badResponses": []
+    },
+    {
+     "route": "/settings/users",
+     "idle": true,
+     "status": 200,
+     "finalPath": "/settings/users",
+     "ms": 1326,
+     "lang": "ar",
+     "latin": [
+      "English",
+      "QA"
+     ],
+     "layout": {
+      "overflow": 0,
+      "unlabeledButtons": 0,
+      "unlabeledInputs": 0,
+      "h1": [
+       "الإعدادات",
+       "الإعدادات"
+      ]
+     },
+     "consoleErrors": [],
+     "badResponses": []
+    },
+    {
+     "route": "/settings/permissions",
+     "idle": true,
+     "status": 200,
+     "finalPath": "/settings/permissions",
+     "ms": 1386,
+     "lang": "",
+     "latin": [],
+     "layout": {
+      "overflow": 0,
+      "unlabeledButtons": 0,
+      "unlabeledInputs": 0,
+      "h1": []
+     },
+     "consoleErrors": [
+      "Failed to load resource: the server responded with a status of 403 (Forbidden)",
+      "TypeError: Cannot read properties of undefined (reading 'map')\n    at u (http://localhost:3340/_next/static/chunks/app/(dashboard)/settings/permissions/page-bd592539eafd3f6c.js:1:2503)\n    at rE (http"
+     ],
+     "badResponses": [
+      "403 GET /api/permissions/matrix"
+     ]
+    },
+    {
+     "route": "/settings/departments",
+     "idle": true,
+     "status": 200,
+     "finalPath": "/settings/departments",
+     "ms": 1531,
+     "lang": "ar",
+     "latin": [
+      "English",
+      "QA"
+     ],
+     "layout": {
+      "overflow": 0,
+      "unlabeledButtons": 0,
+      "unlabeledInputs": 0,
+      "h1": [
+       "الإعدادات",
+       "الإعدادات"
+      ]
+     },
+     "consoleErrors": [],
+     "badResponses": []
+    },
+    {
+     "route": "/users",
+     "idle": true,
+     "status": 200,
+     "finalPath": "/users",
+     "ms": 1442,
+     "lang": "ar",
+     "latin": [
+      "English",
+      "QA"
+     ],
+     "layout": {
+      "overflow": 0,
+      "unlabeledButtons": 0,
+      "unlabeledInputs": 0,
+      "h1": [
+       "المستخدمون"
+      ]
+     },
+     "consoleErrors": [],
+     "badResponses": []
+    },
+    {
+     "route": "/tasks/cmx29x29x004wv2hwai9rnbgy",
+     "idle": true,
+     "status": 200,
+     "finalPath": "/tasks/cmx29x29x004wv2hwai9rnbgy",
+     "ms": 2280,
+     "lang": "ar",
+     "latin": [
+      "English",
+      "QA",
+      "توقيت الرياض (UTC+3)"
+     ],
+     "layout": {
+      "overflow": 0,
+      "unlabeledButtons": 0,
+      "unlabeledInputs": 0,
+      "h1": [
+       "المهام",
+       "جلسة منتهية mx29t7gu"
+      ]
+     },
+     "consoleErrors": [],
+     "badResponses": []
+    }
+   ]
+  },
+  {
+   "role": "SYSTEM_ADMIN",
+   "lang": "ar",
+   "viewport": {
+    "width": 1366,
+    "height": 860
+   },
+   "landing": {
+    "path": "/"
+   },
+   "sidebar": [
+    "/",
+    "/tasks",
+    "/calendar",
+    "/services",
+    "/audit-log",
+    "/notifications",
+    "/users",
+    "/settings"
+   ],
+   "pages": [
+    {
+     "route": "/",
+     "idle": true,
+     "status": 200,
+     "finalPath": "/",
+     "ms": 1481,
+     "lang": "ar",
+     "latin": [
+      "English",
+      "QA"
+     ],
+     "layout": {
+      "overflow": 0,
+      "unlabeledButtons": 0,
+      "unlabeledInputs": 0,
+      "h1": [
+       "لوحة التحكم"
+      ]
+     },
+     "consoleErrors": [],
+     "badResponses": []
+    },
+    {
+     "route": "/clients",
+     "idle": true,
+     "status": 200,
+     "finalPath": "/clients",
+     "ms": 1652,
+     "lang": "ar",
+     "latin": [
+      "English",
+      "QA"
+     ],
+     "layout": {
+      "overflow": 0,
+      "unlabeledButtons": 0,
+      "unlabeledInputs": 1,
+      "h1": [
+       "العملاء"
+      ]
+     },
+     "consoleErrors": [
+      "Failed to load resource: the server responded with a status of 403 (Forbidden)"
+     ],
+     "badResponses": [
+      "403 GET /api/clients?"
+     ]
+    },
+    {
+     "route": "/cases",
+     "idle": true,
+     "status": 200,
+     "finalPath": "/cases",
+     "ms": 1830,
+     "lang": "ar",
+     "latin": [
+      "English",
+      "QA"
+     ],
+     "layout": {
+      "overflow": 0,
+      "unlabeledButtons": 0,
+      "unlabeledInputs": 0,
+      "h1": [
+       "القضايا"
+      ]
+     },
+     "consoleErrors": [
+      "Failed to load resource: the server responded with a status of 403 (Forbidden)",
+      "Failed to load resource: the server responded with a status of 403 (Forbidden)"
+     ],
+     "badResponses": [
+      "403 GET /api/clients",
+      "403 GET /api/cases"
+     ]
+    },
+    {
+     "route": "/matters",
+     "idle": true,
+     "status": 200,
+     "finalPath": "/matters",
+     "ms": 1541,
+     "lang": "ar",
+     "latin": [
+      "English",
+      "QA",
+      "placeholder: search"
+     ],
+     "layout": {
+      "overflow": 0,
+      "unlabeledButtons": 0,
+      "unlabeledInputs": 1,
+      "h1": [
+       "المسائل",
+       "المسائل"
+      ]
+     },
+     "consoleErrors": [
+      "Failed to load resource: the server responded with a status of 403 (Forbidden)",
+      "Failed to load resource: the server responded with a status of 403 (Forbidden)"
+     ],
+     "badResponses": [
+      "403 GET /api/clients",
+      "403 GET /api/matters?"
+     ]
+    },
+    {
+     "route": "/tasks",
+     "idle": true,
+     "status": 200,
+     "finalPath": "/tasks",
+     "ms": 1629,
+     "lang": "ar",
+     "latin": [
+      "English",
+      "QA"
+     ],
+     "layout": {
+      "overflow": 0,
+      "unlabeledButtons": 0,
+      "unlabeledInputs": 0,
+      "h1": [
+       "المهام",
+       "المهام"
+      ]
+     },
+     "consoleErrors": [],
+     "badResponses": []
+    },
+    {
+     "route": "/approvals",
+     "idle": true,
+     "status": 200,
+     "finalPath": "/approvals",
+     "ms": 1469,
+     "lang": "ar",
+     "latin": [
+      "English",
+      "QA"
+     ],
+     "layout": {
+      "overflow": 0,
+      "unlabeledButtons": 0,
+      "unlabeledInputs": 0,
+      "h1": [
+       "اعتمادات المهام"
+      ]
+     },
+     "consoleErrors": [],
+     "badResponses": []
+    },
+    {
+     "route": "/work-logs",
+     "idle": true,
+     "status": 200,
+     "finalPath": "/work-logs",
+     "ms": 1450,
+     "lang": "ar",
+     "latin": [
+      "English",
+      "QA"
+     ],
+     "layout": {
+      "overflow": 0,
+      "unlabeledButtons": 0,
+      "unlabeledInputs": 6,
+      "h1": [
+       "سجلات العمل"
+      ]
+     },
+     "consoleErrors": [
+      "Failed to load resource: the server responded with a status of 403 (Forbidden)",
+      "Failed to load resource: the server responded with a status of 403 (Forbidden)"
+     ],
+     "badResponses": [
+      "403 GET /api/cases",
+      "403 GET /api/clients"
+     ]
+    },
+    {
+     "route": "/work-logs/my-logs",
+     "idle": true,
+     "status": 200,
+     "finalPath": "/work-logs/my-logs",
+     "ms": 1467,
+     "lang": "ar",
+     "latin": [
+      "English",
+      "QA"
+     ],
+     "layout": {
+      "overflow": 0,
+      "unlabeledButtons": 0,
+      "unlabeledInputs": 0,
+      "h1": [
+       "سجلات العمل"
+      ]
+     },
+     "consoleErrors": [
+      "Failed to load resource: the server responded with a status of 403 (Forbidden)"
+     ],
+     "badResponses": [
+      "403 GET /api/work-logs?scope=mine"
+     ]
+    },
+    {
+     "route": "/work-logs/dashboard",
+     "idle": true,
+     "status": 200,
+     "finalPath": "/work-logs/dashboard",
+     "ms": 1424,
+     "lang": "ar",
+     "latin": [
+      "English",
+      "QA"
+     ],
+     "layout": {
+      "overflow": 0,
+      "unlabeledButtons": 0,
+      "unlabeledInputs": 0,
+      "h1": [
+       "سجلات العمل"
+      ]
+     },
+     "consoleErrors": [
+      "Failed to load resource: the server responded with a status of 403 (Forbidden)"
+     ],
+     "badResponses": [
+      "403 GET /api/reports?type=employee"
+     ]
+    },
+    {
+     "route": "/calendar",
+     "idle": true,
+     "status": 200,
+     "finalPath": "/calendar",
+     "ms": 1458,
+     "lang": "ar",
+     "latin": [
+      "English",
+      "QA"
+     ],
+     "layout": {
+      "overflow": 0,
+      "unlabeledButtons": 0,
+      "unlabeledInputs": 0,
+      "h1": [
+       "التقويم"
+      ]
+     },
+     "consoleErrors": [],
+     "badResponses": []
+    },
+    {
+     "route": "/files",
+     "idle": true,
+     "status": 200,
+     "finalPath": "/files",
+     "ms": 1423,
+     "lang": "ar",
+     "latin": [
+      "English",
+      "QA"
+     ],
+     "layout": {
+      "overflow": 0,
+      "unlabeledButtons": 0,
+      "unlabeledInputs": 0,
+      "h1": [
+       "الملفات",
+       "الملفات"
+      ]
+     },
+     "consoleErrors": [
+      "Failed to load resource: the server responded with a status of 403 (Forbidden)"
+     ],
+     "badResponses": [
+      "403 GET /api/files"
+     ]
+    },
+    {
+     "route": "/services",
+     "idle": true,
+     "status": 200,
+     "finalPath": "/services",
+     "ms": 1391,
+     "lang": "ar",
+     "latin": [
+      "English",
+      "QA",
+      "General"
+     ],
+     "layout": {
+      "overflow": 0,
+      "unlabeledButtons": 0,
+      "unlabeledInputs": 0,
+      "h1": [
+       "أنواع العمل"
+      ]
+     },
+     "consoleErrors": [],
+     "badResponses": []
+    },
+    {
+     "route": "/hr-reports",
+     "idle": true,
+     "status": 200,
+     "finalPath": "/",
+     "ms": 1556,
+     "lang": "ar",
+     "latin": [
+      "English",
+      "QA"
+     ],
+     "layout": {
+      "overflow": 0,
+      "unlabeledButtons": 0,
+      "unlabeledInputs": 0,
+      "h1": [
+       "لوحة التحكم"
+      ]
+     },
+     "consoleErrors": [],
+     "badResponses": []
+    },
+    {
+     "route": "/audit-log",
+     "idle": true,
+     "status": 200,
+     "finalPath": "/audit-log",
+     "ms": 1485,
+     "lang": "ar",
+     "latin": [
+      "English",
+      "QA"
+     ],
+     "layout": {
+      "overflow": 0,
+      "unlabeledButtons": 0,
+      "unlabeledInputs": 0,
+      "h1": [
+       "سجل التدقيق",
+       "سجل التدقيق"
+      ]
+     },
+     "consoleErrors": [],
+     "badResponses": []
+    },
+    {
+     "route": "/conflict-check",
+     "idle": true,
+     "status": 200,
+     "finalPath": "/conflict-check",
+     "ms": 1642,
+     "lang": "ar",
+     "latin": [
+      "English",
+      "QA"
+     ],
+     "layout": {
+      "overflow": 0,
+      "unlabeledButtons": 0,
+      "unlabeledInputs": 1,
+      "h1": [
+       "فحص التعارض"
+      ]
+     },
+     "consoleErrors": [],
+     "badResponses": []
+    },
+    {
+     "route": "/notifications",
+     "idle": true,
+     "status": 200,
+     "finalPath": "/notifications",
+     "ms": 1324,
+     "lang": "ar",
+     "latin": [
+      "English",
+      "QA"
+     ],
+     "layout": {
+      "overflow": 0,
+      "unlabeledButtons": 0,
+      "unlabeledInputs": 0,
+      "h1": [
+       "الإشعارات",
+       "الإشعارات"
+      ]
+     },
+     "consoleErrors": [],
+     "badResponses": []
+    },
+    {
+     "route": "/settings",
+     "idle": true,
+     "status": 200,
+     "finalPath": "/settings",
+     "ms": 1503,
+     "lang": "ar",
+     "latin": [
+      "English",
+      "QA",
+      "Abdullah Alaamri & Dr. Nawaf Alsheikh Law Firm",
+      "تكامل Microsoft 365",
+      "غير متصل — في انتظار إعداد Azure",
+      "الاتصال بـ Microsoft 365",
+      "سيتم تفعيل تسجيل دخول Microsoft وتقويم Outlook بعد الانتقال إلى Azure."
+     ],
+     "layout": {
+      "overflow": 0,
+      "unlabeledButtons": 0,
+      "unlabeledInputs": 0,
+      "h1": [
+       "الإعدادات",
+       "الإعدادات"
+      ]
+     },
+     "consoleErrors": [],
+     "badResponses": []
+    },
+    {
+     "route": "/settings/users",
+     "idle": true,
+     "status": 200,
+     "finalPath": "/settings/users",
+     "ms": 1425,
+     "lang": "ar",
+     "latin": [
+      "English",
+      "QA"
+     ],
+     "layout": {
+      "overflow": 0,
+      "unlabeledButtons": 0,
+      "unlabeledInputs": 2,
+      "h1": [
+       "الإعدادات",
+       "الإعدادات",
+       "المستخدمون"
+      ]
+     },
+     "consoleErrors": [],
+     "badResponses": []
+    },
+    {
+     "route": "/settings/permissions",
+     "idle": true,
+     "status": 200,
+     "finalPath": "/settings/permissions",
+     "ms": 1655,
+     "lang": "ar",
+     "latin": [
+      "English",
+      "QA"
+     ],
+     "layout": {
+      "overflow": 0,
+      "unlabeledButtons": 0,
+      "unlabeledInputs": 0,
+      "h1": [
+       "الإعدادات",
+       "الإعدادات"
+      ]
+     },
+     "consoleErrors": [],
+     "badResponses": []
+    },
+    {
+     "route": "/settings/departments",
+     "idle": true,
+     "status": 200,
+     "finalPath": "/settings/departments",
+     "ms": 1554,
+     "lang": "ar",
+     "latin": [
+      "English",
+      "QA",
+      "تجريبي PARTNER",
+      "تجريبي SYSTEM_ADMIN",
+      "تجريبي DEPARTMENT_MANAGER",
+      "تجريبي EMPLOYEE",
+      "تجريبي ADMIN_STAFF",
+      "تجريبي ACCOUNTANT"
+     ],
+     "layout": {
+      "overflow": 0,
+      "unlabeledButtons": 0,
+      "unlabeledInputs": 0,
+      "h1": [
+       "الإعدادات",
+       "الإعدادات"
+      ]
+     },
+     "consoleErrors": [],
+     "badResponses": []
+    },
+    {
+     "route": "/users",
+     "idle": true,
+     "status": 200,
+     "finalPath": "/users",
+     "ms": 1459,
+     "lang": "ar",
+     "latin": [
+      "English",
+      "QA"
+     ],
+     "layout": {
+      "overflow": 0,
+      "unlabeledButtons": 0,
+      "unlabeledInputs": 2,
+      "h1": [
+       "المستخدمون",
+       "المستخدمون"
+      ]
+     },
+     "consoleErrors": [],
+     "badResponses": []
+    },
+    {
+     "route": "/tasks/cmx29w5wv002ev2hw3cxdqdr4",
+     "idle": true,
+     "status": 200,
+     "finalPath": "/tasks/cmx29w5wv002ev2hw3cxdqdr4",
+     "ms": 1586,
+     "lang": "ar",
+     "latin": [
+      "English",
+      "QA",
+      "توقيت الرياض (UTC+3)"
+     ],
+     "layout": {
+      "overflow": 0,
+      "unlabeledButtons": 0,
+      "unlabeledInputs": 0,
+      "h1": [
+       "المهام",
+       "فحص الدور SYSTEM_ADMIN"
+      ]
+     },
+     "consoleErrors": [],
+     "badResponses": []
+    }
+   ]
+  },
+  {
+   "role": "DEPARTMENT_MANAGER",
+   "lang": "ar",
+   "viewport": {
+    "width": 1366,
+    "height": 860
+   },
+   "landing": {
+    "path": "/"
+   },
+   "sidebar": [
+    "/",
+    "/clients",
+    "/cases",
+    "/matters",
+    "/tasks",
+    "/work-logs",
+    "/calendar",
+    "/files",
+    "/conflict-check",
+    "/notifications"
+   ],
+   "pages": [
+    {
+     "route": "/",
+     "idle": true,
+     "status": 200,
+     "finalPath": "/",
+     "ms": 1462,
+     "lang": "ar",
+     "latin": [
+      "English",
+      "QA"
+     ],
+     "layout": {
+      "overflow": 0,
+      "unlabeledButtons": 0,
+      "unlabeledInputs": 0,
+      "h1": [
+       "لوحة التحكم"
+      ]
+     },
+     "consoleErrors": [],
+     "badResponses": []
+    },
+    {
+     "route": "/clients",
+     "idle": true,
+     "status": 200,
+     "finalPath": "/clients",
+     "ms": 1388,
+     "lang": "ar",
+     "latin": [
+      "English",
+      "QA"
+     ],
+     "layout": {
+      "overflow": 0,
+      "unlabeledButtons": 0,
+      "unlabeledInputs": 1,
+      "h1": [
+       "العملاء"
+      ]
+     },
+     "consoleErrors": [],
+     "badResponses": []
+    },
+    {
+     "route": "/cases",
+     "idle": true,
+     "status": 200,
+     "finalPath": "/cases",
+     "ms": 1488,
+     "lang": "ar",
+     "latin": [
+      "English",
+      "QA",
+      "QA-1795979768791",
+      "Commercial dispute — QA",
+      "Al-Fulani Trading & Contracting Holding Company",
+      "QA Employee",
+      "DEMO-1795979766987",
+      "Demo case",
+      "Demo client",
+      "Demo EMPLOYEE"
+     ],
+     "layout": {
+      "overflow": 0,
+      "unlabeledButtons": 0,
+      "unlabeledInputs": 0,
+      "h1": [
+       "القضايا"
+      ]
+     },
+     "consoleErrors": [],
+     "badResponses": []
+    },
+    {
+     "route": "/matters",
+     "idle": true,
+     "status": 200,
+     "finalPath": "/matters",
+     "ms": 1527,
+     "lang": "ar",
+     "latin": [
+      "English",
+      "QA",
+      "DEMO-M-1795979766987",
+      "placeholder: search"
+     ],
+     "layout": {
+      "overflow": 0,
+      "unlabeledButtons": 0,
+      "unlabeledInputs": 1,
+      "h1": [
+       "المسائل",
+       "المسائل"
+      ]
+     },
+     "consoleErrors": [],
+     "badResponses": []
+    },
+    {
+     "route": "/tasks",
+     "idle": true,
+     "status": 200,
+     "finalPath": "/tasks",
+     "ms": 2116,
+     "lang": "ar",
+     "latin": [
+      "English",
+      "QA",
+      "تجريبي EMPLOYEE"
+     ],
+     "layout": {
+      "overflow": 0,
+      "unlabeledButtons": 0,
+      "unlabeledInputs": 0,
+      "h1": [
+       "المهام",
+       "المهام"
+      ]
+     },
+     "consoleErrors": [],
+     "badResponses": []
+    },
+    {
+     "route": "/approvals",
+     "idle": true,
+     "status": 200,
+     "finalPath": "/approvals",
+     "ms": 1456,
+     "lang": "ar",
+     "latin": [
+      "English",
+      "QA"
+     ],
+     "layout": {
+      "overflow": 0,
+      "unlabeledButtons": 0,
+      "unlabeledInputs": 0,
+      "h1": [
+       "اعتمادات المهام"
+      ]
+     },
+     "consoleErrors": [],
+     "badResponses": []
+    },
+    {
+     "route": "/work-logs",
+     "idle": true,
+     "status": 200,
+     "finalPath": "/work-logs",
+     "ms": 1507,
+     "lang": "ar",
+     "latin": [
+      "English",
+      "QA"
+     ],
+     "layout": {
+      "overflow": 0,
+      "unlabeledButtons": 0,
+      "unlabeledInputs": 6,
+      "h1": [
+       "سجلات العمل"
+      ]
+     },
+     "consoleErrors": [],
+     "badResponses": []
+    },
+    {
+     "route": "/work-logs/my-logs",
+     "idle": true,
+     "status": 200,
+     "finalPath": "/work-logs/my-logs",
+     "ms": 1518,
+     "lang": "ar",
+     "latin": [
+      "English",
+      "QA"
+     ],
+     "layout": {
+      "overflow": 0,
+      "unlabeledButtons": 0,
+      "unlabeledInputs": 0,
+      "h1": [
+       "سجلات العمل"
+      ]
+     },
+     "consoleErrors": [],
+     "badResponses": []
+    },
+    {
+     "route": "/work-logs/dashboard",
+     "idle": true,
+     "status": 200,
+     "finalPath": "/work-logs/dashboard",
+     "ms": 1629,
+     "lang": "ar",
+     "latin": [
+      "English",
+      "QA",
+      "Demo EMPLOYEE"
+     ],
+     "layout": {
+      "overflow": 0,
+      "unlabeledButtons": 0,
+      "unlabeledInputs": 0,
+      "h1": [
+       "سجلات العمل"
+      ]
+     },
+     "consoleErrors": [],
+     "badResponses": []
+    },
+    {
+     "route": "/calendar",
+     "idle": true,
+     "status": 200,
+     "finalPath": "/calendar",
+     "ms": 1644,
+     "lang": "ar",
+     "latin": [
+      "English",
+      "QA"
+     ],
+     "layout": {
+      "overflow": 0,
+      "unlabeledButtons": 0,
+      "unlabeledInputs": 0,
+      "h1": [
+       "التقويم"
+      ]
+     },
+     "consoleErrors": [],
+     "badResponses": []
+    },
+    {
+     "route": "/files",
+     "idle": true,
+     "status": 200,
+     "finalPath": "/files",
+     "ms": 1512,
+     "lang": "ar",
+     "latin": [
+      "English",
+      "QA"
+     ],
+     "layout": {
+      "overflow": 0,
+      "unlabeledButtons": 0,
+      "unlabeledInputs": 1,
+      "h1": [
+       "الملفات",
+       "الملفات"
+      ]
+     },
+     "consoleErrors": [],
+     "badResponses": []
+    },
+    {
+     "route": "/services",
+     "idle": true,
+     "status": 200,
+     "finalPath": "/services",
+     "ms": 1736,
+     "lang": "ar",
+     "latin": [
+      "English",
+      "QA"
+     ],
+     "layout": {
+      "overflow": 0,
+      "unlabeledButtons": 0,
+      "unlabeledInputs": 0,
+      "h1": [
+       "أنواع العمل"
+      ]
+     },
+     "consoleErrors": [],
+     "badResponses": []
+    },
+    {
+     "route": "/hr-reports",
+     "idle": true,
+     "status": 200,
+     "finalPath": "/",
+     "ms": 1504,
+     "lang": "ar",
+     "latin": [
+      "English",
+      "QA"
+     ],
+     "layout": {
+      "overflow": 0,
+      "unlabeledButtons": 0,
+      "unlabeledInputs": 0,
+      "h1": [
+       "لوحة التحكم"
+      ]
+     },
+     "consoleErrors": [],
+     "badResponses": []
+    },
+    {
+     "route": "/audit-log",
+     "idle": true,
+     "status": 200,
+     "finalPath": "/audit-log",
+     "ms": 1456,
+     "lang": "ar",
+     "latin": [
+      "English",
+      "QA"
+     ],
+     "layout": {
+      "overflow": 0,
+      "unlabeledButtons": 0,
+      "unlabeledInputs": 0,
+      "h1": [
+       "سجل التدقيق"
+      ]
+     },
+     "consoleErrors": [],
+     "badResponses": []
+    },
+    {
+     "route": "/conflict-check",
+     "idle": true,
+     "status": 200,
+     "finalPath": "/conflict-check",
+     "ms": 1426,
+     "lang": "ar",
+     "latin": [
+      "English",
+      "QA"
+     ],
+     "layout": {
+      "overflow": 0,
+      "unlabeledButtons": 0,
+      "unlabeledInputs": 1,
+      "h1": [
+       "فحص التعارض"
+      ]
+     },
+     "consoleErrors": [],
+     "badResponses": []
+    },
+    {
+     "route": "/notifications",
+     "idle": true,
+     "status": 200,
+     "finalPath": "/notifications",
+     "ms": 1384,
+     "lang": "ar",
+     "latin": [
+      "English",
+      "QA"
+     ],
+     "layout": {
+      "overflow": 0,
+      "unlabeledButtons": 0,
+      "unlabeledInputs": 0,
+      "h1": [
+       "الإشعارات",
+       "الإشعارات"
+      ]
+     },
+     "consoleErrors": [],
+     "badResponses": []
+    },
+    {
+     "route": "/settings",
+     "idle": true,
+     "status": 200,
+     "finalPath": "/settings",
+     "ms": 1548,
+     "lang": "ar",
+     "latin": [
+      "English",
+      "QA"
+     ],
+     "layout": {
+      "overflow": 0,
+      "unlabeledButtons": 0,
+      "unlabeledInputs": 0,
+      "h1": [
+       "الإعدادات",
+       "الإعدادات"
+      ]
+     },
+     "consoleErrors": [],
+     "badResponses": []
+    },
+    {
+     "route": "/settings/users",
+     "idle": true,
+     "status": 200,
+     "finalPath": "/settings/users",
+     "ms": 1550,
+     "lang": "ar",
+     "latin": [
+      "English",
+      "QA"
+     ],
+     "layout": {
+      "overflow": 0,
+      "unlabeledButtons": 0,
+      "unlabeledInputs": 0,
+      "h1": [
+       "الإعدادات",
+       "الإعدادات"
+      ]
+     },
+     "consoleErrors": [],
+     "badResponses": []
+    },
+    {
+     "route": "/settings/permissions",
+     "idle": true,
+     "status": 200,
+     "finalPath": "/settings/permissions",
+     "ms": 1374,
+     "lang": "",
+     "latin": [],
+     "layout": {
+      "overflow": 0,
+      "unlabeledButtons": 0,
+      "unlabeledInputs": 0,
+      "h1": []
+     },
+     "consoleErrors": [
+      "Failed to load resource: the server responded with a status of 403 (Forbidden)",
+      "TypeError: Cannot read properties of undefined (reading 'map')\n    at u (http://localhost:3340/_next/static/chunks/app/(dashboard)/settings/permissions/page-bd592539eafd3f6c.js:1:2503)\n    at rE (http"
+     ],
+     "badResponses": [
+      "403 GET /api/permissions/matrix"
+     ]
+    },
+    {
+     "route": "/settings/departments",
+     "idle": true,
+     "status": 200,
+     "finalPath": "/settings/departments",
+     "ms": 1380,
+     "lang": "ar",
+     "latin": [
+      "English",
+      "QA"
+     ],
+     "layout": {
+      "overflow": 0,
+      "unlabeledButtons": 0,
+      "unlabeledInputs": 0,
+      "h1": [
+       "الإعدادات",
+       "الإعدادات"
+      ]
+     },
+     "consoleErrors": [],
+     "badResponses": []
+    },
+    {
+     "route": "/users",
+     "idle": true,
+     "status": 200,
+     "finalPath": "/users",
+     "ms": 1460,
+     "lang": "ar",
+     "latin": [
+      "English",
+      "QA"
+     ],
+     "layout": {
+      "overflow": 0,
+      "unlabeledButtons": 0,
+      "unlabeledInputs": 0,
+      "h1": [
+       "المستخدمون"
+      ]
+     },
+     "consoleErrors": [],
+     "badResponses": []
+    },
+    {
+     "route": "/tasks/cmx29x29x004wv2hwai9rnbgy",
+     "idle": true,
+     "status": 200,
+     "finalPath": "/tasks/cmx29x29x004wv2hwai9rnbgy",
+     "ms": 1579,
+     "lang": "ar",
+     "latin": [
+      "English",
+      "QA",
+      "توقيت الرياض (UTC+3)"
+     ],
+     "layout": {
+      "overflow": 0,
+      "unlabeledButtons": 0,
+      "unlabeledInputs": 0,
+      "h1": [
+       "المهام",
+       "جلسة منتهية mx29t7gu"
+      ]
+     },
+     "consoleErrors": [],
+     "badResponses": []
+    }
+   ]
+  },
+  {
+   "role": "EMPLOYEE",
+   "lang": "ar",
+   "viewport": {
+    "width": 1366,
+    "height": 860
+   },
+   "landing": {
+    "path": "/"
+   },
+   "sidebar": [
+    "/",
+    "/clients",
+    "/cases",
+    "/matters",
+    "/tasks",
+    "/work-logs",
+    "/calendar",
+    "/files",
+    "/notifications"
+   ],
+   "pages": [
+    {
+     "route": "/",
+     "idle": true,
+     "status": 200,
+     "finalPath": "/",
+     "ms": 1626,
+     "lang": "ar",
+     "latin": [
+      "English",
+      "QA"
+     ],
+     "layout": {
+      "overflow": 0,
+      "unlabeledButtons": 0,
+      "unlabeledInputs": 0,
+      "h1": [
+       "لوحة التحكم"
+      ]
+     },
+     "consoleErrors": [],
+     "badResponses": []
+    },
+    {
+     "route": "/clients",
+     "idle": true,
+     "status": 200,
+     "finalPath": "/clients",
+     "ms": 1545,
+     "lang": "ar",
+     "latin": [
+      "English",
+      "QA"
+     ],
+     "layout": {
+      "overflow": 0,
+      "unlabeledButtons": 0,
+      "unlabeledInputs": 1,
+      "h1": [
+       "العملاء"
+      ]
+     },
+     "consoleErrors": [],
+     "badResponses": []
+    },
+    {
+     "route": "/cases",
+     "idle": true,
+     "status": 200,
+     "finalPath": "/cases",
+     "ms": 1319,
+     "lang": "ar",
+     "latin": [
+      "English",
+      "QA",
+      "QA-1795979768791",
+      "Commercial dispute — QA",
+      "Al-Fulani Trading & Contracting Holding Company",
+      "QA Employee"
+     ],
+     "layout": {
+      "overflow": 0,
+      "unlabeledButtons": 0,
+      "unlabeledInputs": 0,
+      "h1": [
+       "القضايا"
+      ]
+     },
+     "consoleErrors": [],
+     "badResponses": []
+    },
+    {
+     "route": "/matters",
+     "idle": true,
+     "status": 200,
+     "finalPath": "/matters",
+     "ms": 1362,
+     "lang": "ar",
+     "latin": [
+      "English",
+      "QA",
+      "placeholder: search"
+     ],
+     "layout": {
+      "overflow": 0,
+      "unlabeledButtons": 0,
+      "unlabeledInputs": 1,
+      "h1": [
+       "المسائل",
+       "المسائل"
+      ]
+     },
+     "consoleErrors": [],
+     "badResponses": []
+    },
+    {
+     "route": "/tasks",
+     "idle": true,
+     "status": 200,
+     "finalPath": "/tasks",
+     "ms": 1729,
+     "lang": "ar",
+     "latin": [
+      "English",
+      "QA"
+     ],
+     "layout": {
+      "overflow": 0,
+      "unlabeledButtons": 0,
+      "unlabeledInputs": 0,
+      "h1": [
+       "المهام",
+       "المهام"
+      ]
+     },
+     "consoleErrors": [],
+     "badResponses": []
+    },
+    {
+     "route": "/approvals",
+     "idle": true,
+     "status": 200,
+     "finalPath": "/approvals",
+     "ms": 1387,
+     "lang": "ar",
+     "latin": [
+      "English",
+      "QA"
+     ],
+     "layout": {
+      "overflow": 0,
+      "unlabeledButtons": 0,
+      "unlabeledInputs": 0,
+      "h1": [
+       "اعتمادات المهام"
+      ]
+     },
+     "consoleErrors": [],
+     "badResponses": []
+    },
+    {
+     "route": "/work-logs",
+     "idle": true,
+     "status": 200,
+     "finalPath": "/work-logs",
+     "ms": 1441,
+     "lang": "ar",
+     "latin": [
+      "English",
+      "QA"
+     ],
+     "layout": {
+      "overflow": 0,
+      "unlabeledButtons": 0,
+      "unlabeledInputs": 6,
+      "h1": [
+       "سجلات العمل"
+      ]
+     },
+     "consoleErrors": [],
+     "badResponses": []
+    },
+    {
+     "route": "/work-logs/my-logs",
+     "idle": true,
+     "status": 200,
+     "finalPath": "/work-logs/my-logs",
+     "ms": 1420,
+     "lang": "ar",
+     "latin": [
+      "English",
+      "QA"
+     ],
+     "layout": {
+      "overflow": 0,
+      "unlabeledButtons": 0,
+      "unlabeledInputs": 0,
+      "h1": [
+       "سجلات العمل"
+      ]
+     },
+     "consoleErrors": [],
+     "badResponses": []
+    },
+    {
+     "route": "/work-logs/dashboard",
+     "idle": true,
+     "status": 200,
+     "finalPath": "/work-logs/dashboard",
+     "ms": 1985,
+     "lang": "ar",
+     "latin": [
+      "English",
+      "QA"
+     ],
+     "layout": {
+      "overflow": 0,
+      "unlabeledButtons": 0,
+      "unlabeledInputs": 0,
+      "h1": [
+       "سجلات العمل"
+      ]
+     },
+     "consoleErrors": [
+      "Failed to load resource: the server responded with a status of 403 (Forbidden)"
+     ],
+     "badResponses": [
+      "403 GET /api/reports?type=employee"
+     ]
+    },
+    {
+     "route": "/calendar",
+     "idle": true,
+     "status": 200,
+     "finalPath": "/calendar",
+     "ms": 1946,
+     "lang": "ar",
+     "latin": [
+      "English",
+      "QA"
+     ],
+     "layout": {
+      "overflow": 0,
+      "unlabeledButtons": 0,
+      "unlabeledInputs": 0,
+      "h1": [
+       "التقويم"
+      ]
+     },
+     "consoleErrors": [],
+     "badResponses": []
+    },
+    {
+     "route": "/files",
+     "idle": true,
+     "status": 200,
+     "finalPath": "/files",
+     "ms": 2024,
+     "lang": "ar",
+     "latin": [
+      "English",
+      "QA"
+     ],
+     "layout": {
+      "overflow": 0,
+      "unlabeledButtons": 0,
+      "unlabeledInputs": 1,
+      "h1": [
+       "الملفات",
+       "الملفات"
+      ]
+     },
+     "consoleErrors": [],
+     "badResponses": []
+    },
+    {
+     "route": "/services",
+     "idle": true,
+     "status": 200,
+     "finalPath": "/services",
+     "ms": 1674,
+     "lang": "ar",
+     "latin": [
+      "English",
+      "QA"
+     ],
+     "layout": {
+      "overflow": 0,
+      "unlabeledButtons": 0,
+      "unlabeledInputs": 0,
+      "h1": [
+       "أنواع العمل"
+      ]
+     },
+     "consoleErrors": [],
+     "badResponses": []
+    },
+    {
+     "route": "/hr-reports",
+     "idle": true,
+     "status": 200,
+     "finalPath": "/",
+     "ms": 1535,
+     "lang": "ar",
+     "latin": [
+      "English",
+      "QA"
+     ],
+     "layout": {
+      "overflow": 0,
+      "unlabeledButtons": 0,
+      "unlabeledInputs": 0,
+      "h1": [
+       "لوحة التحكم"
+      ]
+     },
+     "consoleErrors": [],
+     "badResponses": []
+    },
+    {
+     "route": "/audit-log",
+     "idle": true,
+     "status": 200,
+     "finalPath": "/audit-log",
+     "ms": 1465,
+     "lang": "ar",
+     "latin": [
+      "English",
+      "QA"
+     ],
+     "layout": {
+      "overflow": 0,
+      "unlabeledButtons": 0,
+      "unlabeledInputs": 0,
+      "h1": [
+       "سجل التدقيق"
+      ]
+     },
+     "consoleErrors": [],
+     "badResponses": []
+    },
+    {
+     "route": "/conflict-check",
+     "idle": true,
+     "status": 200,
+     "finalPath": "/conflict-check",
+     "ms": 1443,
+     "lang": "ar",
+     "latin": [
+      "English",
+      "QA"
+     ],
+     "layout": {
+      "overflow": 0,
+      "unlabeledButtons": 0,
+      "unlabeledInputs": 1,
+      "h1": [
+       "فحص التعارض"
+      ]
+     },
+     "consoleErrors": [],
+     "badResponses": []
+    },
+    {
+     "route": "/notifications",
+     "idle": true,
+     "status": 200,
+     "finalPath": "/notifications",
+     "ms": 1334,
+     "lang": "ar",
+     "latin": [
+      "English",
+      "QA"
+     ],
+     "layout": {
+      "overflow": 0,
+      "unlabeledButtons": 0,
+      "unlabeledInputs": 0,
+      "h1": [
+       "الإشعارات",
+       "الإشعارات"
+      ]
+     },
+     "consoleErrors": [],
+     "badResponses": []
+    },
+    {
+     "route": "/settings",
+     "idle": true,
+     "status": 200,
+     "finalPath": "/settings",
+     "ms": 1544,
+     "lang": "ar",
+     "latin": [
+      "English",
+      "QA"
+     ],
+     "layout": {
+      "overflow": 0,
+      "unlabeledButtons": 0,
+      "unlabeledInputs": 0,
+      "h1": [
+       "الإعدادات",
+       "الإعدادات"
+      ]
+     },
+     "consoleErrors": [],
+     "badResponses": []
+    },
+    {
+     "route": "/settings/users",
+     "idle": true,
+     "status": 200,
+     "finalPath": "/settings/users",
+     "ms": 1521,
+     "lang": "ar",
+     "latin": [
+      "English",
+      "QA"
+     ],
+     "layout": {
+      "overflow": 0,
+      "unlabeledButtons": 0,
+      "unlabeledInputs": 0,
+      "h1": [
+       "الإعدادات",
+       "الإعدادات"
+      ]
+     },
+     "consoleErrors": [],
+     "badResponses": []
+    },
+    {
+     "route": "/settings/permissions",
+     "idle": true,
+     "status": 200,
+     "finalPath": "/settings/permissions",
+     "ms": 1442,
+     "lang": "",
+     "latin": [],
+     "layout": {
+      "overflow": 0,
+      "unlabeledButtons": 0,
+      "unlabeledInputs": 0,
+      "h1": []
+     },
+     "consoleErrors": [
+      "Failed to load resource: the server responded with a status of 403 (Forbidden)",
+      "TypeError: Cannot read properties of undefined (reading 'map')\n    at u (http://localhost:3340/_next/static/chunks/app/(dashboard)/settings/permissions/page-bd592539eafd3f6c.js:1:2503)\n    at rE (http"
+     ],
+     "badResponses": [
+      "403 GET /api/permissions/matrix"
+     ]
+    },
+    {
+     "route": "/settings/departments",
+     "idle": true,
+     "status": 200,
+     "finalPath": "/settings/departments",
+     "ms": 1467,
+     "lang": "ar",
+     "latin": [
+      "English",
+      "QA"
+     ],
+     "layout": {
+      "overflow": 0,
+      "unlabeledButtons": 0,
+      "unlabeledInputs": 0,
+      "h1": [
+       "الإعدادات",
+       "الإعدادات"
+      ]
+     },
+     "consoleErrors": [],
+     "badResponses": []
+    },
+    {
+     "route": "/users",
+     "idle": true,
+     "status": 200,
+     "finalPath": "/users",
+     "ms": 1410,
+     "lang": "ar",
+     "latin": [
+      "English",
+      "QA"
+     ],
+     "layout": {
+      "overflow": 0,
+      "unlabeledButtons": 0,
+      "unlabeledInputs": 0,
+      "h1": [
+       "المستخدمون"
+      ]
+     },
+     "consoleErrors": [],
+     "badResponses": []
+    },
+    {
+     "route": "/tasks/cmx29x29x004wv2hwai9rnbgy",
+     "idle": true,
+     "status": 200,
+     "finalPath": "/tasks/cmx29x29x004wv2hwai9rnbgy",
+     "ms": 1681,
+     "lang": "ar",
+     "latin": [
+      "English",
+      "QA",
+      "توقيت الرياض (UTC+3)"
+     ],
+     "layout": {
+      "overflow": 0,
+      "unlabeledButtons": 0,
+      "unlabeledInputs": 0,
+      "h1": [
+       "المهام",
+       "جلسة منتهية mx29t7gu"
+      ]
+     },
+     "consoleErrors": [],
+     "badResponses": []
+    }
+   ]
+  },
+  {
+   "role": "ACCOUNTANT",
+   "lang": "ar",
+   "viewport": {
+    "width": 1366,
+    "height": 860
+   },
+   "landing": {
+    "path": "/"
+   },
+   "sidebar": [
+    "/",
+    "/tasks",
+    "/work-logs",
+    "/calendar",
+    "/notifications"
+   ],
+   "pages": [
+    {
+     "route": "/",
+     "idle": true,
+     "status": 200,
+     "finalPath": "/",
+     "ms": 1498,
+     "lang": "ar",
+     "latin": [
+      "English",
+      "QA"
+     ],
+     "layout": {
+      "overflow": 0,
+      "unlabeledButtons": 0,
+      "unlabeledInputs": 0,
+      "h1": [
+       "لوحة التحكم"
+      ]
+     },
+     "consoleErrors": [],
+     "badResponses": []
+    },
+    {
+     "route": "/clients",
+     "idle": true,
+     "status": 200,
+     "finalPath": "/clients",
+     "ms": 1938,
+     "lang": "ar",
+     "latin": [
+      "English",
+      "QA"
+     ],
+     "layout": {
+      "overflow": 0,
+      "unlabeledButtons": 0,
+      "unlabeledInputs": 1,
+      "h1": [
+       "العملاء"
+      ]
+     },
+     "consoleErrors": [
+      "Failed to load resource: the server responded with a status of 403 (Forbidden)"
+     ],
+     "badResponses": [
+      "403 GET /api/clients?"
+     ]
+    },
+    {
+     "route": "/cases",
+     "idle": true,
+     "status": 200,
+     "finalPath": "/cases",
+     "ms": 2163,
+     "lang": "ar",
+     "latin": [
+      "English",
+      "QA"
+     ],
+     "layout": {
+      "overflow": 0,
+      "unlabeledButtons": 0,
+      "unlabeledInputs": 0,
+      "h1": [
+       "القضايا"
+      ]
+     },
+     "consoleErrors": [
+      "Failed to load resource: the server responded with a status of 403 (Forbidden)",
+      "Failed to load resource: the server responded with a status of 403 (Forbidden)"
+     ],
+     "badResponses": [
+      "403 GET /api/cases",
+      "403 GET /api/clients"
+     ]
+    },
+    {
+     "route": "/matters",
+     "idle": true,
+     "status": 200,
+     "finalPath": "/matters",
+     "ms": 2213,
+     "lang": "ar",
+     "latin": [
+      "English",
+      "QA",
+      "placeholder: search"
+     ],
+     "layout": {
+      "overflow": 0,
+      "unlabeledButtons": 0,
+      "unlabeledInputs": 1,
+      "h1": [
+       "المسائل",
+       "المسائل"
+      ]
+     },
+     "consoleErrors": [
+      "Failed to load resource: the server responded with a status of 403 (Forbidden)",
+      "Failed to load resource: the server responded with a status of 403 (Forbidden)"
+     ],
+     "badResponses": [
+      "403 GET /api/matters?",
+      "403 GET /api/clients"
+     ]
+    },
+    {
+     "route": "/tasks",
+     "idle": true,
+     "status": 200,
+     "finalPath": "/tasks",
+     "ms": 1697,
+     "lang": "ar",
+     "latin": [
+      "English",
+      "QA"
+     ],
+     "layout": {
+      "overflow": 0,
+      "unlabeledButtons": 0,
+      "unlabeledInputs": 0,
+      "h1": [
+       "المهام",
+       "المهام"
+      ]
+     },
+     "consoleErrors": [],
+     "badResponses": []
+    },
+    {
+     "route": "/approvals",
+     "idle": true,
+     "status": 200,
+     "finalPath": "/approvals",
+     "ms": 1440,
+     "lang": "ar",
+     "latin": [
+      "English",
+      "QA"
+     ],
+     "layout": {
+      "overflow": 0,
+      "unlabeledButtons": 0,
+      "unlabeledInputs": 0,
+      "h1": [
+       "اعتمادات المهام"
+      ]
+     },
+     "consoleErrors": [],
+     "badResponses": []
+    },
+    {
+     "route": "/work-logs",
+     "idle": true,
+     "status": 200,
+     "finalPath": "/work-logs",
+     "ms": 1412,
+     "lang": "ar",
+     "latin": [
+      "English",
+      "QA"
+     ],
+     "layout": {
+      "overflow": 0,
+      "unlabeledButtons": 0,
+      "unlabeledInputs": 6,
+      "h1": [
+       "سجلات العمل"
+      ]
+     },
+     "consoleErrors": [
+      "Failed to load resource: the server responded with a status of 403 (Forbidden)",
+      "Failed to load resource: the server responded with a status of 403 (Forbidden)"
+     ],
+     "badResponses": [
+      "403 GET /api/clients",
+      "403 GET /api/cases"
+     ]
+    },
+    {
+     "route": "/work-logs/my-logs",
+     "idle": true,
+     "status": 200,
+     "finalPath": "/work-logs/my-logs",
+     "ms": 1364,
+     "lang": "ar",
+     "latin": [
+      "English",
+      "QA"
+     ],
+     "layout": {
+      "overflow": 0,
+      "unlabeledButtons": 0,
+      "unlabeledInputs": 0,
+      "h1": [
+       "سجلات العمل"
+      ]
+     },
+     "consoleErrors": [],
+     "badResponses": []
+    },
+    {
+     "route": "/work-logs/dashboard",
+     "idle": true,
+     "status": 200,
+     "finalPath": "/work-logs/dashboard",
+     "ms": 1412,
+     "lang": "ar",
+     "latin": [
+      "English",
+      "QA"
+     ],
+     "layout": {
+      "overflow": 0,
+      "unlabeledButtons": 0,
+      "unlabeledInputs": 0,
+      "h1": [
+       "سجلات العمل"
+      ]
+     },
+     "consoleErrors": [
+      "Failed to load resource: the server responded with a status of 403 (Forbidden)"
+     ],
+     "badResponses": [
+      "403 GET /api/reports?type=employee"
+     ]
+    },
+    {
+     "route": "/calendar",
+     "idle": true,
+     "status": 200,
+     "finalPath": "/calendar",
+     "ms": 1340,
+     "lang": "ar",
+     "latin": [
+      "English",
+      "QA"
+     ],
+     "layout": {
+      "overflow": 0,
+      "unlabeledButtons": 0,
+      "unlabeledInputs": 0,
+      "h1": [
+       "التقويم"
+      ]
+     },
+     "consoleErrors": [],
+     "badResponses": []
+    },
+    {
+     "route": "/files",
+     "idle": true,
+     "status": 200,
+     "finalPath": "/files",
+     "ms": 1513,
+     "lang": "ar",
+     "latin": [
+      "English",
+      "QA"
+     ],
+     "layout": {
+      "overflow": 0,
+      "unlabeledButtons": 0,
+      "unlabeledInputs": 0,
+      "h1": [
+       "الملفات",
+       "الملفات"
+      ]
+     },
+     "consoleErrors": [
+      "Failed to load resource: the server responded with a status of 403 (Forbidden)"
+     ],
+     "badResponses": [
+      "403 GET /api/files"
+     ]
+    },
+    {
+     "route": "/services",
+     "idle": true,
+     "status": 200,
+     "finalPath": "/services",
+     "ms": 1366,
+     "lang": "ar",
+     "latin": [
+      "English",
+      "QA"
+     ],
+     "layout": {
+      "overflow": 0,
+      "unlabeledButtons": 0,
+      "unlabeledInputs": 0,
+      "h1": [
+       "أنواع العمل"
+      ]
+     },
+     "consoleErrors": [],
+     "badResponses": []
+    },
+    {
+     "route": "/hr-reports",
+     "idle": true,
+     "status": 200,
+     "finalPath": "/",
+     "ms": 1371,
+     "lang": "ar",
+     "latin": [
+      "English",
+      "QA"
+     ],
+     "layout": {
+      "overflow": 0,
+      "unlabeledButtons": 0,
+      "unlabeledInputs": 0,
+      "h1": [
+       "لوحة التحكم"
+      ]
+     },
+     "consoleErrors": [],
+     "badResponses": []
+    },
+    {
+     "route": "/audit-log",
+     "idle": true,
+     "status": 200,
+     "finalPath": "/audit-log",
+     "ms": 1317,
+     "lang": "ar",
+     "latin": [
+      "English",
+      "QA"
+     ],
+     "layout": {
+      "overflow": 0,
+      "unlabeledButtons": 0,
+      "unlabeledInputs": 0,
+      "h1": [
+       "سجل التدقيق"
+      ]
+     },
+     "consoleErrors": [],
+     "badResponses": []
+    },
+    {
+     "route": "/conflict-check",
+     "idle": true,
+     "status": 200,
+     "finalPath": "/conflict-check",
+     "ms": 1390,
+     "lang": "ar",
+     "latin": [
+      "English",
+      "QA"
+     ],
+     "layout": {
+      "overflow": 0,
+      "unlabeledButtons": 0,
+      "unlabeledInputs": 1,
+      "h1": [
+       "فحص التعارض"
+      ]
+     },
+     "consoleErrors": [],
+     "badResponses": []
+    },
+    {
+     "route": "/notifications",
+     "idle": true,
+     "status": 200,
+     "finalPath": "/notifications",
+     "ms": 1387,
+     "lang": "ar",
+     "latin": [
+      "English",
+      "QA"
+     ],
+     "layout": {
+      "overflow": 0,
+      "unlabeledButtons": 0,
+      "unlabeledInputs": 0,
+      "h1": [
+       "الإشعارات",
+       "الإشعارات"
+      ]
+     },
+     "consoleErrors": [],
+     "badResponses": []
+    },
+    {
+     "route": "/settings",
+     "idle": true,
+     "status": 200,
+     "finalPath": "/settings",
+     "ms": 1484,
+     "lang": "ar",
+     "latin": [
+      "English",
+      "QA"
+     ],
+     "layout": {
+      "overflow": 0,
+      "unlabeledButtons": 0,
+      "unlabeledInputs": 0,
+      "h1": [
+       "الإعدادات",
+       "الإعدادات"
+      ]
+     },
+     "consoleErrors": [],
+     "badResponses": []
+    },
+    {
+     "route": "/settings/users",
+     "idle": true,
+     "status": 200,
+     "finalPath": "/settings/users",
+     "ms": 1524,
+     "lang": "ar",
+     "latin": [
+      "English",
+      "QA"
+     ],
+     "layout": {
+      "overflow": 0,
+      "unlabeledButtons": 0,
+      "unlabeledInputs": 0,
+      "h1": [
+       "الإعدادات",
+       "الإعدادات"
+      ]
+     },
+     "consoleErrors": [],
+     "badResponses": []
+    },
+    {
+     "route": "/settings/permissions",
+     "idle": true,
+     "status": 200,
+     "finalPath": "/settings/permissions",
+     "ms": 1624,
+     "lang": "",
+     "latin": [],
+     "layout": {
+      "overflow": 0,
+      "unlabeledButtons": 0,
+      "unlabeledInputs": 0,
+      "h1": []
+     },
+     "consoleErrors": [
+      "Failed to load resource: the server responded with a status of 403 (Forbidden)",
+      "TypeError: Cannot read properties of undefined (reading 'map')\n    at u (http://localhost:3340/_next/static/chunks/app/(dashboard)/settings/permissions/page-bd592539eafd3f6c.js:1:2503)\n    at rE (http"
+     ],
+     "badResponses": [
+      "403 GET /api/permissions/matrix"
+     ]
+    },
+    {
+     "route": "/settings/departments",
+     "idle": true,
+     "status": 200,
+     "finalPath": "/settings/departments",
+     "ms": 1575,
+     "lang": "ar",
+     "latin": [
+      "English",
+      "QA"
+     ],
+     "layout": {
+      "overflow": 0,
+      "unlabeledButtons": 0,
+      "unlabeledInputs": 0,
+      "h1": [
+       "الإعدادات",
+       "الإعدادات"
+      ]
+     },
+     "consoleErrors": [],
+     "badResponses": []
+    },
+    {
+     "route": "/users",
+     "idle": true,
+     "status": 200,
+     "finalPath": "/users",
+     "ms": 1498,
+     "lang": "ar",
+     "latin": [
+      "English",
+      "QA"
+     ],
+     "layout": {
+      "overflow": 0,
+      "unlabeledButtons": 0,
+      "unlabeledInputs": 0,
+      "h1": [
+       "المستخدمون"
+      ]
+     },
+     "consoleErrors": [],
+     "badResponses": []
+    },
+    {
+     "route": "/tasks/cmx29wsv90049v2hwyvk836gu",
+     "idle": true,
+     "status": 200,
+     "finalPath": "/tasks/cmx29wsv90049v2hwyvk836gu",
+     "ms": 1725,
+     "lang": "ar",
+     "latin": [
+      "English",
+      "QA",
+      "توقيت الرياض (UTC+3)"
+     ],
+     "layout": {
+      "overflow": 0,
+      "unlabeledButtons": 0,
+      "unlabeledInputs": 0,
+      "h1": [
+       "المهام",
+       "فحص الدور ACCOUNTANT"
+      ]
+     },
+     "consoleErrors": [],
+     "badResponses": []
+    }
+   ]
+  },
+  {
+   "role": "PARTNER",
+   "lang": "en",
+   "viewport": {
+    "width": 1366,
+    "height": 860
+   },
+   "landing": {
+    "path": "/"
+   },
+   "sidebar": [
+    "/approvals",
+    "/",
+    "/clients",
+    "/cases",
+    "/matters",
+    "/tasks",
+    "/work-logs",
+    "/calendar",
+    "/files",
+    "/services",
+    "/hr-reports",
+    "/audit-log",
+    "/conflict-check",
+    "/notifications",
+    "/users",
+    "/settings"
+   ],
+   "pages": [
+    {
+     "route": "/",
+     "idle": true,
+     "status": 200,
+     "finalPath": "/",
+     "ms": 2860,
+     "lang": "en",
+     "latin": [],
+     "layout": {
+      "overflow": 0,
+      "unlabeledButtons": 0,
+      "unlabeledInputs": 0,
+      "h1": [
+       "Dashboard"
+      ]
+     },
+     "consoleErrors": [],
+     "badResponses": []
+    },
+    {
+     "route": "/clients",
+     "idle": true,
+     "status": 200,
+     "finalPath": "/clients",
+     "ms": 2525,
+     "lang": "en",
+     "latin": [],
+     "layout": {
+      "overflow": 0,
+      "unlabeledButtons": 0,
+      "unlabeledInputs": 1,
+      "h1": [
+       "Clients"
+      ]
+     },
+     "consoleErrors": [],
+     "badResponses": []
+    },
+    {
+     "route": "/cases",
+     "idle": true,
+     "status": 200,
+     "finalPath": "/cases",
+     "ms": 1814,
+     "lang": "en",
+     "latin": [],
+     "layout": {
+      "overflow": 0,
+      "unlabeledButtons": 0,
+      "unlabeledInputs": 0,
+      "h1": [
+       "Cases"
+      ]
+     },
+     "consoleErrors": [],
+     "badResponses": []
+    },
+    {
+     "route": "/matters",
+     "idle": true,
+     "status": 200,
+     "finalPath": "/matters",
+     "ms": 1716,
+     "lang": "en",
+     "latin": [],
+     "layout": {
+      "overflow": 0,
+      "unlabeledButtons": 0,
+      "unlabeledInputs": 1,
+      "h1": [
+       "Matters",
+       "Matters"
+      ]
+     },
+     "consoleErrors": [],
+     "badResponses": []
+    },
+    {
+     "route": "/tasks",
+     "idle": true,
+     "status": 200,
+     "finalPath": "/tasks",
+     "ms": 2196,
+     "lang": "en",
+     "latin": [],
+     "layout": {
+      "overflow": 0,
+      "unlabeledButtons": 0,
+      "unlabeledInputs": 0,
+      "h1": [
+       "Tasks",
+       "Tasks"
+      ]
+     },
+     "consoleErrors": [],
+     "badResponses": []
+    },
+    {
+     "route": "/approvals",
+     "idle": true,
+     "status": 200,
+     "finalPath": "/approvals",
+     "ms": 1971,
+     "lang": "en",
+     "latin": [],
+     "layout": {
+      "overflow": 0,
+      "unlabeledButtons": 0,
+      "unlabeledInputs": 0,
+      "h1": [
+       "Task approvals",
+       "Task approvals"
+      ]
+     },
+     "consoleErrors": [],
+     "badResponses": []
+    },
+    {
+     "route": "/work-logs",
+     "idle": true,
+     "status": 200,
+     "finalPath": "/work-logs",
+     "ms": 1934,
+     "lang": "en",
+     "latin": [],
+     "layout": {
+      "overflow": 0,
+      "unlabeledButtons": 0,
+      "unlabeledInputs": 6,
+      "h1": [
+       "Work logs"
+      ]
+     },
+     "consoleErrors": [],
+     "badResponses": []
+    },
+    {
+     "route": "/work-logs/my-logs",
+     "idle": true,
+     "status": 200,
+     "finalPath": "/work-logs/my-logs",
+     "ms": 2254,
+     "lang": "en",
+     "latin": [],
+     "layout": {
+      "overflow": 0,
+      "unlabeledButtons": 0,
+      "unlabeledInputs": 0,
+      "h1": [
+       "Work logs"
+      ]
+     },
+     "consoleErrors": [],
+     "badResponses": []
+    },
+    {
+     "route": "/work-logs/dashboard",
+     "idle": true,
+     "status": 200,
+     "finalPath": "/work-logs/dashboard",
+     "ms": 2152,
+     "lang": "en",
+     "latin": [],
+     "layout": {
+      "overflow": 0,
+      "unlabeledButtons": 0,
+      "unlabeledInputs": 0,
+      "h1": [
+       "Work logs"
+      ]
+     },
+     "consoleErrors": [],
+     "badResponses": []
+    },
+    {
+     "route": "/calendar",
+     "idle": true,
+     "status": 200,
+     "finalPath": "/calendar",
+     "ms": 2107,
+     "lang": "en",
+     "latin": [],
+     "layout": {
+      "overflow": 0,
+      "unlabeledButtons": 0,
+      "unlabeledInputs": 0,
+      "h1": [
+       "Calendar"
+      ]
+     },
+     "consoleErrors": [],
+     "badResponses": []
+    },
+    {
+     "route": "/files",
+     "idle": true,
+     "status": 200,
+     "finalPath": "/files",
+     "ms": 1988,
+     "lang": "en",
+     "latin": [],
+     "layout": {
+      "overflow": 0,
+      "unlabeledButtons": 0,
+      "unlabeledInputs": 1,
+      "h1": [
+       "Files",
+       "Files"
+      ]
+     },
+     "consoleErrors": [],
+     "badResponses": []
+    },
+    {
+     "route": "/services",
+     "idle": true,
+     "status": 200,
+     "finalPath": "/services",
+     "ms": 1809,
+     "lang": "en",
+     "latin": [],
+     "layout": {
+      "overflow": 0,
+      "unlabeledButtons": 0,
+      "unlabeledInputs": 0,
+      "h1": [
+       "Work types"
+      ]
+     },
+     "consoleErrors": [],
+     "badResponses": []
+    },
+    {
+     "route": "/hr-reports",
+     "idle": true,
+     "status": 200,
+     "finalPath": "/hr-reports",
+     "ms": 2326,
+     "lang": "en",
+     "latin": [],
+     "layout": {
+      "overflow": 0,
+      "unlabeledButtons": 0,
+      "unlabeledInputs": 2,
+      "h1": [
+       "HR reports",
+       "HR reports"
+      ]
+     },
+     "consoleErrors": [],
+     "badResponses": []
+    },
+    {
+     "route": "/audit-log",
+     "idle": true,
+     "status": 200,
+     "finalPath": "/audit-log",
+     "ms": 2070,
+     "lang": "en",
+     "latin": [],
+     "layout": {
+      "overflow": 0,
+      "unlabeledButtons": 0,
+      "unlabeledInputs": 0,
+      "h1": [
+       "Audit log",
+       "Audit log"
+      ]
+     },
+     "consoleErrors": [],
+     "badResponses": []
+    },
+    {
+     "route": "/conflict-check",
+     "idle": true,
+     "status": 200,
+     "finalPath": "/conflict-check",
+     "ms": 2051,
+     "lang": "en",
+     "latin": [],
+     "layout": {
+      "overflow": 0,
+      "unlabeledButtons": 0,
+      "unlabeledInputs": 1,
+      "h1": [
+       "Conflict check"
+      ]
+     },
+     "consoleErrors": [],
+     "badResponses": []
+    },
+    {
+     "route": "/notifications",
+     "idle": true,
+     "status": 200,
+     "finalPath": "/notifications",
+     "ms": 1998,
+     "lang": "en",
+     "latin": [],
+     "layout": {
+      "overflow": 0,
+      "unlabeledButtons": 0,
+      "unlabeledInputs": 0,
+      "h1": [
+       "Notifications",
+       "Notifications"
+      ]
+     },
+     "consoleErrors": [],
+     "badResponses": []
+    },
+    {
+     "route": "/settings",
+     "idle": true,
+     "status": 200,
+     "finalPath": "/settings",
+     "ms": 4211,
+     "lang": "en",
+     "latin": [],
+     "layout": {
+      "overflow": 0,
+      "unlabeledButtons": 0,
+      "unlabeledInputs": 0,
+      "h1": [
+       "Settings",
+       "Settings"
+      ]
+     },
+     "consoleErrors": [],
+     "badResponses": []
+    },
+    {
+     "route": "/settings/users",
+     "idle": true,
+     "status": 200,
+     "finalPath": "/settings/users",
+     "ms": 2187,
+     "lang": "en",
+     "latin": [],
+     "layout": {
+      "overflow": 0,
+      "unlabeledButtons": 0,
+      "unlabeledInputs": 2,
+      "h1": [
+       "Settings",
+       "Settings",
+       "Users"
+      ]
+     },
+     "consoleErrors": [],
+     "badResponses": []
+    },
+    {
+     "route": "/settings/permissions",
+     "idle": true,
+     "status": 200,
+     "finalPath": "/settings/permissions",
+     "ms": 2315,
+     "lang": "en",
+     "latin": [],
+     "layout": {
+      "overflow": 0,
+      "unlabeledButtons": 0,
+      "unlabeledInputs": 0,
+      "h1": [
+       "Settings",
+       "Settings"
+      ]
+     },
+     "consoleErrors": [],
+     "badResponses": []
+    },
+    {
+     "route": "/settings/departments",
+     "idle": true,
+     "status": 200,
+     "finalPath": "/settings/departments",
+     "ms": 1996,
+     "lang": "en",
+     "latin": [],
+     "layout": {
+      "overflow": 0,
+      "unlabeledButtons": 4,
+      "unlabeledInputs": 0,
+      "h1": [
+       "Settings",
+       "Settings"
+      ]
+     },
+     "consoleErrors": [],
+     "badResponses": []
+    },
+    {
+     "route": "/users",
+     "idle": true,
+     "status": 200,
+     "finalPath": "/users",
+     "ms": 2032,
+     "lang": "en",
+     "latin": [],
+     "layout": {
+      "overflow": 0,
+      "unlabeledButtons": 0,
+      "unlabeledInputs": 2,
+      "h1": [
+       "Users",
+       "Users"
+      ]
+     },
+     "consoleErrors": [],
+     "badResponses": []
+    },
+    {
+     "route": "/tasks/cmx29x29x004wv2hwai9rnbgy",
+     "idle": true,
+     "status": 200,
+     "finalPath": "/tasks/cmx29x29x004wv2hwai9rnbgy",
+     "ms": 1948,
+     "lang": "en",
+     "latin": [],
+     "layout": {
+      "overflow": 0,
+      "unlabeledButtons": 0,
+      "unlabeledInputs": 0,
+      "h1": [
+       "Tasks",
+       "جلسة منتهية mx29t7gu"
+      ]
+     },
+     "consoleErrors": [],
+     "badResponses": []
+    }
+   ]
+  },
+  {
+   "role": "EMPLOYEE",
+   "lang": "en",
+   "viewport": {
+    "width": 1366,
+    "height": 860
+   },
+   "landing": {
+    "path": "/"
+   },
+   "sidebar": [
+    "/",
+    "/clients",
+    "/cases",
+    "/matters",
+    "/tasks",
+    "/work-logs",
+    "/calendar",
+    "/files",
+    "/notifications"
+   ],
+   "pages": [
+    {
+     "route": "/",
+     "idle": true,
+     "status": 200,
+     "finalPath": "/",
+     "ms": 1263,
+     "lang": "en",
+     "latin": [],
+     "layout": {
+      "overflow": 0,
+      "unlabeledButtons": 0,
+      "unlabeledInputs": 0,
+      "h1": [
+       "Dashboard"
+      ]
+     },
+     "consoleErrors": [],
+     "badResponses": []
+    },
+    {
+     "route": "/clients",
+     "idle": true,
+     "status": 200,
+     "finalPath": "/clients",
+     "ms": 1180,
+     "lang": "en",
+     "latin": [],
+     "layout": {
+      "overflow": 0,
+      "unlabeledButtons": 0,
+      "unlabeledInputs": 1,
+      "h1": [
+       "Clients"
+      ]
+     },
+     "consoleErrors": [],
+     "badResponses": []
+    },
+    {
+     "route": "/cases",
+     "idle": true,
+     "status": 200,
+     "finalPath": "/cases",
+     "ms": 1203,
+     "lang": "en",
+     "latin": [],
+     "layout": {
+      "overflow": 0,
+      "unlabeledButtons": 0,
+      "unlabeledInputs": 0,
+      "h1": [
+       "Cases"
+      ]
+     },
+     "consoleErrors": [],
+     "badResponses": []
+    },
+    {
+     "route": "/matters",
+     "idle": true,
+     "status": 200,
+     "finalPath": "/matters",
+     "ms": 1234,
+     "lang": "en",
+     "latin": [],
+     "layout": {
+      "overflow": 0,
+      "unlabeledButtons": 0,
+      "unlabeledInputs": 1,
+      "h1": [
+       "Matters",
+       "Matters"
+      ]
+     },
+     "consoleErrors": [],
+     "badResponses": []
+    },
+    {
+     "route": "/tasks",
+     "idle": true,
+     "status": 200,
+     "finalPath": "/tasks",
+     "ms": 2005,
+     "lang": "en",
+     "latin": [],
+     "layout": {
+      "overflow": 0,
+      "unlabeledButtons": 0,
+      "unlabeledInputs": 0,
+      "h1": [
+       "Tasks",
+       "Tasks"
+      ]
+     },
+     "consoleErrors": [],
+     "badResponses": []
+    },
+    {
+     "route": "/approvals",
+     "idle": true,
+     "status": 200,
+     "finalPath": "/approvals",
+     "ms": 5657,
+     "lang": "en",
+     "latin": [],
+     "layout": {
+      "overflow": 0,
+      "unlabeledButtons": 0,
+      "unlabeledInputs": 0,
+      "h1": [
+       "Task approvals"
+      ]
+     },
+     "consoleErrors": [],
+     "badResponses": []
+    },
+    {
+     "route": "/work-logs",
+     "idle": true,
+     "status": 200,
+     "finalPath": "/work-logs",
+     "ms": 2181,
+     "lang": "en",
+     "latin": [],
+     "layout": {
+      "overflow": 0,
+      "unlabeledButtons": 0,
+      "unlabeledInputs": 6,
+      "h1": [
+       "Work logs"
+      ]
+     },
+     "consoleErrors": [],
+     "badResponses": []
+    },
+    {
+     "route": "/work-logs/my-logs",
+     "idle": true,
+     "status": 200,
+     "finalPath": "/work-logs/my-logs",
+     "ms": 1933,
+     "lang": "en",
+     "latin": [],
+     "layout": {
+      "overflow": 0,
+      "unlabeledButtons": 0,
+      "unlabeledInputs": 0,
+      "h1": [
+       "Work logs"
+      ]
+     },
+     "consoleErrors": [],
+     "badResponses": []
+    },
+    {
+     "route": "/work-logs/dashboard",
+     "idle": true,
+     "status": 200,
+     "finalPath": "/work-logs/dashboard",
+     "ms": 1960,
+     "lang": "en",
+     "latin": [],
+     "layout": {
+      "overflow": 0,
+      "unlabeledButtons": 0,
+      "unlabeledInputs": 0,
+      "h1": [
+       "Work logs"
+      ]
+     },
+     "consoleErrors": [
+      "Failed to load resource: the server responded with a status of 403 (Forbidden)"
+     ],
+     "badResponses": [
+      "403 GET /api/reports?type=employee"
+     ]
+    },
+    {
+     "route": "/calendar",
+     "idle": true,
+     "status": 200,
+     "finalPath": "/calendar",
+     "ms": 1871,
+     "lang": "en",
+     "latin": [],
+     "layout": {
+      "overflow": 0,
+      "unlabeledButtons": 0,
+      "unlabeledInputs": 0,
+      "h1": [
+       "Calendar"
+      ]
+     },
+     "consoleErrors": [],
+     "badResponses": []
+    },
+    {
+     "route": "/files",
+     "idle": true,
+     "status": 200,
+     "finalPath": "/files",
+     "ms": 1734,
+     "lang": "en",
+     "latin": [],
+     "layout": {
+      "overflow": 0,
+      "unlabeledButtons": 0,
+      "unlabeledInputs": 1,
+      "h1": [
+       "Files",
+       "Files"
+      ]
+     },
+     "consoleErrors": [],
+     "badResponses": []
+    },
+    {
+     "route": "/services",
+     "idle": true,
+     "status": 200,
+     "finalPath": "/services",
+     "ms": 1592,
+     "lang": "en",
+     "latin": [],
+     "layout": {
+      "overflow": 0,
+      "unlabeledButtons": 0,
+      "unlabeledInputs": 0,
+      "h1": [
+       "Work types"
+      ]
+     },
+     "consoleErrors": [],
+     "badResponses": []
+    },
+    {
+     "route": "/hr-reports",
+     "idle": true,
+     "status": 200,
+     "finalPath": "/",
+     "ms": 1766,
+     "lang": "en",
+     "latin": [],
+     "layout": {
+      "overflow": 0,
+      "unlabeledButtons": 0,
+      "unlabeledInputs": 0,
+      "h1": [
+       "Dashboard"
+      ]
+     },
+     "consoleErrors": [],
+     "badResponses": []
+    },
+    {
+     "route": "/audit-log",
+     "idle": true,
+     "status": 200,
+     "finalPath": "/audit-log",
+     "ms": 1736,
+     "lang": "en",
+     "latin": [],
+     "layout": {
+      "overflow": 0,
+      "unlabeledButtons": 0,
+      "unlabeledInputs": 0,
+      "h1": [
+       "Audit log"
+      ]
+     },
+     "consoleErrors": [],
+     "badResponses": []
+    },
+    {
+     "route": "/conflict-check",
+     "idle": true,
+     "status": 200,
+     "finalPath": "/conflict-check",
+     "ms": 1678,
+     "lang": "en",
+     "latin": [],
+     "layout": {
+      "overflow": 0,
+      "unlabeledButtons": 0,
+      "unlabeledInputs": 1,
+      "h1": [
+       "Conflict check"
+      ]
+     },
+     "consoleErrors": [],
+     "badResponses": []
+    },
+    {
+     "route": "/notifications",
+     "idle": true,
+     "status": 200,
+     "finalPath": "/notifications",
+     "ms": 1728,
+     "lang": "en",
+     "latin": [],
+     "layout": {
+      "overflow": 0,
+      "unlabeledButtons": 0,
+      "unlabeledInputs": 0,
+      "h1": [
+       "Notifications",
+       "Notifications"
+      ]
+     },
+     "consoleErrors": [],
+     "badResponses": []
+    },
+    {
+     "route": "/settings",
+     "idle": true,
+     "status": 200,
+     "finalPath": "/settings",
+     "ms": 1769,
+     "lang": "en",
+     "latin": [],
+     "layout": {
+      "overflow": 0,
+      "unlabeledButtons": 0,
+      "unlabeledInputs": 0,
+      "h1": [
+       "Settings",
+       "Settings"
+      ]
+     },
+     "consoleErrors": [],
+     "badResponses": []
+    },
+    {
+     "route": "/settings/users",
+     "idle": true,
+     "status": 200,
+     "finalPath": "/settings/users",
+     "ms": 2214,
+     "lang": "en",
+     "latin": [],
+     "layout": {
+      "overflow": 0,
+      "unlabeledButtons": 0,
+      "unlabeledInputs": 0,
+      "h1": [
+       "Settings",
+       "Settings"
+      ]
+     },
+     "consoleErrors": [],
+     "badResponses": []
+    },
+    {
+     "route": "/settings/permissions",
+     "idle": true,
+     "status": 200,
+     "finalPath": "/settings/permissions",
+     "ms": 2145,
+     "lang": "",
+     "latin": [],
+     "layout": {
+      "overflow": 0,
+      "unlabeledButtons": 0,
+      "unlabeledInputs": 0,
+      "h1": []
+     },
+     "consoleErrors": [
+      "Failed to load resource: the server responded with a status of 403 (Forbidden)",
+      "TypeError: Cannot read properties of undefined (reading 'map')\n    at u (http://localhost:3340/_next/static/chunks/app/(dashboard)/settings/permissions/page-bd592539eafd3f6c.js:1:2503)\n    at rE (http"
+     ],
+     "badResponses": [
+      "403 GET /api/permissions/matrix"
+     ]
+    },
+    {
+     "route": "/settings/departments",
+     "idle": true,
+     "status": 200,
+     "finalPath": "/settings/departments",
+     "ms": 2140,
+     "lang": "en",
+     "latin": [],
+     "layout": {
+      "overflow": 0,
+      "unlabeledButtons": 0,
+      "unlabeledInputs": 0,
+      "h1": [
+       "Settings",
+       "Settings"
+      ]
+     },
+     "consoleErrors": [],
+     "badResponses": []
+    },
+    {
+     "route": "/users",
+     "idle": true,
+     "status": 200,
+     "finalPath": "/users",
+     "ms": 1956,
+     "lang": "en",
+     "latin": [],
+     "layout": {
+      "overflow": 0,
+      "unlabeledButtons": 0,
+      "unlabeledInputs": 0,
+      "h1": [
+       "Users"
+      ]
+     },
+     "consoleErrors": [],
+     "badResponses": []
+    },
+    {
+     "route": "/tasks/cmx29x29x004wv2hwai9rnbgy",
+     "idle": true,
+     "status": 200,
+     "finalPath": "/tasks/cmx29x29x004wv2hwai9rnbgy",
+     "ms": 1740,
+     "lang": "en",
+     "latin": [],
+     "layout": {
+      "overflow": 0,
+      "unlabeledButtons": 0,
+      "unlabeledInputs": 0,
+      "h1": [
+       "Tasks",
+       "جلسة منتهية mx29t7gu"
+      ]
+     },
+     "consoleErrors": [],
+     "badResponses": []
+    }
+   ]
+  },
+  {
+   "role": "PARTNER",
+   "lang": "ar",
+   "viewport": {
+    "width": 390,
+    "height": 844
+   },
+   "landing": {
+    "path": "/"
+   },
+   "sidebar": [
+    "/approvals",
+    "/",
+    "/clients",
+    "/cases",
+    "/matters",
+    "/tasks",
+    "/work-logs",
+    "/calendar",
+    "/files",
+    "/services",
+    "/hr-reports",
+    "/audit-log",
+    "/conflict-check",
+    "/notifications",
+    "/users",
+    "/settings"
+   ],
+   "pages": [
+    {
+     "route": "/",
+     "idle": true,
+     "status": 200,
+     "finalPath": "/",
+     "ms": 1419,
+     "lang": "ar",
+     "latin": [
+      "English",
+      "QA"
+     ],
+     "layout": {
+      "overflow": 0,
+      "unlabeledButtons": 0,
+      "unlabeledInputs": 0,
+      "h1": [
+       "لوحة التحكم"
+      ]
+     },
+     "consoleErrors": [],
+     "badResponses": []
+    },
+    {
+     "route": "/clients",
+     "idle": true,
+     "status": 200,
+     "finalPath": "/clients",
+     "ms": 1261,
+     "lang": "ar",
+     "latin": [
+      "English",
+      "QA"
+     ],
+     "layout": {
+      "overflow": 0,
+      "unlabeledButtons": 0,
+      "unlabeledInputs": 1,
+      "h1": [
+       "العملاء"
+      ]
+     },
+     "consoleErrors": [],
+     "badResponses": []
+    },
+    {
+     "route": "/cases",
+     "idle": true,
+     "status": 200,
+     "finalPath": "/cases",
+     "ms": 1234,
+     "lang": "ar",
+     "latin": [
+      "English",
+      "QA",
+      "QA-1795979768791",
+      "Commercial dispute — QA",
+      "Al-Fulani Trading & Contracting Holding Company",
+      "QA Employee",
+      "DEMO-1795979766987",
+      "Demo case",
+      "Demo client",
+      "Demo EMPLOYEE"
+     ],
+     "layout": {
+      "overflow": 0,
+      "unlabeledButtons": 0,
+      "unlabeledInputs": 0,
+      "h1": [
+       "القضايا"
+      ]
+     },
+     "consoleErrors": [],
+     "badResponses": []
+    },
+    {
+     "route": "/matters",
+     "idle": true,
+     "status": 200,
+     "finalPath": "/matters",
+     "ms": 1292,
+     "lang": "ar",
+     "latin": [
+      "English",
+      "QA",
+      "DEMO-M-1795979766987",
+      "placeholder: search"
+     ],
+     "layout": {
+      "overflow": 0,
+      "unlabeledButtons": 0,
+      "unlabeledInputs": 1,
+      "h1": [
+       "المسائل",
+       "المسائل"
+      ]
+     },
+     "consoleErrors": [],
+     "badResponses": []
+    },
+    {
+     "route": "/tasks",
+     "idle": true,
+     "status": 200,
+     "finalPath": "/tasks",
+     "ms": 1720,
+     "lang": "ar",
+     "latin": [
+      "English",
+      "QA",
+      "تجريبي EMPLOYEE"
+     ],
+     "layout": {
+      "overflow": 0,
+      "unlabeledButtons": 0,
+      "unlabeledInputs": 0,
+      "h1": [
+       "المهام",
+       "المهام"
+      ]
+     },
+     "consoleErrors": [],
+     "badResponses": []
+    },
+    {
+     "route": "/approvals",
+     "idle": true,
+     "status": 200,
+     "finalPath": "/approvals",
+     "ms": 1333,
+     "lang": "ar",
+     "latin": [
+      "English",
+      "QA"
+     ],
+     "layout": {
+      "overflow": 0,
+      "unlabeledButtons": 0,
+      "unlabeledInputs": 0,
+      "h1": [
+       "اعتمادات المهام",
+       "اعتمادات المهام"
+      ]
+     },
+     "consoleErrors": [],
+     "badResponses": []
+    },
+    {
+     "route": "/work-logs",
+     "idle": true,
+     "status": 200,
+     "finalPath": "/work-logs",
+     "ms": 1325,
+     "lang": "ar",
+     "latin": [
+      "English",
+      "QA"
+     ],
+     "layout": {
+      "overflow": 0,
+      "unlabeledButtons": 0,
+      "unlabeledInputs": 6,
+      "h1": [
+       "سجلات العمل"
+      ]
+     },
+     "consoleErrors": [],
+     "badResponses": []
+    },
+    {
+     "route": "/work-logs/my-logs",
+     "idle": true,
+     "status": 200,
+     "finalPath": "/work-logs/my-logs",
+     "ms": 1194,
+     "lang": "ar",
+     "latin": [
+      "English",
+      "QA"
+     ],
+     "layout": {
+      "overflow": 0,
+      "unlabeledButtons": 0,
+      "unlabeledInputs": 0,
+      "h1": [
+       "سجلات العمل"
+      ]
+     },
+     "consoleErrors": [],
+     "badResponses": []
+    },
+    {
+     "route": "/work-logs/dashboard",
+     "idle": true,
+     "status": 200,
+     "finalPath": "/work-logs/dashboard",
+     "ms": 1262,
+     "lang": "ar",
+     "latin": [
+      "English",
+      "QA",
+      "Demo EMPLOYEE"
+     ],
+     "layout": {
+      "overflow": 0,
+      "unlabeledButtons": 0,
+      "unlabeledInputs": 0,
+      "h1": [
+       "سجلات العمل"
+      ]
+     },
+     "consoleErrors": [],
+     "badResponses": []
+    },
+    {
+     "route": "/calendar",
+     "idle": true,
+     "status": 200,
+     "finalPath": "/calendar",
+     "ms": 1141,
+     "lang": "ar",
+     "latin": [
+      "English",
+      "QA"
+     ],
+     "layout": {
+      "overflow": 0,
+      "unlabeledButtons": 0,
+      "unlabeledInputs": 0,
+      "h1": [
+       "التقويم"
+      ]
+     },
+     "consoleErrors": [],
+     "badResponses": []
+    },
+    {
+     "route": "/files",
+     "idle": true,
+     "status": 200,
+     "finalPath": "/files",
+     "ms": 1288,
+     "lang": "ar",
+     "latin": [
+      "English",
+      "QA"
+     ],
+     "layout": {
+      "overflow": 0,
+      "unlabeledButtons": 0,
+      "unlabeledInputs": 1,
+      "h1": [
+       "الملفات",
+       "الملفات"
+      ]
+     },
+     "consoleErrors": [],
+     "badResponses": []
+    },
+    {
+     "route": "/services",
+     "idle": true,
+     "status": 200,
+     "finalPath": "/services",
+     "ms": 1142,
+     "lang": "ar",
+     "latin": [
+      "English",
+      "QA"
+     ],
+     "layout": {
+      "overflow": 0,
+      "unlabeledButtons": 0,
+      "unlabeledInputs": 0,
+      "h1": [
+       "أنواع العمل"
+      ]
+     },
+     "consoleErrors": [],
+     "badResponses": []
+    },
+    {
+     "route": "/hr-reports",
+     "idle": true,
+     "status": 200,
+     "finalPath": "/hr-reports",
+     "ms": 1258,
+     "lang": "ar",
+     "latin": [
+      "English",
+      "QA",
+      "تصدير CSV",
+      "تصدير PDF",
+      "تجريبي EMPLOYEE"
+     ],
+     "layout": {
+      "overflow": 0,
+      "unlabeledButtons": 0,
+      "unlabeledInputs": 2,
+      "h1": [
+       "تقارير الموارد البشرية",
+       "تقارير الموارد البشرية"
+      ]
+     },
+     "consoleErrors": [],
+     "badResponses": []
+    },
+    {
+     "route": "/audit-log",
+     "idle": true,
+     "status": 200,
+     "finalPath": "/audit-log",
+     "ms": 1171,
+     "lang": "ar",
+     "latin": [
+      "English",
+      "QA"
+     ],
+     "layout": {
+      "overflow": 0,
+      "unlabeledButtons": 0,
+      "unlabeledInputs": 0,
+      "h1": [
+       "سجل التدقيق",
+       "سجل التدقيق"
+      ]
+     },
+     "consoleErrors": [],
+     "badResponses": []
+    },
+    {
+     "route": "/conflict-check",
+     "idle": true,
+     "status": 200,
+     "finalPath": "/conflict-check",
+     "ms": 1153,
+     "lang": "ar",
+     "latin": [
+      "English",
+      "QA"
+     ],
+     "layout": {
+      "overflow": 0,
+      "unlabeledButtons": 0,
+      "unlabeledInputs": 1,
+      "h1": [
+       "فحص التعارض"
+      ]
+     },
+     "consoleErrors": [],
+     "badResponses": []
+    },
+    {
+     "route": "/notifications",
+     "idle": true,
+     "status": 200,
+     "finalPath": "/notifications",
+     "ms": 1213,
+     "lang": "ar",
+     "latin": [
+      "English",
+      "QA"
+     ],
+     "layout": {
+      "overflow": 0,
+      "unlabeledButtons": 0,
+      "unlabeledInputs": 0,
+      "h1": [
+       "الإشعارات",
+       "الإشعارات"
+      ]
+     },
+     "consoleErrors": [],
+     "badResponses": []
+    },
+    {
+     "route": "/settings",
+     "idle": true,
+     "status": 200,
+     "finalPath": "/settings",
+     "ms": 1237,
+     "lang": "ar",
+     "latin": [
+      "English",
+      "QA",
+      "Abdullah Alaamri & Dr. Nawaf Alsheikh Law Firm",
+      "تكامل Microsoft 365",
+      "غير متصل — في انتظار إعداد Azure",
+      "الاتصال بـ Microsoft 365",
+      "سيتم تفعيل تسجيل دخول Microsoft وتقويم Outlook بعد الانتقال إلى Azure."
+     ],
+     "layout": {
+      "overflow": 0,
+      "unlabeledButtons": 0,
+      "unlabeledInputs": 0,
+      "h1": [
+       "الإعدادات",
+       "الإعدادات"
+      ]
+     },
+     "consoleErrors": [],
+     "badResponses": []
+    },
+    {
+     "route": "/settings/users",
+     "idle": true,
+     "status": 200,
+     "finalPath": "/settings/users",
+     "ms": 1660,
+     "lang": "ar",
+     "latin": [
+      "English",
+      "QA"
+     ],
+     "layout": {
+      "overflow": 0,
+      "unlabeledButtons": 0,
+      "unlabeledInputs": 2,
+      "h1": [
+       "الإعدادات",
+       "الإعدادات",
+       "المستخدمون"
+      ]
+     },
+     "consoleErrors": [],
+     "badResponses": []
+    },
+    {
+     "route": "/settings/permissions",
+     "idle": true,
+     "status": 200,
+     "finalPath": "/settings/permissions",
+     "ms": 1276,
+     "lang": "ar",
+     "latin": [
+      "English",
+      "QA"
+     ],
+     "layout": {
+      "overflow": 0,
+      "unlabeledButtons": 0,
+      "unlabeledInputs": 0,
+      "h1": [
+       "الإعدادات",
+       "الإعدادات"
+      ]
+     },
+     "consoleErrors": [],
+     "badResponses": []
+    },
+    {
+     "route": "/settings/departments",
+     "idle": true,
+     "status": 200,
+     "finalPath": "/settings/departments",
+     "ms": 1410,
+     "lang": "ar",
+     "latin": [
+      "English",
+      "QA",
+      "تجريبي PARTNER",
+      "تجريبي SYSTEM_ADMIN",
+      "تجريبي DEPARTMENT_MANAGER",
+      "تجريبي EMPLOYEE",
+      "تجريبي ADMIN_STAFF",
+      "تجريبي ACCOUNTANT"
+     ],
+     "layout": {
+      "overflow": 0,
+      "unlabeledButtons": 4,
+      "unlabeledInputs": 0,
+      "h1": [
+       "الإعدادات",
+       "الإعدادات"
+      ]
+     },
+     "consoleErrors": [],
+     "badResponses": []
+    },
+    {
+     "route": "/users",
+     "idle": true,
+     "status": 200,
+     "finalPath": "/users",
+     "ms": 1189,
+     "lang": "ar",
+     "latin": [
+      "English",
+      "QA"
+     ],
+     "layout": {
+      "overflow": 0,
+      "unlabeledButtons": 0,
+      "unlabeledInputs": 2,
+      "h1": [
+       "المستخدمون",
+       "المستخدمون"
+      ]
+     },
+     "consoleErrors": [],
+     "badResponses": []
+    },
+    {
+     "route": "/tasks/cmx29x29x004wv2hwai9rnbgy",
+     "idle": true,
+     "status": 200,
+     "finalPath": "/tasks/cmx29x29x004wv2hwai9rnbgy",
+     "ms": 1419,
+     "lang": "ar",
+     "latin": [
+      "English",
+      "QA",
+      "توقيت الرياض (UTC+3)"
+     ],
+     "layout": {
+      "overflow": 0,
+      "unlabeledButtons": 0,
+      "unlabeledInputs": 0,
+      "h1": [
+       "المهام",
+       "جلسة منتهية mx29t7gu"
+      ]
+     },
+     "consoleErrors": [],
+     "badResponses": []
+    }
+   ]
+  },
+  {
+   "role": "PARTNER",
+   "lang": "en",
+   "viewport": {
+    "width": 390,
+    "height": 844
+   },
+   "landing": {
+    "path": "/"
+   },
+   "sidebar": [
+    "/approvals",
+    "/",
+    "/clients",
+    "/cases",
+    "/matters",
+    "/tasks",
+    "/work-logs",
+    "/calendar",
+    "/files",
+    "/services",
+    "/hr-reports",
+    "/audit-log",
+    "/conflict-check",
+    "/notifications",
+    "/users",
+    "/settings"
+   ],
+   "pages": [
+    {
+     "route": "/",
+     "idle": true,
+     "status": 200,
+     "finalPath": "/",
+     "ms": 1350,
+     "lang": "en",
+     "latin": [],
+     "layout": {
+      "overflow": 0,
+      "unlabeledButtons": 0,
+      "unlabeledInputs": 0,
+      "h1": [
+       "Dashboard"
+      ]
+     },
+     "consoleErrors": [],
+     "badResponses": []
+    },
+    {
+     "route": "/clients",
+     "idle": true,
+     "status": 200,
+     "finalPath": "/clients",
+     "ms": 1443,
+     "lang": "en",
+     "latin": [],
+     "layout": {
+      "overflow": 0,
+      "unlabeledButtons": 0,
+      "unlabeledInputs": 1,
+      "h1": [
+       "Clients"
+      ]
+     },
+     "consoleErrors": [],
+     "badResponses": []
+    },
+    {
+     "route": "/cases",
+     "idle": true,
+     "status": 200,
+     "finalPath": "/cases",
+     "ms": 1327,
+     "lang": "en",
+     "latin": [],
+     "layout": {
+      "overflow": 0,
+      "unlabeledButtons": 0,
+      "unlabeledInputs": 0,
+      "h1": [
+       "Cases"
+      ]
+     },
+     "consoleErrors": [],
+     "badResponses": []
+    },
+    {
+     "route": "/matters",
+     "idle": true,
+     "status": 200,
+     "finalPath": "/matters",
+     "ms": 1415,
+     "lang": "en",
+     "latin": [],
+     "layout": {
+      "overflow": 0,
+      "unlabeledButtons": 0,
+      "unlabeledInputs": 1,
+      "h1": [
+       "Matters",
+       "Matters"
+      ]
+     },
+     "consoleErrors": [],
+     "badResponses": []
+    },
+    {
+     "route": "/tasks",
+     "idle": true,
+     "status": 200,
+     "finalPath": "/tasks",
+     "ms": 1979,
+     "lang": "en",
+     "latin": [],
+     "layout": {
+      "overflow": 0,
+      "unlabeledButtons": 0,
+      "unlabeledInputs": 0,
+      "h1": [
+       "Tasks",
+       "Tasks"
+      ]
+     },
+     "consoleErrors": [],
+     "badResponses": []
+    },
+    {
+     "route": "/approvals",
+     "idle": true,
+     "status": 200,
+     "finalPath": "/approvals",
+     "ms": 1532,
+     "lang": "en",
+     "latin": [],
+     "layout": {
+      "overflow": 0,
+      "unlabeledButtons": 0,
+      "unlabeledInputs": 0,
+      "h1": [
+       "Task approvals",
+       "Task approvals"
+      ]
+     },
+     "consoleErrors": [],
+     "badResponses": []
+    },
+    {
+     "route": "/work-logs",
+     "idle": true,
+     "status": 200,
+     "finalPath": "/work-logs",
+     "ms": 1936,
+     "lang": "en",
+     "latin": [],
+     "layout": {
+      "overflow": 0,
+      "unlabeledButtons": 0,
+      "unlabeledInputs": 6,
+      "h1": [
+       "Work logs"
+      ]
+     },
+     "consoleErrors": [],
+     "badResponses": []
+    },
+    {
+     "route": "/work-logs/my-logs",
+     "idle": true,
+     "status": 200,
+     "finalPath": "/work-logs/my-logs",
+     "ms": 1192,
+     "lang": "en",
+     "latin": [],
+     "layout": {
+      "overflow": 0,
+      "unlabeledButtons": 0,
+      "unlabeledInputs": 0,
+      "h1": [
+       "Work logs"
+      ]
+     },
+     "consoleErrors": [],
+     "badResponses": []
+    },
+    {
+     "route": "/work-logs/dashboard",
+     "idle": true,
+     "status": 200,
+     "finalPath": "/work-logs/dashboard",
+     "ms": 1251,
+     "lang": "en",
+     "latin": [],
+     "layout": {
+      "overflow": 0,
+      "unlabeledButtons": 0,
+      "unlabeledInputs": 0,
+      "h1": [
+       "Work logs"
+      ]
+     },
+     "consoleErrors": [],
+     "badResponses": []
+    },
+    {
+     "route": "/calendar",
+     "idle": true,
+     "status": 200,
+     "finalPath": "/calendar",
+     "ms": 1447,
+     "lang": "en",
+     "latin": [],
+     "layout": {
+      "overflow": 0,
+      "unlabeledButtons": 0,
+      "unlabeledInputs": 0,
+      "h1": [
+       "Calendar"
+      ]
+     },
+     "consoleErrors": [],
+     "badResponses": []
+    },
+    {
+     "route": "/files",
+     "idle": true,
+     "status": 200,
+     "finalPath": "/files",
+     "ms": 1583,
+     "lang": "en",
+     "latin": [],
+     "layout": {
+      "overflow": 0,
+      "unlabeledButtons": 0,
+      "unlabeledInputs": 1,
+      "h1": [
+       "Files",
+       "Files"
+      ]
+     },
+     "consoleErrors": [],
+     "badResponses": []
+    },
+    {
+     "route": "/services",
+     "idle": true,
+     "status": 200,
+     "finalPath": "/services",
+     "ms": 1228,
+     "lang": "en",
+     "latin": [],
+     "layout": {
+      "overflow": 0,
+      "unlabeledButtons": 0,
+      "unlabeledInputs": 0,
+      "h1": [
+       "Work types"
+      ]
+     },
+     "consoleErrors": [],
+     "badResponses": []
+    },
+    {
+     "route": "/hr-reports",
+     "idle": true,
+     "status": 200,
+     "finalPath": "/hr-reports",
+     "ms": 1216,
+     "lang": "en",
+     "latin": [],
+     "layout": {
+      "overflow": 0,
+      "unlabeledButtons": 0,
+      "unlabeledInputs": 2,
+      "h1": [
+       "HR reports",
+       "HR reports"
+      ]
+     },
+     "consoleErrors": [],
+     "badResponses": []
+    },
+    {
+     "route": "/audit-log",
+     "idle": true,
+     "status": 200,
+     "finalPath": "/audit-log",
+     "ms": 1385,
+     "lang": "en",
+     "latin": [],
+     "layout": {
+      "overflow": 0,
+      "unlabeledButtons": 0,
+      "unlabeledInputs": 0,
+      "h1": [
+       "Audit log",
+       "Audit log"
+      ]
+     },
+     "consoleErrors": [],
+     "badResponses": []
+    },
+    {
+     "route": "/conflict-check",
+     "idle": true,
+     "status": 200,
+     "finalPath": "/conflict-check",
+     "ms": 1206,
+     "lang": "en",
+     "latin": [],
+     "layout": {
+      "overflow": 0,
+      "unlabeledButtons": 0,
+      "unlabeledInputs": 1,
+      "h1": [
+       "Conflict check"
+      ]
+     },
+     "consoleErrors": [],
+     "badResponses": []
+    },
+    {
+     "route": "/notifications",
+     "idle": true,
+     "status": 200,
+     "finalPath": "/notifications",
+     "ms": 1340,
+     "lang": "en",
+     "latin": [],
+     "layout": {
+      "overflow": 0,
+      "unlabeledButtons": 0,
+      "unlabeledInputs": 0,
+      "h1": [
+       "Notifications",
+       "Notifications"
+      ]
+     },
+     "consoleErrors": [],
+     "badResponses": []
+    },
+    {
+     "route": "/settings",
+     "idle": true,
+     "status": 200,
+     "finalPath": "/settings",
+     "ms": 1275,
+     "lang": "en",
+     "latin": [],
+     "layout": {
+      "overflow": 0,
+      "unlabeledButtons": 0,
+      "unlabeledInputs": 0,
+      "h1": [
+       "Settings",
+       "Settings"
+      ]
+     },
+     "consoleErrors": [],
+     "badResponses": []
+    },
+    {
+     "route": "/settings/users",
+     "idle": true,
+     "status": 200,
+     "finalPath": "/settings/users",
+     "ms": 1228,
+     "lang": "en",
+     "latin": [],
+     "layout": {
+      "overflow": 0,
+      "unlabeledButtons": 0,
+      "unlabeledInputs": 2,
+      "h1": [
+       "Settings",
+       "Settings",
+       "Users"
+      ]
+     },
+     "consoleErrors": [],
+     "badResponses": []
+    },
+    {
+     "route": "/settings/permissions",
+     "idle": true,
+     "status": 200,
+     "finalPath": "/settings/permissions",
+     "ms": 1455,
+     "lang": "en",
+     "latin": [],
+     "layout": {
+      "overflow": 0,
+      "unlabeledButtons": 0,
+      "unlabeledInputs": 0,
+      "h1": [
+       "Settings",
+       "Settings"
+      ]
+     },
+     "consoleErrors": [],
+     "badResponses": []
+    },
+    {
+     "route": "/settings/departments",
+     "idle": true,
+     "status": 200,
+     "finalPath": "/settings/departments",
+     "ms": 1306,
+     "lang": "en",
+     "latin": [],
+     "layout": {
+      "overflow": 0,
+      "unlabeledButtons": 4,
+      "unlabeledInputs": 0,
+      "h1": [
+       "Settings",
+       "Settings"
+      ]
+     },
+     "consoleErrors": [],
+     "badResponses": []
+    },
+    {
+     "route": "/users",
+     "idle": true,
+     "status": 200,
+     "finalPath": "/users",
+     "ms": 1390,
+     "lang": "en",
+     "latin": [],
+     "layout": {
+      "overflow": 0,
+      "unlabeledButtons": 0,
+      "unlabeledInputs": 2,
+      "h1": [
+       "Users",
+       "Users"
+      ]
+     },
+     "consoleErrors": [],
+     "badResponses": []
+    },
+    {
+     "route": "/tasks/cmx29x29x004wv2hwai9rnbgy",
+     "idle": true,
+     "status": 200,
+     "finalPath": "/tasks/cmx29x29x004wv2hwai9rnbgy",
+     "ms": 1417,
+     "lang": "en",
+     "latin": [],
+     "layout": {
+      "overflow": 0,
+      "unlabeledButtons": 0,
+      "unlabeledInputs": 0,
+      "h1": [
+       "Tasks",
+       "جلسة منتهية mx29t7gu"
+      ]
+     },
+     "consoleErrors": [],
+     "badResponses": []
+    }
+   ]
+  },
+  {
+   "role": "EMPLOYEE",
+   "lang": "ar",
+   "viewport": {
+    "width": 390,
+    "height": 844
+   },
+   "landing": {
+    "path": "/"
+   },
+   "sidebar": [
+    "/",
+    "/clients",
+    "/cases",
+    "/matters",
+    "/tasks",
+    "/work-logs",
+    "/calendar",
+    "/files",
+    "/notifications"
+   ],
+   "pages": [
+    {
+     "route": "/",
+     "idle": true,
+     "status": 200,
+     "finalPath": "/",
+     "ms": 1363,
+     "lang": "ar",
+     "latin": [
+      "English",
+      "QA"
+     ],
+     "layout": {
+      "overflow": 0,
+      "unlabeledButtons": 0,
+      "unlabeledInputs": 0,
+      "h1": [
+       "لوحة التحكم"
+      ]
+     },
+     "consoleErrors": [],
+     "badResponses": []
+    },
+    {
+     "route": "/clients",
+     "idle": true,
+     "status": 200,
+     "finalPath": "/clients",
+     "ms": 1583,
+     "lang": "ar",
+     "latin": [
+      "English",
+      "QA"
+     ],
+     "layout": {
+      "overflow": 0,
+      "unlabeledButtons": 0,
+      "unlabeledInputs": 1,
+      "h1": [
+       "العملاء"
+      ]
+     },
+     "consoleErrors": [],
+     "badResponses": []
+    },
+    {
+     "route": "/cases",
+     "idle": true,
+     "status": 200,
+     "finalPath": "/cases",
+     "ms": 1804,
+     "lang": "ar",
+     "latin": [
+      "English",
+      "QA",
+      "QA-1795979768791",
+      "Commercial dispute — QA",
+      "Al-Fulani Trading & Contracting Holding Company",
+      "QA Employee"
+     ],
+     "layout": {
+      "overflow": 0,
+      "unlabeledButtons": 0,
+      "unlabeledInputs": 0,
+      "h1": [
+       "القضايا"
+      ]
+     },
+     "consoleErrors": [],
+     "badResponses": []
+    },
+    {
+     "route": "/matters",
+     "idle": true,
+     "status": 200,
+     "finalPath": "/matters",
+     "ms": 1783,
+     "lang": "ar",
+     "latin": [
+      "English",
+      "QA",
+      "placeholder: search"
+     ],
+     "layout": {
+      "overflow": 0,
+      "unlabeledButtons": 0,
+      "unlabeledInputs": 1,
+      "h1": [
+       "المسائل",
+       "المسائل"
+      ]
+     },
+     "consoleErrors": [],
+     "badResponses": []
+    },
+    {
+     "route": "/tasks",
+     "idle": true,
+     "status": 200,
+     "finalPath": "/tasks",
+     "ms": 1946,
+     "lang": "ar",
+     "latin": [
+      "English",
+      "QA"
+     ],
+     "layout": {
+      "overflow": 0,
+      "unlabeledButtons": 0,
+      "unlabeledInputs": 0,
+      "h1": [
+       "المهام",
+       "المهام"
+      ]
+     },
+     "consoleErrors": [],
+     "badResponses": []
+    },
+    {
+     "route": "/approvals",
+     "idle": true,
+     "status": 200,
+     "finalPath": "/approvals",
+     "ms": 1274,
+     "lang": "ar",
+     "latin": [
+      "English",
+      "QA"
+     ],
+     "layout": {
+      "overflow": 0,
+      "unlabeledButtons": 0,
+      "unlabeledInputs": 0,
+      "h1": [
+       "اعتمادات المهام"
+      ]
+     },
+     "consoleErrors": [],
+     "badResponses": []
+    },
+    {
+     "route": "/work-logs",
+     "idle": true,
+     "status": 200,
+     "finalPath": "/work-logs",
+     "ms": 1336,
+     "lang": "ar",
+     "latin": [
+      "English",
+      "QA"
+     ],
+     "layout": {
+      "overflow": 0,
+      "unlabeledButtons": 0,
+      "unlabeledInputs": 6,
+      "h1": [
+       "سجلات العمل"
+      ]
+     },
+     "consoleErrors": [],
+     "badResponses": []
+    },
+    {
+     "route": "/work-logs/my-logs",
+     "idle": true,
+     "status": 200,
+     "finalPath": "/work-logs/my-logs",
+     "ms": 1232,
+     "lang": "ar",
+     "latin": [
+      "English",
+      "QA"
+     ],
+     "layout": {
+      "overflow": 0,
+      "unlabeledButtons": 0,
+      "unlabeledInputs": 0,
+      "h1": [
+       "سجلات العمل"
+      ]
+     },
+     "consoleErrors": [],
+     "badResponses": []
+    },
+    {
+     "route": "/work-logs/dashboard",
+     "idle": true,
+     "status": 200,
+     "finalPath": "/work-logs/dashboard",
+     "ms": 1282,
+     "lang": "ar",
+     "latin": [
+      "English",
+      "QA"
+     ],
+     "layout": {
+      "overflow": 0,
+      "unlabeledButtons": 0,
+      "unlabeledInputs": 0,
+      "h1": [
+       "سجلات العمل"
+      ]
+     },
+     "consoleErrors": [
+      "Failed to load resource: the server responded with a status of 403 (Forbidden)"
+     ],
+     "badResponses": [
+      "403 GET /api/reports?type=employee"
+     ]
+    },
+    {
+     "route": "/calendar",
+     "idle": true,
+     "status": 200,
+     "finalPath": "/calendar",
+     "ms": 1177,
+     "lang": "ar",
+     "latin": [
+      "English",
+      "QA"
+     ],
+     "layout": {
+      "overflow": 0,
+      "unlabeledButtons": 0,
+      "unlabeledInputs": 0,
+      "h1": [
+       "التقويم"
+      ]
+     },
+     "consoleErrors": [],
+     "badResponses": []
+    },
+    {
+     "route": "/files",
+     "idle": true,
+     "status": 200,
+     "finalPath": "/files",
+     "ms": 1267,
+     "lang": "ar",
+     "latin": [
+      "English",
+      "QA"
+     ],
+     "layout": {
+      "overflow": 0,
+      "unlabeledButtons": 0,
+      "unlabeledInputs": 1,
+      "h1": [
+       "الملفات",
+       "الملفات"
+      ]
+     },
+     "consoleErrors": [],
+     "badResponses": []
+    },
+    {
+     "route": "/services",
+     "idle": true,
+     "status": 200,
+     "finalPath": "/services",
+     "ms": 1200,
+     "lang": "ar",
+     "latin": [
+      "English",
+      "QA"
+     ],
+     "layout": {
+      "overflow": 0,
+      "unlabeledButtons": 0,
+      "unlabeledInputs": 0,
+      "h1": [
+       "أنواع العمل"
+      ]
+     },
+     "consoleErrors": [],
+     "badResponses": []
+    },
+    {
+     "route": "/hr-reports",
+     "idle": true,
+     "status": 200,
+     "finalPath": "/",
+     "ms": 1341,
+     "lang": "ar",
+     "latin": [
+      "English",
+      "QA"
+     ],
+     "layout": {
+      "overflow": 0,
+      "unlabeledButtons": 0,
+      "unlabeledInputs": 0,
+      "h1": [
+       "لوحة التحكم"
+      ]
+     },
+     "consoleErrors": [],
+     "badResponses": []
+    },
+    {
+     "route": "/audit-log",
+     "idle": true,
+     "status": 200,
+     "finalPath": "/audit-log",
+     "ms": 1264,
+     "lang": "ar",
+     "latin": [
+      "English",
+      "QA"
+     ],
+     "layout": {
+      "overflow": 0,
+      "unlabeledButtons": 0,
+      "unlabeledInputs": 0,
+      "h1": [
+       "سجل التدقيق"
+      ]
+     },
+     "consoleErrors": [],
+     "badResponses": []
+    },
+    {
+     "route": "/conflict-check",
+     "idle": true,
+     "status": 200,
+     "finalPath": "/conflict-check",
+     "ms": 1188,
+     "lang": "ar",
+     "latin": [
+      "English",
+      "QA"
+     ],
+     "layout": {
+      "overflow": 0,
+      "unlabeledButtons": 0,
+      "unlabeledInputs": 1,
+      "h1": [
+       "فحص التعارض"
+      ]
+     },
+     "consoleErrors": [],
+     "badResponses": []
+    },
+    {
+     "route": "/notifications",
+     "idle": true,
+     "status": 200,
+     "finalPath": "/notifications",
+     "ms": 1428,
+     "lang": "ar",
+     "latin": [
+      "English",
+      "QA"
+     ],
+     "layout": {
+      "overflow": 0,
+      "unlabeledButtons": 0,
+      "unlabeledInputs": 0,
+      "h1": [
+       "الإشعارات",
+       "الإشعارات"
+      ]
+     },
+     "consoleErrors": [],
+     "badResponses": []
+    },
+    {
+     "route": "/settings",
+     "idle": true,
+     "status": 200,
+     "finalPath": "/settings",
+     "ms": 1177,
+     "lang": "ar",
+     "latin": [
+      "English",
+      "QA"
+     ],
+     "layout": {
+      "overflow": 0,
+      "unlabeledButtons": 0,
+      "unlabeledInputs": 0,
+      "h1": [
+       "الإعدادات",
+       "الإعدادات"
+      ]
+     },
+     "consoleErrors": [],
+     "badResponses": []
+    },
+    {
+     "route": "/settings/users",
+     "idle": true,
+     "status": 200,
+     "finalPath": "/settings/users",
+     "ms": 1173,
+     "lang": "ar",
+     "latin": [
+      "English",
+      "QA"
+     ],
+     "layout": {
+      "overflow": 0,
+      "unlabeledButtons": 0,
+      "unlabeledInputs": 0,
+      "h1": [
+       "الإعدادات",
+       "الإعدادات"
+      ]
+     },
+     "consoleErrors": [],
+     "badResponses": []
+    },
+    {
+     "route": "/settings/permissions",
+     "idle": true,
+     "status": 200,
+     "finalPath": "/settings/permissions",
+     "ms": 1192,
+     "lang": "",
+     "latin": [],
+     "layout": {
+      "overflow": 0,
+      "unlabeledButtons": 0,
+      "unlabeledInputs": 0,
+      "h1": []
+     },
+     "consoleErrors": [
+      "Failed to load resource: the server responded with a status of 403 (Forbidden)",
+      "TypeError: Cannot read properties of undefined (reading 'map')\n    at u (http://localhost:3340/_next/static/chunks/app/(dashboard)/settings/permissions/page-bd592539eafd3f6c.js:1:2503)\n    at rE (http"
+     ],
+     "badResponses": [
+      "403 GET /api/permissions/matrix"
+     ]
+    },
+    {
+     "route": "/settings/departments",
+     "idle": true,
+     "status": 200,
+     "finalPath": "/settings/departments",
+     "ms": 1203,
+     "lang": "ar",
+     "latin": [
+      "English",
+      "QA"
+     ],
+     "layout": {
+      "overflow": 0,
+      "unlabeledButtons": 0,
+      "unlabeledInputs": 0,
+      "h1": [
+       "الإعدادات",
+       "الإعدادات"
+      ]
+     },
+     "consoleErrors": [],
+     "badResponses": []
+    },
+    {
+     "route": "/users",
+     "idle": true,
+     "status": 200,
+     "finalPath": "/users",
+     "ms": 1264,
+     "lang": "ar",
+     "latin": [
+      "English",
+      "QA"
+     ],
+     "layout": {
+      "overflow": 0,
+      "unlabeledButtons": 0,
+      "unlabeledInputs": 0,
+      "h1": [
+       "المستخدمون"
+      ]
+     },
+     "consoleErrors": [],
+     "badResponses": []
+    },
+    {
+     "route": "/tasks/cmx29x29x004wv2hwai9rnbgy",
+     "idle": true,
+     "status": 200,
+     "finalPath": "/tasks/cmx29x29x004wv2hwai9rnbgy",
+     "ms": 1616,
+     "lang": "ar",
+     "latin": [
+      "English",
+      "QA",
+      "توقيت الرياض (UTC+3)"
+     ],
+     "layout": {
+      "overflow": 0,
+      "unlabeledButtons": 0,
+      "unlabeledInputs": 0,
+      "h1": [
+       "المهام",
+       "جلسة منتهية mx29t7gu"
+      ]
+     },
+     "consoleErrors": [],
+     "badResponses": []
+    }
+   ]
+  },
+  {
+   "role": "EMPLOYEE",
+   "lang": "en",
+   "viewport": {
+    "width": 390,
+    "height": 844
+   },
+   "landing": {
+    "path": "/"
+   },
+   "sidebar": [
+    "/",
+    "/clients",
+    "/cases",
+    "/matters",
+    "/tasks",
+    "/work-logs",
+    "/calendar",
+    "/files",
+    "/notifications"
+   ],
+   "pages": [
+    {
+     "route": "/",
+     "idle": true,
+     "status": 200,
+     "finalPath": "/",
+     "ms": 1541,
+     "lang": "en",
+     "latin": [],
+     "layout": {
+      "overflow": 0,
+      "unlabeledButtons": 0,
+      "unlabeledInputs": 0,
+      "h1": [
+       "Dashboard"
+      ]
+     },
+     "consoleErrors": [],
+     "badResponses": []
+    },
+    {
+     "route": "/clients",
+     "idle": true,
+     "status": 200,
+     "finalPath": "/clients",
+     "ms": 1436,
+     "lang": "en",
+     "latin": [],
+     "layout": {
+      "overflow": 0,
+      "unlabeledButtons": 0,
+      "unlabeledInputs": 1,
+      "h1": [
+       "Clients"
+      ]
+     },
+     "consoleErrors": [],
+     "badResponses": []
+    },
+    {
+     "route": "/cases",
+     "idle": true,
+     "status": 200,
+     "finalPath": "/cases",
+     "ms": 1541,
+     "lang": "en",
+     "latin": [],
+     "layout": {
+      "overflow": 0,
+      "unlabeledButtons": 0,
+      "unlabeledInputs": 0,
+      "h1": [
+       "Cases"
+      ]
+     },
+     "consoleErrors": [],
+     "badResponses": []
+    },
+    {
+     "route": "/matters",
+     "idle": true,
+     "status": 200,
+     "finalPath": "/matters",
+     "ms": 2192,
+     "lang": "en",
+     "latin": [],
+     "layout": {
+      "overflow": 0,
+      "unlabeledButtons": 0,
+      "unlabeledInputs": 1,
+      "h1": [
+       "Matters",
+       "Matters"
+      ]
+     },
+     "consoleErrors": [],
+     "badResponses": []
+    },
+    {
+     "route": "/tasks",
+     "idle": true,
+     "status": 200,
+     "finalPath": "/tasks",
+     "ms": 3389,
+     "lang": "en",
+     "latin": [],
+     "layout": {
+      "overflow": 0,
+      "unlabeledButtons": 0,
+      "unlabeledInputs": 0,
+      "h1": [
+       "Tasks",
+       "Tasks"
+      ]
+     },
+     "consoleErrors": [],
+     "badResponses": []
+    },
+    {
+     "route": "/approvals",
+     "idle": true,
+     "status": 200,
+     "finalPath": "/approvals",
+     "ms": 2315,
+     "lang": "en",
+     "latin": [],
+     "layout": {
+      "overflow": 0,
+      "unlabeledButtons": 0,
+      "unlabeledInputs": 0,
+      "h1": [
+       "Task approvals"
+      ]
+     },
+     "consoleErrors": [],
+     "badResponses": []
+    },
+    {
+     "route": "/work-logs",
+     "idle": true,
+     "status": 200,
+     "finalPath": "/work-logs",
+     "ms": 2312,
+     "lang": "en",
+     "latin": [],
+     "layout": {
+      "overflow": 0,
+      "unlabeledButtons": 0,
+      "unlabeledInputs": 6,
+      "h1": [
+       "Work logs"
+      ]
+     },
+     "consoleErrors": [],
+     "badResponses": []
+    },
+    {
+     "route": "/work-logs/my-logs",
+     "idle": true,
+     "status": 200,
+     "finalPath": "/work-logs/my-logs",
+     "ms": 1414,
+     "lang": "en",
+     "latin": [],
+     "layout": {
+      "overflow": 0,
+      "unlabeledButtons": 0,
+      "unlabeledInputs": 0,
+      "h1": [
+       "Work logs"
+      ]
+     },
+     "consoleErrors": [],
+     "badResponses": []
+    },
+    {
+     "route": "/work-logs/dashboard",
+     "idle": true,
+     "status": 200,
+     "finalPath": "/work-logs/dashboard",
+     "ms": 1404,
+     "lang": "en",
+     "latin": [],
+     "layout": {
+      "overflow": 0,
+      "unlabeledButtons": 0,
+      "unlabeledInputs": 0,
+      "h1": [
+       "Work logs"
+      ]
+     },
+     "consoleErrors": [
+      "Failed to load resource: the server responded with a status of 403 (Forbidden)"
+     ],
+     "badResponses": [
+      "403 GET /api/reports?type=employee"
+     ]
+    },
+    {
+     "route": "/calendar",
+     "idle": true,
+     "status": 200,
+     "finalPath": "/calendar",
+     "ms": 1244,
+     "lang": "en",
+     "latin": [],
+     "layout": {
+      "overflow": 0,
+      "unlabeledButtons": 0,
+      "unlabeledInputs": 0,
+      "h1": [
+       "Calendar"
+      ]
+     },
+     "consoleErrors": [],
+     "badResponses": []
+    },
+    {
+     "route": "/files",
+     "idle": true,
+     "status": 200,
+     "finalPath": "/files",
+     "ms": 1452,
+     "lang": "en",
+     "latin": [],
+     "layout": {
+      "overflow": 0,
+      "unlabeledButtons": 0,
+      "unlabeledInputs": 1,
+      "h1": [
+       "Files",
+       "Files"
+      ]
+     },
+     "consoleErrors": [],
+     "badResponses": []
+    },
+    {
+     "route": "/services",
+     "idle": true,
+     "status": 200,
+     "finalPath": "/services",
+     "ms": 1339,
+     "lang": "en",
+     "latin": [],
+     "layout": {
+      "overflow": 0,
+      "unlabeledButtons": 0,
+      "unlabeledInputs": 0,
+      "h1": [
+       "Work types"
+      ]
+     },
+     "consoleErrors": [],
+     "badResponses": []
+    },
+    {
+     "route": "/hr-reports",
+     "idle": true,
+     "status": 200,
+     "finalPath": "/",
+     "ms": 1470,
+     "lang": "en",
+     "latin": [],
+     "layout": {
+      "overflow": 0,
+      "unlabeledButtons": 0,
+      "unlabeledInputs": 0,
+      "h1": [
+       "Dashboard"
+      ]
+     },
+     "consoleErrors": [],
+     "badResponses": []
+    },
+    {
+     "route": "/audit-log",
+     "idle": true,
+     "status": 200,
+     "finalPath": "/audit-log",
+     "ms": 1216,
+     "lang": "en",
+     "latin": [],
+     "layout": {
+      "overflow": 0,
+      "unlabeledButtons": 0,
+      "unlabeledInputs": 0,
+      "h1": [
+       "Audit log"
+      ]
+     },
+     "consoleErrors": [],
+     "badResponses": []
+    },
+    {
+     "route": "/conflict-check",
+     "idle": true,
+     "status": 200,
+     "finalPath": "/conflict-check",
+     "ms": 1269,
+     "lang": "en",
+     "latin": [],
+     "layout": {
+      "overflow": 0,
+      "unlabeledButtons": 0,
+      "unlabeledInputs": 1,
+      "h1": [
+       "Conflict check"
+      ]
+     },
+     "consoleErrors": [],
+     "badResponses": []
+    },
+    {
+     "route": "/notifications",
+     "idle": true,
+     "status": 200,
+     "finalPath": "/notifications",
+     "ms": 1381,
+     "lang": "en",
+     "latin": [],
+     "layout": {
+      "overflow": 0,
+      "unlabeledButtons": 0,
+      "unlabeledInputs": 0,
+      "h1": [
+       "Notifications",
+       "Notifications"
+      ]
+     },
+     "consoleErrors": [],
+     "badResponses": []
+    },
+    {
+     "route": "/settings",
+     "idle": true,
+     "status": 200,
+     "finalPath": "/settings",
+     "ms": 1304,
+     "lang": "en",
+     "latin": [],
+     "layout": {
+      "overflow": 0,
+      "unlabeledButtons": 0,
+      "unlabeledInputs": 0,
+      "h1": [
+       "Settings",
+       "Settings"
+      ]
+     },
+     "consoleErrors": [],
+     "badResponses": []
+    },
+    {
+     "route": "/settings/users",
+     "idle": true,
+     "status": 200,
+     "finalPath": "/settings/users",
+     "ms": 1399,
+     "lang": "en",
+     "latin": [],
+     "layout": {
+      "overflow": 0,
+      "unlabeledButtons": 0,
+      "unlabeledInputs": 0,
+      "h1": [
+       "Settings",
+       "Settings"
+      ]
+     },
+     "consoleErrors": [],
+     "badResponses": []
+    },
+    {
+     "route": "/settings/permissions",
+     "idle": true,
+     "status": 200,
+     "finalPath": "/settings/permissions",
+     "ms": 1435,
+     "lang": "",
+     "latin": [],
+     "layout": {
+      "overflow": 0,
+      "unlabeledButtons": 0,
+      "unlabeledInputs": 0,
+      "h1": []
+     },
+     "consoleErrors": [
+      "Failed to load resource: the server responded with a status of 403 (Forbidden)",
+      "TypeError: Cannot read properties of undefined (reading 'map')\n    at u (http://localhost:3340/_next/static/chunks/app/(dashboard)/settings/permissions/page-bd592539eafd3f6c.js:1:2503)\n    at rE (http"
+     ],
+     "badResponses": [
+      "403 GET /api/permissions/matrix"
+     ]
+    },
+    {
+     "route": "/settings/departments",
+     "idle": true,
+     "status": 200,
+     "finalPath": "/settings/departments",
+     "ms": 2133,
+     "lang": "en",
+     "latin": [],
+     "layout": {
+      "overflow": 0,
+      "unlabeledButtons": 0,
+      "unlabeledInputs": 0,
+      "h1": [
+       "Settings",
+       "Settings"
+      ]
+     },
+     "consoleErrors": [],
+     "badResponses": []
+    },
+    {
+     "route": "/users",
+     "idle": true,
+     "status": 200,
+     "finalPath": "/users",
+     "ms": 1854,
+     "lang": "en",
+     "latin": [],
+     "layout": {
+      "overflow": 0,
+      "unlabeledButtons": 0,
+      "unlabeledInputs": 0,
+      "h1": [
+       "Users"
+      ]
+     },
+     "consoleErrors": [],
+     "badResponses": []
+    },
+    {
+     "route": "/tasks/cmx29x29x004wv2hwai9rnbgy",
+     "idle": true,
+     "status": 200,
+     "finalPath": "/tasks/cmx29x29x004wv2hwai9rnbgy",
+     "ms": 1510,
+     "lang": "en",
+     "latin": [],
+     "layout": {
+      "overflow": 0,
+      "unlabeledButtons": 0,
+      "unlabeledInputs": 0,
+      "h1": [
+       "Tasks",
+       "جلسة منتهية mx29t7gu"
+      ]
+     },
+     "consoleErrors": [],
+     "badResponses": []
+    }
+   ]
+  }
+ ],
+ "noBasicAuth": {
+  "status": 401,
+  "body": "عبدالله العامري ود.نواف آل الشيخ للمحاماة — موقع محميهذا الموقع محمي، ويتم الدخول إليه على خطوتين:دخول الموقع: عندما يطلب المتصفح اسم مستخدم وكلمة مرور، أدخل بيانات دخول الموقع التي زوّدك بها مسؤول ال",
+  "wwwAuthenticate": "Basic realm=\"A&N staging\", charset=\"UTF-8\""
+ }
+}

@@ -1,0 +1,348 @@
+{
+ "base": "http://localhost:3340",
+ "generatedAt": "2026-11-29T20:10:57.010Z",
+ "results": [
+  {
+   "req": "onboarding",
+   "check": "no site credential shows bilingual two-step explanation (401 + Basic challenge kept)",
+   "pass": true,
+   "detail": "status 401",
+   "shots": [
+    "docs/acceptance/evidence/onboarding-00-site-access.png"
+   ]
+  },
+  {
+   "req": "onboarding",
+   "check": "login page shows forgot-password guidance and lockout hint (AR)",
+   "pass": true,
+   "detail": "",
+   "shots": [
+    "docs/acceptance/evidence/onboarding-01-login-ar.png"
+   ]
+  },
+  {
+   "req": "onboarding",
+   "check": "forced first change: rules shown, confirmation mismatch caught, change lands on dashboard",
+   "pass": true,
+   "detail": "",
+   "shots": [
+    "docs/acceptance/evidence/onboarding-02-forced-change-ar.png",
+    "docs/acceptance/evidence/onboarding-03-first-dashboard-ar.png"
+   ]
+  },
+  {
+   "req": "R2",
+   "check": "Arabic 1,500-character description: large multi-line box grows then scrolls, nothing clipped from value",
+   "pass": true,
+   "detail": "rows=6 height 136→286px, scrollHeight 336px, resize=vertical",
+   "shots": [
+    "docs/acceptance/evidence/r2-form-1500-ar.png"
+   ]
+  },
+  {
+   "req": "R1",
+   "check": "task created by Employee has status Pending Approval",
+   "pass": true,
+   "detail": "بانتظار الاعتماد",
+   "shots": [
+    "docs/acceptance/evidence/r1-employee-created-pending-ar.png"
+   ]
+  },
+  {
+   "req": "R2",
+   "check": "Arabic 1,500-character description saved and redisplayed intact",
+   "pass": true,
+   "detail": "length 1500",
+   "shots": [
+    "docs/acceptance/evidence/r2-detail-ar.png"
+   ]
+  },
+  {
+   "req": "R2",
+   "check": "English 1,500-character description saved and redisplayed intact",
+   "pass": true,
+   "detail": "length 1500",
+   "shots": [
+    "docs/acceptance/evidence/r2-detail-en.png"
+   ]
+  },
+  {
+   "req": "R2",
+   "check": "English form accepts an English-only title and long description",
+   "pass": true,
+   "detail": "",
+   "shots": [
+    "docs/acceptance/evidence/r2-form-1500-en.png"
+   ]
+  },
+  {
+   "req": "R1",
+   "check": "Partner sees the new task in Approvals and approval makes it To Do (active)",
+   "pass": true,
+   "detail": "للتنفيذ",
+   "shots": [
+    "docs/acceptance/evidence/r1-approvals-queue-ar.png",
+    "docs/acceptance/evidence/r1-partner-approved-ar.png"
+   ]
+  },
+  {
+   "req": "R1",
+   "check": "Admin Staff approval makes the task To Do (active)",
+   "pass": true,
+   "detail": "To do",
+   "shots": [
+    "docs/acceptance/evidence/r1-admin-staff-approved-en.png"
+   ]
+  },
+  {
+   "req": "R3",
+   "check": "five statuses offered as filters (AR)",
+   "pass": true,
+   "detail": "جميع الحالات | بانتظار الاعتماد | للتنفيذ | قيد التنفيذ | مكتملة | مرفوضة | ملغاة (قديمة)",
+   "shots": [
+    "docs/acceptance/evidence/r3-status-filter-ar.png"
+   ]
+  },
+  {
+   "req": "R3",
+   "check": "five statuses visible as badges (AR)",
+   "pass": true,
+   "detail": "للتنفيذ | قيد التنفيذ | مكتملة | مرفوضة | بانتظار الاعتماد",
+   "shots": [
+    "docs/acceptance/evidence/r3-status-badges-ar.png"
+   ]
+  },
+  {
+   "req": "R3",
+   "check": "filtering by Rejected shows only Rejected tasks (AR)",
+   "pass": true,
+   "detail": "مرفوضة",
+   "shots": []
+  },
+  {
+   "req": "R3",
+   "check": "five statuses offered as filters (EN)",
+   "pass": true,
+   "detail": "All statuses | Pending approval | To do | In progress | Completed | Rejected | Cancelled (legacy)",
+   "shots": [
+    "docs/acceptance/evidence/r3-status-filter-en.png"
+   ]
+  },
+  {
+   "req": "R3",
+   "check": "five statuses visible as badges (EN)",
+   "pass": true,
+   "detail": "To do | In progress | Completed | Rejected | Pending approval",
+   "shots": [
+    "docs/acceptance/evidence/r3-status-badges-en.png"
+   ]
+  },
+  {
+   "req": "R3",
+   "check": "filtering by Rejected shows only Rejected tasks (EN)",
+   "pass": true,
+   "detail": "Rejected",
+   "shots": []
+  },
+  {
+   "req": "R4",
+   "check": "regular-user edit (description, due date, responsible person, priority, status) is submitted for approval; approved data unchanged",
+   "pass": true,
+   "detail": "pending request with 5 fields; task still To Do",
+   "shots": [
+    "docs/acceptance/evidence/r4-proposal-form-ar.png",
+    "docs/acceptance/evidence/r4-pending-unchanged-ar.png"
+   ]
+  },
+  {
+   "req": "R6",
+   "check": "Employee sees no Approve/Reject on the change request",
+   "pass": true,
+   "detail": "",
+   "shots": []
+  },
+  {
+   "req": "R4",
+   "check": "approval replaces the previous values with the requested ones",
+   "pass": true,
+   "detail": "قيد التنفيذ",
+   "shots": [
+    "docs/acceptance/evidence/r4-approvals-change-tab-ar.png",
+    "docs/acceptance/evidence/r4-approved-replaced-ar.png"
+   ]
+  },
+  {
+   "req": "R4",
+   "check": "Admin Staff rejection (with note) keeps the approved values",
+   "pass": true,
+   "detail": "",
+   "shots": [
+    "docs/acceptance/evidence/r4-rejected-change-en.png"
+   ]
+  },
+  {
+   "req": "R5",
+   "check": "task detail shows creator, approver, dates, requested changes with previous/new values and review notes (AR)",
+   "pass": true,
+   "detail": "all present",
+   "shots": [
+    "docs/acceptance/evidence/r5-history-ar.png"
+   ]
+  },
+  {
+   "req": "R5",
+   "check": "task detail shows creator, approver, dates, requested changes with previous/new values and review notes (EN)",
+   "pass": true,
+   "detail": "all present",
+   "shots": [
+    "docs/acceptance/evidence/r5-history-en.png"
+   ]
+  },
+  {
+   "req": "R6",
+   "check": "PARTNER: creates task (201, Pending Approval); approve/reject buttons shown; Approvals nav shown; approve API 200",
+   "pass": true,
+   "detail": "create 201, buttons 2, nav 1, approve 200, queue 200",
+   "shots": [
+    "docs/acceptance/evidence/r6-partner-pending-task.png"
+   ]
+  },
+  {
+   "req": "R6",
+   "check": "ADMIN_STAFF: creates task (201, Pending Approval); approve/reject buttons shown; Approvals nav shown; approve API 200",
+   "pass": true,
+   "detail": "create 201, buttons 2, nav 1, approve 200, queue 200",
+   "shots": [
+    "docs/acceptance/evidence/r6-admin_staff-pending-task.png"
+   ]
+  },
+  {
+   "req": "R6",
+   "check": "SYSTEM_ADMIN: creates task (201, Pending Approval); approve/reject buttons hidden; Approvals nav hidden; approve API 403",
+   "pass": true,
+   "detail": "create 201, buttons 0, nav 0, approve 403, queue 403",
+   "shots": [
+    "docs/acceptance/evidence/r6-system_admin-pending-task.png"
+   ]
+  },
+  {
+   "req": "R6",
+   "check": "SYSTEM_ADMIN: can submit an edit request (pending change, not applied)",
+   "pass": true,
+   "detail": "PATCH 200",
+   "shots": []
+  },
+  {
+   "req": "R6",
+   "check": "DEPARTMENT_MANAGER: creates task (201, Pending Approval); approve/reject buttons hidden; Approvals nav hidden; approve API 403",
+   "pass": true,
+   "detail": "create 201, buttons 0, nav 0, approve 403, queue 403",
+   "shots": [
+    "docs/acceptance/evidence/r6-department_manager-pending-task.png"
+   ]
+  },
+  {
+   "req": "R6",
+   "check": "DEPARTMENT_MANAGER: can submit an edit request (pending change, not applied)",
+   "pass": true,
+   "detail": "PATCH 200",
+   "shots": []
+  },
+  {
+   "req": "R6",
+   "check": "EMPLOYEE: creates task (201, Pending Approval); approve/reject buttons hidden; Approvals nav hidden; approve API 403",
+   "pass": true,
+   "detail": "create 201, buttons 0, nav 0, approve 403, queue 403",
+   "shots": [
+    "docs/acceptance/evidence/r6-employee-pending-task.png"
+   ]
+  },
+  {
+   "req": "R6",
+   "check": "EMPLOYEE: can submit an edit request (pending change, not applied)",
+   "pass": true,
+   "detail": "PATCH 200",
+   "shots": []
+  },
+  {
+   "req": "R6",
+   "check": "ACCOUNTANT: creates task (201, Pending Approval); approve/reject buttons hidden; Approvals nav hidden; approve API 403",
+   "pass": true,
+   "detail": "create 201, buttons 0, nav 0, approve 403, queue 403",
+   "shots": [
+    "docs/acceptance/evidence/r6-accountant-pending-task.png"
+   ]
+  },
+  {
+   "req": "R6",
+   "check": "ACCOUNTANT: can submit an edit request (pending change, not applied)",
+   "pass": true,
+   "detail": "PATCH 200",
+   "shots": []
+  },
+  {
+   "req": "2c-notifications",
+   "check": "approver notified of pending task by name; link opens that task",
+   "pass": true,
+   "detail": "/tasks/cmx29u7vu0007v2hwwoyzfsln",
+   "shots": [
+    "docs/acceptance/evidence/notifications-partner-ar.png"
+   ]
+  },
+  {
+   "req": "2c-notifications",
+   "check": "requester notified of task approval, change approval and change rejection",
+   "pass": true,
+   "detail": "",
+   "shots": [
+    "docs/acceptance/evidence/notifications-employee-ar.png"
+   ]
+  },
+  {
+   "req": "2c-session",
+   "check": "expired session mid-form: message shown, typed text kept, sign-in in place, save then succeeds",
+   "pass": true,
+   "detail": "dialog 1, kept true, saved 1",
+   "shots": [
+    "docs/acceptance/evidence/session-expired-dialog-ar.png",
+    "docs/acceptance/evidence/session-renewed-saved-ar.png"
+   ]
+  },
+  {
+   "req": "2c-session",
+   "check": "expired session on navigation: redirect with message, return to the same page after sign-in",
+   "pass": true,
+   "detail": "?next=%2Ftasks%2Fcmx29u7vu0007v2hwwoyzfsln&expired=1",
+   "shots": [
+    "docs/acceptance/evidence/session-expired-login-ar.png"
+   ]
+  },
+  {
+   "req": "2b-files",
+   "check": "upload → list (case, client, size, uploader, date) → download → confirmed delete",
+   "pass": true,
+   "detail": "download 200",
+   "shots": [
+    "docs/acceptance/evidence/files-uploaded-listed-ar.png",
+    "docs/acceptance/evidence/files-delete-confirm-ar.png",
+    "docs/acceptance/evidence/files-after-delete-ar.png"
+   ]
+  },
+  {
+   "req": "2c-storage",
+   "check": "on Render without confirmed persistent disk, uploads are paused with a clear message (API 503)",
+   "pass": true,
+   "detail": "POST 503",
+   "shots": [
+    "docs/acceptance/evidence/files-render-guard-ar.png"
+   ]
+  },
+  {
+   "req": "2c-performance",
+   "check": "dashboard, 200-task list, approvals and quarterly HR report each under 3 s locally",
+   "pass": true,
+   "detail": "{\"dashboard\":831,\"tasks-200\":1454,\"approvals\":1006,\"hr-quarter-api\":256,\"tasks-api\":772}",
+   "shots": []
+  }
+ ]
+}

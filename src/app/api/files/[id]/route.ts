@@ -17,8 +17,8 @@ async function handleDELETE(_request: Request, ctx: Ctx) {
   const user = await getCurrentUser();
   if (!user) return NextResponse.json({ error: "Unauthorized" }, { status: 401 });
   const file = await prisma.file.findFirst({ where: { id: ctx.params.id, deletedAt: null } });
-  if (!file) return NextResponse.json({ error: "Not found" }, { status: 404 });
-  if (!await canDeleteFile(user, file)) return NextResponse.json({ error: "Forbidden" }, { status: 403 });
+  if (!file) return NextResponse.json({ error: "files.error.failed" }, { status: 404 });
+  if (!await canDeleteFile(user, file)) return NextResponse.json({ error: "files.error.forbidden" }, { status: 403 });
   await prisma.$transaction(async (tx) => {
     await tx.file.update({ where: { id: file.id }, data: { deletedAt: new Date() } });
     await tx.auditLog.create({ data: { userId: user.id, action: "DELETE", entityType: "File", entityId: file.id, details: JSON.stringify({ softDelete: true }) } });

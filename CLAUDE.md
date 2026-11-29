@@ -205,3 +205,7 @@ Run npm run lint (includes scripts/check-i18n-parity.ts), typecheck, unit tests 
 ## v0.9.0 task workflow
 
 Task status defaults to PENDING_APPROVAL. Use src/lib/task-workflow.ts for mutations: row locking, revision control, allow-list validation, transactional audit and notifications. A single approveTasks DB key plus Partner/Admin Staff role invariant governs both approvals and change reviews. Never hard-delete tasks or change requests. Every consumer must exclude Task.deletedAt. All task UI strings use tasks.*; dates are UTC in storage and Riyadh in UI.
+
+## v0.10.0 operating notes
+
+UPLOAD_STORAGE_DURABLE=true must be set on Render only after a persistent disk is mounted at UPLOAD_DIR; until then uploads answer 503 by design (BUG-028, pilot gate 5). QA tooling: scripts/qa-local-fixture.ts (disposable 127.0.0.1:55437 DB only), scripts/qa-browser-sweep.cjs and scripts/qa-acceptance-flows.cjs (local server only; PLAYWRIGHT_CORE_PATH; secrets in ignored .local-test/qa-secrets.local.json). scripts/test-v070-integration.ts is obsolete (retired picker login); use the v0.8 and v0.9 harnesses.

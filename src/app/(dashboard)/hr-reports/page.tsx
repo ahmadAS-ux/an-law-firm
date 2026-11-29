@@ -27,7 +27,7 @@ import {
   SelectItem,
   SelectTrigger,
   SelectValue,
-} from "@/components/ui/select";
+} from "@/components/ui/select-radix";
 import { useTheme } from "next-themes";
 import { useAuth } from "@/contexts/auth-provider";
 import { useI18n } from "@/contexts/language-context";
@@ -198,9 +198,11 @@ export default function HrReportsPage() {
 
   // Load employee list for filter dropdown
   React.useEffect(() => {
-    void fetch("/api/auth/users")
-      .then((r) => r.json())
-      .then((d) => setEmployees(d.users ?? []));
+    // v0.8 retired /api/auth/users; the scoped assignable-users list is the supported source.
+    void fetch("/api/users/assignable")
+      .then((r) => (r.ok ? r.json() : { users: [] }))
+      .then((d) => setEmployees(d.users ?? []))
+      .catch(() => setEmployees([]));
   }, []);
 
   // Apply quick range
@@ -227,7 +229,8 @@ export default function HrReportsPage() {
     void fetch(`/api/reports?${params}`)
       .then((r) => r.json())
       .then((d) => {
-        setRows(d.rows ?? []);
+        // The API reports roleName; the table and CSV read role.
+        setRows((d.rows ?? []).map((r: EmployeeRow & { roleName?: string | null }) => ({ ...r, role: r.role ?? r.roleName ?? "" })));
         setTotals(d.totals ?? null);
       })
       .finally(() => setFetching(false));

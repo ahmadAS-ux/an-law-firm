@@ -96,10 +96,10 @@ export default function ServicesPage() {
         <Table>
           <TableHeader>
             <TableRow>
-              <TableHead>Name</TableHead>
-              <TableHead>AR</TableHead>
-              <TableHead>Active</TableHead>
-              <TableHead># Logs</TableHead>
+              <TableHead>{t("services.nameEn")}</TableHead>
+              <TableHead>{t("services.nameAr")}</TableHead>
+              <TableHead>{t("common.active")}</TableHead>
+              <TableHead>{t("services.logsCount")}</TableHead>
             </TableRow>
           </TableHeader>
           <TableBody>

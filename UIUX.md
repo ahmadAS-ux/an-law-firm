@@ -109,7 +109,9 @@
 
 | Item | Module | Priority |
 |------|--------|----------|
-| *(Log here as you find issues)* | | |
+| Calendar page is a placeholder (BUG-052) | Calendar | Medium — v0.10.1 |
+| Inline approve on the Approvals list (BUG-059) | Tasks | Low — v0.10.1 |
+| Two h1 per page: header title + page title (BUG-056) | Global | Low — v0.10.1 |
 
 ---
 
@@ -123,3 +125,6 @@
 | 2025 | Cookie auth in dev, SSO in production | Simplify local dev, secure in prod |
 | 2025 | Work log = 5 fields only | Partners want speed, not complexity |
 | 2025 | shadcn/ui component library | Consistent, accessible, Tailwind-compatible |
+| 2026-11-29 | Light theme: gold **text** uses ink #7A5C14; brand gold #B8963E stays for backgrounds, borders, icons on dark and the dark theme | WCAG AA: #B8963E text on #FAFAFA is 2.7:1 (fails), #7A5C14 is 6.0:1. Pending badge #7A5C14 (was #9A741C, 4.1:1) |
+| 2026-11-29 | Destructive actions (delete task/file, reset password, deactivate user) always confirm | UX principle 3; first-time users clicked through irreversible actions |
+| 2026-11-29 | Arabic-first task form: Arabic fields first in AR; a title in either language is enough | Arabic users were forced to fill Title (English) |

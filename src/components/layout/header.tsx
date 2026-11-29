@@ -56,6 +56,7 @@ function BrandLogo() {
       height={36}
       className="object-contain"
       onError={() => setImgError(true)}
+      unoptimized
       priority
     />
   );
@@ -64,17 +65,11 @@ function BrandLogo() {
 export function AppHeader() {
   const pathname = usePathname();
   const router = useRouter();
-  const { t } = useI18n();
+  const { t, lang } = useI18n();
   const { user, logout } = useAuth();
-  const titleKey =
-    pathTitles[pathname] ??
-    (pathname.startsWith("/clients/")
-      ? "nav.clients"
-      : pathname.startsWith("/cases/")
-        ? "nav.cases"
-        : pathname.startsWith("/tasks/")
-          ? "nav.tasks"
-          : "nav.dashboard");
+  const displayName = lang === "ar" ? user?.nameAr || user?.name : user?.name;
+  // Longest matching section prefix, so sub-pages (approvals, settings tabs, work-log views) get their own title.
+  const titleKey = pathname === "/approvals" ? "tasks.approvals" : pathTitles[pathname] ?? Object.entries(pathTitles).filter(([p]) => p !== "/" && pathname.startsWith(p + "/")).sort((x, y) => y[0].length - x[0].length)[0]?.[1] ?? "nav.dashboard";
 
   const { theme, setTheme } = useTheme();
   const [q, setQ] = React.useState("");
@@ -100,6 +95,7 @@ export function AppHeader() {
             buttonVariants({ variant: "ghost", size: "icon" }),
             "md:hidden",
           )}
+          aria-label={t("header.menu")}
         >
           <Menu className="h-5 w-5" />
         </SheetTrigger>
@@ -127,6 +123,7 @@ export function AppHeader() {
             value={q}
             onChange={(e) => setQ(e.target.value)}
             placeholder={t("common.search")}
+            aria-label={t("common.search")}
             className="bg-background/50 ps-8"
           />
         </div>
@@ -136,6 +133,7 @@ export function AppHeader() {
         variant="ghost"
         size="icon"
         onClick={() => setTheme(theme === "dark" ? "light" : "dark")}
+        aria-label={t("header.toggleTheme")}
         className="h-8 w-8 text-muted-foreground hover:text-foreground"
       >
         {theme === "dark" ? <Sun className="h-4 w-4" /> : <Moon className="h-4 w-4" />}
@@ -149,6 +147,7 @@ export function AppHeader() {
             buttonVariants({ variant: "ghost" }),
             "gap-2 px-1 outline-none",
           )}
+          aria-label={t("header.account")}
         >
           <Avatar className="h-8 w-8">
             <AvatarFallback className="bg-heritage-gold/20 text-heritage-gold">
@@ -159,8 +158,8 @@ export function AppHeader() {
         <DropdownMenuContent align="end">
           <DropdownMenuGroup>
             <DropdownMenuLabel>
-              <div className="font-medium">{user?.name}</div>
-              <div className="text-xs text-muted-foreground">{user?.roleName}</div>
+              <div className="font-medium"><bdi dir="auto">{displayName}</bdi></div>
+              <div className="text-xs text-muted-foreground">{user?.roleName ? t("roles." + user.roleName) : null}</div>
             </DropdownMenuLabel>
           </DropdownMenuGroup>
           <DropdownMenuSeparator />

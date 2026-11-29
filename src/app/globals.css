@@ -39,7 +39,7 @@
   }
   /* ── A&N Light Theme (default v0.5.0) ──────────────────────────────────── */
   :root {
-    --task-pending: #9A741C;
+    --task-pending: #7A5C14; /* 6.0:1 on #FAFAFA (WCAG AA); was #9A741C at 4.1:1 */
     --background: #FAFAFA;
     --foreground: #1A1A1A;
     --card: #FFFFFF;
@@ -75,6 +75,7 @@
     --sidebar-ring: #B8963E;
   }
   .dark {
+    --task-pending: #B8963E; /* 6.2:1 on #1A1A1A */
     --background: #1a1a1a;
     --foreground: oklch(0.985 0 0);
     --card: oklch(0.205 0 0);
@@ -121,6 +122,11 @@
   }
   html[dir="ltr"] body {
     font-family: var(--font-dm-sans), "DM Sans", system-ui, sans-serif;
+  }
+  /* WCAG AA (v0.10.0): brand gold #B8963E text is 2.7:1 on the light background. In the light theme gold text
+     uses a darker ink of the same hue (6.0:1); gold backgrounds, borders and the dark theme are unchanged. */
+  html:not(.dark) .text-heritage-gold {
+    color: #7A5C14;
   }
   .ltr-inline {
     direction: ltr;

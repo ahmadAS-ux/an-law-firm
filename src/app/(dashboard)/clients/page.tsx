@@ -105,7 +105,7 @@ function ClientsInner() {
             </DialogHeader>
             <form onSubmit={onCreate} className="space-y-3">
               <div>
-                <Label>Name</Label>
+                <Label>{t("common.name")}</Label>
                 <Input
                   value={form.name}
                   onChange={(e) =>
@@ -115,7 +115,7 @@ function ClientsInner() {
                 />
               </div>
               <div>
-                <Label>Name AR</Label>
+                <Label>{t("common.nameAr")}</Label>
                 <Input
                   value={form.nameAr}
                   onChange={(e) =>
@@ -124,7 +124,7 @@ function ClientsInner() {
                 />
               </div>
               <div>
-                <Label>Email</Label>
+                <Label>{t("auth.email")}</Label>
                 <Input
                   type="email"
                   value={form.email}
@@ -134,7 +134,7 @@ function ClientsInner() {
                 />
               </div>
               <div>
-                <Label>Phone</Label>
+                <Label>{t("common.phone")}</Label>
                 <Input
                   value={form.phone}
                   onChange={(e) =>
@@ -151,11 +151,11 @@ function ClientsInner() {
         <Table dir={lang === "ar" ? "rtl" : "ltr"}>
           <TableHeader>
             <TableRow>
-              <TableHead className="text-start">Name</TableHead>
-              <TableHead className="text-start">Phone</TableHead>
-              <TableHead className="text-start">Email</TableHead>
-              <TableHead className="text-start"># Cases</TableHead>
-              <TableHead className="text-start">Status</TableHead>
+              <TableHead className="text-start">{t("common.name")}</TableHead>
+              <TableHead className="text-start">{t("common.phone")}</TableHead>
+              <TableHead className="text-start">{t("auth.email")}</TableHead>
+              <TableHead className="text-start">{t("clients.casesCount")}</TableHead>
+              <TableHead className="text-start">{t("common.status")}</TableHead>
             </TableRow>
           </TableHeader>
           <TableBody>

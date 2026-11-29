@@ -24,6 +24,7 @@ Copy this template and paste at the top of the relevant section:
 ## 🔴 High Priority
 
 ### i18n coverage gaps (audit findings)
+- **v0.10.0 update:** the browser sweep found and fixed the remaining English-only strings in Arabic mode on every module page (BUG-037); parity 430 keys.
 - **Reported by:** Documentation audit
 - **Date:** 2026-05-02
 - **Module:** Global / multiple modules
@@ -114,7 +115,7 @@ Copy this template and paste at the top of the relevant section:
 - **Reported by:** Partner
 - **Date:** 2026-09-09
 - **Priority:** High
-- **Status:** Done in v0.9.0 locally — workflow and bilingual UI implemented; staging deployment and Antigravity visual acceptance pending
+- **Status:** Done in v0.9.0; re-verified as acceptance criteria in v0.10.0 (2026-11-29) — six requirements proved in a real browser for all six roles, AR/EN, desktop/390 px on a local production build; gaps fixed (Arabic-only titles, other-language description, full task history in the UI). Report: docs/acceptance/task-management-acceptance-2026-11.md. Staging re-run pending (Ahmad).
 - **Client feedback verbatim:**
 
 > **Task Management – Required Changes**

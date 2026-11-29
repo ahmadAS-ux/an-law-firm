@@ -213,6 +213,7 @@ export default function PermissionsPage() {
                                 type="checkbox"
                                 checked={cell.granted}
                                 onChange={() => toggleGrant(role.id, perm.id)}
+                                aria-label={(lang === "ar" ? perm.descriptionAr : perm.description) + " — " + (lang === "ar" ? role.nameAr : role.name.replace(/_/g, " "))}
                                 className="w-4 h-4 accent-heritage-gold cursor-pointer"
                               />
                             )}
@@ -236,9 +237,9 @@ export default function PermissionsPage() {
       {/* Scope badges legend */}
       <div className="flex flex-wrap gap-2 text-xs">
         {(["ALL", "OWN_DEPARTMENT", "OWN", "PARTIAL"] as const).map((s) => (
-          <Badge key={s} variant="outline" className="text-[10px]">{s}</Badge>
+          <Badge key={s} variant="outline" className="text-[10px]">{t("perm.scope." + s)}</Badge>
         ))}
-        <span className="text-muted-foreground self-center">— scope shown in role tooltip</span>
+        <span className="text-muted-foreground self-center">{t("perm.scopeHint")}</span>
       </div>
     </div>
   );

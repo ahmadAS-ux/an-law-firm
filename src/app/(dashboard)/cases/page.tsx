@@ -84,7 +84,7 @@ export default function CasesPage() {
   React.useEffect(() => {
     void loadCases();
     void fetch("/api/clients").then((r) => r.json()).then((d) => setClients(d.clients ?? []));
-    void fetch("/api/users").then((r) => r.json()).then((d) => setUsers(d.users ?? []));
+    void fetch("/api/users/assignable").then((r) => (r.ok ? r.json() : { users: [] })).then((d) => setUsers(d.users ?? [])).catch(() => setUsers([]));
   }, []);
 
   async function onSubmit(e: React.FormEvent) {
@@ -145,12 +145,12 @@ export default function CasesPage() {
           </colgroup>
           <TableHeader>
             <TableRow>
-              <TableHead>#</TableHead>
+              <TableHead>{t("cases.number")}</TableHead>
               <TableHead>{t("cases.title")}</TableHead>
               <TableHead>{t("workLog.client")}</TableHead>
-              <TableHead>Status</TableHead>
-              <TableHead>Priority</TableHead>
-              <TableHead>Assigned</TableHead>
+              <TableHead>{t("common.status")}</TableHead>
+              <TableHead>{t("common.priority")}</TableHead>
+              <TableHead>{t("common.assignedTo")}</TableHead>
               <TableHead>{t("cases.dateOpened")}</TableHead>
             </TableRow>
           </TableHeader>
@@ -165,9 +165,9 @@ export default function CasesPage() {
                 <TableCell>{c.title}</TableCell>
                 <TableCell>{c.client.name}</TableCell>
                 <TableCell>
-                  <Badge>{c.status}</Badge>
+                  <Badge>{t("case.status." + c.status) === "case.status." + c.status ? c.status : t("case.status." + c.status)}</Badge>
                 </TableCell>
-                <TableCell>{c.priority}</TableCell>
+                <TableCell>{t("tasks.priority." + c.priority) === "tasks.priority." + c.priority ? c.priority : t("tasks.priority." + c.priority)}</TableCell>
                 <TableCell>{c.assignedTo.name}</TableCell>
                 <TableCell>{formatDate(c.createdAt)}</TableCell>
               </TableRow>

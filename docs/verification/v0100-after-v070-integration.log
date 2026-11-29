@@ -1,0 +1,19 @@
+PASS 1: demo cleanup refuses protected references without deleting them
+PASS 2: demo cleanup retains audited user and audit history, removes only demo targets
+PASS 3: real PostgreSQL reference seed preserves editable choices
+PASS 4: Basic auth protects API and dotted assets
+PASS 5: login assets load after Basic auth without a session; protected page redirects
+PASS 6: API rejects missing, forged and expired sessions as JSON 401
+AssertionError [ERR_ASSERTION]: Expected values to be strictly equal:
+
+401 !== 200
+
+    at main (C:\Users\Administrator\Documents\CLAUDE\A&N law firm\Sand\an-law-firm\scripts\test-v070-integration.ts:86:10)
+    at process.processTicksAndRejections (node:internal/process/task_queues:103:5) {
+  generatedMessage: true,
+  code: 'ERR_ASSERTION',
+  actual: 401,
+  expected: 200,
+  operator: 'strictEqual',
+  diff: 'simple'
+}

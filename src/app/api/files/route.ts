@@ -11,7 +11,8 @@ import {caseScope} from "@/lib/scope";
 import { createAuditLog } from "@/lib/audit";
 
 import { canReadFile } from "@/lib/file-access";
-import { newStorageKey, resolveStorageKey, prepareStorageParent } from "@/lib/file-storage";
+import { newStorageKey, resolveStorageKey, prepareStorageParent, uploadStorageDurable } from "@/lib/file-storage";
+import { identitySelect } from "@/lib/api-access";
 export const dynamic = "force-dynamic";
 const MAX_BYTES = 10 * 1024 * 1024;
 const ALLOWED = new Set([
@@ -39,9 +40,9 @@ async function handleGET(request: Request) {
     where,
     orderBy: { createdAt: "desc" },
     take: 200,
-    include: { case: { include: { client: true } }, uploadedBy: true },
+    include: { case: { select: { id: true, caseNumber: true, title: true, titleAr: true, assignedToId: true, createdById: true, departmentId: true, client: { select: { id: true, name: true, nameAr: true } } } }, uploadedBy: { select: identitySelect } },
   });
-  return safeJson({ files: (await Promise.all(files.map(async file=>await canReadFile(user,file)?file:null))).filter((file):file is NonNullable<typeof file>=>file!==null).map(({ storageKey: _key, url: _url, ...file }) => { void _key; void _url; return file; }) });
+  return safeJson({ uploadsEnabled: uploadStorageDurable(), files: (await Promise.all(files.map(async file=>await canReadFile(user,file)?file:null))).filter((file):file is NonNullable<typeof file>=>file!==null).map(({ storageKey: _key, url: _url, ...file }) => { void _key; void _url; return file; }) });
 }
 
 async function handlePOST(request: Request) {
@@ -50,28 +51,29 @@ async function handlePOST(request: Request) {
   if (!user) {
     return safeJson({ error: "Unauthorized" }, { status: 401 });
   }
+  if (!uploadStorageDurable()) return safeJson({ error: "files.storageNotDurable" }, { status: 503 });
   const form = await request.formData();
   const file = form.get("file");
   const caseId = String(form.get("caseId") ?? "");
   if (!(file instanceof Blob) || !caseId) {
-    return safeJson({ error: "file and caseId required" }, { status: 400 });
+    return safeJson({ error: "files.error.required" }, { status: 400 });
   }
 
   const mimeType = (file as File).type || "application/octet-stream";
   if (!ALLOWED.has(mimeType)) {
-    return safeJson({ error: "File type not allowed" }, { status: 400 });
+    return safeJson({ error: "files.error.type" }, { status: 400 });
   }
   if ((file as File).size > MAX_BYTES) {
-    return safeJson({ error: "File too large" }, { status: 400 });
+    return safeJson({ error: "files.error.size" }, { status: 400 });
   }
 
   const c = await prisma.case.findUnique({ where: { id: caseId } });
   if (!c) {
-    return safeJson({ error: "Case not found" }, { status: 404 });
+    return safeJson({ error: "files.error.case" }, { status: 404 });
   }
   const mayUpload = !await requirePermission(user,"uploadFiles",{ownerIds:[c.assignedToId,c.createdById],departmentId:c.departmentId});
   if (!mayUpload) {
-    return safeJson({ error: "Forbidden" }, { status: 403 });
+    return safeJson({ error: "files.error.forbidden" }, { status: 403 });
   }
 
   const originalName = (file as File).name || "upload";

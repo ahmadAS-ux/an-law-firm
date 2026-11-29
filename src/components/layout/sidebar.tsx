@@ -24,8 +24,6 @@ import {
 } from "lucide-react";
 import { cn } from "@/lib/utils";
 import { useI18n } from "@/contexts/language-context";
-import { PermissionGuard, RoleGuard } from "@/components/role-guard";
-import type { Role } from "@/lib/permissions";
 import { LanguageSwitcher } from "@/components/layout/language-switcher";
 import { Button } from "@/components/ui/button";
 import { useAuth } from "@/contexts/auth-provider";
@@ -52,69 +50,31 @@ function BrandLogo({ size = "sidebar" }: { size?: "sidebar" | "sheet" }) {
       height={size === "sidebar" ? 48 : 36}
       className="object-contain"
       onError={() => setImgError(true)}
+      unoptimized
       priority
     />
   );
 }
 
-const links = [
-  { href: "/", key: "nav.dashboard", icon: LayoutDashboard, guard: null },
-  { href: "/clients", key: "nav.clients", icon: Users, guard: null },
-  { href: "/cases", key: "nav.cases", icon: Briefcase, guard: null },
-  { href: "/matters", key: "nav.matters", icon: FileText, guard: null },
-  { href: "/tasks", key: "nav.tasks", icon: ListTodo, guard: null },
-  { href: "/work-logs", key: "nav.workLogs", icon: Clock, guard: null },
-  { href: "/calendar", key: "nav.calendar", icon: Calendar, guard: null },
-  { href: "/files", key: "nav.files", icon: FolderOpen, guard: null },
-  {
-    href: "/services",
-    key: "nav.services",
-    icon: Scale,
-    guard: "role" as const,
-    roles: ["SYSTEM_ADMIN"] as const,
-  },
-  {
-    href: "/hr-reports",
-    key: "nav.hrReports",
-    icon: BarChart3,
-    guard: "perm" as const,
-    perm: "viewAllReports" as const,
-  },
-  {
-    href: "/audit-log",
-    key: "nav.auditLog",
-    icon: ScrollText,
-    guard: "role" as const,
-    roles: ["PARTNER", "SYSTEM_ADMIN"] as const,
-  },
-  {
-    href: "/conflict-check",
-    key: "nav.conflictCheck",
-    icon: GitMerge,
-    guard: "role" as const,
-    roles: ["PARTNER", "SYSTEM_ADMIN", "DEPARTMENT_MANAGER"] as const,
-  },
-  {
-    href: "/notifications",
-    key: "nav.notifications",
-    icon: Bell,
-    guard: null,
-  },
-  {
-    href: "/users",
-    key: "nav.users",
-    icon: UserCog,
-    guard: "perm" as const,
-    perm: "manageUsers" as const,
-  },
-  {
-    href: "/settings",
-    key: "nav.settings",
-    icon: Settings,
-    guard: "perm" as const,
-    perm: "systemSettings" as const,
-  },
-] as const;
+// Each entry is shown only when the user holds the permission its page/API requires, so no role is offered a
+// module that answers 403 (v0.10.0 QA finding).
+const links: { href: string; key: string; icon: React.ComponentType<{ className?: string }>; perm?: string; roles?: string[] }[] = [
+  { href: "/", key: "nav.dashboard", icon: LayoutDashboard },
+  { href: "/clients", key: "nav.clients", icon: Users, perm: "viewClients" },
+  { href: "/cases", key: "nav.cases", icon: Briefcase, perm: "viewCases" },
+  { href: "/matters", key: "nav.matters", icon: FileText, perm: "viewMatterContent" },
+  { href: "/tasks", key: "nav.tasks", icon: ListTodo, perm: "viewTasks" },
+  { href: "/work-logs", key: "nav.workLogs", icon: Clock, perm: "viewOwnTimeEntries" },
+  { href: "/calendar", key: "nav.calendar", icon: Calendar, perm: "viewTasks" },
+  { href: "/files", key: "nav.files", icon: FolderOpen, perm: "viewFiles" },
+  { href: "/services", key: "nav.services", icon: Scale, perm: "manageWorkTypes" },
+  { href: "/hr-reports", key: "nav.hrReports", icon: BarChart3, perm: "viewAllReports" },
+  { href: "/audit-log", key: "nav.auditLog", icon: ScrollText, perm: "viewAuditLog" },
+  { href: "/conflict-check", key: "nav.conflictCheck", icon: GitMerge, perm: "runConflictChecks" },
+  { href: "/notifications", key: "nav.notifications", icon: Bell, perm: "viewNotifications" },
+  { href: "/users", key: "nav.users", icon: UserCog, perm: "manageUsers", roles: ["PARTNER", "SYSTEM_ADMIN"] },
+  { href: "/settings", key: "nav.settings", icon: Settings, perm: "systemSettings" },
+];
 
 function NavLink({
   href,
@@ -168,23 +128,8 @@ export function AppSidebarNav({ mobile }: { mobile?: boolean }) {
             active={active}
           />
         );
-        if (item.guard === "perm") {
-          return (
-            <PermissionGuard key={item.href} permission={item.perm}>
-              {inner}
-            </PermissionGuard>
-          );
-        }
-        if (item.guard === "role") {
-          return (
-            <RoleGuard
-              key={item.href}
-              roles={[...(item as { roles: readonly Role[] }).roles]}
-            >
-              {inner}
-            </RoleGuard>
-          );
-        }
+        if (item.perm && !can(item.perm)) return null;
+        if (item.roles && !item.roles.includes(user?.roleName ?? "")) return null;
         return <div key={item.href}>{inner}</div>;
       })}
     </div>
@@ -192,7 +137,7 @@ export function AppSidebarNav({ mobile }: { mobile?: boolean }) {
 }
 
 export function AppSidebar() {
-  const { t } = useI18n();
+  const { t, lang } = useI18n();
   const { user, logout } = useAuth();
 
   return (
@@ -205,8 +150,8 @@ export function AppSidebar() {
       </div>
       <div className="space-y-2 border-t border-heritage-gold/20 p-3">
         <div className="text-xs">
-          <div className="truncate font-medium text-sidebar-foreground">{user?.name}</div>
-          <div className="text-muted-foreground">{user?.roleName}</div>
+          <div className="truncate font-medium text-sidebar-foreground"><bdi dir="auto">{lang === "ar" ? user?.nameAr || user?.name : user?.name}</bdi></div>
+          <div className="text-muted-foreground">{user?.roleName ? t("roles." + user.roleName) : null}</div>
         </div>
         <LanguageSwitcher />
         <Button

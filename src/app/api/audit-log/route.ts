@@ -21,7 +21,7 @@ async function handleGET(request: Request) {
       orderBy: { createdAt: "desc" },
       skip,
       take: pageSize,
-      include: { user: true },
+      include: { user: { select: { id: true, name: true, nameAr: true } } },
     }),
     prisma.auditLog.count(),
   ]);

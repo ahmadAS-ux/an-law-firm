@@ -28,7 +28,9 @@ async function audit(tx:Tx,a:Gate,action:string,id:string,details:unknown) { awa
 async function notify(tx:Tx,task:Task,type:string,ids?:string[]) {
  const users=ids?await tx.user.findMany({where:{id:{in:Array.from(new Set(ids))},isActive:true,deletedAt:null},select:{id:true}}):await tx.user.findMany({where:{isActive:true,deletedAt:null,dbRole:{name:{in:["PARTNER","ADMIN_STAFF"]},permissions:{some:{permission:{key:"approveTasks"},granted:true,scope:"ALL"}}}},select:{id:true}});
  const key='tasks.notification.'+type;
- if(users.length)await tx.notification.createMany({data:users.map(u=>({userId:u.id,type,title:en[key]??type,titleAr:ar[key]??type,message:en[key]??type,messageAr:ar[key]??type,link:'/tasks/'+task.id}))});
+ // The message names the task so a list of notifications is readable without opening each one.
+ const label=task.title||task.titleAr;const labelAr=task.titleAr||task.title;
+ if(users.length)await tx.notification.createMany({data:users.map(u=>({userId:u.id,type,title:en[key]??type,titleAr:ar[key]??type,message:(en[key]??type)+': '+label,messageAr:(ar[key]??type)+': '+labelAr,link:'/tasks/'+task.id}))});
 }
 const json=(value:unknown)=>JSON.parse(JSON.stringify(value)) as Prisma.InputJsonObject;
 function completedData(task:Task,data:Record<string,string|Date|null>){validateTransition(task,data.status);return {...data,...(data.status&&data.status!==task.status?{completedAt:data.status==='COMPLETED'?new Date():null}:{})} as Prisma.TaskUncheckedUpdateInput;}

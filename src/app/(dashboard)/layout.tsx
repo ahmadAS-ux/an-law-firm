@@ -16,7 +16,7 @@ export default function DashboardLayout({
   const router = useRouter();
 
   React.useEffect(() => {
-    if (!isLoading && !user) router.replace("/login");
+    if (!isLoading && !user) router.replace(window.location.pathname === "/" ? "/login" : "/login?next=" + encodeURIComponent(window.location.pathname + window.location.search));
     else if (user?.mustChangePassword) router.replace("/change-password");
   }, [isLoading, user, router]);
 

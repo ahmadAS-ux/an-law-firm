@@ -187,7 +187,7 @@ export default function MattersPage() {
             <SelectValue />
           </SelectTrigger>
           <SelectContent>
-            <SelectItem value="ALL">All Statuses</SelectItem>
+            <SelectItem value="ALL">{t("matters.allStatuses")}</SelectItem>
             {["PENDING_APPROVAL", "ACTIVE", "ON_HOLD", "COMPLETED", "CANCELLED"].map((s) => (
               <SelectItem key={s} value={s}>
                 {t(`matter.status.${s}`)}

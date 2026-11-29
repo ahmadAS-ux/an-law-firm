@@ -143,3 +143,24 @@ Status: local implementation; staging and current advisory closure partial. Adde
 New tasks await Partner/Admin Staff approval. All six roles can create tasks and propose governed-field changes within their DB scope. Proposals preserve approved values until reviewed; revision checks and row locks serialize decisions, and a partial unique database index permits one pending proposal per task. Rejection is final; withdrawal retains history. All mutations and audits share a transaction. Tasks are soft-deleted and excluded from task, dashboard, notification and report consumers.
 
 Bilingual task forms include large EN/AR descriptions and Riyadh date/time controls; task detail shows approval identities, dates, notes and previous/new values. Added a paginated two-tab approvals page and sidebar count. Existing task statuses/approval facts are preserved by the additive migration. Local verification passed; staging deployment is blocked by missing process credentials and mandatory backup prerequisites.
+
+## v0.10.0 — Client acceptance verification, QA/UX audit and fixes (2026-11-29)
+
+The firm's six Task Management requirements were re-proved as acceptance criteria in a real browser: six roles, Arabic and English, desktop and 390 px. Report: `docs/acceptance/task-management-acceptance-2026-11.md`. A full QA/UX audit found 40 defects (BUG-028–BUG-067): 1 Critical mitigated, 24 fixed, 15 scheduled for v0.10.1. No schema change and no new dependency.
+
+### Fixed
+- **Files (BUG-028, BUG-032):** upload, list, download and delete UI with confirmation and bilingual errors. On Render, uploads are paused with a clear message until a persistent disk is confirmed (`UPLOAD_STORAGE_DURABLE=true`), so documents are no longer lost silently at a redeploy.
+- **First contact and sign-in (BUG-029, 044, 045):** bilingual page explaining the two-step sign-in when the site credential is missing; login page with firm name, logo, language switch, forgot-password guidance and lockout hint; forced password change with a confirmation field and sign-out.
+- **Session expiry (BUG-035):** in-place sign-in dialog that keeps typed text; expired navigation returns to the same page after sign-in, with a message.
+- **Tasks (BUG-033, 036, 040, 041, 051):** description and title fall back to the other language; full task history (who, when, previous → new values, notes) on the task page; list shows responsible person, due date, priority, case and permitted client name, with search; Arabic-only titles accepted; back link and change-request dates.
+- **Confirmation for destructive actions (BUG-034):** delete task, reset password, deactivate user; reactivation added.
+- **Navigation and permissions (BUG-031, 043, 047):** sidebar shows only modules the role can open; Cases uses the assignable-users list; correct page titles on sub-pages.
+- **Arabic completeness (BUG-037):** remaining English-only labels, raw codes and missing keys translated (430-key parity).
+- **HR Reports (BUG-038):** employee filter, role column and CSV role restored.
+- **Performance (BUG-039):** the 200-task list no longer issues ~300 authorization queries (same predicates, one query per kind).
+- **Notifications (BUG-046):** name the task, show date, mark read on click, Arabic "mark all read", bell refreshes.
+- **User administration (BUG-042):** specific error messages; the temporary password is shown with the user's email and handover guidance.
+- **Accessibility and branding (BUG-030, 048, 049, 050, 062):** logo works behind Basic auth; WCAG AA gold text in the light theme; accessible names for icon buttons and permission checkboxes; audit log with names, Riyadh time and paging; single main landmark.
+
+### Verification
+92 unit tests (27 new), v0.8 16/16 and v0.9 17/17 HTTP integration groups on fresh databases, lint, typecheck and production build. Browser sweeps before and after, plus acceptance scenarios: `docs/qa/evidence/`, `docs/acceptance/evidence/`. Staging was not browsed with credentials in this run (see LAST_SESSION.md).

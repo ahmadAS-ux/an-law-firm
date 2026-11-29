@@ -1,3 +1,67 @@
+# Session — v0.10.0 client acceptance verification, QA/UX audit and fixes
+
+---
+SESSION SUMMARY — v0.10.0
+Date: 2026-11-29
+What was done: Re-proved the firm's six Task Management requirements as acceptance criteria in a real browser (six roles, AR/EN, desktop/390 px): 6/6 PASS, 39/39 scenario checks. A full QA/UX sweep found 40 defects (1 Critical, 15 High, 11 Medium, 13 Low). All High are fixed and the Critical upload-loss risk is mitigated: uploads on Render are paused until a persistent disk is confirmed. 15 Medium/Low items are scheduled for v0.10.1. Arabic client documents are written.
+Files changed: middleware and login/change-password, auth provider (session-expiry dialog), task workflow UI/API (history, Arabic-first titles, list details, confirmations), files page/API (upload UI + storage guard), notifications, sidebar/header, HR reports, settings/users, audit log, i18n (+31 key pairs, 430 keys), response sanitiser batching, globals.css (contrast), docs and QA scripts. No schema change, no new dependency.
+Decisions made: see Assumptions below.
+Next session should start with: Ahmad's actions 1–4 below (disk for uploads, accounts, staging re-run, restore rehearsal), then v0.10.1 (BUG-052–BUG-067 open items).
+---
+
+Evidence: `docs/acceptance/task-management-acceptance-2026-11.md` (matrix), `docs/qa/qa-ux-audit-2026-11.md` (audit), `BUGFIX.md` (BUG-028–BUG-064), `docs/acceptance/evidence/`, `docs/qa/evidence/before|after/`, `docs/verification/v0100-*.log`.
+
+### Assumptions (judgement calls)
+
+1. **Staging was not browsed with credentials.** The agent's safety rules forbid typing passwords into a host that is not a local or explicitly test-labelled host, and `an-law-firm.onrender.com` is neither. All browser evidence therefore comes from a local production build with the same Basic-auth middleware, against a disposable PostgreSQL. Staging was checked only without credentials (live; 401 with the Basic challenge).
+2. **`DATABASE_URL` and `RENDER_API_KEY` were absent.** Skipped: staging DB work, staging QA accounts, Render env/deploy/log checks through the API, and the survive-a-redeploy upload test. All are listed under Ahmad's actions.
+3. **No migration-bearing change.** Render's pre-deploy runs `migrate deploy` on push, and no fresh `pg_dump` could be taken in this process. Anything needing a schema change (task notes, BUG-053) moved to v0.10.1.
+4. **Critical BUG-028 (uploads on ephemeral disk).** Neither durable option was available to this process: a Render disk needs Render access, and an S3/Azure adapter needs a bucket, credentials, and either a new dependency or an untestable hand-written signer. The smallest safe fix was a fail-closed guard: on Render, uploads answer 503 with a bilingual message until `UPLOAD_STORAGE_DURABLE=true`. Gate 5 is recorded as **open**.
+5. **QA test accounts** (`qa-<role>@test.anlawfirm.local`, `isDemo: true`) were created **only in the disposable local database**. None exist on staging, so there was nothing to remove or deactivate there. The local cluster lives in the ignored `.local-test/`.
+6. **Client names in the task list** come only through the viewer's own client scope (confidentiality); roles without client access see the case reference.
+7. **Light-theme gold text uses ink #7A5C14 (WCAG AA).** The brand gold is unchanged for backgrounds, borders and the dark theme (UIUX decisions log).
+8. **Session expiry:** an in-place re-sign-in dialog (keeps typed text) instead of redirecting mid-form. Page navigation with an expired cookie redirects to `/login?next=…&expired=1` with a message.
+9. **Approvers' direct edits stay allowed** (v0.9 decision) but are now visible in the task History.
+10. **"Old remaining staging feedback" items** (task notes, breadcrumbs, work-log fixes, calendar display, notifications expansion) are not recorded anywhere in the repo. Each was judged against current behaviour (see the audit, section 2d).
+11. **This file:** the new session is prepended and earlier history kept, instead of overwriting as CLAUDE.md says, so the September deployment record and earlier actions are not lost.
+12. **v0.7 integration harness left unchanged.** It is obsolete at check 7 (retired picker), and the v0.8/v0.9 harnesses supersede it (BUG-060).
+13. **One deletion of my own output.** One screenshot from a stalled first sweep run of this session was deleted before the re-run that regenerated it. No other file was deleted.
+14. **Commit scope:** the pre-existing `.env.example` edit stays uncommitted. Files are staged by explicit path.
+
+### Defects
+
+Found 40 · fixed 24 · mitigated 1 (Critical, gate 5 open) · deferred 15 (v0.10.1).
+
+### Ahmad's actions
+
+1. **Durable file storage (gate 5, BUG-028):**
+   - In the Render dashboard, attach a persistent disk to the service (for example 1 GB, mount path `/var/data`). Disks need a paid instance; whether the current plan allows one is UNKNOWN until you check.
+   - Set `UPLOAD_DIR=/var/data/uploads` and `UPLOAD_STORAGE_DURABLE=true`, then redeploy.
+   - Upload a test file, redeploy once more, and confirm it still downloads.
+   - Until then, uploads on staging show the "uploads paused" message by design.
+2. **Real accounts:** in Settings > Users, create one account per firm member with the correct role and department. Hand each person, privately, the site-access (Basic-auth) credential and their shown-once temporary password. Give them `docs/acceptance/QUICK_START_AR.md`.
+3. **Staging acceptance re-run (skipped here):**
+   - After this deploy, follow the matrix in `docs/acceptance/task-management-acceptance-2026-11.md` on staging. Use test accounts you create in Settings > Users; deactivate them afterwards.
+   - Alternatively, give a future run a test-labelled staging host (for example `staging-…`) and process-only credentials.
+   - Also skipped: a real iPhone/Android check of the Basic-auth + app-login sequence (only 390 px Chromium emulation was run; no loop seen).
+4. **Restore rehearsal (gate 6):** `docs/MIGRATION_BASELINE.md` Part B, including files once the disk exists.
+5. **Dependency gate 4:** unchanged; see `docs/dependency-review-2026-09.md`.
+
+### Summary to paste to the client (Arabic, 10 lines)
+
+1. راجعنا ملاحظاتكم حول إدارة المهام بنداً بنداً، وجرّبنا كل بند فعلياً بالعربية والإنجليزية وعلى الجوال.
+2. المتطلبات الستة كلها متوفرة وتعمل: إنشاء المهام، والاعتماد، والحالات، وطلبات التعديل، والسجل، والصلاحيات.
+3. كل مهمة جديدة تبدأ «بانتظار الاعتماد»، ولا يعتمدها إلا الشريك أو الموظف الإداري.
+4. خانة الوصف كبيرة وتتسع مع الكتابة، وجرّبناها بنص من 1500 حرف بالعربية والإنجليزية.
+5. يعرض قسم «السجل» في كل مهمة من أنشأها، ومن اعتمد أو رفض، والتاريخ، والقيم السابقة والجديدة.
+6. أصلحنا أيضاً ملاحظات عامة، منها شرح خطوتي الدخول، وتحسين صفحة الملفات والإشعارات، وتعريب ما تبقّى من النصوص.
+7. على الأرجح لم تظهر لكم هذه المزايا لأن حسابات الفريق لم تُنشأ بعد، وسننشئ لكل منسوب حسابه الخاص.
+8. رفع الملفات متوقف مؤقتاً إلى أن نفعّل مساحة تخزين دائمة، حتى لا يضيع أي ملف.
+9. أرفقنا ملخص القبول ودليل البدء السريع وقائمة الملاحظات المفتوحة باللغة العربية.
+10. نرجو تجربة النظام بعد استلام بيانات الدخول، وإبلاغنا بأي ملاحظة.
+
+---
+
 # Session — v0.7.0 safe baseline
 
 Date: 2026-09-09

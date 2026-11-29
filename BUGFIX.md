@@ -1,5 +1,61 @@
 # A&N LPMS — Bug Tracker
 
+## v0.10.0 client acceptance QA/UX audit — 2026-11-29
+
+Found by Claude Code in the v0.10.0 audit: a scripted browser sweep of six roles × AR/EN × 1366 px/390 px on a local production build behind Basic auth, plus client acceptance scenarios. Full audit: `docs/qa/qa-ux-audit-2026-11.md`. Before/after evidence: `docs/qa/evidence/before|after/`, `docs/acceptance/evidence/`. Staging itself was not browsed with credentials (see audit "Scope and limits"). Status key: **Fixed in v0.10.0** = changed and verified locally; **Mitigated** = no longer silent, but needs Ahmad's action; **Open → v0.10.1** = scheduled.
+
+### 🔴 Critical
+
+- **BUG-028 — Uploaded documents are lost at every Render deploy or restart.** Role: all. Language/viewport: all. Repro: upload a file on staging, then redeploy; the bytes lived in `UPLOAD_DIR=/opt/render/project/src/.uploads` on Render's ephemeral filesystem, with no persistent disk (LAST_SESSION 2026-09-10). Expected: durable private storage (pilot gate 5). **Mitigated in v0.10.0:** on Render, uploads are refused with a clear bilingual message (API 503 `files.storageNotDurable`) until `UPLOAD_STORAGE_DURABLE=true` confirms a mounted disk. Closing it requires Ahmad to attach a Render disk, set `UPLOAD_DIR` to its mount path and set the flag. Gate 5 stays **open**. The survive-a-redeploy test could not be run on staging (no credentials in this process). Evidence: `docs/acceptance/evidence/files-render-guard-ar.png`, test `src/lib/__tests__/v0100-qa-fixes.test.ts`.
+
+### 🟠 High
+
+- **BUG-029 — First contact without the site credential shows a raw English `{"error":"Unauthorized"}`.** Role: none (pre-login). AR/EN, all viewports. Repro: open staging and cancel the browser prompt. **Fixed in v0.10.0:** a bilingual page explains the two-step sign-in. The 401 status and Basic challenge are kept. Evidence: `docs/qa/evidence/before/00-no-site-access.png` → `docs/acceptance/evidence/onboarding-00-site-access.png`.
+- **BUG-030 — Firm logo broken on every page.** All roles, AR/EN, 1366/390. Repro: any page behind Basic auth; `/_next/image?url=/logo.png` → 400 and the "AN" text fallback shows (one console error per page). Cause: the image optimiser fetches the logo server-side without the site credential. **Fixed:** the logo is served unoptimised.
+- **BUG-031 — Sidebar offers modules the role cannot use (403 / empty pages).** System Admin: Clients, Cases, Matters, Work logs, Files. Accountant: Clients, Cases, Matters, Files. Admin Staff: Matters, Files. AR/EN. Repro: log in as the role and click the link (see `docs/qa/evidence/before/sweep-report.json`). **Fixed:** every link is gated by the same DB permission its API checks.
+- **BUG-032 — Files module had no upload UI, no delete, no heading or empty/error states, and English-only API errors.** All roles with file access, AR/EN, 1366/390. **Fixed:** upload (case + file, type/size rules shown), list with case/client/size/uploader/date, download, delete with confirmation, bilingual errors.
+- **BUG-033 — Task description appears empty in the other language.** All roles, AR/EN. Repro: create a task with only an Arabic description and view it in English (or the reverse). **Fixed:** the other language is shown with a note; same for titles.
+- **BUG-034 — Destructive actions without confirmation.** Partner / Admin Staff (delete task); Partner / System Admin (reset password, deactivate user). AR/EN. **Fixed:** confirmation dialogs; reactivation added.
+- **BUG-035 — Session expiry mid-form gave a generic "Unable to complete this action", and expired navigation redirected without a message or return path.** All roles, AR/EN. **Fixed:** an in-place sign-in dialog keeps the typed text; `/login?expired=1&next=…` shows a message and returns to the page (open-redirect-safe). Evidence: `docs/acceptance/evidence/session-expired-*.png`.
+- **BUG-036 — Approvers' direct edits (previous → new values) were visible only in the database audit log.** Client requirement 5. **Fixed:** task detail shows a History section built from governed fields of the task's audit rows only.
+- **BUG-037 — English-only strings in Arabic mode.** All roles, AR, 1366/390. Notifications "Mark all read"; Clients/Cases/My work logs/Services/Audit log table headers; raw case status and priority codes; English name and raw role code in header, sidebar and dashboard; Permissions `perm.category.*` keys and raw scope codes; HR "roles.undefined" and "all"; Matters "All Statuses". **Fixed** (31 new key pairs; parity 430 keys).
+- **BUG-038 — HR Reports employee filter called the retired `/api/auth/users` (404): empty list, blank role column and blank CSV role.** Partner, AR/EN. **Fixed:** uses `/api/users/assignable`; role taken from `roleName`; Radix select.
+- **BUG-039 — Tasks list took 3.0–4.9 s with 200 tasks.** All roles, AR/EN, 1366/390. Cause: the response sanitiser ran one visibility query per row (~300 queries). **Fixed:** one scoped query per entity kind with identical predicates (unit tested). After the fix it is under 3 s locally (see audit).
+- **BUG-040 — Regression of BUG-007: the tasks list lost client/case/assignee information, and header search on Tasks did nothing.** All roles. **Fixed:** the list shows the responsible person, due date, priority, case number, and the client name only where the viewer's own client scope allows it; there is now a search box and the header `?search=` works.
+- **BUG-041 — Arabic users had to fill "Title (English)" (the only required field).** All roles, AR. **Fixed:** Arabic fields come first in Arabic; a title in either language is enough (the server falls back to the Arabic title).
+- **BUG-042 — User administration showed "Unable to sign in. Check your credentials." for every error (e.g. duplicate email), and the temporary password did not say which user it was for.** Partner / System Admin, AR/EN. **Fixed:** specific bilingual errors, the password is tied to the user's email, and there is a handover instruction.
+- **BUG-043 — Cases page called `/api/users` (manage-users only): 403 and an empty assignee list for Employee, Department Manager, Admin Staff and Accountant.** **Fixed:** uses `/api/users/assignable`.
+
+### 🟡 Medium
+
+- **BUG-044 — Login page had no language switch, firm name or logo, forgot-password guidance or lockout hint.** **Fixed.**
+- **BUG-045 — Forced password change had no confirmation field and no way to sign out; errors were unstyled.** **Fixed.**
+- **BUG-046 — Notifications did not name the task, had no date, heading or empty state, were never marked read on click, and the bell never refreshed.** **Fixed** (new notifications carry the task title; older rows show their title only).
+- **BUG-047 — Header title showed "Dashboard" on Approvals, Settings sub-pages and work-log sub-pages.** **Fixed.**
+- **BUG-048 — WCAG AA contrast failures: gold text #B8963E on #FAFAFA is 2.7:1; the pending badge #9A741C is 4.1:1.** **Fixed:** light-theme gold text uses ink #7A5C14 (6.0:1); the dark theme is unchanged.
+- **BUG-049 — Icon-only buttons (menu, theme, bell, account), the header search and 199 permission checkboxes had no accessible names.** **Fixed.**
+- **BUG-050 — Audit log showed raw user IDs, had no pagination, used English headers and returned full user rows.** **Fixed:** names, Riyadh time, paging, identity-only fields.
+- **BUG-051 — No back link from task detail; change requests did not show when they were requested.** **Fixed.**
+- **BUG-052 — Calendar is a placeholder banner (no task-due or hearing calendar).** **Open → v0.10.1** (Outlook sync remains v1.0).
+- **BUG-053 — No notes/comments on tasks (only rejection and review notes).** **Open → v0.10.1** (needs a schema migration; no migration-bearing push was allowed without a fresh staging backup).
+- **BUG-054 — Dashboard shows skeletons forever if the summary request fails (no error state).** **Open → v0.10.1.**
+
+### 🟢 Low
+
+- **BUG-055 — `/api/auth/me` answers 401 on the login page, so there is a console error on every visit.** The contract is asserted by the v0.8 tests. **Open → v0.10.1.**
+- **BUG-056 — Every page has two `h1` elements (header title plus page title).** **Open → v0.10.1.**
+- **BUG-057 — Dialog close button has an English screen-reader label and a physical `right` position in RTL.** **Open → v0.10.1.**
+- **BUG-058 — `globals.css` imports Google Fonts CSS at runtime on every page, duplicating `next/font`.** **Open → v0.10.1.**
+- **BUG-059 — Approvals list has no inline approve for pending tasks (approvers must open each task).** **Open → v0.10.1.**
+- **BUG-060 — `scripts/test-v070-integration.ts` fails at check 7 because it logs in through the retired shared-secret picker.** Superseded by the v0.8 harness. **Open → v0.10.1** (test debt; not a product defect).
+- **BUG-061 — Header search is still not wired on Files and Users.** **Open → v0.10.1.**
+- **BUG-062 — Task, approvals, files, notifications and audit pages nested a second `<main>` landmark inside the layout's `<main>`.** **Fixed in v0.10.0** (page roots are now `div`). Other legacy pages were not re-checked for this.
+- **BUG-063 — In change-request and history tables, a long previous value (e.g. a 1,500-character description) squeezes the "new value" column to a narrow strip.** Readable but cramped. Evidence: `docs/acceptance/evidence/r5-history-ar.png`. **Open → v0.10.1** (fixed column widths).
+- **BUG-064 — Notification count badge reads "+9" instead of "9+" in RTL** (bidi reordering of the neutral "+"). Evidence: `docs/acceptance/evidence/files-uploaded-listed-ar.png`. **Open → v0.10.1** (wrap in `<bdi dir="ltr">`).
+- **BUG-065 — Dashboard "Work logs" shortcut is shown to roles without work-log access (System Admin) and leads to a page that answers 403.** Evidence: `docs/qa/evidence/after/system_admin-ar-1366-dashboard.png`. **Open → v0.10.1** (gate it on `viewOwnTimeEntries`, like the sidebar).
+- **BUG-066 — A module opened by typing its URL without permission shows an empty or failed page instead of a "no permission" message** (System Admin/Accountant on Clients, Cases, Matters, Work logs, Files; non-admins on Settings › Permissions). No link leads there any more (BUG-031); the API correctly answers 403. Evidence: "remaining 403/404 calls" in `docs/qa/qa-ux-audit-2026-11.md`. **Open → v0.10.1.**
+- **BUG-067 — Remaining Latin fragments not isolated in Arabic mode:** "تصدير CSV/PDF" (HR), "Microsoft 365 / Azure / Outlook" (Settings), "(UTC+3)" (task dates), the English firm name on Settings, and the Matters search placeholder "search". They render readably but break the `<bdi>` rule. **Open → v0.10.1.**
+
 ## v0.9.1 staging deployment correction — 2026-09-10
 
 - Found by: Codex, Render deployment `dep-dah91hjncjis73fbsudg`.

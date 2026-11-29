@@ -174,3 +174,24 @@ Local individual authentication, DB route authorization, default-off testing exc
 ## v0.9.0 checkpoint — 2026-09-10
 
 Task workflow implementation is complete locally, with additive migration, locked approver policy, transactional audits, conflict tests, bilingual UI and deleted-task filtering. Next: staging deployment under the mandatory per-version backup procedure, Antigravity visual review, then pilot gate review. v0.8.0 and v0.9.0 remain partial releases until remote verification succeeds; unresolved dependency gate 4 prevents pilot-ready sign-off.
+
+## v0.10.0 — Client acceptance verification, QA/UX audit and fixes (2026-11-29)
+
+The firm's six Task Management requirements were proved again as acceptance criteria. Each was run in a real browser with one test login per role, in Arabic and English, at desktop and 390 px. Results are in `docs/acceptance/task-management-acceptance-2026-11.md`. A full QA/UX audit (`docs/qa/qa-ux-audit-2026-11.md`) found 40 defects: 1 Critical, 15 High, 11 Medium, 13 Low (BUG-028–BUG-067 in `BUGFIX.md`). All Critical/High were fixed or mitigated, plus most Medium and one Low; 15 are scheduled for v0.10.1. No schema change.
+
+Limit: the evidence comes from a local production build behind Basic auth, not from staging. This process had no `DATABASE_URL`/`RENDER_API_KEY`, and the agent may not enter the staging credentials. The staging re-run is listed in LAST_SESSION.md under Ahmad's actions.
+
+### Pilot entry gate status (evidence)
+
+| Gate | Status | Evidence |
+|---|---|---|
+| 1 Individual authentication | Met locally; staging smoke 2026-09-10 | v0.8 integration 16/16 (`docs/verification/v0100-after-v080-integration.log`), forced first change in `docs/acceptance/evidence/onboarding-*.png` |
+| 2 DB authorization on every route | Met locally | v0.8 16/16, v0.9 17/17, R6 six-role matrix in the acceptance report |
+| 3 System Admin testing exception off | Met (flag off, seed-reasserted) | v0.9 group 13 |
+| 4 Next.js advisory | **Partial** — unchanged since v0.8 | `docs/dependency-review-2026-09.md` |
+| 5 Persistent private storage | **Open** — uploads paused on Render until a disk is mounted and `UPLOAD_STORAGE_DURABLE=true` | BUG-028; `docs/acceptance/evidence/files-render-guard-ar.png` |
+| 6 Tested restore | **Open** — Ahmad's rehearsal (MIGRATION_BASELINE Part B) | — |
+| 7 No build-time DB mutation | Met (unchanged) | v0.7 evidence |
+| 8 No forgeable sessions / public file URLs | Met (unchanged) | v0.8 integration; `/uploads/*` 404 |
+
+Next: v0.10.1 for the deferred Medium/Low items (calendar of task due dates, task notes with migration, inline approvals, dashboard error state). Then the pilot gate review once gates 4–6 close.

@@ -1,0 +1,7969 @@
+{
+ "phase": "before",
+ "base": "http://localhost:3340",
+ "generatedAt": "2026-11-29T19:23:24.213Z",
+ "runs": [
+  {
+   "role": "PARTNER",
+   "lang": "ar",
+   "viewport": {
+    "width": 1366,
+    "height": 860
+   },
+   "landing": {
+    "path": "/"
+   },
+   "sidebar": [
+    "/approvals",
+    "/",
+    "/clients",
+    "/cases",
+    "/matters",
+    "/tasks",
+    "/work-logs",
+    "/calendar",
+    "/files",
+    "/hr-reports",
+    "/audit-log",
+    "/conflict-check",
+    "/notifications",
+    "/users",
+    "/settings"
+   ],
+   "pages": [
+    {
+     "route": "/",
+     "idle": true,
+     "status": 200,
+     "finalPath": "/",
+     "ms": 1760,
+     "lang": "ar",
+     "latin": [
+      "AN",
+      "QA Partner",
+      "PARTNER",
+      "English",
+      "QA"
+     ],
+     "layout": {
+      "overflow": 0,
+      "unlabeledButtons": 2,
+      "unlabeledInputs": 1,
+      "h1": [
+       "لوحة التحكم"
+      ]
+     },
+     "consoleErrors": [
+      "Failed to load resource: the server responded with a status of 400 (Bad Request)"
+     ],
+     "badResponses": [
+      "400 GET /_next/image?url=%2Flogo.png&w=48&q=75"
+     ]
+    },
+    {
+     "route": "/clients",
+     "idle": true,
+     "status": 200,
+     "finalPath": "/clients",
+     "ms": 1608,
+     "lang": "ar",
+     "latin": [
+      "AN",
+      "QA Partner",
+      "PARTNER",
+      "English",
+      "QA",
+      "Name",
+      "Phone",
+      "Email",
+      "# Cases",
+      "Status"
+     ],
+     "layout": {
+      "overflow": 0,
+      "unlabeledButtons": 2,
+      "unlabeledInputs": 2,
+      "h1": [
+       "العملاء"
+      ]
+     },
+     "consoleErrors": [
+      "Failed to load resource: the server responded with a status of 400 (Bad Request)"
+     ],
+     "badResponses": [
+      "400 GET /_next/image?url=%2Flogo.png&w=48&q=75"
+     ]
+    },
+    {
+     "route": "/cases",
+     "idle": true,
+     "status": 200,
+     "finalPath": "/cases",
+     "ms": 1557,
+     "lang": "ar",
+     "latin": [
+      "AN",
+      "QA Partner",
+      "PARTNER",
+      "English",
+      "QA",
+      "Status",
+      "Priority",
+      "Assigned",
+      "QA-1795979768791",
+      "Commercial dispute — QA",
+      "Al-Fulani Trading & Contracting Holding Company",
+      "OPEN",
+      "HIGH",
+      "QA Employee",
+      "DEMO-1795979766987",
+      "Demo case",
+      "Demo client",
+      "MEDIUM",
+      "Demo EMPLOYEE"
+     ],
+     "layout": {
+      "overflow": 0,
+      "unlabeledButtons": 2,
+      "unlabeledInputs": 1,
+      "h1": [
+       "القضايا"
+      ]
+     },
+     "consoleErrors": [
+      "Failed to load resource: the server responded with a status of 400 (Bad Request)"
+     ],
+     "badResponses": [
+      "400 GET /_next/image?url=%2Flogo.png&w=48&q=75"
+     ]
+    },
+    {
+     "route": "/matters",
+     "idle": true,
+     "status": 200,
+     "finalPath": "/matters",
+     "ms": 1561,
+     "lang": "ar",
+     "latin": [
+      "AN",
+      "QA Partner",
+      "PARTNER",
+      "English",
+      "QA",
+      "DEMO-M-1795979766987",
+      "placeholder: search"
+     ],
+     "layout": {
+      "overflow": 0,
+      "unlabeledButtons": 2,
+      "unlabeledInputs": 2,
+      "h1": [
+       "المسائل",
+       "المسائل"
+      ]
+     },
+     "consoleErrors": [
+      "Failed to load resource: the server responded with a status of 400 (Bad Request)"
+     ],
+     "badResponses": [
+      "400 GET /_next/image?url=%2Flogo.png&w=48&q=75"
+     ]
+    },
+    {
+     "route": "/tasks",
+     "idle": true,
+     "status": 200,
+     "finalPath": "/tasks",
+     "ms": 2395,
+     "lang": "ar",
+     "latin": [
+      "AN",
+      "QA Partner",
+      "PARTNER",
+      "English",
+      "QA"
+     ],
+     "layout": {
+      "overflow": 0,
+      "unlabeledButtons": 2,
+      "unlabeledInputs": 1,
+      "h1": [
+       "المهام",
+       "المهام"
+      ]
+     },
+     "consoleErrors": [
+      "Failed to load resource: the server responded with a status of 400 (Bad Request)"
+     ],
+     "badResponses": [
+      "400 GET /_next/image?url=%2Flogo.png&w=48&q=75"
+     ]
+    },
+    {
+     "route": "/approvals",
+     "idle": true,
+     "status": 200,
+     "finalPath": "/approvals",
+     "ms": 1573,
+     "lang": "ar",
+     "latin": [
+      "AN",
+      "QA Partner",
+      "PARTNER",
+      "English",
+      "QA"
+     ],
+     "layout": {
+      "overflow": 0,
+      "unlabeledButtons": 2,
+      "unlabeledInputs": 1,
+      "h1": [
+       "لوحة التحكم",
+       "اعتمادات المهام"
+      ]
+     },
+     "consoleErrors": [
+      "Failed to load resource: the server responded with a status of 400 (Bad Request)"
+     ],
+     "badResponses": [
+      "400 GET /_next/image?url=%2Flogo.png&w=48&q=75"
+     ]
+    },
+    {
+     "route": "/work-logs",
+     "idle": true,
+     "status": 200,
+     "finalPath": "/work-logs",
+     "ms": 1513,
+     "lang": "ar",
+     "latin": [
+      "AN",
+      "QA Partner",
+      "PARTNER",
+      "English",
+      "QA"
+     ],
+     "layout": {
+      "overflow": 0,
+      "unlabeledButtons": 2,
+      "unlabeledInputs": 7,
+      "h1": [
+       "سجلات العمل"
+      ]
+     },
+     "consoleErrors": [
+      "Failed to load resource: the server responded with a status of 400 (Bad Request)"
+     ],
+     "badResponses": [
+      "400 GET /_next/image?url=%2Flogo.png&w=48&q=75"
+     ]
+    },
+    {
+     "route": "/work-logs/my-logs",
+     "idle": true,
+     "status": 200,
+     "finalPath": "/work-logs/my-logs",
+     "ms": 1629,
+     "lang": "ar",
+     "latin": [
+      "AN",
+      "QA Partner",
+      "PARTNER",
+      "English",
+      "QA",
+      "Date",
+      "Client",
+      "Case",
+      "Type",
+      "Hours",
+      "Approved",
+      "Total hours:"
+     ],
+     "layout": {
+      "overflow": 0,
+      "unlabeledButtons": 2,
+      "unlabeledInputs": 1,
+      "h1": [
+       "لوحة التحكم"
+      ]
+     },
+     "consoleErrors": [
+      "Failed to load resource: the server responded with a status of 400 (Bad Request)"
+     ],
+     "badResponses": [
+      "400 GET /_next/image?url=%2Flogo.png&w=48&q=75"
+     ]
+    },
+    {
+     "route": "/work-logs/dashboard",
+     "idle": true,
+     "status": 200,
+     "finalPath": "/work-logs/dashboard",
+     "ms": 1535,
+     "lang": "ar",
+     "latin": [
+      "AN",
+      "QA Partner",
+      "PARTNER",
+      "English",
+      "QA",
+      "Demo EMPLOYEE"
+     ],
+     "layout": {
+      "overflow": 0,
+      "unlabeledButtons": 2,
+      "unlabeledInputs": 1,
+      "h1": [
+       "لوحة التحكم"
+      ]
+     },
+     "consoleErrors": [
+      "Failed to load resource: the server responded with a status of 400 (Bad Request)"
+     ],
+     "badResponses": [
+      "400 GET /_next/image?url=%2Flogo.png&w=48&q=75"
+     ]
+    },
+    {
+     "route": "/calendar",
+     "idle": true,
+     "status": 200,
+     "finalPath": "/calendar",
+     "ms": 1363,
+     "lang": "ar",
+     "latin": [
+      "AN",
+      "QA Partner",
+      "PARTNER",
+      "English",
+      "QA"
+     ],
+     "layout": {
+      "overflow": 0,
+      "unlabeledButtons": 2,
+      "unlabeledInputs": 1,
+      "h1": [
+       "التقويم"
+      ]
+     },
+     "consoleErrors": [
+      "Failed to load resource: the server responded with a status of 400 (Bad Request)"
+     ],
+     "badResponses": [
+      "400 GET /_next/image?url=%2Flogo.png&w=48&q=75"
+     ]
+    },
+    {
+     "route": "/files",
+     "idle": true,
+     "status": 200,
+     "finalPath": "/files",
+     "ms": 1447,
+     "lang": "ar",
+     "latin": [
+      "AN",
+      "QA Partner",
+      "PARTNER",
+      "English",
+      "QA"
+     ],
+     "layout": {
+      "overflow": 0,
+      "unlabeledButtons": 2,
+      "unlabeledInputs": 1,
+      "h1": [
+       "الملفات"
+      ]
+     },
+     "consoleErrors": [
+      "Failed to load resource: the server responded with a status of 400 (Bad Request)"
+     ],
+     "badResponses": [
+      "400 GET /_next/image?url=%2Flogo.png&w=48&q=75"
+     ]
+    },
+    {
+     "route": "/services",
+     "idle": true,
+     "status": 200,
+     "finalPath": "/services",
+     "ms": 1373,
+     "lang": "ar",
+     "latin": [
+      "AN",
+      "QA Partner",
+      "PARTNER",
+      "English",
+      "QA"
+     ],
+     "layout": {
+      "overflow": 0,
+      "unlabeledButtons": 2,
+      "unlabeledInputs": 1,
+      "h1": [
+       "أنواع العمل"
+      ]
+     },
+     "consoleErrors": [
+      "Failed to load resource: the server responded with a status of 400 (Bad Request)"
+     ],
+     "badResponses": [
+      "400 GET /_next/image?url=%2Flogo.png&w=48&q=75"
+     ]
+    },
+    {
+     "route": "/hr-reports",
+     "idle": true,
+     "status": 200,
+     "finalPath": "/hr-reports",
+     "ms": 1629,
+     "lang": "ar",
+     "latin": [
+      "AN",
+      "QA Partner",
+      "PARTNER",
+      "English",
+      "QA",
+      "تصدير CSV",
+      "تصدير PDF",
+      "all",
+      "تجريبي EMPLOYEE",
+      "roles.undefined"
+     ],
+     "layout": {
+      "overflow": 0,
+      "unlabeledButtons": 2,
+      "unlabeledInputs": 5,
+      "h1": [
+       "تقارير الموارد البشرية",
+       "تقارير الموارد البشرية"
+      ]
+     },
+     "consoleErrors": [
+      "Failed to load resource: the server responded with a status of 400 (Bad Request)",
+      "Failed to load resource: the server responded with a status of 404 (Not Found)",
+      "pageerror: Failed to execute 'json' on 'Response': Unexpected end of JSON input"
+     ],
+     "badResponses": [
+      "400 GET /_next/image?url=%2Flogo.png&w=48&q=75",
+      "404 GET /api/auth/users"
+     ]
+    },
+    {
+     "route": "/audit-log",
+     "idle": true,
+     "status": 200,
+     "finalPath": "/audit-log",
+     "ms": 1385,
+     "lang": "ar",
+     "latin": [
+      "AN",
+      "QA Partner",
+      "PARTNER",
+      "English",
+      "QA",
+      "When",
+      "User",
+      "Action",
+      "Entity",
+      "LOGIN_SUCCESS",
+      "cmx27zelv0120v27oi6zhagmo"
+     ],
+     "layout": {
+      "overflow": 0,
+      "unlabeledButtons": 2,
+      "unlabeledInputs": 1,
+      "h1": [
+       "سجل التدقيق"
+      ]
+     },
+     "consoleErrors": [
+      "Failed to load resource: the server responded with a status of 400 (Bad Request)"
+     ],
+     "badResponses": [
+      "400 GET /_next/image?url=%2Flogo.png&w=48&q=75"
+     ]
+    },
+    {
+     "route": "/conflict-check",
+     "idle": true,
+     "status": 200,
+     "finalPath": "/conflict-check",
+     "ms": 1359,
+     "lang": "ar",
+     "latin": [
+      "AN",
+      "QA Partner",
+      "PARTNER",
+      "English",
+      "QA"
+     ],
+     "layout": {
+      "overflow": 0,
+      "unlabeledButtons": 2,
+      "unlabeledInputs": 2,
+      "h1": [
+       "فحص التعارض"
+      ]
+     },
+     "consoleErrors": [
+      "Failed to load resource: the server responded with a status of 400 (Bad Request)"
+     ],
+     "badResponses": [
+      "400 GET /_next/image?url=%2Flogo.png&w=48&q=75"
+     ]
+    },
+    {
+     "route": "/notifications",
+     "idle": true,
+     "status": 200,
+     "finalPath": "/notifications",
+     "ms": 1391,
+     "lang": "ar",
+     "latin": [
+      "AN",
+      "QA Partner",
+      "PARTNER",
+      "English",
+      "QA",
+      "Mark all read"
+     ],
+     "layout": {
+      "overflow": 0,
+      "unlabeledButtons": 2,
+      "unlabeledInputs": 1,
+      "h1": [
+       "الإشعارات"
+      ]
+     },
+     "consoleErrors": [
+      "Failed to load resource: the server responded with a status of 400 (Bad Request)"
+     ],
+     "badResponses": [
+      "400 GET /_next/image?url=%2Flogo.png&w=48&q=75"
+     ]
+    },
+    {
+     "route": "/settings",
+     "idle": true,
+     "status": 200,
+     "finalPath": "/settings",
+     "ms": 1507,
+     "lang": "ar",
+     "latin": [
+      "AN",
+      "QA Partner",
+      "PARTNER",
+      "English",
+      "QA",
+      "Abdullah Alaamri & Dr. Nawaf Alsheikh Law Firm",
+      "تكامل Microsoft 365",
+      "غير متصل — في انتظار إعداد Azure",
+      "الاتصال بـ Microsoft 365",
+      "سيتم تفعيل تسجيل دخول Microsoft وتقويم Outlook بعد الانتقال إلى Azure."
+     ],
+     "layout": {
+      "overflow": 0,
+      "unlabeledButtons": 2,
+      "unlabeledInputs": 1,
+      "h1": [
+       "الإعدادات",
+       "الإعدادات"
+      ]
+     },
+     "consoleErrors": [
+      "Failed to load resource: the server responded with a status of 400 (Bad Request)"
+     ],
+     "badResponses": [
+      "400 GET /_next/image?url=%2Flogo.png&w=48&q=75"
+     ]
+    },
+    {
+     "route": "/settings/users",
+     "idle": true,
+     "status": 200,
+     "finalPath": "/settings/users",
+     "ms": 1432,
+     "lang": "ar",
+     "latin": [
+      "AN",
+      "QA Partner",
+      "PARTNER",
+      "English",
+      "QA",
+      "تجريبي ACCOUNTANT",
+      "تجريبي ADMIN_STAFF",
+      "تجريبي DEPARTMENT_MANAGER",
+      "تجريبي EMPLOYEE",
+      "تجريبي PARTNER",
+      "تجريبي SYSTEM_ADMIN"
+     ],
+     "layout": {
+      "overflow": 0,
+      "unlabeledButtons": 4,
+      "unlabeledInputs": 3,
+      "h1": [
+       "لوحة التحكم",
+       "الإعدادات",
+       "المستخدمون"
+      ]
+     },
+     "consoleErrors": [
+      "Failed to load resource: the server responded with a status of 400 (Bad Request)"
+     ],
+     "badResponses": [
+      "400 GET /_next/image?url=%2Flogo.png&w=48&q=75"
+     ]
+    },
+    {
+     "route": "/settings/permissions",
+     "idle": true,
+     "status": 200,
+     "finalPath": "/settings/permissions",
+     "ms": 1508,
+     "lang": "ar",
+     "latin": [
+      "AN",
+      "QA Partner",
+      "PARTNER",
+      "English",
+      "QA",
+      "perm.category.access",
+      "perm.category.reports",
+      "perm.category.task",
+      "ALL",
+      "OWN_DEPARTMENT",
+      "OWN",
+      "PARTIAL",
+      "— scope shown in role tooltip"
+     ],
+     "layout": {
+      "overflow": 0,
+      "unlabeledButtons": 2,
+      "unlabeledInputs": 199,
+      "h1": [
+       "لوحة التحكم",
+       "الإعدادات"
+      ]
+     },
+     "consoleErrors": [
+      "Failed to load resource: the server responded with a status of 400 (Bad Request)"
+     ],
+     "badResponses": [
+      "400 GET /_next/image?url=%2Flogo.png&w=48&q=75"
+     ]
+    },
+    {
+     "route": "/settings/departments",
+     "idle": true,
+     "status": 200,
+     "finalPath": "/settings/departments",
+     "ms": 1407,
+     "lang": "ar",
+     "latin": [
+      "AN",
+      "QA Partner",
+      "PARTNER",
+      "English",
+      "QA",
+      "تجريبي PARTNER",
+      "تجريبي SYSTEM_ADMIN",
+      "تجريبي DEPARTMENT_MANAGER",
+      "تجريبي EMPLOYEE",
+      "تجريبي ADMIN_STAFF",
+      "تجريبي ACCOUNTANT"
+     ],
+     "layout": {
+      "overflow": 0,
+      "unlabeledButtons": 6,
+      "unlabeledInputs": 1,
+      "h1": [
+       "لوحة التحكم",
+       "الإعدادات"
+      ]
+     },
+     "consoleErrors": [
+      "Failed to load resource: the server responded with a status of 400 (Bad Request)"
+     ],
+     "badResponses": [
+      "400 GET /_next/image?url=%2Flogo.png&w=48&q=75"
+     ]
+    },
+    {
+     "route": "/users",
+     "idle": true,
+     "status": 200,
+     "finalPath": "/users",
+     "ms": 1419,
+     "lang": "ar",
+     "latin": [
+      "AN",
+      "QA Partner",
+      "PARTNER",
+      "English",
+      "QA",
+      "تجريبي ACCOUNTANT",
+      "تجريبي ADMIN_STAFF",
+      "تجريبي DEPARTMENT_MANAGER",
+      "تجريبي EMPLOYEE",
+      "تجريبي PARTNER",
+      "تجريبي SYSTEM_ADMIN"
+     ],
+     "layout": {
+      "overflow": 0,
+      "unlabeledButtons": 4,
+      "unlabeledInputs": 3,
+      "h1": [
+       "المستخدمون",
+       "المستخدمون"
+      ]
+     },
+     "consoleErrors": [
+      "Failed to load resource: the server responded with a status of 400 (Bad Request)"
+     ],
+     "badResponses": [
+      "400 GET /_next/image?url=%2Flogo.png&w=48&q=75"
+     ]
+    },
+    {
+     "route": "/tasks/cmx27zeok0180v27oyx2mzbd5",
+     "idle": true,
+     "status": 200,
+     "finalPath": "/tasks/cmx27zeok0180v27oyx2mzbd5",
+     "ms": 1680,
+     "lang": "ar",
+     "latin": [
+      "AN",
+      "QA Partner",
+      "PARTNER",
+      "English",
+      "QA",
+      "توقيت الرياض (UTC+3)",
+      "Volume fixture rejection"
+     ],
+     "layout": {
+      "overflow": 0,
+      "unlabeledButtons": 2,
+      "unlabeledInputs": 1,
+      "h1": [
+       "المهام",
+       "مهمة حجم 200"
+      ]
+     },
+     "consoleErrors": [
+      "Failed to load resource: the server responded with a status of 400 (Bad Request)"
+     ],
+     "badResponses": [
+      "400 GET /_next/image?url=%2Flogo.png&w=48&q=75"
+     ]
+    }
+   ]
+  },
+  {
+   "role": "ADMIN_STAFF",
+   "lang": "ar",
+   "viewport": {
+    "width": 1366,
+    "height": 860
+   },
+   "landing": {
+    "path": "/"
+   },
+   "sidebar": [
+    "/approvals",
+    "/",
+    "/clients",
+    "/cases",
+    "/matters",
+    "/tasks",
+    "/work-logs",
+    "/calendar",
+    "/files",
+    "/notifications"
+   ],
+   "pages": [
+    {
+     "route": "/",
+     "idle": true,
+     "status": 200,
+     "finalPath": "/",
+     "ms": 1659,
+     "lang": "ar",
+     "latin": [
+      "AN",
+      "QA Admin Staff",
+      "ADMIN_STAFF",
+      "English",
+      "QA"
+     ],
+     "layout": {
+      "overflow": 0,
+      "unlabeledButtons": 2,
+      "unlabeledInputs": 1,
+      "h1": [
+       "لوحة التحكم"
+      ]
+     },
+     "consoleErrors": [
+      "Failed to load resource: the server responded with a status of 400 (Bad Request)"
+     ],
+     "badResponses": [
+      "400 GET /_next/image?url=%2Flogo.png&w=48&q=75"
+     ]
+    },
+    {
+     "route": "/clients",
+     "idle": true,
+     "status": 200,
+     "finalPath": "/clients",
+     "ms": 4392,
+     "lang": "ar",
+     "latin": [
+      "AN",
+      "QA Admin Staff",
+      "ADMIN_STAFF",
+      "English",
+      "QA",
+      "Name",
+      "Phone",
+      "Email",
+      "# Cases",
+      "Status"
+     ],
+     "layout": {
+      "overflow": 0,
+      "unlabeledButtons": 2,
+      "unlabeledInputs": 2,
+      "h1": [
+       "العملاء"
+      ]
+     },
+     "consoleErrors": [
+      "Failed to load resource: the server responded with a status of 400 (Bad Request)"
+     ],
+     "badResponses": [
+      "400 GET /_next/image?url=%2Flogo.png&w=48&q=75"
+     ]
+    },
+    {
+     "route": "/cases",
+     "idle": true,
+     "status": 200,
+     "finalPath": "/cases",
+     "ms": 1692,
+     "lang": "ar",
+     "latin": [
+      "AN",
+      "QA Admin Staff",
+      "ADMIN_STAFF",
+      "English",
+      "QA",
+      "Status",
+      "Priority",
+      "Assigned",
+      "QA-1795979768791",
+      "Commercial dispute — QA",
+      "Al-Fulani Trading & Contracting Holding Company",
+      "OPEN",
+      "HIGH",
+      "QA Employee",
+      "DEMO-1795979766987",
+      "Demo case",
+      "Demo client",
+      "MEDIUM",
+      "Demo EMPLOYEE"
+     ],
+     "layout": {
+      "overflow": 0,
+      "unlabeledButtons": 2,
+      "unlabeledInputs": 1,
+      "h1": [
+       "القضايا"
+      ]
+     },
+     "consoleErrors": [
+      "Failed to load resource: the server responded with a status of 400 (Bad Request)",
+      "Failed to load resource: the server responded with a status of 403 (Forbidden)"
+     ],
+     "badResponses": [
+      "400 GET /_next/image?url=%2Flogo.png&w=48&q=75",
+      "403 GET /api/users"
+     ]
+    },
+    {
+     "route": "/matters",
+     "idle": true,
+     "status": 200,
+     "finalPath": "/matters",
+     "ms": 1797,
+     "lang": "ar",
+     "latin": [
+      "AN",
+      "QA Admin Staff",
+      "ADMIN_STAFF",
+      "English",
+      "QA",
+      "placeholder: search"
+     ],
+     "layout": {
+      "overflow": 0,
+      "unlabeledButtons": 2,
+      "unlabeledInputs": 2,
+      "h1": [
+       "المسائل",
+       "المسائل"
+      ]
+     },
+     "consoleErrors": [
+      "Failed to load resource: the server responded with a status of 400 (Bad Request)",
+      "Failed to load resource: the server responded with a status of 403 (Forbidden)"
+     ],
+     "badResponses": [
+      "400 GET /_next/image?url=%2Flogo.png&w=48&q=75",
+      "403 GET /api/matters?"
+     ]
+    },
+    {
+     "route": "/tasks",
+     "idle": true,
+     "status": 200,
+     "finalPath": "/tasks",
+     "ms": 3417,
+     "lang": "ar",
+     "latin": [
+      "AN",
+      "QA Admin Staff",
+      "ADMIN_STAFF",
+      "English",
+      "QA"
+     ],
+     "layout": {
+      "overflow": 0,
+      "unlabeledButtons": 2,
+      "unlabeledInputs": 1,
+      "h1": [
+       "المهام",
+       "المهام"
+      ]
+     },
+     "consoleErrors": [
+      "Failed to load resource: the server responded with a status of 400 (Bad Request)"
+     ],
+     "badResponses": [
+      "400 GET /_next/image?url=%2Flogo.png&w=48&q=75"
+     ]
+    },
+    {
+     "route": "/approvals",
+     "idle": true,
+     "status": 200,
+     "finalPath": "/approvals",
+     "ms": 1720,
+     "lang": "ar",
+     "latin": [
+      "AN",
+      "QA Admin Staff",
+      "ADMIN_STAFF",
+      "English",
+      "QA"
+     ],
+     "layout": {
+      "overflow": 0,
+      "unlabeledButtons": 2,
+      "unlabeledInputs": 1,
+      "h1": [
+       "لوحة التحكم",
+       "اعتمادات المهام"
+      ]
+     },
+     "consoleErrors": [
+      "Failed to load resource: the server responded with a status of 400 (Bad Request)"
+     ],
+     "badResponses": [
+      "400 GET /_next/image?url=%2Flogo.png&w=48&q=75"
+     ]
+    },
+    {
+     "route": "/work-logs",
+     "idle": true,
+     "status": 200,
+     "finalPath": "/work-logs",
+     "ms": 1635,
+     "lang": "ar",
+     "latin": [
+      "AN",
+      "QA Admin Staff",
+      "ADMIN_STAFF",
+      "English",
+      "QA"
+     ],
+     "layout": {
+      "overflow": 0,
+      "unlabeledButtons": 2,
+      "unlabeledInputs": 7,
+      "h1": [
+       "سجلات العمل"
+      ]
+     },
+     "consoleErrors": [
+      "Failed to load resource: the server responded with a status of 400 (Bad Request)"
+     ],
+     "badResponses": [
+      "400 GET /_next/image?url=%2Flogo.png&w=48&q=75"
+     ]
+    },
+    {
+     "route": "/work-logs/my-logs",
+     "idle": true,
+     "status": 200,
+     "finalPath": "/work-logs/my-logs",
+     "ms": 1421,
+     "lang": "ar",
+     "latin": [
+      "AN",
+      "QA Admin Staff",
+      "ADMIN_STAFF",
+      "English",
+      "QA",
+      "Date",
+      "Client",
+      "Case",
+      "Type",
+      "Hours",
+      "Approved",
+      "Total hours:"
+     ],
+     "layout": {
+      "overflow": 0,
+      "unlabeledButtons": 2,
+      "unlabeledInputs": 1,
+      "h1": [
+       "لوحة التحكم"
+      ]
+     },
+     "consoleErrors": [
+      "Failed to load resource: the server responded with a status of 400 (Bad Request)"
+     ],
+     "badResponses": [
+      "400 GET /_next/image?url=%2Flogo.png&w=48&q=75"
+     ]
+    },
+    {
+     "route": "/work-logs/dashboard",
+     "idle": true,
+     "status": 200,
+     "finalPath": "/work-logs/dashboard",
+     "ms": 1409,
+     "lang": "ar",
+     "latin": [
+      "AN",
+      "QA Admin Staff",
+      "ADMIN_STAFF",
+      "English",
+      "QA"
+     ],
+     "layout": {
+      "overflow": 0,
+      "unlabeledButtons": 2,
+      "unlabeledInputs": 1,
+      "h1": [
+       "لوحة التحكم"
+      ]
+     },
+     "consoleErrors": [
+      "Failed to load resource: the server responded with a status of 400 (Bad Request)",
+      "Failed to load resource: the server responded with a status of 403 (Forbidden)"
+     ],
+     "badResponses": [
+      "400 GET /_next/image?url=%2Flogo.png&w=48&q=75",
+      "403 GET /api/reports?type=employee"
+     ]
+    },
+    {
+     "route": "/calendar",
+     "idle": true,
+     "status": 200,
+     "finalPath": "/calendar",
+     "ms": 1542,
+     "lang": "ar",
+     "latin": [
+      "AN",
+      "QA Admin Staff",
+      "ADMIN_STAFF",
+      "English",
+      "QA"
+     ],
+     "layout": {
+      "overflow": 0,
+      "unlabeledButtons": 2,
+      "unlabeledInputs": 1,
+      "h1": [
+       "التقويم"
+      ]
+     },
+     "consoleErrors": [
+      "Failed to load resource: the server responded with a status of 400 (Bad Request)"
+     ],
+     "badResponses": [
+      "400 GET /_next/image?url=%2Flogo.png&w=48&q=75"
+     ]
+    },
+    {
+     "route": "/files",
+     "idle": true,
+     "status": 200,
+     "finalPath": "/files",
+     "ms": 1613,
+     "lang": "ar",
+     "latin": [
+      "AN",
+      "QA Admin Staff",
+      "ADMIN_STAFF",
+      "English",
+      "QA"
+     ],
+     "layout": {
+      "overflow": 0,
+      "unlabeledButtons": 2,
+      "unlabeledInputs": 1,
+      "h1": [
+       "الملفات"
+      ]
+     },
+     "consoleErrors": [
+      "Failed to load resource: the server responded with a status of 400 (Bad Request)",
+      "Failed to load resource: the server responded with a status of 403 (Forbidden)"
+     ],
+     "badResponses": [
+      "400 GET /_next/image?url=%2Flogo.png&w=48&q=75",
+      "403 GET /api/files"
+     ]
+    },
+    {
+     "route": "/services",
+     "idle": true,
+     "status": 200,
+     "finalPath": "/services",
+     "ms": 1475,
+     "lang": "ar",
+     "latin": [
+      "AN",
+      "QA Admin Staff",
+      "ADMIN_STAFF",
+      "English",
+      "QA"
+     ],
+     "layout": {
+      "overflow": 0,
+      "unlabeledButtons": 2,
+      "unlabeledInputs": 1,
+      "h1": [
+       "أنواع العمل"
+      ]
+     },
+     "consoleErrors": [
+      "Failed to load resource: the server responded with a status of 400 (Bad Request)"
+     ],
+     "badResponses": [
+      "400 GET /_next/image?url=%2Flogo.png&w=48&q=75"
+     ]
+    },
+    {
+     "route": "/hr-reports",
+     "idle": true,
+     "status": 200,
+     "finalPath": "/",
+     "ms": 1520,
+     "lang": "ar",
+     "latin": [
+      "AN",
+      "QA Admin Staff",
+      "ADMIN_STAFF",
+      "English",
+      "QA"
+     ],
+     "layout": {
+      "overflow": 0,
+      "unlabeledButtons": 2,
+      "unlabeledInputs": 1,
+      "h1": [
+       "لوحة التحكم"
+      ]
+     },
+     "consoleErrors": [
+      "Failed to load resource: the server responded with a status of 400 (Bad Request)",
+      "Failed to load resource: the server responded with a status of 404 (Not Found)",
+      "pageerror: Failed to execute 'json' on 'Response': Unexpected end of JSON input"
+     ],
+     "badResponses": [
+      "400 GET /_next/image?url=%2Flogo.png&w=48&q=75",
+      "404 GET /api/auth/users"
+     ]
+    },
+    {
+     "route": "/audit-log",
+     "idle": true,
+     "status": 200,
+     "finalPath": "/audit-log",
+     "ms": 1360,
+     "lang": "ar",
+     "latin": [
+      "AN",
+      "QA Admin Staff",
+      "ADMIN_STAFF",
+      "English",
+      "QA"
+     ],
+     "layout": {
+      "overflow": 0,
+      "unlabeledButtons": 2,
+      "unlabeledInputs": 1,
+      "h1": [
+       "سجل التدقيق"
+      ]
+     },
+     "consoleErrors": [
+      "Failed to load resource: the server responded with a status of 400 (Bad Request)",
+      "Failed to load resource: the server responded with a status of 403 (Forbidden)"
+     ],
+     "badResponses": [
+      "400 GET /_next/image?url=%2Flogo.png&w=48&q=75",
+      "403 GET /api/audit-log"
+     ]
+    },
+    {
+     "route": "/conflict-check",
+     "idle": true,
+     "status": 200,
+     "finalPath": "/conflict-check",
+     "ms": 1313,
+     "lang": "ar",
+     "latin": [
+      "AN",
+      "QA Admin Staff",
+      "ADMIN_STAFF",
+      "English",
+      "QA"
+     ],
+     "layout": {
+      "overflow": 0,
+      "unlabeledButtons": 2,
+      "unlabeledInputs": 2,
+      "h1": [
+       "فحص التعارض"
+      ]
+     },
+     "consoleErrors": [
+      "Failed to load resource: the server responded with a status of 400 (Bad Request)"
+     ],
+     "badResponses": [
+      "400 GET /_next/image?url=%2Flogo.png&w=48&q=75"
+     ]
+    },
+    {
+     "route": "/notifications",
+     "idle": true,
+     "status": 200,
+     "finalPath": "/notifications",
+     "ms": 1406,
+     "lang": "ar",
+     "latin": [
+      "AN",
+      "QA Admin Staff",
+      "ADMIN_STAFF",
+      "English",
+      "QA",
+      "Mark all read"
+     ],
+     "layout": {
+      "overflow": 0,
+      "unlabeledButtons": 2,
+      "unlabeledInputs": 1,
+      "h1": [
+       "الإشعارات"
+      ]
+     },
+     "consoleErrors": [
+      "Failed to load resource: the server responded with a status of 400 (Bad Request)"
+     ],
+     "badResponses": [
+      "400 GET /_next/image?url=%2Flogo.png&w=48&q=75"
+     ]
+    },
+    {
+     "route": "/settings",
+     "idle": true,
+     "status": 200,
+     "finalPath": "/settings",
+     "ms": 1488,
+     "lang": "ar",
+     "latin": [
+      "AN",
+      "QA Admin Staff",
+      "ADMIN_STAFF",
+      "English",
+      "QA"
+     ],
+     "layout": {
+      "overflow": 0,
+      "unlabeledButtons": 2,
+      "unlabeledInputs": 1,
+      "h1": [
+       "الإعدادات",
+       "الإعدادات"
+      ]
+     },
+     "consoleErrors": [
+      "Failed to load resource: the server responded with a status of 400 (Bad Request)"
+     ],
+     "badResponses": [
+      "400 GET /_next/image?url=%2Flogo.png&w=48&q=75"
+     ]
+    },
+    {
+     "route": "/settings/users",
+     "idle": true,
+     "status": 200,
+     "finalPath": "/settings/users",
+     "ms": 1409,
+     "lang": "ar",
+     "latin": [
+      "AN",
+      "QA Admin Staff",
+      "ADMIN_STAFF",
+      "English",
+      "QA"
+     ],
+     "layout": {
+      "overflow": 0,
+      "unlabeledButtons": 2,
+      "unlabeledInputs": 1,
+      "h1": [
+       "لوحة التحكم",
+       "الإعدادات"
+      ]
+     },
+     "consoleErrors": [
+      "Failed to load resource: the server responded with a status of 400 (Bad Request)"
+     ],
+     "badResponses": [
+      "400 GET /_next/image?url=%2Flogo.png&w=48&q=75"
+     ]
+    },
+    {
+     "route": "/settings/permissions",
+     "idle": true,
+     "status": 200,
+     "finalPath": "/settings/permissions",
+     "ms": 1409,
+     "lang": "",
+     "latin": [],
+     "layout": {
+      "overflow": 0,
+      "unlabeledButtons": 0,
+      "unlabeledInputs": 0,
+      "h1": []
+     },
+     "consoleErrors": [
+      "Failed to load resource: the server responded with a status of 400 (Bad Request)",
+      "Failed to load resource: the server responded with a status of 403 (Forbidden)",
+      "TypeError: Cannot read properties of undefined (reading 'map')\n    at u (http://localhost:3340/_next/static/chunks/app/(dashboard)/settings/permissions/page-5ffc4aa89409c990.js:1:4509)\n    at rE (http"
+     ],
+     "badResponses": [
+      "400 GET /_next/image?url=%2Flogo.png&w=48&q=75",
+      "403 GET /api/permissions/matrix"
+     ]
+    },
+    {
+     "route": "/settings/departments",
+     "idle": true,
+     "status": 200,
+     "finalPath": "/settings/departments",
+     "ms": 1295,
+     "lang": "ar",
+     "latin": [
+      "AN",
+      "QA Admin Staff",
+      "ADMIN_STAFF",
+      "English",
+      "QA"
+     ],
+     "layout": {
+      "overflow": 0,
+      "unlabeledButtons": 2,
+      "unlabeledInputs": 1,
+      "h1": [
+       "لوحة التحكم",
+       "الإعدادات"
+      ]
+     },
+     "consoleErrors": [
+      "Failed to load resource: the server responded with a status of 400 (Bad Request)"
+     ],
+     "badResponses": [
+      "400 GET /_next/image?url=%2Flogo.png&w=48&q=75"
+     ]
+    },
+    {
+     "route": "/users",
+     "idle": true,
+     "status": 200,
+     "finalPath": "/users",
+     "ms": 1280,
+     "lang": "ar",
+     "latin": [
+      "AN",
+      "QA Admin Staff",
+      "ADMIN_STAFF",
+      "English",
+      "QA"
+     ],
+     "layout": {
+      "overflow": 0,
+      "unlabeledButtons": 2,
+      "unlabeledInputs": 1,
+      "h1": [
+       "المستخدمون"
+      ]
+     },
+     "consoleErrors": [
+      "Failed to load resource: the server responded with a status of 400 (Bad Request)"
+     ],
+     "badResponses": [
+      "400 GET /_next/image?url=%2Flogo.png&w=48&q=75"
+     ]
+    },
+    {
+     "route": "/tasks/cmx27zeok0180v27oyx2mzbd5",
+     "idle": true,
+     "status": 200,
+     "finalPath": "/tasks/cmx27zeok0180v27oyx2mzbd5",
+     "ms": 1305,
+     "lang": "ar",
+     "latin": [
+      "AN",
+      "QA Admin Staff",
+      "ADMIN_STAFF",
+      "English",
+      "QA",
+      "توقيت الرياض (UTC+3)",
+      "Volume fixture rejection"
+     ],
+     "layout": {
+      "overflow": 0,
+      "unlabeledButtons": 2,
+      "unlabeledInputs": 1,
+      "h1": [
+       "المهام",
+       "مهمة حجم 200"
+      ]
+     },
+     "consoleErrors": [
+      "Failed to load resource: the server responded with a status of 400 (Bad Request)"
+     ],
+     "badResponses": [
+      "400 GET /_next/image?url=%2Flogo.png&w=48&q=75"
+     ]
+    }
+   ]
+  },
+  {
+   "role": "SYSTEM_ADMIN",
+   "lang": "ar",
+   "viewport": {
+    "width": 1366,
+    "height": 860
+   },
+   "landing": {
+    "path": "/"
+   },
+   "sidebar": [
+    "/",
+    "/clients",
+    "/cases",
+    "/matters",
+    "/tasks",
+    "/work-logs",
+    "/calendar",
+    "/files",
+    "/services",
+    "/audit-log",
+    "/conflict-check",
+    "/notifications",
+    "/users",
+    "/settings"
+   ],
+   "pages": [
+    {
+     "route": "/",
+     "idle": true,
+     "status": 200,
+     "finalPath": "/",
+     "ms": 1411,
+     "lang": "ar",
+     "latin": [
+      "AN",
+      "QA System Admin",
+      "SYSTEM_ADMIN",
+      "English",
+      "QA"
+     ],
+     "layout": {
+      "overflow": 0,
+      "unlabeledButtons": 2,
+      "unlabeledInputs": 1,
+      "h1": [
+       "لوحة التحكم"
+      ]
+     },
+     "consoleErrors": [
+      "Failed to load resource: the server responded with a status of 400 (Bad Request)"
+     ],
+     "badResponses": [
+      "400 GET /_next/image?url=%2Flogo.png&w=48&q=75"
+     ]
+    },
+    {
+     "route": "/clients",
+     "idle": true,
+     "status": 200,
+     "finalPath": "/clients",
+     "ms": 1354,
+     "lang": "ar",
+     "latin": [
+      "AN",
+      "QA System Admin",
+      "SYSTEM_ADMIN",
+      "English",
+      "QA",
+      "Name",
+      "Phone",
+      "Email",
+      "# Cases",
+      "Status"
+     ],
+     "layout": {
+      "overflow": 0,
+      "unlabeledButtons": 2,
+      "unlabeledInputs": 2,
+      "h1": [
+       "العملاء"
+      ]
+     },
+     "consoleErrors": [
+      "Failed to load resource: the server responded with a status of 400 (Bad Request)",
+      "Failed to load resource: the server responded with a status of 403 (Forbidden)"
+     ],
+     "badResponses": [
+      "400 GET /_next/image?url=%2Flogo.png&w=48&q=75",
+      "403 GET /api/clients?"
+     ]
+    },
+    {
+     "route": "/cases",
+     "idle": true,
+     "status": 200,
+     "finalPath": "/cases",
+     "ms": 1377,
+     "lang": "ar",
+     "latin": [
+      "AN",
+      "QA System Admin",
+      "SYSTEM_ADMIN",
+      "English",
+      "QA",
+      "Status",
+      "Priority",
+      "Assigned"
+     ],
+     "layout": {
+      "overflow": 0,
+      "unlabeledButtons": 2,
+      "unlabeledInputs": 1,
+      "h1": [
+       "القضايا"
+      ]
+     },
+     "consoleErrors": [
+      "Failed to load resource: the server responded with a status of 400 (Bad Request)",
+      "Failed to load resource: the server responded with a status of 403 (Forbidden)",
+      "Failed to load resource: the server responded with a status of 403 (Forbidden)"
+     ],
+     "badResponses": [
+      "400 GET /_next/image?url=%2Flogo.png&w=48&q=75",
+      "403 GET /api/cases",
+      "403 GET /api/clients"
+     ]
+    },
+    {
+     "route": "/matters",
+     "idle": true,
+     "status": 200,
+     "finalPath": "/matters",
+     "ms": 1358,
+     "lang": "ar",
+     "latin": [
+      "AN",
+      "QA System Admin",
+      "SYSTEM_ADMIN",
+      "English",
+      "QA",
+      "placeholder: search"
+     ],
+     "layout": {
+      "overflow": 0,
+      "unlabeledButtons": 2,
+      "unlabeledInputs": 2,
+      "h1": [
+       "المسائل",
+       "المسائل"
+      ]
+     },
+     "consoleErrors": [
+      "Failed to load resource: the server responded with a status of 400 (Bad Request)",
+      "Failed to load resource: the server responded with a status of 403 (Forbidden)",
+      "Failed to load resource: the server responded with a status of 403 (Forbidden)"
+     ],
+     "badResponses": [
+      "400 GET /_next/image?url=%2Flogo.png&w=48&q=75",
+      "403 GET /api/matters?",
+      "403 GET /api/clients"
+     ]
+    },
+    {
+     "route": "/tasks",
+     "idle": true,
+     "status": 200,
+     "finalPath": "/tasks",
+     "ms": 1342,
+     "lang": "ar",
+     "latin": [
+      "AN",
+      "QA System Admin",
+      "SYSTEM_ADMIN",
+      "English",
+      "QA"
+     ],
+     "layout": {
+      "overflow": 0,
+      "unlabeledButtons": 2,
+      "unlabeledInputs": 1,
+      "h1": [
+       "المهام",
+       "المهام"
+      ]
+     },
+     "consoleErrors": [
+      "Failed to load resource: the server responded with a status of 400 (Bad Request)"
+     ],
+     "badResponses": [
+      "400 GET /_next/image?url=%2Flogo.png&w=48&q=75"
+     ]
+    },
+    {
+     "route": "/approvals",
+     "idle": true,
+     "status": 200,
+     "finalPath": "/approvals",
+     "ms": 1297,
+     "lang": "ar",
+     "latin": [
+      "AN",
+      "QA System Admin",
+      "SYSTEM_ADMIN",
+      "English",
+      "QA"
+     ],
+     "layout": {
+      "overflow": 0,
+      "unlabeledButtons": 2,
+      "unlabeledInputs": 1,
+      "h1": [
+       "لوحة التحكم"
+      ]
+     },
+     "consoleErrors": [
+      "Failed to load resource: the server responded with a status of 400 (Bad Request)"
+     ],
+     "badResponses": [
+      "400 GET /_next/image?url=%2Flogo.png&w=48&q=75"
+     ]
+    },
+    {
+     "route": "/work-logs",
+     "idle": true,
+     "status": 200,
+     "finalPath": "/work-logs",
+     "ms": 1392,
+     "lang": "ar",
+     "latin": [
+      "AN",
+      "QA System Admin",
+      "SYSTEM_ADMIN",
+      "English",
+      "QA"
+     ],
+     "layout": {
+      "overflow": 0,
+      "unlabeledButtons": 2,
+      "unlabeledInputs": 7,
+      "h1": [
+       "سجلات العمل"
+      ]
+     },
+     "consoleErrors": [
+      "Failed to load resource: the server responded with a status of 400 (Bad Request)",
+      "Failed to load resource: the server responded with a status of 403 (Forbidden)",
+      "Failed to load resource: the server responded with a status of 403 (Forbidden)"
+     ],
+     "badResponses": [
+      "400 GET /_next/image?url=%2Flogo.png&w=48&q=75",
+      "403 GET /api/clients",
+      "403 GET /api/cases"
+     ]
+    },
+    {
+     "route": "/work-logs/my-logs",
+     "idle": true,
+     "status": 200,
+     "finalPath": "/work-logs/my-logs",
+     "ms": 1358,
+     "lang": "ar",
+     "latin": [
+      "AN",
+      "QA System Admin",
+      "SYSTEM_ADMIN",
+      "English",
+      "QA",
+      "Date",
+      "Client",
+      "Case",
+      "Type",
+      "Hours",
+      "Approved",
+      "Total hours:"
+     ],
+     "layout": {
+      "overflow": 0,
+      "unlabeledButtons": 2,
+      "unlabeledInputs": 1,
+      "h1": [
+       "لوحة التحكم"
+      ]
+     },
+     "consoleErrors": [
+      "Failed to load resource: the server responded with a status of 400 (Bad Request)",
+      "Failed to load resource: the server responded with a status of 403 (Forbidden)"
+     ],
+     "badResponses": [
+      "400 GET /_next/image?url=%2Flogo.png&w=48&q=75",
+      "403 GET /api/work-logs?scope=mine"
+     ]
+    },
+    {
+     "route": "/work-logs/dashboard",
+     "idle": true,
+     "status": 200,
+     "finalPath": "/work-logs/dashboard",
+     "ms": 1346,
+     "lang": "ar",
+     "latin": [
+      "AN",
+      "QA System Admin",
+      "SYSTEM_ADMIN",
+      "English",
+      "QA"
+     ],
+     "layout": {
+      "overflow": 0,
+      "unlabeledButtons": 2,
+      "unlabeledInputs": 1,
+      "h1": [
+       "لوحة التحكم"
+      ]
+     },
+     "consoleErrors": [
+      "Failed to load resource: the server responded with a status of 400 (Bad Request)",
+      "Failed to load resource: the server responded with a status of 403 (Forbidden)"
+     ],
+     "badResponses": [
+      "400 GET /_next/image?url=%2Flogo.png&w=48&q=75",
+      "403 GET /api/reports?type=employee"
+     ]
+    },
+    {
+     "route": "/calendar",
+     "idle": true,
+     "status": 200,
+     "finalPath": "/calendar",
+     "ms": 1308,
+     "lang": "ar",
+     "latin": [
+      "AN",
+      "QA System Admin",
+      "SYSTEM_ADMIN",
+      "English",
+      "QA"
+     ],
+     "layout": {
+      "overflow": 0,
+      "unlabeledButtons": 2,
+      "unlabeledInputs": 1,
+      "h1": [
+       "التقويم"
+      ]
+     },
+     "consoleErrors": [
+      "Failed to load resource: the server responded with a status of 400 (Bad Request)"
+     ],
+     "badResponses": [
+      "400 GET /_next/image?url=%2Flogo.png&w=48&q=75"
+     ]
+    },
+    {
+     "route": "/files",
+     "idle": true,
+     "status": 200,
+     "finalPath": "/files",
+     "ms": 1372,
+     "lang": "ar",
+     "latin": [
+      "AN",
+      "QA System Admin",
+      "SYSTEM_ADMIN",
+      "English",
+      "QA"
+     ],
+     "layout": {
+      "overflow": 0,
+      "unlabeledButtons": 2,
+      "unlabeledInputs": 1,
+      "h1": [
+       "الملفات"
+      ]
+     },
+     "consoleErrors": [
+      "Failed to load resource: the server responded with a status of 400 (Bad Request)",
+      "Failed to load resource: the server responded with a status of 403 (Forbidden)"
+     ],
+     "badResponses": [
+      "400 GET /_next/image?url=%2Flogo.png&w=48&q=75",
+      "403 GET /api/files"
+     ]
+    },
+    {
+     "route": "/services",
+     "idle": true,
+     "status": 200,
+     "finalPath": "/services",
+     "ms": 1306,
+     "lang": "ar",
+     "latin": [
+      "AN",
+      "QA System Admin",
+      "SYSTEM_ADMIN",
+      "English",
+      "QA",
+      "Name",
+      "AR",
+      "Active",
+      "# Logs",
+      "General"
+     ],
+     "layout": {
+      "overflow": 0,
+      "unlabeledButtons": 2,
+      "unlabeledInputs": 1,
+      "h1": [
+       "أنواع العمل"
+      ]
+     },
+     "consoleErrors": [
+      "Failed to load resource: the server responded with a status of 400 (Bad Request)"
+     ],
+     "badResponses": [
+      "400 GET /_next/image?url=%2Flogo.png&w=48&q=75"
+     ]
+    },
+    {
+     "route": "/hr-reports",
+     "idle": true,
+     "status": 200,
+     "finalPath": "/",
+     "ms": 1362,
+     "lang": "ar",
+     "latin": [
+      "AN",
+      "QA System Admin",
+      "SYSTEM_ADMIN",
+      "English",
+      "QA"
+     ],
+     "layout": {
+      "overflow": 0,
+      "unlabeledButtons": 2,
+      "unlabeledInputs": 1,
+      "h1": [
+       "لوحة التحكم"
+      ]
+     },
+     "consoleErrors": [
+      "Failed to load resource: the server responded with a status of 400 (Bad Request)",
+      "Failed to load resource: the server responded with a status of 404 (Not Found)",
+      "pageerror: Failed to execute 'json' on 'Response': Unexpected end of JSON input"
+     ],
+     "badResponses": [
+      "400 GET /_next/image?url=%2Flogo.png&w=48&q=75",
+      "404 GET /api/auth/users"
+     ]
+    },
+    {
+     "route": "/audit-log",
+     "idle": true,
+     "status": 200,
+     "finalPath": "/audit-log",
+     "ms": 1326,
+     "lang": "ar",
+     "latin": [
+      "AN",
+      "QA System Admin",
+      "SYSTEM_ADMIN",
+      "English",
+      "QA",
+      "When",
+      "User",
+      "Action",
+      "Entity",
+      "LOGIN_SUCCESS",
+      "cmx27zemh0124v27o2at2dybs",
+      "QA Admin Staff",
+      "cmx27zem50122v27oijjesy9m",
+      "QA Partner",
+      "cmx27zelv0120v27oi6zhagmo"
+     ],
+     "layout": {
+      "overflow": 0,
+      "unlabeledButtons": 2,
+      "unlabeledInputs": 1,
+      "h1": [
+       "سجل التدقيق"
+      ]
+     },
+     "consoleErrors": [
+      "Failed to load resource: the server responded with a status of 400 (Bad Request)"
+     ],
+     "badResponses": [
+      "400 GET /_next/image?url=%2Flogo.png&w=48&q=75"
+     ]
+    },
+    {
+     "route": "/conflict-check",
+     "idle": true,
+     "status": 200,
+     "finalPath": "/conflict-check",
+     "ms": 1358,
+     "lang": "ar",
+     "latin": [
+      "AN",
+      "QA System Admin",
+      "SYSTEM_ADMIN",
+      "English",
+      "QA"
+     ],
+     "layout": {
+      "overflow": 0,
+      "unlabeledButtons": 2,
+      "unlabeledInputs": 2,
+      "h1": [
+       "فحص التعارض"
+      ]
+     },
+     "consoleErrors": [
+      "Failed to load resource: the server responded with a status of 400 (Bad Request)"
+     ],
+     "badResponses": [
+      "400 GET /_next/image?url=%2Flogo.png&w=48&q=75"
+     ]
+    },
+    {
+     "route": "/notifications",
+     "idle": true,
+     "status": 200,
+     "finalPath": "/notifications",
+     "ms": 1343,
+     "lang": "ar",
+     "latin": [
+      "AN",
+      "QA System Admin",
+      "SYSTEM_ADMIN",
+      "English",
+      "QA",
+      "Mark all read"
+     ],
+     "layout": {
+      "overflow": 0,
+      "unlabeledButtons": 2,
+      "unlabeledInputs": 1,
+      "h1": [
+       "الإشعارات"
+      ]
+     },
+     "consoleErrors": [
+      "Failed to load resource: the server responded with a status of 400 (Bad Request)"
+     ],
+     "badResponses": [
+      "400 GET /_next/image?url=%2Flogo.png&w=48&q=75"
+     ]
+    },
+    {
+     "route": "/settings",
+     "idle": true,
+     "status": 200,
+     "finalPath": "/settings",
+     "ms": 1463,
+     "lang": "ar",
+     "latin": [
+      "AN",
+      "QA System Admin",
+      "SYSTEM_ADMIN",
+      "English",
+      "QA",
+      "Abdullah Alaamri & Dr. Nawaf Alsheikh Law Firm",
+      "تكامل Microsoft 365",
+      "غير متصل — في انتظار إعداد Azure",
+      "الاتصال بـ Microsoft 365",
+      "سيتم تفعيل تسجيل دخول Microsoft وتقويم Outlook بعد الانتقال إلى Azure."
+     ],
+     "layout": {
+      "overflow": 0,
+      "unlabeledButtons": 2,
+      "unlabeledInputs": 1,
+      "h1": [
+       "الإعدادات",
+       "الإعدادات"
+      ]
+     },
+     "consoleErrors": [
+      "Failed to load resource: the server responded with a status of 400 (Bad Request)"
+     ],
+     "badResponses": [
+      "400 GET /_next/image?url=%2Flogo.png&w=48&q=75"
+     ]
+    },
+    {
+     "route": "/settings/users",
+     "idle": true,
+     "status": 200,
+     "finalPath": "/settings/users",
+     "ms": 1600,
+     "lang": "ar",
+     "latin": [
+      "AN",
+      "QA System Admin",
+      "SYSTEM_ADMIN",
+      "English",
+      "QA",
+      "تجريبي ACCOUNTANT",
+      "تجريبي ADMIN_STAFF",
+      "تجريبي DEPARTMENT_MANAGER",
+      "تجريبي EMPLOYEE",
+      "تجريبي PARTNER",
+      "تجريبي SYSTEM_ADMIN"
+     ],
+     "layout": {
+      "overflow": 0,
+      "unlabeledButtons": 4,
+      "unlabeledInputs": 3,
+      "h1": [
+       "لوحة التحكم",
+       "الإعدادات",
+       "المستخدمون"
+      ]
+     },
+     "consoleErrors": [
+      "Failed to load resource: the server responded with a status of 400 (Bad Request)"
+     ],
+     "badResponses": [
+      "400 GET /_next/image?url=%2Flogo.png&w=48&q=75"
+     ]
+    },
+    {
+     "route": "/settings/permissions",
+     "idle": true,
+     "status": 200,
+     "finalPath": "/settings/permissions",
+     "ms": 1443,
+     "lang": "ar",
+     "latin": [
+      "AN",
+      "QA System Admin",
+      "SYSTEM_ADMIN",
+      "English",
+      "QA",
+      "perm.category.access",
+      "perm.category.reports",
+      "perm.category.task",
+      "ALL",
+      "OWN_DEPARTMENT",
+      "OWN",
+      "PARTIAL",
+      "— scope shown in role tooltip"
+     ],
+     "layout": {
+      "overflow": 0,
+      "unlabeledButtons": 2,
+      "unlabeledInputs": 199,
+      "h1": [
+       "لوحة التحكم",
+       "الإعدادات"
+      ]
+     },
+     "consoleErrors": [
+      "Failed to load resource: the server responded with a status of 400 (Bad Request)"
+     ],
+     "badResponses": [
+      "400 GET /_next/image?url=%2Flogo.png&w=48&q=75"
+     ]
+    },
+    {
+     "route": "/settings/departments",
+     "idle": true,
+     "status": 200,
+     "finalPath": "/settings/departments",
+     "ms": 1336,
+     "lang": "ar",
+     "latin": [
+      "AN",
+      "QA System Admin",
+      "SYSTEM_ADMIN",
+      "English",
+      "QA",
+      "تجريبي PARTNER",
+      "تجريبي SYSTEM_ADMIN",
+      "تجريبي DEPARTMENT_MANAGER",
+      "تجريبي EMPLOYEE",
+      "تجريبي ADMIN_STAFF",
+      "تجريبي ACCOUNTANT"
+     ],
+     "layout": {
+      "overflow": 0,
+      "unlabeledButtons": 2,
+      "unlabeledInputs": 1,
+      "h1": [
+       "لوحة التحكم",
+       "الإعدادات"
+      ]
+     },
+     "consoleErrors": [
+      "Failed to load resource: the server responded with a status of 400 (Bad Request)"
+     ],
+     "badResponses": [
+      "400 GET /_next/image?url=%2Flogo.png&w=48&q=75"
+     ]
+    },
+    {
+     "route": "/users",
+     "idle": true,
+     "status": 200,
+     "finalPath": "/users",
+     "ms": 1373,
+     "lang": "ar",
+     "latin": [
+      "AN",
+      "QA System Admin",
+      "SYSTEM_ADMIN",
+      "English",
+      "QA",
+      "تجريبي ACCOUNTANT",
+      "تجريبي ADMIN_STAFF",
+      "تجريبي DEPARTMENT_MANAGER",
+      "تجريبي EMPLOYEE",
+      "تجريبي PARTNER",
+      "تجريبي SYSTEM_ADMIN"
+     ],
+     "layout": {
+      "overflow": 0,
+      "unlabeledButtons": 4,
+      "unlabeledInputs": 3,
+      "h1": [
+       "المستخدمون",
+       "المستخدمون"
+      ]
+     },
+     "consoleErrors": [
+      "Failed to load resource: the server responded with a status of 400 (Bad Request)"
+     ],
+     "badResponses": [
+      "400 GET /_next/image?url=%2Flogo.png&w=48&q=75"
+     ]
+    },
+    {
+     "route": "/tasks/<first>",
+     "error": "page.getAttribute: Timeout 30000ms exceeded.\nCall log:\n\u001b[2m  - waiting for locator('main a[href^=\"/tasks/\"]')\u001b[22m\n"
+    }
+   ]
+  },
+  {
+   "role": "DEPARTMENT_MANAGER",
+   "lang": "ar",
+   "viewport": {
+    "width": 1366,
+    "height": 860
+   },
+   "landing": {
+    "path": "/"
+   },
+   "sidebar": [
+    "/",
+    "/clients",
+    "/cases",
+    "/matters",
+    "/tasks",
+    "/work-logs",
+    "/calendar",
+    "/files",
+    "/conflict-check",
+    "/notifications"
+   ],
+   "pages": [
+    {
+     "route": "/",
+     "idle": true,
+     "status": 200,
+     "finalPath": "/",
+     "ms": 1414,
+     "lang": "ar",
+     "latin": [
+      "AN",
+      "QA Department Manager",
+      "DEPARTMENT_MANAGER",
+      "English",
+      "QA"
+     ],
+     "layout": {
+      "overflow": 0,
+      "unlabeledButtons": 2,
+      "unlabeledInputs": 1,
+      "h1": [
+       "لوحة التحكم"
+      ]
+     },
+     "consoleErrors": [
+      "Failed to load resource: the server responded with a status of 400 (Bad Request)"
+     ],
+     "badResponses": [
+      "400 GET /_next/image?url=%2Flogo.png&w=48&q=75"
+     ]
+    },
+    {
+     "route": "/clients",
+     "idle": true,
+     "status": 200,
+     "finalPath": "/clients",
+     "ms": 1463,
+     "lang": "ar",
+     "latin": [
+      "AN",
+      "QA Department Manager",
+      "DEPARTMENT_MANAGER",
+      "English",
+      "QA",
+      "Name",
+      "Phone",
+      "Email",
+      "# Cases",
+      "Status"
+     ],
+     "layout": {
+      "overflow": 0,
+      "unlabeledButtons": 2,
+      "unlabeledInputs": 2,
+      "h1": [
+       "العملاء"
+      ]
+     },
+     "consoleErrors": [
+      "Failed to load resource: the server responded with a status of 400 (Bad Request)"
+     ],
+     "badResponses": [
+      "400 GET /_next/image?url=%2Flogo.png&w=48&q=75"
+     ]
+    },
+    {
+     "route": "/cases",
+     "idle": true,
+     "status": 200,
+     "finalPath": "/cases",
+     "ms": 1918,
+     "lang": "ar",
+     "latin": [
+      "AN",
+      "QA Department Manager",
+      "DEPARTMENT_MANAGER",
+      "English",
+      "QA",
+      "Status",
+      "Priority",
+      "Assigned",
+      "QA-1795979768791",
+      "Commercial dispute — QA",
+      "Al-Fulani Trading & Contracting Holding Company",
+      "OPEN",
+      "HIGH",
+      "QA Employee",
+      "DEMO-1795979766987",
+      "Demo case",
+      "Demo client",
+      "MEDIUM",
+      "Demo EMPLOYEE"
+     ],
+     "layout": {
+      "overflow": 0,
+      "unlabeledButtons": 2,
+      "unlabeledInputs": 1,
+      "h1": [
+       "القضايا"
+      ]
+     },
+     "consoleErrors": [
+      "Failed to load resource: the server responded with a status of 400 (Bad Request)",
+      "Failed to load resource: the server responded with a status of 403 (Forbidden)"
+     ],
+     "badResponses": [
+      "400 GET /_next/image?url=%2Flogo.png&w=48&q=75",
+      "403 GET /api/users"
+     ]
+    },
+    {
+     "route": "/matters",
+     "idle": true,
+     "status": 200,
+     "finalPath": "/matters",
+     "ms": 2023,
+     "lang": "ar",
+     "latin": [
+      "AN",
+      "QA Department Manager",
+      "DEPARTMENT_MANAGER",
+      "English",
+      "QA",
+      "DEMO-M-1795979766987",
+      "placeholder: search"
+     ],
+     "layout": {
+      "overflow": 0,
+      "unlabeledButtons": 2,
+      "unlabeledInputs": 2,
+      "h1": [
+       "المسائل",
+       "المسائل"
+      ]
+     },
+     "consoleErrors": [
+      "Failed to load resource: the server responded with a status of 400 (Bad Request)"
+     ],
+     "badResponses": [
+      "400 GET /_next/image?url=%2Flogo.png&w=48&q=75"
+     ]
+    },
+    {
+     "route": "/tasks",
+     "idle": true,
+     "status": 200,
+     "finalPath": "/tasks",
+     "ms": 3689,
+     "lang": "ar",
+     "latin": [
+      "AN",
+      "QA Department Manager",
+      "DEPARTMENT_MANAGER",
+      "English",
+      "QA"
+     ],
+     "layout": {
+      "overflow": 0,
+      "unlabeledButtons": 2,
+      "unlabeledInputs": 1,
+      "h1": [
+       "المهام",
+       "المهام"
+      ]
+     },
+     "consoleErrors": [
+      "Failed to load resource: the server responded with a status of 400 (Bad Request)"
+     ],
+     "badResponses": [
+      "400 GET /_next/image?url=%2Flogo.png&w=48&q=75"
+     ]
+    },
+    {
+     "route": "/approvals",
+     "idle": true,
+     "status": 200,
+     "finalPath": "/approvals",
+     "ms": 1338,
+     "lang": "ar",
+     "latin": [
+      "AN",
+      "QA Department Manager",
+      "DEPARTMENT_MANAGER",
+      "English",
+      "QA"
+     ],
+     "layout": {
+      "overflow": 0,
+      "unlabeledButtons": 2,
+      "unlabeledInputs": 1,
+      "h1": [
+       "لوحة التحكم"
+      ]
+     },
+     "consoleErrors": [
+      "Failed to load resource: the server responded with a status of 400 (Bad Request)"
+     ],
+     "badResponses": [
+      "400 GET /_next/image?url=%2Flogo.png&w=48&q=75"
+     ]
+    },
+    {
+     "route": "/work-logs",
+     "idle": true,
+     "status": 200,
+     "finalPath": "/work-logs",
+     "ms": 1355,
+     "lang": "ar",
+     "latin": [
+      "AN",
+      "QA Department Manager",
+      "DEPARTMENT_MANAGER",
+      "English",
+      "QA"
+     ],
+     "layout": {
+      "overflow": 0,
+      "unlabeledButtons": 2,
+      "unlabeledInputs": 7,
+      "h1": [
+       "سجلات العمل"
+      ]
+     },
+     "consoleErrors": [
+      "Failed to load resource: the server responded with a status of 400 (Bad Request)"
+     ],
+     "badResponses": [
+      "400 GET /_next/image?url=%2Flogo.png&w=48&q=75"
+     ]
+    },
+    {
+     "route": "/work-logs/my-logs",
+     "idle": true,
+     "status": 200,
+     "finalPath": "/work-logs/my-logs",
+     "ms": 1245,
+     "lang": "ar",
+     "latin": [
+      "AN",
+      "QA Department Manager",
+      "DEPARTMENT_MANAGER",
+      "English",
+      "QA",
+      "Date",
+      "Client",
+      "Case",
+      "Type",
+      "Hours",
+      "Approved",
+      "Total hours:"
+     ],
+     "layout": {
+      "overflow": 0,
+      "unlabeledButtons": 2,
+      "unlabeledInputs": 1,
+      "h1": [
+       "لوحة التحكم"
+      ]
+     },
+     "consoleErrors": [
+      "Failed to load resource: the server responded with a status of 400 (Bad Request)"
+     ],
+     "badResponses": [
+      "400 GET /_next/image?url=%2Flogo.png&w=48&q=75"
+     ]
+    },
+    {
+     "route": "/work-logs/dashboard",
+     "idle": true,
+     "status": 200,
+     "finalPath": "/work-logs/dashboard",
+     "ms": 1374,
+     "lang": "ar",
+     "latin": [
+      "AN",
+      "QA Department Manager",
+      "DEPARTMENT_MANAGER",
+      "English",
+      "QA",
+      "Demo EMPLOYEE"
+     ],
+     "layout": {
+      "overflow": 0,
+      "unlabeledButtons": 2,
+      "unlabeledInputs": 1,
+      "h1": [
+       "لوحة التحكم"
+      ]
+     },
+     "consoleErrors": [
+      "Failed to load resource: the server responded with a status of 400 (Bad Request)"
+     ],
+     "badResponses": [
+      "400 GET /_next/image?url=%2Flogo.png&w=48&q=75"
+     ]
+    },
+    {
+     "route": "/calendar",
+     "idle": true,
+     "status": 200,
+     "finalPath": "/calendar",
+     "ms": 1425,
+     "lang": "ar",
+     "latin": [
+      "AN",
+      "QA Department Manager",
+      "DEPARTMENT_MANAGER",
+      "English",
+      "QA"
+     ],
+     "layout": {
+      "overflow": 0,
+      "unlabeledButtons": 2,
+      "unlabeledInputs": 1,
+      "h1": [
+       "التقويم"
+      ]
+     },
+     "consoleErrors": [
+      "Failed to load resource: the server responded with a status of 400 (Bad Request)"
+     ],
+     "badResponses": [
+      "400 GET /_next/image?url=%2Flogo.png&w=48&q=75"
+     ]
+    },
+    {
+     "route": "/files",
+     "idle": true,
+     "status": 200,
+     "finalPath": "/files",
+     "ms": 1322,
+     "lang": "ar",
+     "latin": [
+      "AN",
+      "QA Department Manager",
+      "DEPARTMENT_MANAGER",
+      "English",
+      "QA"
+     ],
+     "layout": {
+      "overflow": 0,
+      "unlabeledButtons": 2,
+      "unlabeledInputs": 1,
+      "h1": [
+       "الملفات"
+      ]
+     },
+     "consoleErrors": [
+      "Failed to load resource: the server responded with a status of 400 (Bad Request)"
+     ],
+     "badResponses": [
+      "400 GET /_next/image?url=%2Flogo.png&w=48&q=75"
+     ]
+    },
+    {
+     "route": "/services",
+     "idle": true,
+     "status": 200,
+     "finalPath": "/services",
+     "ms": 1325,
+     "lang": "ar",
+     "latin": [
+      "AN",
+      "QA Department Manager",
+      "DEPARTMENT_MANAGER",
+      "English",
+      "QA"
+     ],
+     "layout": {
+      "overflow": 0,
+      "unlabeledButtons": 2,
+      "unlabeledInputs": 1,
+      "h1": [
+       "أنواع العمل"
+      ]
+     },
+     "consoleErrors": [
+      "Failed to load resource: the server responded with a status of 400 (Bad Request)"
+     ],
+     "badResponses": [
+      "400 GET /_next/image?url=%2Flogo.png&w=48&q=75"
+     ]
+    },
+    {
+     "route": "/hr-reports",
+     "idle": true,
+     "status": 200,
+     "finalPath": "/",
+     "ms": 1360,
+     "lang": "ar",
+     "latin": [
+      "AN",
+      "QA Department Manager",
+      "DEPARTMENT_MANAGER",
+      "English",
+      "QA"
+     ],
+     "layout": {
+      "overflow": 0,
+      "unlabeledButtons": 2,
+      "unlabeledInputs": 1,
+      "h1": [
+       "لوحة التحكم"
+      ]
+     },
+     "consoleErrors": [
+      "Failed to load resource: the server responded with a status of 400 (Bad Request)",
+      "Failed to load resource: the server responded with a status of 404 (Not Found)",
+      "pageerror: Failed to execute 'json' on 'Response': Unexpected end of JSON input"
+     ],
+     "badResponses": [
+      "400 GET /_next/image?url=%2Flogo.png&w=48&q=75",
+      "404 GET /api/auth/users"
+     ]
+    },
+    {
+     "route": "/audit-log",
+     "idle": true,
+     "status": 200,
+     "finalPath": "/audit-log",
+     "ms": 1309,
+     "lang": "ar",
+     "latin": [
+      "AN",
+      "QA Department Manager",
+      "DEPARTMENT_MANAGER",
+      "English",
+      "QA"
+     ],
+     "layout": {
+      "overflow": 0,
+      "unlabeledButtons": 2,
+      "unlabeledInputs": 1,
+      "h1": [
+       "سجل التدقيق"
+      ]
+     },
+     "consoleErrors": [
+      "Failed to load resource: the server responded with a status of 400 (Bad Request)",
+      "Failed to load resource: the server responded with a status of 403 (Forbidden)"
+     ],
+     "badResponses": [
+      "400 GET /_next/image?url=%2Flogo.png&w=48&q=75",
+      "403 GET /api/audit-log"
+     ]
+    },
+    {
+     "route": "/conflict-check",
+     "idle": true,
+     "status": 200,
+     "finalPath": "/conflict-check",
+     "ms": 1274,
+     "lang": "ar",
+     "latin": [
+      "AN",
+      "QA Department Manager",
+      "DEPARTMENT_MANAGER",
+      "English",
+      "QA"
+     ],
+     "layout": {
+      "overflow": 0,
+      "unlabeledButtons": 2,
+      "unlabeledInputs": 2,
+      "h1": [
+       "فحص التعارض"
+      ]
+     },
+     "consoleErrors": [
+      "Failed to load resource: the server responded with a status of 400 (Bad Request)"
+     ],
+     "badResponses": [
+      "400 GET /_next/image?url=%2Flogo.png&w=48&q=75"
+     ]
+    },
+    {
+     "route": "/notifications",
+     "idle": true,
+     "status": 200,
+     "finalPath": "/notifications",
+     "ms": 1309,
+     "lang": "ar",
+     "latin": [
+      "AN",
+      "QA Department Manager",
+      "DEPARTMENT_MANAGER",
+      "English",
+      "QA",
+      "Mark all read"
+     ],
+     "layout": {
+      "overflow": 0,
+      "unlabeledButtons": 2,
+      "unlabeledInputs": 1,
+      "h1": [
+       "الإشعارات"
+      ]
+     },
+     "consoleErrors": [
+      "Failed to load resource: the server responded with a status of 400 (Bad Request)"
+     ],
+     "badResponses": [
+      "400 GET /_next/image?url=%2Flogo.png&w=48&q=75"
+     ]
+    },
+    {
+     "route": "/settings",
+     "idle": true,
+     "status": 200,
+     "finalPath": "/settings",
+     "ms": 1325,
+     "lang": "ar",
+     "latin": [
+      "AN",
+      "QA Department Manager",
+      "DEPARTMENT_MANAGER",
+      "English",
+      "QA"
+     ],
+     "layout": {
+      "overflow": 0,
+      "unlabeledButtons": 2,
+      "unlabeledInputs": 1,
+      "h1": [
+       "الإعدادات",
+       "الإعدادات"
+      ]
+     },
+     "consoleErrors": [
+      "Failed to load resource: the server responded with a status of 400 (Bad Request)"
+     ],
+     "badResponses": [
+      "400 GET /_next/image?url=%2Flogo.png&w=48&q=75"
+     ]
+    },
+    {
+     "route": "/settings/users",
+     "idle": true,
+     "status": 200,
+     "finalPath": "/settings/users",
+     "ms": 3239,
+     "lang": "ar",
+     "latin": [
+      "AN",
+      "QA Department Manager",
+      "DEPARTMENT_MANAGER",
+      "English",
+      "QA"
+     ],
+     "layout": {
+      "overflow": 0,
+      "unlabeledButtons": 2,
+      "unlabeledInputs": 1,
+      "h1": [
+       "لوحة التحكم",
+       "الإعدادات"
+      ]
+     },
+     "consoleErrors": [
+      "Failed to load resource: the server responded with a status of 400 (Bad Request)"
+     ],
+     "badResponses": [
+      "400 GET /_next/image?url=%2Flogo.png&w=48&q=75"
+     ]
+    },
+    {
+     "route": "/settings/permissions",
+     "idle": true,
+     "status": 200,
+     "finalPath": "/settings/permissions",
+     "ms": 1355,
+     "lang": "",
+     "latin": [],
+     "layout": {
+      "overflow": 0,
+      "unlabeledButtons": 0,
+      "unlabeledInputs": 0,
+      "h1": []
+     },
+     "consoleErrors": [
+      "Failed to load resource: the server responded with a status of 400 (Bad Request)",
+      "Failed to load resource: the server responded with a status of 403 (Forbidden)",
+      "TypeError: Cannot read properties of undefined (reading 'map')\n    at u (http://localhost:3340/_next/static/chunks/app/(dashboard)/settings/permissions/page-5ffc4aa89409c990.js:1:4509)\n    at rE (http"
+     ],
+     "badResponses": [
+      "400 GET /_next/image?url=%2Flogo.png&w=48&q=75",
+      "403 GET /api/permissions/matrix"
+     ]
+    },
+    {
+     "route": "/settings/departments",
+     "idle": true,
+     "status": 200,
+     "finalPath": "/settings/departments",
+     "ms": 1342,
+     "lang": "ar",
+     "latin": [
+      "AN",
+      "QA Department Manager",
+      "DEPARTMENT_MANAGER",
+      "English",
+      "QA"
+     ],
+     "layout": {
+      "overflow": 0,
+      "unlabeledButtons": 2,
+      "unlabeledInputs": 1,
+      "h1": [
+       "لوحة التحكم",
+       "الإعدادات"
+      ]
+     },
+     "consoleErrors": [
+      "Failed to load resource: the server responded with a status of 400 (Bad Request)"
+     ],
+     "badResponses": [
+      "400 GET /_next/image?url=%2Flogo.png&w=48&q=75"
+     ]
+    },
+    {
+     "route": "/users",
+     "idle": true,
+     "status": 200,
+     "finalPath": "/users",
+     "ms": 1326,
+     "lang": "ar",
+     "latin": [
+      "AN",
+      "QA Department Manager",
+      "DEPARTMENT_MANAGER",
+      "English",
+      "QA"
+     ],
+     "layout": {
+      "overflow": 0,
+      "unlabeledButtons": 2,
+      "unlabeledInputs": 1,
+      "h1": [
+       "المستخدمون"
+      ]
+     },
+     "consoleErrors": [
+      "Failed to load resource: the server responded with a status of 400 (Bad Request)"
+     ],
+     "badResponses": [
+      "400 GET /_next/image?url=%2Flogo.png&w=48&q=75"
+     ]
+    },
+    {
+     "route": "/tasks/cmx27zeok0180v27oyx2mzbd5",
+     "idle": true,
+     "status": 200,
+     "finalPath": "/tasks/cmx27zeok0180v27oyx2mzbd5",
+     "ms": 1379,
+     "lang": "ar",
+     "latin": [
+      "AN",
+      "QA Department Manager",
+      "DEPARTMENT_MANAGER",
+      "English",
+      "QA",
+      "توقيت الرياض (UTC+3)",
+      "Volume fixture rejection"
+     ],
+     "layout": {
+      "overflow": 0,
+      "unlabeledButtons": 2,
+      "unlabeledInputs": 1,
+      "h1": [
+       "المهام",
+       "مهمة حجم 200"
+      ]
+     },
+     "consoleErrors": [
+      "Failed to load resource: the server responded with a status of 400 (Bad Request)"
+     ],
+     "badResponses": [
+      "400 GET /_next/image?url=%2Flogo.png&w=48&q=75"
+     ]
+    }
+   ]
+  },
+  {
+   "role": "EMPLOYEE",
+   "lang": "ar",
+   "viewport": {
+    "width": 1366,
+    "height": 860
+   },
+   "landing": {
+    "path": "/"
+   },
+   "sidebar": [
+    "/",
+    "/clients",
+    "/cases",
+    "/matters",
+    "/tasks",
+    "/work-logs",
+    "/calendar",
+    "/files",
+    "/notifications"
+   ],
+   "pages": [
+    {
+     "route": "/",
+     "idle": true,
+     "status": 200,
+     "finalPath": "/",
+     "ms": 1445,
+     "lang": "ar",
+     "latin": [
+      "AN",
+      "QA Employee",
+      "EMPLOYEE",
+      "English",
+      "QA"
+     ],
+     "layout": {
+      "overflow": 0,
+      "unlabeledButtons": 2,
+      "unlabeledInputs": 1,
+      "h1": [
+       "لوحة التحكم"
+      ]
+     },
+     "consoleErrors": [
+      "Failed to load resource: the server responded with a status of 400 (Bad Request)"
+     ],
+     "badResponses": [
+      "400 GET /_next/image?url=%2Flogo.png&w=48&q=75"
+     ]
+    },
+    {
+     "route": "/clients",
+     "idle": true,
+     "status": 200,
+     "finalPath": "/clients",
+     "ms": 1333,
+     "lang": "ar",
+     "latin": [
+      "AN",
+      "QA Employee",
+      "EMPLOYEE",
+      "English",
+      "QA",
+      "Name",
+      "Phone",
+      "Email",
+      "# Cases",
+      "Status"
+     ],
+     "layout": {
+      "overflow": 0,
+      "unlabeledButtons": 2,
+      "unlabeledInputs": 2,
+      "h1": [
+       "العملاء"
+      ]
+     },
+     "consoleErrors": [
+      "Failed to load resource: the server responded with a status of 400 (Bad Request)"
+     ],
+     "badResponses": [
+      "400 GET /_next/image?url=%2Flogo.png&w=48&q=75"
+     ]
+    },
+    {
+     "route": "/cases",
+     "idle": true,
+     "status": 200,
+     "finalPath": "/cases",
+     "ms": 1604,
+     "lang": "ar",
+     "latin": [
+      "AN",
+      "QA Employee",
+      "EMPLOYEE",
+      "English",
+      "QA",
+      "Status",
+      "Priority",
+      "Assigned",
+      "QA-1795979768791",
+      "Commercial dispute — QA",
+      "Al-Fulani Trading & Contracting Holding Company",
+      "OPEN",
+      "HIGH"
+     ],
+     "layout": {
+      "overflow": 0,
+      "unlabeledButtons": 2,
+      "unlabeledInputs": 1,
+      "h1": [
+       "القضايا"
+      ]
+     },
+     "consoleErrors": [
+      "Failed to load resource: the server responded with a status of 400 (Bad Request)",
+      "Failed to load resource: the server responded with a status of 403 (Forbidden)"
+     ],
+     "badResponses": [
+      "400 GET /_next/image?url=%2Flogo.png&w=48&q=75",
+      "403 GET /api/users"
+     ]
+    },
+    {
+     "route": "/matters",
+     "idle": true,
+     "status": 200,
+     "finalPath": "/matters",
+     "ms": 1639,
+     "lang": "ar",
+     "latin": [
+      "AN",
+      "QA Employee",
+      "EMPLOYEE",
+      "English",
+      "QA",
+      "placeholder: search"
+     ],
+     "layout": {
+      "overflow": 0,
+      "unlabeledButtons": 2,
+      "unlabeledInputs": 2,
+      "h1": [
+       "المسائل",
+       "المسائل"
+      ]
+     },
+     "consoleErrors": [
+      "Failed to load resource: the server responded with a status of 400 (Bad Request)"
+     ],
+     "badResponses": [
+      "400 GET /_next/image?url=%2Flogo.png&w=48&q=75"
+     ]
+    },
+    {
+     "route": "/tasks",
+     "idle": true,
+     "status": 200,
+     "finalPath": "/tasks",
+     "ms": 3895,
+     "lang": "ar",
+     "latin": [
+      "AN",
+      "QA Employee",
+      "EMPLOYEE",
+      "English",
+      "QA"
+     ],
+     "layout": {
+      "overflow": 0,
+      "unlabeledButtons": 2,
+      "unlabeledInputs": 1,
+      "h1": [
+       "المهام",
+       "المهام"
+      ]
+     },
+     "consoleErrors": [
+      "Failed to load resource: the server responded with a status of 400 (Bad Request)"
+     ],
+     "badResponses": [
+      "400 GET /_next/image?url=%2Flogo.png&w=48&q=75"
+     ]
+    },
+    {
+     "route": "/approvals",
+     "idle": true,
+     "status": 200,
+     "finalPath": "/approvals",
+     "ms": 1258,
+     "lang": "ar",
+     "latin": [
+      "AN",
+      "QA Employee",
+      "EMPLOYEE",
+      "English",
+      "QA"
+     ],
+     "layout": {
+      "overflow": 0,
+      "unlabeledButtons": 2,
+      "unlabeledInputs": 1,
+      "h1": [
+       "لوحة التحكم"
+      ]
+     },
+     "consoleErrors": [
+      "Failed to load resource: the server responded with a status of 400 (Bad Request)"
+     ],
+     "badResponses": [
+      "400 GET /_next/image?url=%2Flogo.png&w=48&q=75"
+     ]
+    },
+    {
+     "route": "/work-logs",
+     "idle": true,
+     "status": 200,
+     "finalPath": "/work-logs",
+     "ms": 1288,
+     "lang": "ar",
+     "latin": [
+      "AN",
+      "QA Employee",
+      "EMPLOYEE",
+      "English",
+      "QA"
+     ],
+     "layout": {
+      "overflow": 0,
+      "unlabeledButtons": 2,
+      "unlabeledInputs": 7,
+      "h1": [
+       "سجلات العمل"
+      ]
+     },
+     "consoleErrors": [
+      "Failed to load resource: the server responded with a status of 400 (Bad Request)"
+     ],
+     "badResponses": [
+      "400 GET /_next/image?url=%2Flogo.png&w=48&q=75"
+     ]
+    },
+    {
+     "route": "/work-logs/my-logs",
+     "idle": true,
+     "status": 200,
+     "finalPath": "/work-logs/my-logs",
+     "ms": 1294,
+     "lang": "ar",
+     "latin": [
+      "AN",
+      "QA Employee",
+      "EMPLOYEE",
+      "English",
+      "QA",
+      "Date",
+      "Client",
+      "Case",
+      "Type",
+      "Hours",
+      "Approved",
+      "Total hours:"
+     ],
+     "layout": {
+      "overflow": 0,
+      "unlabeledButtons": 2,
+      "unlabeledInputs": 1,
+      "h1": [
+       "لوحة التحكم"
+      ]
+     },
+     "consoleErrors": [
+      "Failed to load resource: the server responded with a status of 400 (Bad Request)"
+     ],
+     "badResponses": [
+      "400 GET /_next/image?url=%2Flogo.png&w=48&q=75"
+     ]
+    },
+    {
+     "route": "/work-logs/dashboard",
+     "idle": true,
+     "status": 200,
+     "finalPath": "/work-logs/dashboard",
+     "ms": 1306,
+     "lang": "ar",
+     "latin": [
+      "AN",
+      "QA Employee",
+      "EMPLOYEE",
+      "English",
+      "QA"
+     ],
+     "layout": {
+      "overflow": 0,
+      "unlabeledButtons": 2,
+      "unlabeledInputs": 1,
+      "h1": [
+       "لوحة التحكم"
+      ]
+     },
+     "consoleErrors": [
+      "Failed to load resource: the server responded with a status of 400 (Bad Request)",
+      "Failed to load resource: the server responded with a status of 403 (Forbidden)"
+     ],
+     "badResponses": [
+      "400 GET /_next/image?url=%2Flogo.png&w=48&q=75",
+      "403 GET /api/reports?type=employee"
+     ]
+    },
+    {
+     "route": "/calendar",
+     "idle": true,
+     "status": 200,
+     "finalPath": "/calendar",
+     "ms": 1264,
+     "lang": "ar",
+     "latin": [
+      "AN",
+      "QA Employee",
+      "EMPLOYEE",
+      "English",
+      "QA"
+     ],
+     "layout": {
+      "overflow": 0,
+      "unlabeledButtons": 2,
+      "unlabeledInputs": 1,
+      "h1": [
+       "التقويم"
+      ]
+     },
+     "consoleErrors": [
+      "Failed to load resource: the server responded with a status of 400 (Bad Request)"
+     ],
+     "badResponses": [
+      "400 GET /_next/image?url=%2Flogo.png&w=48&q=75"
+     ]
+    },
+    {
+     "route": "/files",
+     "idle": true,
+     "status": 200,
+     "finalPath": "/files",
+     "ms": 1330,
+     "lang": "ar",
+     "latin": [
+      "AN",
+      "QA Employee",
+      "EMPLOYEE",
+      "English",
+      "QA"
+     ],
+     "layout": {
+      "overflow": 0,
+      "unlabeledButtons": 2,
+      "unlabeledInputs": 1,
+      "h1": [
+       "الملفات"
+      ]
+     },
+     "consoleErrors": [
+      "Failed to load resource: the server responded with a status of 400 (Bad Request)"
+     ],
+     "badResponses": [
+      "400 GET /_next/image?url=%2Flogo.png&w=48&q=75"
+     ]
+    },
+    {
+     "route": "/services",
+     "idle": true,
+     "status": 200,
+     "finalPath": "/services",
+     "ms": 1294,
+     "lang": "ar",
+     "latin": [
+      "AN",
+      "QA Employee",
+      "EMPLOYEE",
+      "English",
+      "QA"
+     ],
+     "layout": {
+      "overflow": 0,
+      "unlabeledButtons": 2,
+      "unlabeledInputs": 1,
+      "h1": [
+       "أنواع العمل"
+      ]
+     },
+     "consoleErrors": [
+      "Failed to load resource: the server responded with a status of 400 (Bad Request)"
+     ],
+     "badResponses": [
+      "400 GET /_next/image?url=%2Flogo.png&w=48&q=75"
+     ]
+    },
+    {
+     "route": "/hr-reports",
+     "idle": true,
+     "status": 200,
+     "finalPath": "/",
+     "ms": 1314,
+     "lang": "ar",
+     "latin": [
+      "AN",
+      "QA Employee",
+      "EMPLOYEE",
+      "English",
+      "QA"
+     ],
+     "layout": {
+      "overflow": 0,
+      "unlabeledButtons": 2,
+      "unlabeledInputs": 1,
+      "h1": [
+       "لوحة التحكم"
+      ]
+     },
+     "consoleErrors": [
+      "Failed to load resource: the server responded with a status of 400 (Bad Request)",
+      "Failed to load resource: the server responded with a status of 404 (Not Found)",
+      "pageerror: Failed to execute 'json' on 'Response': Unexpected end of JSON input"
+     ],
+     "badResponses": [
+      "400 GET /_next/image?url=%2Flogo.png&w=48&q=75",
+      "404 GET /api/auth/users"
+     ]
+    },
+    {
+     "route": "/audit-log",
+     "idle": true,
+     "status": 200,
+     "finalPath": "/audit-log",
+     "ms": 1274,
+     "lang": "ar",
+     "latin": [
+      "AN",
+      "QA Employee",
+      "EMPLOYEE",
+      "English",
+      "QA"
+     ],
+     "layout": {
+      "overflow": 0,
+      "unlabeledButtons": 2,
+      "unlabeledInputs": 1,
+      "h1": [
+       "سجل التدقيق"
+      ]
+     },
+     "consoleErrors": [
+      "Failed to load resource: the server responded with a status of 400 (Bad Request)",
+      "Failed to load resource: the server responded with a status of 403 (Forbidden)"
+     ],
+     "badResponses": [
+      "400 GET /_next/image?url=%2Flogo.png&w=48&q=75",
+      "403 GET /api/audit-log"
+     ]
+    },
+    {
+     "route": "/conflict-check",
+     "idle": true,
+     "status": 200,
+     "finalPath": "/conflict-check",
+     "ms": 1246,
+     "lang": "ar",
+     "latin": [
+      "AN",
+      "QA Employee",
+      "EMPLOYEE",
+      "English",
+      "QA"
+     ],
+     "layout": {
+      "overflow": 0,
+      "unlabeledButtons": 2,
+      "unlabeledInputs": 2,
+      "h1": [
+       "فحص التعارض"
+      ]
+     },
+     "consoleErrors": [
+      "Failed to load resource: the server responded with a status of 400 (Bad Request)"
+     ],
+     "badResponses": [
+      "400 GET /_next/image?url=%2Flogo.png&w=48&q=75"
+     ]
+    },
+    {
+     "route": "/notifications",
+     "idle": true,
+     "status": 200,
+     "finalPath": "/notifications",
+     "ms": 1297,
+     "lang": "ar",
+     "latin": [
+      "AN",
+      "QA Employee",
+      "EMPLOYEE",
+      "English",
+      "QA",
+      "Mark all read"
+     ],
+     "layout": {
+      "overflow": 0,
+      "unlabeledButtons": 2,
+      "unlabeledInputs": 1,
+      "h1": [
+       "الإشعارات"
+      ]
+     },
+     "consoleErrors": [
+      "Failed to load resource: the server responded with a status of 400 (Bad Request)"
+     ],
+     "badResponses": [
+      "400 GET /_next/image?url=%2Flogo.png&w=48&q=75"
+     ]
+    },
+    {
+     "route": "/settings",
+     "idle": true,
+     "status": 200,
+     "finalPath": "/settings",
+     "ms": 1278,
+     "lang": "ar",
+     "latin": [
+      "AN",
+      "QA Employee",
+      "EMPLOYEE",
+      "English",
+      "QA"
+     ],
+     "layout": {
+      "overflow": 0,
+      "unlabeledButtons": 2,
+      "unlabeledInputs": 1,
+      "h1": [
+       "الإعدادات",
+       "الإعدادات"
+      ]
+     },
+     "consoleErrors": [
+      "Failed to load resource: the server responded with a status of 400 (Bad Request)"
+     ],
+     "badResponses": [
+      "400 GET /_next/image?url=%2Flogo.png&w=48&q=75"
+     ]
+    },
+    {
+     "route": "/settings/users",
+     "idle": true,
+     "status": 200,
+     "finalPath": "/settings/users",
+     "ms": 1304,
+     "lang": "ar",
+     "latin": [
+      "AN",
+      "QA Employee",
+      "EMPLOYEE",
+      "English",
+      "QA"
+     ],
+     "layout": {
+      "overflow": 0,
+      "unlabeledButtons": 2,
+      "unlabeledInputs": 1,
+      "h1": [
+       "لوحة التحكم",
+       "الإعدادات"
+      ]
+     },
+     "consoleErrors": [
+      "Failed to load resource: the server responded with a status of 400 (Bad Request)"
+     ],
+     "badResponses": [
+      "400 GET /_next/image?url=%2Flogo.png&w=48&q=75"
+     ]
+    },
+    {
+     "route": "/settings/permissions",
+     "idle": true,
+     "status": 200,
+     "finalPath": "/settings/permissions",
+     "ms": 1550,
+     "lang": "",
+     "latin": [],
+     "layout": {
+      "overflow": 0,
+      "unlabeledButtons": 0,
+      "unlabeledInputs": 0,
+      "h1": []
+     },
+     "consoleErrors": [
+      "Failed to load resource: the server responded with a status of 400 (Bad Request)",
+      "Failed to load resource: the server responded with a status of 403 (Forbidden)",
+      "TypeError: Cannot read properties of undefined (reading 'map')\n    at u (http://localhost:3340/_next/static/chunks/app/(dashboard)/settings/permissions/page-5ffc4aa89409c990.js:1:4509)\n    at rE (http"
+     ],
+     "badResponses": [
+      "400 GET /_next/image?url=%2Flogo.png&w=48&q=75",
+      "403 GET /api/permissions/matrix"
+     ]
+    },
+    {
+     "route": "/settings/departments",
+     "idle": true,
+     "status": 200,
+     "finalPath": "/settings/departments",
+     "ms": 1307,
+     "lang": "ar",
+     "latin": [
+      "AN",
+      "QA Employee",
+      "EMPLOYEE",
+      "English",
+      "QA"
+     ],
+     "layout": {
+      "overflow": 0,
+      "unlabeledButtons": 2,
+      "unlabeledInputs": 1,
+      "h1": [
+       "لوحة التحكم",
+       "الإعدادات"
+      ]
+     },
+     "consoleErrors": [
+      "Failed to load resource: the server responded with a status of 400 (Bad Request)"
+     ],
+     "badResponses": [
+      "400 GET /_next/image?url=%2Flogo.png&w=48&q=75"
+     ]
+    },
+    {
+     "route": "/users",
+     "idle": true,
+     "status": 200,
+     "finalPath": "/users",
+     "ms": 1276,
+     "lang": "ar",
+     "latin": [
+      "AN",
+      "QA Employee",
+      "EMPLOYEE",
+      "English",
+      "QA"
+     ],
+     "layout": {
+      "overflow": 0,
+      "unlabeledButtons": 2,
+      "unlabeledInputs": 1,
+      "h1": [
+       "المستخدمون"
+      ]
+     },
+     "consoleErrors": [
+      "Failed to load resource: the server responded with a status of 400 (Bad Request)"
+     ],
+     "badResponses": [
+      "400 GET /_next/image?url=%2Flogo.png&w=48&q=75"
+     ]
+    },
+    {
+     "route": "/tasks/cmx27zeo0012hv27o5y1t9gxz",
+     "idle": true,
+     "status": 200,
+     "finalPath": "/tasks/cmx27zeo0012hv27o5y1t9gxz",
+     "ms": 1572,
+     "lang": "ar",
+     "latin": [
+      "AN",
+      "QA Employee",
+      "EMPLOYEE",
+      "English",
+      "QA",
+      "توقيت الرياض (UTC+3)"
+     ],
+     "layout": {
+      "overflow": 0,
+      "unlabeledButtons": 2,
+      "unlabeledInputs": 1,
+      "h1": [
+       "المهام",
+       "مهمة حجم 1"
+      ]
+     },
+     "consoleErrors": [
+      "Failed to load resource: the server responded with a status of 400 (Bad Request)"
+     ],
+     "badResponses": [
+      "400 GET /_next/image?url=%2Flogo.png&w=48&q=75"
+     ]
+    }
+   ]
+  },
+  {
+   "role": "ACCOUNTANT",
+   "lang": "ar",
+   "viewport": {
+    "width": 1366,
+    "height": 860
+   },
+   "landing": {
+    "path": "/"
+   },
+   "sidebar": [
+    "/",
+    "/clients",
+    "/cases",
+    "/matters",
+    "/tasks",
+    "/work-logs",
+    "/calendar",
+    "/files",
+    "/notifications"
+   ],
+   "pages": [
+    {
+     "route": "/",
+     "idle": true,
+     "status": 200,
+     "finalPath": "/",
+     "ms": 1311,
+     "lang": "ar",
+     "latin": [
+      "AN",
+      "QA Accountant",
+      "ACCOUNTANT",
+      "English",
+      "QA"
+     ],
+     "layout": {
+      "overflow": 0,
+      "unlabeledButtons": 2,
+      "unlabeledInputs": 1,
+      "h1": [
+       "لوحة التحكم"
+      ]
+     },
+     "consoleErrors": [
+      "Failed to load resource: the server responded with a status of 400 (Bad Request)"
+     ],
+     "badResponses": [
+      "400 GET /_next/image?url=%2Flogo.png&w=48&q=75"
+     ]
+    },
+    {
+     "route": "/clients",
+     "idle": true,
+     "status": 200,
+     "finalPath": "/clients",
+     "ms": 1302,
+     "lang": "ar",
+     "latin": [
+      "AN",
+      "QA Accountant",
+      "ACCOUNTANT",
+      "English",
+      "QA",
+      "Name",
+      "Phone",
+      "Email",
+      "# Cases",
+      "Status"
+     ],
+     "layout": {
+      "overflow": 0,
+      "unlabeledButtons": 2,
+      "unlabeledInputs": 2,
+      "h1": [
+       "العملاء"
+      ]
+     },
+     "consoleErrors": [
+      "Failed to load resource: the server responded with a status of 400 (Bad Request)",
+      "Failed to load resource: the server responded with a status of 403 (Forbidden)"
+     ],
+     "badResponses": [
+      "400 GET /_next/image?url=%2Flogo.png&w=48&q=75",
+      "403 GET /api/clients?"
+     ]
+    },
+    {
+     "route": "/cases",
+     "idle": true,
+     "status": 200,
+     "finalPath": "/cases",
+     "ms": 1291,
+     "lang": "ar",
+     "latin": [
+      "AN",
+      "QA Accountant",
+      "ACCOUNTANT",
+      "English",
+      "QA",
+      "Status",
+      "Priority",
+      "Assigned"
+     ],
+     "layout": {
+      "overflow": 0,
+      "unlabeledButtons": 2,
+      "unlabeledInputs": 1,
+      "h1": [
+       "القضايا"
+      ]
+     },
+     "consoleErrors": [
+      "Failed to load resource: the server responded with a status of 400 (Bad Request)",
+      "Failed to load resource: the server responded with a status of 403 (Forbidden)",
+      "Failed to load resource: the server responded with a status of 403 (Forbidden)",
+      "Failed to load resource: the server responded with a status of 403 (Forbidden)"
+     ],
+     "badResponses": [
+      "400 GET /_next/image?url=%2Flogo.png&w=48&q=75",
+      "403 GET /api/cases",
+      "403 GET /api/clients",
+      "403 GET /api/users"
+     ]
+    },
+    {
+     "route": "/matters",
+     "idle": true,
+     "status": 200,
+     "finalPath": "/matters",
+     "ms": 1276,
+     "lang": "ar",
+     "latin": [
+      "AN",
+      "QA Accountant",
+      "ACCOUNTANT",
+      "English",
+      "QA",
+      "placeholder: search"
+     ],
+     "layout": {
+      "overflow": 0,
+      "unlabeledButtons": 2,
+      "unlabeledInputs": 2,
+      "h1": [
+       "المسائل",
+       "المسائل"
+      ]
+     },
+     "consoleErrors": [
+      "Failed to load resource: the server responded with a status of 400 (Bad Request)",
+      "Failed to load resource: the server responded with a status of 403 (Forbidden)",
+      "Failed to load resource: the server responded with a status of 403 (Forbidden)"
+     ],
+     "badResponses": [
+      "400 GET /_next/image?url=%2Flogo.png&w=48&q=75",
+      "403 GET /api/matters?",
+      "403 GET /api/clients"
+     ]
+    },
+    {
+     "route": "/tasks",
+     "idle": true,
+     "status": 200,
+     "finalPath": "/tasks",
+     "ms": 1526,
+     "lang": "ar",
+     "latin": [
+      "AN",
+      "QA Accountant",
+      "ACCOUNTANT",
+      "English",
+      "QA"
+     ],
+     "layout": {
+      "overflow": 0,
+      "unlabeledButtons": 2,
+      "unlabeledInputs": 1,
+      "h1": [
+       "المهام",
+       "المهام"
+      ]
+     },
+     "consoleErrors": [
+      "Failed to load resource: the server responded with a status of 400 (Bad Request)"
+     ],
+     "badResponses": [
+      "400 GET /_next/image?url=%2Flogo.png&w=48&q=75"
+     ]
+    },
+    {
+     "route": "/approvals",
+     "idle": true,
+     "status": 200,
+     "finalPath": "/approvals",
+     "ms": 1264,
+     "lang": "ar",
+     "latin": [
+      "AN",
+      "QA Accountant",
+      "ACCOUNTANT",
+      "English",
+      "QA"
+     ],
+     "layout": {
+      "overflow": 0,
+      "unlabeledButtons": 2,
+      "unlabeledInputs": 1,
+      "h1": [
+       "لوحة التحكم"
+      ]
+     },
+     "consoleErrors": [
+      "Failed to load resource: the server responded with a status of 400 (Bad Request)"
+     ],
+     "badResponses": [
+      "400 GET /_next/image?url=%2Flogo.png&w=48&q=75"
+     ]
+    },
+    {
+     "route": "/work-logs",
+     "idle": true,
+     "status": 200,
+     "finalPath": "/work-logs",
+     "ms": 1293,
+     "lang": "ar",
+     "latin": [
+      "AN",
+      "QA Accountant",
+      "ACCOUNTANT",
+      "English",
+      "QA"
+     ],
+     "layout": {
+      "overflow": 0,
+      "unlabeledButtons": 2,
+      "unlabeledInputs": 7,
+      "h1": [
+       "سجلات العمل"
+      ]
+     },
+     "consoleErrors": [
+      "Failed to load resource: the server responded with a status of 400 (Bad Request)",
+      "Failed to load resource: the server responded with a status of 403 (Forbidden)",
+      "Failed to load resource: the server responded with a status of 403 (Forbidden)"
+     ],
+     "badResponses": [
+      "400 GET /_next/image?url=%2Flogo.png&w=48&q=75",
+      "403 GET /api/clients",
+      "403 GET /api/cases"
+     ]
+    },
+    {
+     "route": "/work-logs/my-logs",
+     "idle": true,
+     "status": 200,
+     "finalPath": "/work-logs/my-logs",
+     "ms": 1627,
+     "lang": "ar",
+     "latin": [
+      "AN",
+      "QA Accountant",
+      "ACCOUNTANT",
+      "English",
+      "QA",
+      "Date",
+      "Client",
+      "Case",
+      "Type",
+      "Hours",
+      "Approved",
+      "Total hours:"
+     ],
+     "layout": {
+      "overflow": 0,
+      "unlabeledButtons": 2,
+      "unlabeledInputs": 1,
+      "h1": [
+       "لوحة التحكم"
+      ]
+     },
+     "consoleErrors": [
+      "Failed to load resource: the server responded with a status of 400 (Bad Request)"
+     ],
+     "badResponses": [
+      "400 GET /_next/image?url=%2Flogo.png&w=48&q=75"
+     ]
+    },
+    {
+     "route": "/work-logs/dashboard",
+     "idle": true,
+     "status": 200,
+     "finalPath": "/work-logs/dashboard",
+     "ms": 1548,
+     "lang": "ar",
+     "latin": [
+      "AN",
+      "QA Accountant",
+      "ACCOUNTANT",
+      "English",
+      "QA"
+     ],
+     "layout": {
+      "overflow": 0,
+      "unlabeledButtons": 2,
+      "unlabeledInputs": 1,
+      "h1": [
+       "لوحة التحكم"
+      ]
+     },
+     "consoleErrors": [
+      "Failed to load resource: the server responded with a status of 400 (Bad Request)",
+      "Failed to load resource: the server responded with a status of 403 (Forbidden)"
+     ],
+     "badResponses": [
+      "400 GET /_next/image?url=%2Flogo.png&w=48&q=75",
+      "403 GET /api/reports?type=employee"
+     ]
+    },
+    {
+     "route": "/calendar",
+     "idle": true,
+     "status": 200,
+     "finalPath": "/calendar",
+     "ms": 2191,
+     "lang": "ar",
+     "latin": [
+      "AN",
+      "QA Accountant",
+      "ACCOUNTANT",
+      "English",
+      "QA"
+     ],
+     "layout": {
+      "overflow": 0,
+      "unlabeledButtons": 2,
+      "unlabeledInputs": 1,
+      "h1": [
+       "التقويم"
+      ]
+     },
+     "consoleErrors": [
+      "Failed to load resource: the server responded with a status of 400 (Bad Request)"
+     ],
+     "badResponses": [
+      "400 GET /_next/image?url=%2Flogo.png&w=48&q=75"
+     ]
+    },
+    {
+     "route": "/files",
+     "idle": true,
+     "status": 200,
+     "finalPath": "/files",
+     "ms": 3855,
+     "lang": "ar",
+     "latin": [
+      "AN",
+      "QA Accountant",
+      "ACCOUNTANT",
+      "English",
+      "QA"
+     ],
+     "layout": {
+      "overflow": 0,
+      "unlabeledButtons": 2,
+      "unlabeledInputs": 1,
+      "h1": [
+       "الملفات"
+      ]
+     },
+     "consoleErrors": [
+      "Failed to load resource: the server responded with a status of 400 (Bad Request)",
+      "Failed to load resource: the server responded with a status of 403 (Forbidden)"
+     ],
+     "badResponses": [
+      "400 GET /_next/image?url=%2Flogo.png&w=48&q=75",
+      "403 GET /api/files"
+     ]
+    },
+    {
+     "route": "/services",
+     "idle": true,
+     "status": 200,
+     "finalPath": "/services",
+     "ms": 2504,
+     "lang": "ar",
+     "latin": [
+      "AN",
+      "QA Accountant",
+      "ACCOUNTANT",
+      "English",
+      "QA"
+     ],
+     "layout": {
+      "overflow": 0,
+      "unlabeledButtons": 2,
+      "unlabeledInputs": 1,
+      "h1": [
+       "أنواع العمل"
+      ]
+     },
+     "consoleErrors": [
+      "Failed to load resource: the server responded with a status of 400 (Bad Request)"
+     ],
+     "badResponses": [
+      "400 GET /_next/image?url=%2Flogo.png&w=48&q=75"
+     ]
+    },
+    {
+     "route": "/hr-reports",
+     "idle": true,
+     "status": 200,
+     "finalPath": "/",
+     "ms": 2357,
+     "lang": "ar",
+     "latin": [
+      "AN",
+      "QA Accountant",
+      "ACCOUNTANT",
+      "English",
+      "QA"
+     ],
+     "layout": {
+      "overflow": 0,
+      "unlabeledButtons": 2,
+      "unlabeledInputs": 1,
+      "h1": [
+       "لوحة التحكم"
+      ]
+     },
+     "consoleErrors": [
+      "Failed to load resource: the server responded with a status of 400 (Bad Request)",
+      "Failed to load resource: the server responded with a status of 404 (Not Found)",
+      "pageerror: Failed to execute 'json' on 'Response': Unexpected end of JSON input"
+     ],
+     "badResponses": [
+      "400 GET /_next/image?url=%2Flogo.png&w=48&q=75",
+      "404 GET /api/auth/users"
+     ]
+    },
+    {
+     "route": "/audit-log",
+     "idle": true,
+     "status": 200,
+     "finalPath": "/audit-log",
+     "ms": 1873,
+     "lang": "ar",
+     "latin": [
+      "AN",
+      "QA Accountant",
+      "ACCOUNTANT",
+      "English",
+      "QA"
+     ],
+     "layout": {
+      "overflow": 0,
+      "unlabeledButtons": 2,
+      "unlabeledInputs": 1,
+      "h1": [
+       "سجل التدقيق"
+      ]
+     },
+     "consoleErrors": [
+      "Failed to load resource: the server responded with a status of 400 (Bad Request)",
+      "Failed to load resource: the server responded with a status of 403 (Forbidden)"
+     ],
+     "badResponses": [
+      "400 GET /_next/image?url=%2Flogo.png&w=48&q=75",
+      "403 GET /api/audit-log"
+     ]
+    },
+    {
+     "route": "/conflict-check",
+     "idle": true,
+     "status": 200,
+     "finalPath": "/conflict-check",
+     "ms": 1916,
+     "lang": "ar",
+     "latin": [
+      "AN",
+      "QA Accountant",
+      "ACCOUNTANT",
+      "English",
+      "QA"
+     ],
+     "layout": {
+      "overflow": 0,
+      "unlabeledButtons": 2,
+      "unlabeledInputs": 2,
+      "h1": [
+       "فحص التعارض"
+      ]
+     },
+     "consoleErrors": [
+      "Failed to load resource: the server responded with a status of 400 (Bad Request)"
+     ],
+     "badResponses": [
+      "400 GET /_next/image?url=%2Flogo.png&w=48&q=75"
+     ]
+    },
+    {
+     "route": "/notifications",
+     "idle": true,
+     "status": 200,
+     "finalPath": "/notifications",
+     "ms": 2039,
+     "lang": "ar",
+     "latin": [
+      "AN",
+      "QA Accountant",
+      "ACCOUNTANT",
+      "English",
+      "QA",
+      "Mark all read"
+     ],
+     "layout": {
+      "overflow": 0,
+      "unlabeledButtons": 2,
+      "unlabeledInputs": 1,
+      "h1": [
+       "الإشعارات"
+      ]
+     },
+     "consoleErrors": [
+      "Failed to load resource: the server responded with a status of 400 (Bad Request)"
+     ],
+     "badResponses": [
+      "400 GET /_next/image?url=%2Flogo.png&w=48&q=75"
+     ]
+    },
+    {
+     "route": "/settings",
+     "idle": true,
+     "status": 200,
+     "finalPath": "/settings",
+     "ms": 1893,
+     "lang": "ar",
+     "latin": [
+      "AN",
+      "QA Accountant",
+      "ACCOUNTANT",
+      "English",
+      "QA"
+     ],
+     "layout": {
+      "overflow": 0,
+      "unlabeledButtons": 2,
+      "unlabeledInputs": 1,
+      "h1": [
+       "الإعدادات",
+       "الإعدادات"
+      ]
+     },
+     "consoleErrors": [
+      "Failed to load resource: the server responded with a status of 400 (Bad Request)"
+     ],
+     "badResponses": [
+      "400 GET /_next/image?url=%2Flogo.png&w=48&q=75"
+     ]
+    },
+    {
+     "route": "/settings/users",
+     "idle": true,
+     "status": 200,
+     "finalPath": "/settings/users",
+     "ms": 2004,
+     "lang": "ar",
+     "latin": [
+      "AN",
+      "QA Accountant",
+      "ACCOUNTANT",
+      "English",
+      "QA"
+     ],
+     "layout": {
+      "overflow": 0,
+      "unlabeledButtons": 2,
+      "unlabeledInputs": 1,
+      "h1": [
+       "لوحة التحكم",
+       "الإعدادات"
+      ]
+     },
+     "consoleErrors": [
+      "Failed to load resource: the server responded with a status of 400 (Bad Request)"
+     ],
+     "badResponses": [
+      "400 GET /_next/image?url=%2Flogo.png&w=48&q=75"
+     ]
+    },
+    {
+     "route": "/settings/permissions",
+     "idle": true,
+     "status": 200,
+     "finalPath": "/settings/permissions",
+     "ms": 1519,
+     "lang": "",
+     "latin": [],
+     "layout": {
+      "overflow": 0,
+      "unlabeledButtons": 0,
+      "unlabeledInputs": 0,
+      "h1": []
+     },
+     "consoleErrors": [
+      "Failed to load resource: the server responded with a status of 400 (Bad Request)",
+      "Failed to load resource: the server responded with a status of 403 (Forbidden)",
+      "TypeError: Cannot read properties of undefined (reading 'map')\n    at u (http://localhost:3340/_next/static/chunks/app/(dashboard)/settings/permissions/page-5ffc4aa89409c990.js:1:4509)\n    at rE (http"
+     ],
+     "badResponses": [
+      "400 GET /_next/image?url=%2Flogo.png&w=48&q=75",
+      "403 GET /api/permissions/matrix"
+     ]
+    },
+    {
+     "route": "/settings/departments",
+     "idle": true,
+     "status": 200,
+     "finalPath": "/settings/departments",
+     "ms": 1646,
+     "lang": "ar",
+     "latin": [
+      "AN",
+      "QA Accountant",
+      "ACCOUNTANT",
+      "English",
+      "QA"
+     ],
+     "layout": {
+      "overflow": 0,
+      "unlabeledButtons": 2,
+      "unlabeledInputs": 1,
+      "h1": [
+       "لوحة التحكم",
+       "الإعدادات"
+      ]
+     },
+     "consoleErrors": [
+      "Failed to load resource: the server responded with a status of 400 (Bad Request)"
+     ],
+     "badResponses": [
+      "400 GET /_next/image?url=%2Flogo.png&w=48&q=75"
+     ]
+    },
+    {
+     "route": "/users",
+     "idle": true,
+     "status": 200,
+     "finalPath": "/users",
+     "ms": 1618,
+     "lang": "ar",
+     "latin": [
+      "AN",
+      "QA Accountant",
+      "ACCOUNTANT",
+      "English",
+      "QA"
+     ],
+     "layout": {
+      "overflow": 0,
+      "unlabeledButtons": 2,
+      "unlabeledInputs": 1,
+      "h1": [
+       "المستخدمون"
+      ]
+     },
+     "consoleErrors": [
+      "Failed to load resource: the server responded with a status of 400 (Bad Request)"
+     ],
+     "badResponses": [
+      "400 GET /_next/image?url=%2Flogo.png&w=48&q=75"
+     ]
+    },
+    {
+     "route": "/tasks/cmx27zeo0012jv27o9ds0oj9e",
+     "idle": true,
+     "status": 200,
+     "finalPath": "/tasks/cmx27zeo0012jv27o9ds0oj9e",
+     "ms": 1647,
+     "lang": "ar",
+     "latin": [
+      "AN",
+      "QA Accountant",
+      "ACCOUNTANT",
+      "English",
+      "QA",
+      "توقيت الرياض (UTC+3)"
+     ],
+     "layout": {
+      "overflow": 0,
+      "unlabeledButtons": 2,
+      "unlabeledInputs": 1,
+      "h1": [
+       "المهام",
+       "مهمة حجم 3"
+      ]
+     },
+     "consoleErrors": [
+      "Failed to load resource: the server responded with a status of 400 (Bad Request)"
+     ],
+     "badResponses": [
+      "400 GET /_next/image?url=%2Flogo.png&w=48&q=75"
+     ]
+    }
+   ]
+  },
+  {
+   "role": "PARTNER",
+   "lang": "en",
+   "viewport": {
+    "width": 1366,
+    "height": 860
+   },
+   "landing": {
+    "path": "/"
+   },
+   "sidebar": [
+    "/approvals",
+    "/",
+    "/clients",
+    "/cases",
+    "/matters",
+    "/tasks",
+    "/work-logs",
+    "/calendar",
+    "/files",
+    "/hr-reports",
+    "/audit-log",
+    "/conflict-check",
+    "/notifications",
+    "/users",
+    "/settings"
+   ],
+   "pages": [
+    {
+     "route": "/",
+     "idle": true,
+     "status": 200,
+     "finalPath": "/",
+     "ms": 1979,
+     "lang": "en",
+     "latin": [],
+     "layout": {
+      "overflow": 0,
+      "unlabeledButtons": 2,
+      "unlabeledInputs": 1,
+      "h1": [
+       "Dashboard"
+      ]
+     },
+     "consoleErrors": [
+      "Failed to load resource: the server responded with a status of 400 (Bad Request)"
+     ],
+     "badResponses": [
+      "400 GET /_next/image?url=%2Flogo.png&w=48&q=75"
+     ]
+    },
+    {
+     "route": "/clients",
+     "idle": true,
+     "status": 200,
+     "finalPath": "/clients",
+     "ms": 2109,
+     "lang": "en",
+     "latin": [],
+     "layout": {
+      "overflow": 0,
+      "unlabeledButtons": 2,
+      "unlabeledInputs": 2,
+      "h1": [
+       "Clients"
+      ]
+     },
+     "consoleErrors": [
+      "Failed to load resource: the server responded with a status of 400 (Bad Request)"
+     ],
+     "badResponses": [
+      "400 GET /_next/image?url=%2Flogo.png&w=48&q=75"
+     ]
+    },
+    {
+     "route": "/cases",
+     "idle": true,
+     "status": 200,
+     "finalPath": "/cases",
+     "ms": 2216,
+     "lang": "en",
+     "latin": [],
+     "layout": {
+      "overflow": 0,
+      "unlabeledButtons": 2,
+      "unlabeledInputs": 1,
+      "h1": [
+       "Cases"
+      ]
+     },
+     "consoleErrors": [
+      "Failed to load resource: the server responded with a status of 400 (Bad Request)"
+     ],
+     "badResponses": [
+      "400 GET /_next/image?url=%2Flogo.png&w=48&q=75"
+     ]
+    },
+    {
+     "route": "/matters",
+     "idle": true,
+     "status": 200,
+     "finalPath": "/matters",
+     "ms": 2143,
+     "lang": "en",
+     "latin": [],
+     "layout": {
+      "overflow": 0,
+      "unlabeledButtons": 2,
+      "unlabeledInputs": 2,
+      "h1": [
+       "Matters",
+       "Matters"
+      ]
+     },
+     "consoleErrors": [
+      "Failed to load resource: the server responded with a status of 400 (Bad Request)"
+     ],
+     "badResponses": [
+      "400 GET /_next/image?url=%2Flogo.png&w=48&q=75"
+     ]
+    },
+    {
+     "route": "/tasks",
+     "idle": true,
+     "status": 200,
+     "finalPath": "/tasks",
+     "ms": 3868,
+     "lang": "en",
+     "latin": [],
+     "layout": {
+      "overflow": 0,
+      "unlabeledButtons": 2,
+      "unlabeledInputs": 1,
+      "h1": [
+       "Tasks",
+       "Tasks"
+      ]
+     },
+     "consoleErrors": [
+      "Failed to load resource: the server responded with a status of 400 (Bad Request)"
+     ],
+     "badResponses": [
+      "400 GET /_next/image?url=%2Flogo.png&w=48&q=75"
+     ]
+    },
+    {
+     "route": "/approvals",
+     "idle": true,
+     "status": 200,
+     "finalPath": "/approvals",
+     "ms": 1777,
+     "lang": "en",
+     "latin": [],
+     "layout": {
+      "overflow": 0,
+      "unlabeledButtons": 2,
+      "unlabeledInputs": 1,
+      "h1": [
+       "Dashboard",
+       "Task approvals"
+      ]
+     },
+     "consoleErrors": [
+      "Failed to load resource: the server responded with a status of 400 (Bad Request)"
+     ],
+     "badResponses": [
+      "400 GET /_next/image?url=%2Flogo.png&w=48&q=75"
+     ]
+    },
+    {
+     "route": "/work-logs",
+     "idle": true,
+     "status": 200,
+     "finalPath": "/work-logs",
+     "ms": 1722,
+     "lang": "en",
+     "latin": [],
+     "layout": {
+      "overflow": 0,
+      "unlabeledButtons": 2,
+      "unlabeledInputs": 7,
+      "h1": [
+       "Work logs"
+      ]
+     },
+     "consoleErrors": [
+      "Failed to load resource: the server responded with a status of 400 (Bad Request)"
+     ],
+     "badResponses": [
+      "400 GET /_next/image?url=%2Flogo.png&w=48&q=75"
+     ]
+    },
+    {
+     "route": "/work-logs/my-logs",
+     "idle": true,
+     "status": 200,
+     "finalPath": "/work-logs/my-logs",
+     "ms": 1626,
+     "lang": "en",
+     "latin": [],
+     "layout": {
+      "overflow": 0,
+      "unlabeledButtons": 2,
+      "unlabeledInputs": 1,
+      "h1": [
+       "Dashboard"
+      ]
+     },
+     "consoleErrors": [
+      "Failed to load resource: the server responded with a status of 400 (Bad Request)"
+     ],
+     "badResponses": [
+      "400 GET /_next/image?url=%2Flogo.png&w=48&q=75"
+     ]
+    },
+    {
+     "route": "/work-logs/dashboard",
+     "idle": true,
+     "status": 200,
+     "finalPath": "/work-logs/dashboard",
+     "ms": 2334,
+     "lang": "en",
+     "latin": [],
+     "layout": {
+      "overflow": 0,
+      "unlabeledButtons": 2,
+      "unlabeledInputs": 1,
+      "h1": [
+       "Dashboard"
+      ]
+     },
+     "consoleErrors": [
+      "Failed to load resource: the server responded with a status of 400 (Bad Request)"
+     ],
+     "badResponses": [
+      "400 GET /_next/image?url=%2Flogo.png&w=48&q=75"
+     ]
+    },
+    {
+     "route": "/calendar",
+     "idle": true,
+     "status": 200,
+     "finalPath": "/calendar",
+     "ms": 1776,
+     "lang": "en",
+     "latin": [],
+     "layout": {
+      "overflow": 0,
+      "unlabeledButtons": 2,
+      "unlabeledInputs": 1,
+      "h1": [
+       "Calendar"
+      ]
+     },
+     "consoleErrors": [
+      "Failed to load resource: the server responded with a status of 400 (Bad Request)"
+     ],
+     "badResponses": [
+      "400 GET /_next/image?url=%2Flogo.png&w=48&q=75"
+     ]
+    },
+    {
+     "route": "/files",
+     "idle": true,
+     "status": 200,
+     "finalPath": "/files",
+     "ms": 1558,
+     "lang": "en",
+     "latin": [],
+     "layout": {
+      "overflow": 0,
+      "unlabeledButtons": 2,
+      "unlabeledInputs": 1,
+      "h1": [
+       "Files"
+      ]
+     },
+     "consoleErrors": [
+      "Failed to load resource: the server responded with a status of 400 (Bad Request)"
+     ],
+     "badResponses": [
+      "400 GET /_next/image?url=%2Flogo.png&w=48&q=75"
+     ]
+    },
+    {
+     "route": "/services",
+     "idle": true,
+     "status": 200,
+     "finalPath": "/services",
+     "ms": 1646,
+     "lang": "en",
+     "latin": [],
+     "layout": {
+      "overflow": 0,
+      "unlabeledButtons": 2,
+      "unlabeledInputs": 1,
+      "h1": [
+       "Work types"
+      ]
+     },
+     "consoleErrors": [
+      "Failed to load resource: the server responded with a status of 400 (Bad Request)"
+     ],
+     "badResponses": [
+      "400 GET /_next/image?url=%2Flogo.png&w=48&q=75"
+     ]
+    },
+    {
+     "route": "/hr-reports",
+     "idle": true,
+     "status": 200,
+     "finalPath": "/hr-reports",
+     "ms": 1773,
+     "lang": "en",
+     "latin": [],
+     "layout": {
+      "overflow": 0,
+      "unlabeledButtons": 2,
+      "unlabeledInputs": 5,
+      "h1": [
+       "HR reports",
+       "HR reports"
+      ]
+     },
+     "consoleErrors": [
+      "Failed to load resource: the server responded with a status of 400 (Bad Request)",
+      "Failed to load resource: the server responded with a status of 404 (Not Found)",
+      "pageerror: Failed to execute 'json' on 'Response': Unexpected end of JSON input"
+     ],
+     "badResponses": [
+      "400 GET /_next/image?url=%2Flogo.png&w=48&q=75",
+      "404 GET /api/auth/users"
+     ]
+    },
+    {
+     "route": "/audit-log",
+     "idle": true,
+     "status": 200,
+     "finalPath": "/audit-log",
+     "ms": 1582,
+     "lang": "en",
+     "latin": [],
+     "layout": {
+      "overflow": 0,
+      "unlabeledButtons": 2,
+      "unlabeledInputs": 1,
+      "h1": [
+       "Audit log"
+      ]
+     },
+     "consoleErrors": [
+      "Failed to load resource: the server responded with a status of 400 (Bad Request)"
+     ],
+     "badResponses": [
+      "400 GET /_next/image?url=%2Flogo.png&w=48&q=75"
+     ]
+    },
+    {
+     "route": "/conflict-check",
+     "idle": true,
+     "status": 200,
+     "finalPath": "/conflict-check",
+     "ms": 1351,
+     "lang": "en",
+     "latin": [],
+     "layout": {
+      "overflow": 0,
+      "unlabeledButtons": 2,
+      "unlabeledInputs": 2,
+      "h1": [
+       "Conflict check"
+      ]
+     },
+     "consoleErrors": [
+      "Failed to load resource: the server responded with a status of 400 (Bad Request)"
+     ],
+     "badResponses": [
+      "400 GET /_next/image?url=%2Flogo.png&w=48&q=75"
+     ]
+    },
+    {
+     "route": "/notifications",
+     "idle": true,
+     "status": 200,
+     "finalPath": "/notifications",
+     "ms": 1416,
+     "lang": "en",
+     "latin": [],
+     "layout": {
+      "overflow": 0,
+      "unlabeledButtons": 2,
+      "unlabeledInputs": 1,
+      "h1": [
+       "Notifications"
+      ]
+     },
+     "consoleErrors": [
+      "Failed to load resource: the server responded with a status of 400 (Bad Request)"
+     ],
+     "badResponses": [
+      "400 GET /_next/image?url=%2Flogo.png&w=48&q=75"
+     ]
+    },
+    {
+     "route": "/settings",
+     "idle": true,
+     "status": 200,
+     "finalPath": "/settings",
+     "ms": 1384,
+     "lang": "en",
+     "latin": [],
+     "layout": {
+      "overflow": 0,
+      "unlabeledButtons": 2,
+      "unlabeledInputs": 1,
+      "h1": [
+       "Settings",
+       "Settings"
+      ]
+     },
+     "consoleErrors": [
+      "Failed to load resource: the server responded with a status of 400 (Bad Request)"
+     ],
+     "badResponses": [
+      "400 GET /_next/image?url=%2Flogo.png&w=48&q=75"
+     ]
+    },
+    {
+     "route": "/settings/users",
+     "idle": true,
+     "status": 200,
+     "finalPath": "/settings/users",
+     "ms": 2016,
+     "lang": "en",
+     "latin": [],
+     "layout": {
+      "overflow": 0,
+      "unlabeledButtons": 4,
+      "unlabeledInputs": 3,
+      "h1": [
+       "Dashboard",
+       "Settings",
+       "Users"
+      ]
+     },
+     "consoleErrors": [
+      "Failed to load resource: the server responded with a status of 400 (Bad Request)"
+     ],
+     "badResponses": [
+      "400 GET /_next/image?url=%2Flogo.png&w=48&q=75"
+     ]
+    },
+    {
+     "route": "/settings/permissions",
+     "idle": true,
+     "status": 200,
+     "finalPath": "/settings/permissions",
+     "ms": 2099,
+     "lang": "en",
+     "latin": [],
+     "layout": {
+      "overflow": 0,
+      "unlabeledButtons": 2,
+      "unlabeledInputs": 199,
+      "h1": [
+       "Dashboard",
+       "Settings"
+      ]
+     },
+     "consoleErrors": [
+      "Failed to load resource: the server responded with a status of 400 (Bad Request)"
+     ],
+     "badResponses": [
+      "400 GET /_next/image?url=%2Flogo.png&w=48&q=75"
+     ]
+    },
+    {
+     "route": "/settings/departments",
+     "idle": true,
+     "status": 200,
+     "finalPath": "/settings/departments",
+     "ms": 2673,
+     "lang": "en",
+     "latin": [],
+     "layout": {
+      "overflow": 0,
+      "unlabeledButtons": 6,
+      "unlabeledInputs": 1,
+      "h1": [
+       "Dashboard",
+       "Settings"
+      ]
+     },
+     "consoleErrors": [
+      "Failed to load resource: the server responded with a status of 400 (Bad Request)"
+     ],
+     "badResponses": [
+      "400 GET /_next/image?url=%2Flogo.png&w=48&q=75"
+     ]
+    },
+    {
+     "route": "/users",
+     "idle": true,
+     "status": 200,
+     "finalPath": "/users",
+     "ms": 2551,
+     "lang": "en",
+     "latin": [],
+     "layout": {
+      "overflow": 0,
+      "unlabeledButtons": 4,
+      "unlabeledInputs": 3,
+      "h1": [
+       "Users",
+       "Users"
+      ]
+     },
+     "consoleErrors": [
+      "Failed to load resource: the server responded with a status of 400 (Bad Request)"
+     ],
+     "badResponses": [
+      "400 GET /_next/image?url=%2Flogo.png&w=48&q=75"
+     ]
+    },
+    {
+     "route": "/tasks/cmx27zeok0180v27oyx2mzbd5",
+     "idle": true,
+     "status": 200,
+     "finalPath": "/tasks/cmx27zeok0180v27oyx2mzbd5",
+     "ms": 1431,
+     "lang": "en",
+     "latin": [],
+     "layout": {
+      "overflow": 0,
+      "unlabeledButtons": 2,
+      "unlabeledInputs": 1,
+      "h1": [
+       "Tasks",
+       "Volume task 200"
+      ]
+     },
+     "consoleErrors": [
+      "Failed to load resource: the server responded with a status of 400 (Bad Request)"
+     ],
+     "badResponses": [
+      "400 GET /_next/image?url=%2Flogo.png&w=48&q=75"
+     ]
+    }
+   ]
+  },
+  {
+   "role": "EMPLOYEE",
+   "lang": "en",
+   "viewport": {
+    "width": 1366,
+    "height": 860
+   },
+   "landing": {
+    "path": "/"
+   },
+   "sidebar": [
+    "/",
+    "/clients",
+    "/cases",
+    "/matters",
+    "/tasks",
+    "/work-logs",
+    "/calendar",
+    "/files",
+    "/notifications"
+   ],
+   "pages": [
+    {
+     "route": "/",
+     "idle": true,
+     "status": 200,
+     "finalPath": "/",
+     "ms": 1660,
+     "lang": "en",
+     "latin": [],
+     "layout": {
+      "overflow": 0,
+      "unlabeledButtons": 2,
+      "unlabeledInputs": 1,
+      "h1": [
+       "Dashboard"
+      ]
+     },
+     "consoleErrors": [
+      "Failed to load resource: the server responded with a status of 400 (Bad Request)"
+     ],
+     "badResponses": [
+      "400 GET /_next/image?url=%2Flogo.png&w=48&q=75"
+     ]
+    },
+    {
+     "route": "/clients",
+     "idle": true,
+     "status": 200,
+     "finalPath": "/clients",
+     "ms": 1520,
+     "lang": "en",
+     "latin": [],
+     "layout": {
+      "overflow": 0,
+      "unlabeledButtons": 2,
+      "unlabeledInputs": 2,
+      "h1": [
+       "Clients"
+      ]
+     },
+     "consoleErrors": [
+      "Failed to load resource: the server responded with a status of 400 (Bad Request)"
+     ],
+     "badResponses": [
+      "400 GET /_next/image?url=%2Flogo.png&w=48&q=75"
+     ]
+    },
+    {
+     "route": "/cases",
+     "idle": true,
+     "status": 200,
+     "finalPath": "/cases",
+     "ms": 1660,
+     "lang": "en",
+     "latin": [],
+     "layout": {
+      "overflow": 0,
+      "unlabeledButtons": 2,
+      "unlabeledInputs": 1,
+      "h1": [
+       "Cases"
+      ]
+     },
+     "consoleErrors": [
+      "Failed to load resource: the server responded with a status of 400 (Bad Request)",
+      "Failed to load resource: the server responded with a status of 403 (Forbidden)"
+     ],
+     "badResponses": [
+      "400 GET /_next/image?url=%2Flogo.png&w=48&q=75",
+      "403 GET /api/users"
+     ]
+    },
+    {
+     "route": "/matters",
+     "idle": true,
+     "status": 200,
+     "finalPath": "/matters",
+     "ms": 1673,
+     "lang": "en",
+     "latin": [],
+     "layout": {
+      "overflow": 0,
+      "unlabeledButtons": 2,
+      "unlabeledInputs": 2,
+      "h1": [
+       "Matters",
+       "Matters"
+      ]
+     },
+     "consoleErrors": [
+      "Failed to load resource: the server responded with a status of 400 (Bad Request)"
+     ],
+     "badResponses": [
+      "400 GET /_next/image?url=%2Flogo.png&w=48&q=75"
+     ]
+    },
+    {
+     "route": "/tasks",
+     "idle": true,
+     "status": 200,
+     "finalPath": "/tasks",
+     "ms": 3543,
+     "lang": "en",
+     "latin": [],
+     "layout": {
+      "overflow": 0,
+      "unlabeledButtons": 2,
+      "unlabeledInputs": 1,
+      "h1": [
+       "Tasks",
+       "Tasks"
+      ]
+     },
+     "consoleErrors": [
+      "Failed to load resource: the server responded with a status of 400 (Bad Request)"
+     ],
+     "badResponses": [
+      "400 GET /_next/image?url=%2Flogo.png&w=48&q=75"
+     ]
+    },
+    {
+     "route": "/approvals",
+     "idle": true,
+     "status": 200,
+     "finalPath": "/approvals",
+     "ms": 1442,
+     "lang": "en",
+     "latin": [],
+     "layout": {
+      "overflow": 0,
+      "unlabeledButtons": 2,
+      "unlabeledInputs": 1,
+      "h1": [
+       "Dashboard"
+      ]
+     },
+     "consoleErrors": [
+      "Failed to load resource: the server responded with a status of 400 (Bad Request)"
+     ],
+     "badResponses": [
+      "400 GET /_next/image?url=%2Flogo.png&w=48&q=75"
+     ]
+    },
+    {
+     "route": "/work-logs",
+     "idle": true,
+     "status": 200,
+     "finalPath": "/work-logs",
+     "ms": 1669,
+     "lang": "en",
+     "latin": [],
+     "layout": {
+      "overflow": 0,
+      "unlabeledButtons": 2,
+      "unlabeledInputs": 7,
+      "h1": [
+       "Work logs"
+      ]
+     },
+     "consoleErrors": [
+      "Failed to load resource: the server responded with a status of 400 (Bad Request)"
+     ],
+     "badResponses": [
+      "400 GET /_next/image?url=%2Flogo.png&w=48&q=75"
+     ]
+    },
+    {
+     "route": "/work-logs/my-logs",
+     "idle": true,
+     "status": 200,
+     "finalPath": "/work-logs/my-logs",
+     "ms": 1517,
+     "lang": "en",
+     "latin": [],
+     "layout": {
+      "overflow": 0,
+      "unlabeledButtons": 2,
+      "unlabeledInputs": 1,
+      "h1": [
+       "Dashboard"
+      ]
+     },
+     "consoleErrors": [
+      "Failed to load resource: the server responded with a status of 400 (Bad Request)"
+     ],
+     "badResponses": [
+      "400 GET /_next/image?url=%2Flogo.png&w=48&q=75"
+     ]
+    },
+    {
+     "route": "/work-logs/dashboard",
+     "idle": true,
+     "status": 200,
+     "finalPath": "/work-logs/dashboard",
+     "ms": 1614,
+     "lang": "en",
+     "latin": [],
+     "layout": {
+      "overflow": 0,
+      "unlabeledButtons": 2,
+      "unlabeledInputs": 1,
+      "h1": [
+       "Dashboard"
+      ]
+     },
+     "consoleErrors": [
+      "Failed to load resource: the server responded with a status of 400 (Bad Request)",
+      "Failed to load resource: the server responded with a status of 403 (Forbidden)"
+     ],
+     "badResponses": [
+      "400 GET /_next/image?url=%2Flogo.png&w=48&q=75",
+      "403 GET /api/reports?type=employee"
+     ]
+    },
+    {
+     "route": "/calendar",
+     "idle": true,
+     "status": 200,
+     "finalPath": "/calendar",
+     "ms": 1475,
+     "lang": "en",
+     "latin": [],
+     "layout": {
+      "overflow": 0,
+      "unlabeledButtons": 2,
+      "unlabeledInputs": 1,
+      "h1": [
+       "Calendar"
+      ]
+     },
+     "consoleErrors": [
+      "Failed to load resource: the server responded with a status of 400 (Bad Request)"
+     ],
+     "badResponses": [
+      "400 GET /_next/image?url=%2Flogo.png&w=48&q=75"
+     ]
+    },
+    {
+     "route": "/files",
+     "idle": true,
+     "status": 200,
+     "finalPath": "/files",
+     "ms": 1542,
+     "lang": "en",
+     "latin": [],
+     "layout": {
+      "overflow": 0,
+      "unlabeledButtons": 2,
+      "unlabeledInputs": 1,
+      "h1": [
+       "Files"
+      ]
+     },
+     "consoleErrors": [
+      "Failed to load resource: the server responded with a status of 400 (Bad Request)"
+     ],
+     "badResponses": [
+      "400 GET /_next/image?url=%2Flogo.png&w=48&q=75"
+     ]
+    },
+    {
+     "route": "/services",
+     "idle": true,
+     "status": 200,
+     "finalPath": "/services",
+     "ms": 1650,
+     "lang": "en",
+     "latin": [],
+     "layout": {
+      "overflow": 0,
+      "unlabeledButtons": 2,
+      "unlabeledInputs": 1,
+      "h1": [
+       "Work types"
+      ]
+     },
+     "consoleErrors": [
+      "Failed to load resource: the server responded with a status of 400 (Bad Request)"
+     ],
+     "badResponses": [
+      "400 GET /_next/image?url=%2Flogo.png&w=48&q=75"
+     ]
+    },
+    {
+     "route": "/hr-reports",
+     "idle": true,
+     "status": 200,
+     "finalPath": "/",
+     "ms": 1620,
+     "lang": "en",
+     "latin": [],
+     "layout": {
+      "overflow": 0,
+      "unlabeledButtons": 2,
+      "unlabeledInputs": 1,
+      "h1": [
+       "Dashboard"
+      ]
+     },
+     "consoleErrors": [
+      "Failed to load resource: the server responded with a status of 400 (Bad Request)",
+      "Failed to load resource: the server responded with a status of 404 (Not Found)",
+      "pageerror: Failed to execute 'json' on 'Response': Unexpected end of JSON input"
+     ],
+     "badResponses": [
+      "400 GET /_next/image?url=%2Flogo.png&w=48&q=75",
+      "404 GET /api/auth/users"
+     ]
+    },
+    {
+     "route": "/audit-log",
+     "idle": true,
+     "status": 200,
+     "finalPath": "/audit-log",
+     "ms": 1588,
+     "lang": "en",
+     "latin": [],
+     "layout": {
+      "overflow": 0,
+      "unlabeledButtons": 2,
+      "unlabeledInputs": 1,
+      "h1": [
+       "Audit log"
+      ]
+     },
+     "consoleErrors": [
+      "Failed to load resource: the server responded with a status of 400 (Bad Request)",
+      "Failed to load resource: the server responded with a status of 403 (Forbidden)"
+     ],
+     "badResponses": [
+      "400 GET /_next/image?url=%2Flogo.png&w=48&q=75",
+      "403 GET /api/audit-log"
+     ]
+    },
+    {
+     "route": "/conflict-check",
+     "idle": true,
+     "status": 200,
+     "finalPath": "/conflict-check",
+     "ms": 1523,
+     "lang": "en",
+     "latin": [],
+     "layout": {
+      "overflow": 0,
+      "unlabeledButtons": 2,
+      "unlabeledInputs": 2,
+      "h1": [
+       "Conflict check"
+      ]
+     },
+     "consoleErrors": [
+      "Failed to load resource: the server responded with a status of 400 (Bad Request)"
+     ],
+     "badResponses": [
+      "400 GET /_next/image?url=%2Flogo.png&w=48&q=75"
+     ]
+    },
+    {
+     "route": "/notifications",
+     "idle": true,
+     "status": 200,
+     "finalPath": "/notifications",
+     "ms": 1516,
+     "lang": "en",
+     "latin": [],
+     "layout": {
+      "overflow": 0,
+      "unlabeledButtons": 2,
+      "unlabeledInputs": 1,
+      "h1": [
+       "Notifications"
+      ]
+     },
+     "consoleErrors": [
+      "Failed to load resource: the server responded with a status of 400 (Bad Request)"
+     ],
+     "badResponses": [
+      "400 GET /_next/image?url=%2Flogo.png&w=48&q=75"
+     ]
+    },
+    {
+     "route": "/settings",
+     "idle": true,
+     "status": 200,
+     "finalPath": "/settings",
+     "ms": 1557,
+     "lang": "en",
+     "latin": [],
+     "layout": {
+      "overflow": 0,
+      "unlabeledButtons": 2,
+      "unlabeledInputs": 1,
+      "h1": [
+       "Settings",
+       "Settings"
+      ]
+     },
+     "consoleErrors": [
+      "Failed to load resource: the server responded with a status of 400 (Bad Request)"
+     ],
+     "badResponses": [
+      "400 GET /_next/image?url=%2Flogo.png&w=48&q=75"
+     ]
+    },
+    {
+     "route": "/settings/users",
+     "idle": true,
+     "status": 200,
+     "finalPath": "/settings/users",
+     "ms": 1665,
+     "lang": "en",
+     "latin": [],
+     "layout": {
+      "overflow": 0,
+      "unlabeledButtons": 2,
+      "unlabeledInputs": 1,
+      "h1": [
+       "Dashboard",
+       "Settings"
+      ]
+     },
+     "consoleErrors": [
+      "Failed to load resource: the server responded with a status of 400 (Bad Request)"
+     ],
+     "badResponses": [
+      "400 GET /_next/image?url=%2Flogo.png&w=48&q=75"
+     ]
+    },
+    {
+     "route": "/settings/permissions",
+     "idle": true,
+     "status": 200,
+     "finalPath": "/settings/permissions",
+     "ms": 2210,
+     "lang": "",
+     "latin": [],
+     "layout": {
+      "overflow": 0,
+      "unlabeledButtons": 0,
+      "unlabeledInputs": 0,
+      "h1": []
+     },
+     "consoleErrors": [
+      "Failed to load resource: the server responded with a status of 400 (Bad Request)",
+      "Failed to load resource: the server responded with a status of 403 (Forbidden)",
+      "TypeError: Cannot read properties of undefined (reading 'map')\n    at u (http://localhost:3340/_next/static/chunks/app/(dashboard)/settings/permissions/page-5ffc4aa89409c990.js:1:4509)\n    at rE (http"
+     ],
+     "badResponses": [
+      "400 GET /_next/image?url=%2Flogo.png&w=48&q=75",
+      "403 GET /api/permissions/matrix"
+     ]
+    },
+    {
+     "route": "/settings/departments",
+     "idle": true,
+     "status": 200,
+     "finalPath": "/settings/departments",
+     "ms": 3016,
+     "lang": "en",
+     "latin": [],
+     "layout": {
+      "overflow": 0,
+      "unlabeledButtons": 2,
+      "unlabeledInputs": 1,
+      "h1": [
+       "Dashboard",
+       "Settings"
+      ]
+     },
+     "consoleErrors": [
+      "Failed to load resource: the server responded with a status of 400 (Bad Request)"
+     ],
+     "badResponses": [
+      "400 GET /_next/image?url=%2Flogo.png&w=48&q=75"
+     ]
+    },
+    {
+     "route": "/users",
+     "idle": true,
+     "status": 200,
+     "finalPath": "/users",
+     "ms": 2994,
+     "lang": "en",
+     "latin": [],
+     "layout": {
+      "overflow": 0,
+      "unlabeledButtons": 2,
+      "unlabeledInputs": 1,
+      "h1": [
+       "Users"
+      ]
+     },
+     "consoleErrors": [
+      "Failed to load resource: the server responded with a status of 400 (Bad Request)"
+     ],
+     "badResponses": [
+      "400 GET /_next/image?url=%2Flogo.png&w=48&q=75"
+     ]
+    },
+    {
+     "route": "/tasks/cmx27zeo0012hv27o5y1t9gxz",
+     "idle": true,
+     "status": 200,
+     "finalPath": "/tasks/cmx27zeo0012hv27o5y1t9gxz",
+     "ms": 1601,
+     "lang": "en",
+     "latin": [],
+     "layout": {
+      "overflow": 0,
+      "unlabeledButtons": 2,
+      "unlabeledInputs": 1,
+      "h1": [
+       "Tasks",
+       "Volume task 1"
+      ]
+     },
+     "consoleErrors": [
+      "Failed to load resource: the server responded with a status of 400 (Bad Request)"
+     ],
+     "badResponses": [
+      "400 GET /_next/image?url=%2Flogo.png&w=48&q=75"
+     ]
+    }
+   ]
+  },
+  {
+   "role": "PARTNER",
+   "lang": "ar",
+   "viewport": {
+    "width": 390,
+    "height": 844
+   },
+   "landing": {
+    "path": "/"
+   },
+   "sidebar": [
+    "/approvals",
+    "/",
+    "/clients",
+    "/cases",
+    "/matters",
+    "/tasks",
+    "/work-logs",
+    "/calendar",
+    "/files",
+    "/hr-reports",
+    "/audit-log",
+    "/conflict-check",
+    "/notifications",
+    "/users",
+    "/settings"
+   ],
+   "pages": [
+    {
+     "route": "/",
+     "idle": true,
+     "status": 200,
+     "finalPath": "/",
+     "ms": 1652,
+     "lang": "ar",
+     "latin": [
+      "AN",
+      "QA Partner",
+      "PARTNER",
+      "English",
+      "QA"
+     ],
+     "layout": {
+      "overflow": 0,
+      "unlabeledButtons": 3,
+      "unlabeledInputs": 0,
+      "h1": [
+       "لوحة التحكم"
+      ]
+     },
+     "consoleErrors": [
+      "Failed to load resource: the server responded with a status of 400 (Bad Request)"
+     ],
+     "badResponses": [
+      "400 GET /_next/image?url=%2Flogo.png&w=48&q=75"
+     ]
+    },
+    {
+     "route": "/clients",
+     "idle": true,
+     "status": 200,
+     "finalPath": "/clients",
+     "ms": 1637,
+     "lang": "ar",
+     "latin": [
+      "AN",
+      "QA Partner",
+      "PARTNER",
+      "English",
+      "QA",
+      "Name",
+      "Phone",
+      "Email",
+      "# Cases",
+      "Status"
+     ],
+     "layout": {
+      "overflow": 0,
+      "unlabeledButtons": 3,
+      "unlabeledInputs": 1,
+      "h1": [
+       "العملاء"
+      ]
+     },
+     "consoleErrors": [
+      "Failed to load resource: the server responded with a status of 400 (Bad Request)"
+     ],
+     "badResponses": [
+      "400 GET /_next/image?url=%2Flogo.png&w=48&q=75"
+     ]
+    },
+    {
+     "route": "/cases",
+     "idle": true,
+     "status": 200,
+     "finalPath": "/cases",
+     "ms": 1643,
+     "lang": "ar",
+     "latin": [
+      "AN",
+      "QA Partner",
+      "PARTNER",
+      "English",
+      "QA",
+      "Status",
+      "Priority",
+      "Assigned",
+      "QA-1795979768791",
+      "Commercial dispute — QA",
+      "Al-Fulani Trading & Contracting Holding Company",
+      "OPEN",
+      "HIGH",
+      "QA Employee",
+      "DEMO-1795979766987",
+      "Demo case",
+      "Demo client",
+      "MEDIUM",
+      "Demo EMPLOYEE"
+     ],
+     "layout": {
+      "overflow": 0,
+      "unlabeledButtons": 3,
+      "unlabeledInputs": 0,
+      "h1": [
+       "القضايا"
+      ]
+     },
+     "consoleErrors": [
+      "Failed to load resource: the server responded with a status of 400 (Bad Request)"
+     ],
+     "badResponses": [
+      "400 GET /_next/image?url=%2Flogo.png&w=48&q=75"
+     ]
+    },
+    {
+     "route": "/matters",
+     "idle": true,
+     "status": 200,
+     "finalPath": "/matters",
+     "ms": 1754,
+     "lang": "ar",
+     "latin": [
+      "AN",
+      "QA Partner",
+      "PARTNER",
+      "English",
+      "QA",
+      "DEMO-M-1795979766987",
+      "placeholder: search"
+     ],
+     "layout": {
+      "overflow": 0,
+      "unlabeledButtons": 3,
+      "unlabeledInputs": 1,
+      "h1": [
+       "المسائل",
+       "المسائل"
+      ]
+     },
+     "consoleErrors": [
+      "Failed to load resource: the server responded with a status of 400 (Bad Request)"
+     ],
+     "badResponses": [
+      "400 GET /_next/image?url=%2Flogo.png&w=48&q=75"
+     ]
+    },
+    {
+     "route": "/tasks",
+     "idle": true,
+     "status": 200,
+     "finalPath": "/tasks",
+     "ms": 3477,
+     "lang": "ar",
+     "latin": [
+      "AN",
+      "QA Partner",
+      "PARTNER",
+      "English",
+      "QA"
+     ],
+     "layout": {
+      "overflow": 0,
+      "unlabeledButtons": 3,
+      "unlabeledInputs": 0,
+      "h1": [
+       "المهام",
+       "المهام"
+      ]
+     },
+     "consoleErrors": [
+      "Failed to load resource: the server responded with a status of 400 (Bad Request)"
+     ],
+     "badResponses": [
+      "400 GET /_next/image?url=%2Flogo.png&w=48&q=75"
+     ]
+    },
+    {
+     "route": "/approvals",
+     "idle": true,
+     "status": 200,
+     "finalPath": "/approvals",
+     "ms": 1859,
+     "lang": "ar",
+     "latin": [
+      "AN",
+      "QA Partner",
+      "PARTNER",
+      "English",
+      "QA"
+     ],
+     "layout": {
+      "overflow": 0,
+      "unlabeledButtons": 3,
+      "unlabeledInputs": 0,
+      "h1": [
+       "لوحة التحكم",
+       "اعتمادات المهام"
+      ]
+     },
+     "consoleErrors": [
+      "Failed to load resource: the server responded with a status of 400 (Bad Request)"
+     ],
+     "badResponses": [
+      "400 GET /_next/image?url=%2Flogo.png&w=48&q=75"
+     ]
+    },
+    {
+     "route": "/work-logs",
+     "idle": true,
+     "status": 200,
+     "finalPath": "/work-logs",
+     "ms": 1609,
+     "lang": "ar",
+     "latin": [
+      "AN",
+      "QA Partner",
+      "PARTNER",
+      "English",
+      "QA"
+     ],
+     "layout": {
+      "overflow": 0,
+      "unlabeledButtons": 3,
+      "unlabeledInputs": 6,
+      "h1": [
+       "سجلات العمل"
+      ]
+     },
+     "consoleErrors": [
+      "Failed to load resource: the server responded with a status of 400 (Bad Request)"
+     ],
+     "badResponses": [
+      "400 GET /_next/image?url=%2Flogo.png&w=48&q=75"
+     ]
+    },
+    {
+     "route": "/work-logs/my-logs",
+     "idle": true,
+     "status": 200,
+     "finalPath": "/work-logs/my-logs",
+     "ms": 1510,
+     "lang": "ar",
+     "latin": [
+      "AN",
+      "QA Partner",
+      "PARTNER",
+      "English",
+      "QA",
+      "Date",
+      "Client",
+      "Case",
+      "Type",
+      "Hours",
+      "Approved",
+      "Total hours:"
+     ],
+     "layout": {
+      "overflow": 0,
+      "unlabeledButtons": 3,
+      "unlabeledInputs": 0,
+      "h1": [
+       "لوحة التحكم"
+      ]
+     },
+     "consoleErrors": [
+      "Failed to load resource: the server responded with a status of 400 (Bad Request)"
+     ],
+     "badResponses": [
+      "400 GET /_next/image?url=%2Flogo.png&w=48&q=75"
+     ]
+    },
+    {
+     "route": "/work-logs/dashboard",
+     "idle": true,
+     "status": 200,
+     "finalPath": "/work-logs/dashboard",
+     "ms": 1696,
+     "lang": "ar",
+     "latin": [
+      "AN",
+      "QA Partner",
+      "PARTNER",
+      "English",
+      "QA",
+      "Demo EMPLOYEE"
+     ],
+     "layout": {
+      "overflow": 0,
+      "unlabeledButtons": 3,
+      "unlabeledInputs": 0,
+      "h1": [
+       "لوحة التحكم"
+      ]
+     },
+     "consoleErrors": [
+      "Failed to load resource: the server responded with a status of 400 (Bad Request)"
+     ],
+     "badResponses": [
+      "400 GET /_next/image?url=%2Flogo.png&w=48&q=75"
+     ]
+    },
+    {
+     "route": "/calendar",
+     "idle": true,
+     "status": 200,
+     "finalPath": "/calendar",
+     "ms": 1628,
+     "lang": "ar",
+     "latin": [
+      "AN",
+      "QA Partner",
+      "PARTNER",
+      "English",
+      "QA"
+     ],
+     "layout": {
+      "overflow": 0,
+      "unlabeledButtons": 3,
+      "unlabeledInputs": 0,
+      "h1": [
+       "التقويم"
+      ]
+     },
+     "consoleErrors": [
+      "Failed to load resource: the server responded with a status of 400 (Bad Request)"
+     ],
+     "badResponses": [
+      "400 GET /_next/image?url=%2Flogo.png&w=48&q=75"
+     ]
+    },
+    {
+     "route": "/files",
+     "idle": true,
+     "status": 200,
+     "finalPath": "/files",
+     "ms": 1592,
+     "lang": "ar",
+     "latin": [
+      "AN",
+      "QA Partner",
+      "PARTNER",
+      "English",
+      "QA"
+     ],
+     "layout": {
+      "overflow": 0,
+      "unlabeledButtons": 3,
+      "unlabeledInputs": 0,
+      "h1": [
+       "الملفات"
+      ]
+     },
+     "consoleErrors": [
+      "Failed to load resource: the server responded with a status of 400 (Bad Request)"
+     ],
+     "badResponses": [
+      "400 GET /_next/image?url=%2Flogo.png&w=48&q=75"
+     ]
+    },
+    {
+     "route": "/services",
+     "idle": true,
+     "status": 200,
+     "finalPath": "/services",
+     "ms": 1427,
+     "lang": "ar",
+     "latin": [
+      "AN",
+      "QA Partner",
+      "PARTNER",
+      "English",
+      "QA"
+     ],
+     "layout": {
+      "overflow": 0,
+      "unlabeledButtons": 3,
+      "unlabeledInputs": 0,
+      "h1": [
+       "أنواع العمل"
+      ]
+     },
+     "consoleErrors": [
+      "Failed to load resource: the server responded with a status of 400 (Bad Request)"
+     ],
+     "badResponses": [
+      "400 GET /_next/image?url=%2Flogo.png&w=48&q=75"
+     ]
+    },
+    {
+     "route": "/hr-reports",
+     "idle": true,
+     "status": 200,
+     "finalPath": "/hr-reports",
+     "ms": 1785,
+     "lang": "ar",
+     "latin": [
+      "AN",
+      "QA Partner",
+      "PARTNER",
+      "English",
+      "QA",
+      "تصدير CSV",
+      "تصدير PDF",
+      "all",
+      "تجريبي EMPLOYEE",
+      "roles.undefined"
+     ],
+     "layout": {
+      "overflow": 0,
+      "unlabeledButtons": 3,
+      "unlabeledInputs": 4,
+      "h1": [
+       "تقارير الموارد البشرية",
+       "تقارير الموارد البشرية"
+      ]
+     },
+     "consoleErrors": [
+      "Failed to load resource: the server responded with a status of 400 (Bad Request)",
+      "Failed to load resource: the server responded with a status of 404 (Not Found)",
+      "pageerror: Failed to execute 'json' on 'Response': Unexpected end of JSON input"
+     ],
+     "badResponses": [
+      "400 GET /_next/image?url=%2Flogo.png&w=48&q=75",
+      "404 GET /api/auth/users"
+     ]
+    },
+    {
+     "route": "/audit-log",
+     "idle": true,
+     "status": 200,
+     "finalPath": "/audit-log",
+     "ms": 1442,
+     "lang": "ar",
+     "latin": [
+      "AN",
+      "QA Partner",
+      "PARTNER",
+      "English",
+      "QA",
+      "When",
+      "User",
+      "Action",
+      "Entity",
+      "LOGIN_SUCCESS",
+      "cmx27zelv0120v27oi6zhagmo",
+      "QA Employee",
+      "cmx27zemq0128v27o8x8vzs32",
+      "QA Accountant",
+      "cmx27zemu012av27oncddzll1",
+      "QA Department Manager",
+      "cmx27zemn0126v27opshicbj9",
+      "QA System Admin",
+      "cmx27zemh0124v27o2at2dybs",
+      "QA Admin Staff",
+      "cmx27zem50122v27oijjesy9m"
+     ],
+     "layout": {
+      "overflow": 0,
+      "unlabeledButtons": 3,
+      "unlabeledInputs": 0,
+      "h1": [
+       "سجل التدقيق"
+      ]
+     },
+     "consoleErrors": [
+      "Failed to load resource: the server responded with a status of 400 (Bad Request)"
+     ],
+     "badResponses": [
+      "400 GET /_next/image?url=%2Flogo.png&w=48&q=75"
+     ]
+    },
+    {
+     "route": "/conflict-check",
+     "idle": true,
+     "status": 200,
+     "finalPath": "/conflict-check",
+     "ms": 1605,
+     "lang": "ar",
+     "latin": [
+      "AN",
+      "QA Partner",
+      "PARTNER",
+      "English",
+      "QA"
+     ],
+     "layout": {
+      "overflow": 0,
+      "unlabeledButtons": 3,
+      "unlabeledInputs": 1,
+      "h1": [
+       "فحص التعارض"
+      ]
+     },
+     "consoleErrors": [
+      "Failed to load resource: the server responded with a status of 400 (Bad Request)"
+     ],
+     "badResponses": [
+      "400 GET /_next/image?url=%2Flogo.png&w=48&q=75"
+     ]
+    },
+    {
+     "route": "/notifications",
+     "idle": true,
+     "status": 200,
+     "finalPath": "/notifications",
+     "ms": 2090,
+     "lang": "ar",
+     "latin": [
+      "AN",
+      "QA Partner",
+      "PARTNER",
+      "English",
+      "QA",
+      "Mark all read"
+     ],
+     "layout": {
+      "overflow": 0,
+      "unlabeledButtons": 3,
+      "unlabeledInputs": 0,
+      "h1": [
+       "الإشعارات"
+      ]
+     },
+     "consoleErrors": [
+      "Failed to load resource: the server responded with a status of 400 (Bad Request)"
+     ],
+     "badResponses": [
+      "400 GET /_next/image?url=%2Flogo.png&w=48&q=75"
+     ]
+    },
+    {
+     "route": "/settings",
+     "idle": true,
+     "status": 200,
+     "finalPath": "/settings",
+     "ms": 2109,
+     "lang": "ar",
+     "latin": [
+      "AN",
+      "QA Partner",
+      "PARTNER",
+      "English",
+      "QA",
+      "Abdullah Alaamri & Dr. Nawaf Alsheikh Law Firm",
+      "تكامل Microsoft 365",
+      "غير متصل — في انتظار إعداد Azure",
+      "الاتصال بـ Microsoft 365",
+      "سيتم تفعيل تسجيل دخول Microsoft وتقويم Outlook بعد الانتقال إلى Azure."
+     ],
+     "layout": {
+      "overflow": 0,
+      "unlabeledButtons": 3,
+      "unlabeledInputs": 0,
+      "h1": [
+       "الإعدادات",
+       "الإعدادات"
+      ]
+     },
+     "consoleErrors": [
+      "Failed to load resource: the server responded with a status of 400 (Bad Request)"
+     ],
+     "badResponses": [
+      "400 GET /_next/image?url=%2Flogo.png&w=48&q=75"
+     ]
+    },
+    {
+     "route": "/settings/users",
+     "idle": true,
+     "status": 200,
+     "finalPath": "/settings/users",
+     "ms": 2064,
+     "lang": "ar",
+     "latin": [
+      "AN",
+      "QA Partner",
+      "PARTNER",
+      "English",
+      "QA",
+      "تجريبي ACCOUNTANT",
+      "تجريبي ADMIN_STAFF",
+      "تجريبي DEPARTMENT_MANAGER",
+      "تجريبي EMPLOYEE",
+      "تجريبي PARTNER",
+      "تجريبي SYSTEM_ADMIN"
+     ],
+     "layout": {
+      "overflow": 0,
+      "unlabeledButtons": 5,
+      "unlabeledInputs": 2,
+      "h1": [
+       "لوحة التحكم",
+       "الإعدادات",
+       "المستخدمون"
+      ]
+     },
+     "consoleErrors": [
+      "Failed to load resource: the server responded with a status of 400 (Bad Request)"
+     ],
+     "badResponses": [
+      "400 GET /_next/image?url=%2Flogo.png&w=48&q=75"
+     ]
+    },
+    {
+     "route": "/settings/permissions",
+     "idle": true,
+     "status": 200,
+     "finalPath": "/settings/permissions",
+     "ms": 2113,
+     "lang": "ar",
+     "latin": [
+      "AN",
+      "QA Partner",
+      "PARTNER",
+      "English",
+      "QA",
+      "perm.category.access",
+      "perm.category.reports",
+      "perm.category.task",
+      "ALL",
+      "OWN_DEPARTMENT",
+      "OWN",
+      "PARTIAL",
+      "— scope shown in role tooltip"
+     ],
+     "layout": {
+      "overflow": 0,
+      "unlabeledButtons": 3,
+      "unlabeledInputs": 198,
+      "h1": [
+       "لوحة التحكم",
+       "الإعدادات"
+      ]
+     },
+     "consoleErrors": [
+      "Failed to load resource: the server responded with a status of 400 (Bad Request)"
+     ],
+     "badResponses": [
+      "400 GET /_next/image?url=%2Flogo.png&w=48&q=75"
+     ]
+    },
+    {
+     "route": "/settings/departments",
+     "idle": true,
+     "status": 200,
+     "finalPath": "/settings/departments",
+     "ms": 1927,
+     "lang": "ar",
+     "latin": [
+      "AN",
+      "QA Partner",
+      "PARTNER",
+      "English",
+      "QA",
+      "تجريبي PARTNER",
+      "تجريبي SYSTEM_ADMIN",
+      "تجريبي DEPARTMENT_MANAGER",
+      "تجريبي EMPLOYEE",
+      "تجريبي ADMIN_STAFF",
+      "تجريبي ACCOUNTANT"
+     ],
+     "layout": {
+      "overflow": 0,
+      "unlabeledButtons": 7,
+      "unlabeledInputs": 0,
+      "h1": [
+       "لوحة التحكم",
+       "الإعدادات"
+      ]
+     },
+     "consoleErrors": [
+      "Failed to load resource: the server responded with a status of 400 (Bad Request)"
+     ],
+     "badResponses": [
+      "400 GET /_next/image?url=%2Flogo.png&w=48&q=75"
+     ]
+    },
+    {
+     "route": "/users",
+     "idle": true,
+     "status": 200,
+     "finalPath": "/users",
+     "ms": 1890,
+     "lang": "ar",
+     "latin": [
+      "AN",
+      "QA Partner",
+      "PARTNER",
+      "English",
+      "QA",
+      "تجريبي ACCOUNTANT",
+      "تجريبي ADMIN_STAFF",
+      "تجريبي DEPARTMENT_MANAGER",
+      "تجريبي EMPLOYEE",
+      "تجريبي PARTNER",
+      "تجريبي SYSTEM_ADMIN"
+     ],
+     "layout": {
+      "overflow": 0,
+      "unlabeledButtons": 5,
+      "unlabeledInputs": 2,
+      "h1": [
+       "المستخدمون",
+       "المستخدمون"
+      ]
+     },
+     "consoleErrors": [
+      "Failed to load resource: the server responded with a status of 400 (Bad Request)"
+     ],
+     "badResponses": [
+      "400 GET /_next/image?url=%2Flogo.png&w=48&q=75"
+     ]
+    },
+    {
+     "route": "/tasks/cmx27zeok0180v27oyx2mzbd5",
+     "idle": true,
+     "status": 200,
+     "finalPath": "/tasks/cmx27zeok0180v27oyx2mzbd5",
+     "ms": 1793,
+     "lang": "ar",
+     "latin": [
+      "AN",
+      "QA Partner",
+      "PARTNER",
+      "English",
+      "QA",
+      "توقيت الرياض (UTC+3)",
+      "Volume fixture rejection"
+     ],
+     "layout": {
+      "overflow": 0,
+      "unlabeledButtons": 3,
+      "unlabeledInputs": 0,
+      "h1": [
+       "المهام",
+       "مهمة حجم 200"
+      ]
+     },
+     "consoleErrors": [
+      "Failed to load resource: the server responded with a status of 400 (Bad Request)"
+     ],
+     "badResponses": [
+      "400 GET /_next/image?url=%2Flogo.png&w=48&q=75"
+     ]
+    }
+   ]
+  },
+  {
+   "role": "PARTNER",
+   "lang": "en",
+   "viewport": {
+    "width": 390,
+    "height": 844
+   },
+   "landing": {
+    "path": "/"
+   },
+   "sidebar": [
+    "/approvals",
+    "/",
+    "/clients",
+    "/cases",
+    "/matters",
+    "/tasks",
+    "/work-logs",
+    "/calendar",
+    "/files",
+    "/hr-reports",
+    "/audit-log",
+    "/conflict-check",
+    "/notifications",
+    "/users",
+    "/settings"
+   ],
+   "pages": [
+    {
+     "route": "/",
+     "idle": true,
+     "status": 200,
+     "finalPath": "/",
+     "ms": 1529,
+     "lang": "en",
+     "latin": [],
+     "layout": {
+      "overflow": 0,
+      "unlabeledButtons": 3,
+      "unlabeledInputs": 0,
+      "h1": [
+       "Dashboard"
+      ]
+     },
+     "consoleErrors": [
+      "Failed to load resource: the server responded with a status of 400 (Bad Request)"
+     ],
+     "badResponses": [
+      "400 GET /_next/image?url=%2Flogo.png&w=48&q=75"
+     ]
+    },
+    {
+     "route": "/clients",
+     "idle": true,
+     "status": 200,
+     "finalPath": "/clients",
+     "ms": 1614,
+     "lang": "en",
+     "latin": [],
+     "layout": {
+      "overflow": 0,
+      "unlabeledButtons": 3,
+      "unlabeledInputs": 1,
+      "h1": [
+       "Clients"
+      ]
+     },
+     "consoleErrors": [
+      "Failed to load resource: the server responded with a status of 400 (Bad Request)"
+     ],
+     "badResponses": [
+      "400 GET /_next/image?url=%2Flogo.png&w=48&q=75"
+     ]
+    },
+    {
+     "route": "/cases",
+     "idle": true,
+     "status": 200,
+     "finalPath": "/cases",
+     "ms": 1422,
+     "lang": "en",
+     "latin": [],
+     "layout": {
+      "overflow": 0,
+      "unlabeledButtons": 3,
+      "unlabeledInputs": 0,
+      "h1": [
+       "Cases"
+      ]
+     },
+     "consoleErrors": [
+      "Failed to load resource: the server responded with a status of 400 (Bad Request)"
+     ],
+     "badResponses": [
+      "400 GET /_next/image?url=%2Flogo.png&w=48&q=75"
+     ]
+    },
+    {
+     "route": "/matters",
+     "idle": true,
+     "status": 200,
+     "finalPath": "/matters",
+     "ms": 1468,
+     "lang": "en",
+     "latin": [],
+     "layout": {
+      "overflow": 0,
+      "unlabeledButtons": 3,
+      "unlabeledInputs": 1,
+      "h1": [
+       "Matters",
+       "Matters"
+      ]
+     },
+     "consoleErrors": [
+      "Failed to load resource: the server responded with a status of 400 (Bad Request)"
+     ],
+     "badResponses": [
+      "400 GET /_next/image?url=%2Flogo.png&w=48&q=75"
+     ]
+    },
+    {
+     "route": "/tasks",
+     "idle": true,
+     "status": 200,
+     "finalPath": "/tasks",
+     "ms": 3062,
+     "lang": "en",
+     "latin": [],
+     "layout": {
+      "overflow": 0,
+      "unlabeledButtons": 3,
+      "unlabeledInputs": 0,
+      "h1": [
+       "Tasks",
+       "Tasks"
+      ]
+     },
+     "consoleErrors": [
+      "Failed to load resource: the server responded with a status of 400 (Bad Request)"
+     ],
+     "badResponses": [
+      "400 GET /_next/image?url=%2Flogo.png&w=48&q=75"
+     ]
+    },
+    {
+     "route": "/approvals",
+     "idle": true,
+     "status": 200,
+     "finalPath": "/approvals",
+     "ms": 1774,
+     "lang": "en",
+     "latin": [],
+     "layout": {
+      "overflow": 0,
+      "unlabeledButtons": 3,
+      "unlabeledInputs": 0,
+      "h1": [
+       "Dashboard",
+       "Task approvals"
+      ]
+     },
+     "consoleErrors": [
+      "Failed to load resource: the server responded with a status of 400 (Bad Request)"
+     ],
+     "badResponses": [
+      "400 GET /_next/image?url=%2Flogo.png&w=48&q=75"
+     ]
+    },
+    {
+     "route": "/work-logs",
+     "idle": true,
+     "status": 200,
+     "finalPath": "/work-logs",
+     "ms": 1562,
+     "lang": "en",
+     "latin": [],
+     "layout": {
+      "overflow": 0,
+      "unlabeledButtons": 3,
+      "unlabeledInputs": 6,
+      "h1": [
+       "Work logs"
+      ]
+     },
+     "consoleErrors": [
+      "Failed to load resource: the server responded with a status of 400 (Bad Request)"
+     ],
+     "badResponses": [
+      "400 GET /_next/image?url=%2Flogo.png&w=48&q=75"
+     ]
+    },
+    {
+     "route": "/work-logs/my-logs",
+     "idle": true,
+     "status": 200,
+     "finalPath": "/work-logs/my-logs",
+     "ms": 1433,
+     "lang": "en",
+     "latin": [],
+     "layout": {
+      "overflow": 0,
+      "unlabeledButtons": 3,
+      "unlabeledInputs": 0,
+      "h1": [
+       "Dashboard"
+      ]
+     },
+     "consoleErrors": [
+      "Failed to load resource: the server responded with a status of 400 (Bad Request)"
+     ],
+     "badResponses": [
+      "400 GET /_next/image?url=%2Flogo.png&w=48&q=75"
+     ]
+    },
+    {
+     "route": "/work-logs/dashboard",
+     "idle": true,
+     "status": 200,
+     "finalPath": "/work-logs/dashboard",
+     "ms": 1500,
+     "lang": "en",
+     "latin": [],
+     "layout": {
+      "overflow": 0,
+      "unlabeledButtons": 3,
+      "unlabeledInputs": 0,
+      "h1": [
+       "Dashboard"
+      ]
+     },
+     "consoleErrors": [
+      "Failed to load resource: the server responded with a status of 400 (Bad Request)"
+     ],
+     "badResponses": [
+      "400 GET /_next/image?url=%2Flogo.png&w=48&q=75"
+     ]
+    },
+    {
+     "route": "/calendar",
+     "idle": true,
+     "status": 200,
+     "finalPath": "/calendar",
+     "ms": 1379,
+     "lang": "en",
+     "latin": [],
+     "layout": {
+      "overflow": 0,
+      "unlabeledButtons": 3,
+      "unlabeledInputs": 0,
+      "h1": [
+       "Calendar"
+      ]
+     },
+     "consoleErrors": [
+      "Failed to load resource: the server responded with a status of 400 (Bad Request)"
+     ],
+     "badResponses": [
+      "400 GET /_next/image?url=%2Flogo.png&w=48&q=75"
+     ]
+    },
+    {
+     "route": "/files",
+     "idle": true,
+     "status": 200,
+     "finalPath": "/files",
+     "ms": 1368,
+     "lang": "en",
+     "latin": [],
+     "layout": {
+      "overflow": 0,
+      "unlabeledButtons": 3,
+      "unlabeledInputs": 0,
+      "h1": [
+       "Files"
+      ]
+     },
+     "consoleErrors": [
+      "Failed to load resource: the server responded with a status of 400 (Bad Request)"
+     ],
+     "badResponses": [
+      "400 GET /_next/image?url=%2Flogo.png&w=48&q=75"
+     ]
+    },
+    {
+     "route": "/services",
+     "idle": true,
+     "status": 200,
+     "finalPath": "/services",
+     "ms": 1429,
+     "lang": "en",
+     "latin": [],
+     "layout": {
+      "overflow": 0,
+      "unlabeledButtons": 3,
+      "unlabeledInputs": 0,
+      "h1": [
+       "Work types"
+      ]
+     },
+     "consoleErrors": [
+      "Failed to load resource: the server responded with a status of 400 (Bad Request)"
+     ],
+     "badResponses": [
+      "400 GET /_next/image?url=%2Flogo.png&w=48&q=75"
+     ]
+    },
+    {
+     "route": "/hr-reports",
+     "idle": true,
+     "status": 200,
+     "finalPath": "/hr-reports",
+     "ms": 1678,
+     "lang": "en",
+     "latin": [],
+     "layout": {
+      "overflow": 0,
+      "unlabeledButtons": 3,
+      "unlabeledInputs": 4,
+      "h1": [
+       "HR reports",
+       "HR reports"
+      ]
+     },
+     "consoleErrors": [
+      "Failed to load resource: the server responded with a status of 400 (Bad Request)",
+      "Failed to load resource: the server responded with a status of 404 (Not Found)",
+      "pageerror: Failed to execute 'json' on 'Response': Unexpected end of JSON input"
+     ],
+     "badResponses": [
+      "400 GET /_next/image?url=%2Flogo.png&w=48&q=75",
+      "404 GET /api/auth/users"
+     ]
+    },
+    {
+     "route": "/audit-log",
+     "idle": true,
+     "status": 200,
+     "finalPath": "/audit-log",
+     "ms": 1429,
+     "lang": "en",
+     "latin": [],
+     "layout": {
+      "overflow": 0,
+      "unlabeledButtons": 3,
+      "unlabeledInputs": 0,
+      "h1": [
+       "Audit log"
+      ]
+     },
+     "consoleErrors": [
+      "Failed to load resource: the server responded with a status of 400 (Bad Request)"
+     ],
+     "badResponses": [
+      "400 GET /_next/image?url=%2Flogo.png&w=48&q=75"
+     ]
+    },
+    {
+     "route": "/conflict-check",
+     "idle": true,
+     "status": 200,
+     "finalPath": "/conflict-check",
+     "ms": 1371,
+     "lang": "en",
+     "latin": [],
+     "layout": {
+      "overflow": 0,
+      "unlabeledButtons": 3,
+      "unlabeledInputs": 1,
+      "h1": [
+       "Conflict check"
+      ]
+     },
+     "consoleErrors": [
+      "Failed to load resource: the server responded with a status of 400 (Bad Request)"
+     ],
+     "badResponses": [
+      "400 GET /_next/image?url=%2Flogo.png&w=48&q=75"
+     ]
+    },
+    {
+     "route": "/notifications",
+     "idle": true,
+     "status": 200,
+     "finalPath": "/notifications",
+     "ms": 1485,
+     "lang": "en",
+     "latin": [],
+     "layout": {
+      "overflow": 0,
+      "unlabeledButtons": 3,
+      "unlabeledInputs": 0,
+      "h1": [
+       "Notifications"
+      ]
+     },
+     "consoleErrors": [
+      "Failed to load resource: the server responded with a status of 400 (Bad Request)"
+     ],
+     "badResponses": [
+      "400 GET /_next/image?url=%2Flogo.png&w=48&q=75"
+     ]
+    },
+    {
+     "route": "/settings",
+     "idle": true,
+     "status": 200,
+     "finalPath": "/settings",
+     "ms": 1573,
+     "lang": "en",
+     "latin": [],
+     "layout": {
+      "overflow": 0,
+      "unlabeledButtons": 3,
+      "unlabeledInputs": 0,
+      "h1": [
+       "Settings",
+       "Settings"
+      ]
+     },
+     "consoleErrors": [
+      "Failed to load resource: the server responded with a status of 400 (Bad Request)"
+     ],
+     "badResponses": [
+      "400 GET /_next/image?url=%2Flogo.png&w=48&q=75"
+     ]
+    },
+    {
+     "route": "/settings/users",
+     "idle": true,
+     "status": 200,
+     "finalPath": "/settings/users",
+     "ms": 1575,
+     "lang": "en",
+     "latin": [],
+     "layout": {
+      "overflow": 0,
+      "unlabeledButtons": 5,
+      "unlabeledInputs": 2,
+      "h1": [
+       "Dashboard",
+       "Settings",
+       "Users"
+      ]
+     },
+     "consoleErrors": [
+      "Failed to load resource: the server responded with a status of 400 (Bad Request)"
+     ],
+     "badResponses": [
+      "400 GET /_next/image?url=%2Flogo.png&w=48&q=75"
+     ]
+    },
+    {
+     "route": "/settings/permissions",
+     "idle": true,
+     "status": 200,
+     "finalPath": "/settings/permissions",
+     "ms": 1545,
+     "lang": "en",
+     "latin": [],
+     "layout": {
+      "overflow": 0,
+      "unlabeledButtons": 3,
+      "unlabeledInputs": 198,
+      "h1": [
+       "Dashboard",
+       "Settings"
+      ]
+     },
+     "consoleErrors": [
+      "Failed to load resource: the server responded with a status of 400 (Bad Request)"
+     ],
+     "badResponses": [
+      "400 GET /_next/image?url=%2Flogo.png&w=48&q=75"
+     ]
+    },
+    {
+     "route": "/settings/departments",
+     "idle": true,
+     "status": 200,
+     "finalPath": "/settings/departments",
+     "ms": 1500,
+     "lang": "en",
+     "latin": [],
+     "layout": {
+      "overflow": 0,
+      "unlabeledButtons": 7,
+      "unlabeledInputs": 0,
+      "h1": [
+       "Dashboard",
+       "Settings"
+      ]
+     },
+     "consoleErrors": [
+      "Failed to load resource: the server responded with a status of 400 (Bad Request)"
+     ],
+     "badResponses": [
+      "400 GET /_next/image?url=%2Flogo.png&w=48&q=75"
+     ]
+    },
+    {
+     "route": "/users",
+     "idle": true,
+     "status": 200,
+     "finalPath": "/users",
+     "ms": 1422,
+     "lang": "en",
+     "latin": [],
+     "layout": {
+      "overflow": 0,
+      "unlabeledButtons": 5,
+      "unlabeledInputs": 2,
+      "h1": [
+       "Users",
+       "Users"
+      ]
+     },
+     "consoleErrors": [
+      "Failed to load resource: the server responded with a status of 400 (Bad Request)"
+     ],
+     "badResponses": [
+      "400 GET /_next/image?url=%2Flogo.png&w=48&q=75"
+     ]
+    },
+    {
+     "route": "/tasks/cmx27zeok0180v27oyx2mzbd5",
+     "idle": true,
+     "status": 200,
+     "finalPath": "/tasks/cmx27zeok0180v27oyx2mzbd5",
+     "ms": 1438,
+     "lang": "en",
+     "latin": [],
+     "layout": {
+      "overflow": 0,
+      "unlabeledButtons": 3,
+      "unlabeledInputs": 0,
+      "h1": [
+       "Tasks",
+       "Volume task 200"
+      ]
+     },
+     "consoleErrors": [
+      "Failed to load resource: the server responded with a status of 400 (Bad Request)"
+     ],
+     "badResponses": [
+      "400 GET /_next/image?url=%2Flogo.png&w=48&q=75"
+     ]
+    }
+   ]
+  },
+  {
+   "role": "EMPLOYEE",
+   "lang": "ar",
+   "viewport": {
+    "width": 390,
+    "height": 844
+   },
+   "landing": {
+    "path": "/"
+   },
+   "sidebar": [
+    "/",
+    "/clients",
+    "/cases",
+    "/matters",
+    "/tasks",
+    "/work-logs",
+    "/calendar",
+    "/files",
+    "/notifications"
+   ],
+   "pages": [
+    {
+     "route": "/",
+     "idle": true,
+     "status": 200,
+     "finalPath": "/",
+     "ms": 1421,
+     "lang": "ar",
+     "latin": [
+      "AN",
+      "QA Employee",
+      "EMPLOYEE",
+      "English",
+      "QA"
+     ],
+     "layout": {
+      "overflow": 0,
+      "unlabeledButtons": 3,
+      "unlabeledInputs": 0,
+      "h1": [
+       "لوحة التحكم"
+      ]
+     },
+     "consoleErrors": [
+      "Failed to load resource: the server responded with a status of 400 (Bad Request)"
+     ],
+     "badResponses": [
+      "400 GET /_next/image?url=%2Flogo.png&w=48&q=75"
+     ]
+    },
+    {
+     "route": "/clients",
+     "idle": true,
+     "status": 200,
+     "finalPath": "/clients",
+     "ms": 1318,
+     "lang": "ar",
+     "latin": [
+      "AN",
+      "QA Employee",
+      "EMPLOYEE",
+      "English",
+      "QA",
+      "Name",
+      "Phone",
+      "Email",
+      "# Cases",
+      "Status"
+     ],
+     "layout": {
+      "overflow": 0,
+      "unlabeledButtons": 3,
+      "unlabeledInputs": 1,
+      "h1": [
+       "العملاء"
+      ]
+     },
+     "consoleErrors": [
+      "Failed to load resource: the server responded with a status of 400 (Bad Request)"
+     ],
+     "badResponses": [
+      "400 GET /_next/image?url=%2Flogo.png&w=48&q=75"
+     ]
+    },
+    {
+     "route": "/cases",
+     "idle": true,
+     "status": 200,
+     "finalPath": "/cases",
+     "ms": 1405,
+     "lang": "ar",
+     "latin": [
+      "AN",
+      "QA Employee",
+      "EMPLOYEE",
+      "English",
+      "QA",
+      "Status",
+      "Priority",
+      "Assigned",
+      "QA-1795979768791",
+      "Commercial dispute — QA",
+      "Al-Fulani Trading & Contracting Holding Company",
+      "OPEN",
+      "HIGH"
+     ],
+     "layout": {
+      "overflow": 0,
+      "unlabeledButtons": 3,
+      "unlabeledInputs": 0,
+      "h1": [
+       "القضايا"
+      ]
+     },
+     "consoleErrors": [
+      "Failed to load resource: the server responded with a status of 400 (Bad Request)",
+      "Failed to load resource: the server responded with a status of 403 (Forbidden)"
+     ],
+     "badResponses": [
+      "400 GET /_next/image?url=%2Flogo.png&w=48&q=75",
+      "403 GET /api/users"
+     ]
+    },
+    {
+     "route": "/matters",
+     "idle": true,
+     "status": 200,
+     "finalPath": "/matters",
+     "ms": 1403,
+     "lang": "ar",
+     "latin": [
+      "AN",
+      "QA Employee",
+      "EMPLOYEE",
+      "English",
+      "QA",
+      "placeholder: search"
+     ],
+     "layout": {
+      "overflow": 0,
+      "unlabeledButtons": 3,
+      "unlabeledInputs": 1,
+      "h1": [
+       "المسائل",
+       "المسائل"
+      ]
+     },
+     "consoleErrors": [
+      "Failed to load resource: the server responded with a status of 400 (Bad Request)"
+     ],
+     "badResponses": [
+      "400 GET /_next/image?url=%2Flogo.png&w=48&q=75"
+     ]
+    },
+    {
+     "route": "/tasks",
+     "idle": true,
+     "status": 200,
+     "finalPath": "/tasks",
+     "ms": 4888,
+     "lang": "ar",
+     "latin": [
+      "AN",
+      "QA Employee",
+      "EMPLOYEE",
+      "English",
+      "QA"
+     ],
+     "layout": {
+      "overflow": 0,
+      "unlabeledButtons": 3,
+      "unlabeledInputs": 0,
+      "h1": [
+       "المهام",
+       "المهام"
+      ]
+     },
+     "consoleErrors": [
+      "Failed to load resource: the server responded with a status of 400 (Bad Request)"
+     ],
+     "badResponses": [
+      "400 GET /_next/image?url=%2Flogo.png&w=48&q=75"
+     ]
+    },
+    {
+     "route": "/approvals",
+     "idle": true,
+     "status": 200,
+     "finalPath": "/approvals",
+     "ms": 1250,
+     "lang": "ar",
+     "latin": [
+      "AN",
+      "QA Employee",
+      "EMPLOYEE",
+      "English",
+      "QA"
+     ],
+     "layout": {
+      "overflow": 0,
+      "unlabeledButtons": 3,
+      "unlabeledInputs": 0,
+      "h1": [
+       "لوحة التحكم"
+      ]
+     },
+     "consoleErrors": [
+      "Failed to load resource: the server responded with a status of 400 (Bad Request)"
+     ],
+     "badResponses": [
+      "400 GET /_next/image?url=%2Flogo.png&w=48&q=75"
+     ]
+    },
+    {
+     "route": "/work-logs",
+     "idle": true,
+     "status": 200,
+     "finalPath": "/work-logs",
+     "ms": 1315,
+     "lang": "ar",
+     "latin": [
+      "AN",
+      "QA Employee",
+      "EMPLOYEE",
+      "English",
+      "QA"
+     ],
+     "layout": {
+      "overflow": 0,
+      "unlabeledButtons": 3,
+      "unlabeledInputs": 6,
+      "h1": [
+       "سجلات العمل"
+      ]
+     },
+     "consoleErrors": [
+      "Failed to load resource: the server responded with a status of 400 (Bad Request)"
+     ],
+     "badResponses": [
+      "400 GET /_next/image?url=%2Flogo.png&w=48&q=75"
+     ]
+    },
+    {
+     "route": "/work-logs/my-logs",
+     "idle": true,
+     "status": 200,
+     "finalPath": "/work-logs/my-logs",
+     "ms": 1191,
+     "lang": "ar",
+     "latin": [
+      "AN",
+      "QA Employee",
+      "EMPLOYEE",
+      "English",
+      "QA",
+      "Date",
+      "Client",
+      "Case",
+      "Type",
+      "Hours",
+      "Approved",
+      "Total hours:"
+     ],
+     "layout": {
+      "overflow": 0,
+      "unlabeledButtons": 3,
+      "unlabeledInputs": 0,
+      "h1": [
+       "لوحة التحكم"
+      ]
+     },
+     "consoleErrors": [
+      "Failed to load resource: the server responded with a status of 400 (Bad Request)"
+     ],
+     "badResponses": [
+      "400 GET /_next/image?url=%2Flogo.png&w=48&q=75"
+     ]
+    },
+    {
+     "route": "/work-logs/dashboard",
+     "idle": true,
+     "status": 200,
+     "finalPath": "/work-logs/dashboard",
+     "ms": 1339,
+     "lang": "ar",
+     "latin": [
+      "AN",
+      "QA Employee",
+      "EMPLOYEE",
+      "English",
+      "QA"
+     ],
+     "layout": {
+      "overflow": 0,
+      "unlabeledButtons": 3,
+      "unlabeledInputs": 0,
+      "h1": [
+       "لوحة التحكم"
+      ]
+     },
+     "consoleErrors": [
+      "Failed to load resource: the server responded with a status of 400 (Bad Request)",
+      "Failed to load resource: the server responded with a status of 403 (Forbidden)"
+     ],
+     "badResponses": [
+      "400 GET /_next/image?url=%2Flogo.png&w=48&q=75",
+      "403 GET /api/reports?type=employee"
+     ]
+    },
+    {
+     "route": "/calendar",
+     "idle": true,
+     "status": 200,
+     "finalPath": "/calendar",
+     "ms": 1327,
+     "lang": "ar",
+     "latin": [
+      "AN",
+      "QA Employee",
+      "EMPLOYEE",
+      "English",
+      "QA"
+     ],
+     "layout": {
+      "overflow": 0,
+      "unlabeledButtons": 3,
+      "unlabeledInputs": 0,
+      "h1": [
+       "التقويم"
+      ]
+     },
+     "consoleErrors": [
+      "Failed to load resource: the server responded with a status of 400 (Bad Request)"
+     ],
+     "badResponses": [
+      "400 GET /_next/image?url=%2Flogo.png&w=48&q=75"
+     ]
+    },
+    {
+     "route": "/files",
+     "idle": true,
+     "status": 200,
+     "finalPath": "/files",
+     "ms": 1192,
+     "lang": "ar",
+     "latin": [
+      "AN",
+      "QA Employee",
+      "EMPLOYEE",
+      "English",
+      "QA"
+     ],
+     "layout": {
+      "overflow": 0,
+      "unlabeledButtons": 3,
+      "unlabeledInputs": 0,
+      "h1": [
+       "الملفات"
+      ]
+     },
+     "consoleErrors": [
+      "Failed to load resource: the server responded with a status of 400 (Bad Request)"
+     ],
+     "badResponses": [
+      "400 GET /_next/image?url=%2Flogo.png&w=48&q=75"
+     ]
+    },
+    {
+     "route": "/services",
+     "idle": true,
+     "status": 200,
+     "finalPath": "/services",
+     "ms": 1160,
+     "lang": "ar",
+     "latin": [
+      "AN",
+      "QA Employee",
+      "EMPLOYEE",
+      "English",
+      "QA"
+     ],
+     "layout": {
+      "overflow": 0,
+      "unlabeledButtons": 3,
+      "unlabeledInputs": 0,
+      "h1": [
+       "أنواع العمل"
+      ]
+     },
+     "consoleErrors": [
+      "Failed to load resource: the server responded with a status of 400 (Bad Request)"
+     ],
+     "badResponses": [
+      "400 GET /_next/image?url=%2Flogo.png&w=48&q=75"
+     ]
+    },
+    {
+     "route": "/hr-reports",
+     "idle": true,
+     "status": 200,
+     "finalPath": "/",
+     "ms": 1481,
+     "lang": "ar",
+     "latin": [
+      "AN",
+      "QA Employee",
+      "EMPLOYEE",
+      "English",
+      "QA"
+     ],
+     "layout": {
+      "overflow": 0,
+      "unlabeledButtons": 3,
+      "unlabeledInputs": 0,
+      "h1": [
+       "لوحة التحكم"
+      ]
+     },
+     "consoleErrors": [
+      "Failed to load resource: the server responded with a status of 400 (Bad Request)",
+      "Failed to load resource: the server responded with a status of 404 (Not Found)",
+      "pageerror: Failed to execute 'json' on 'Response': Unexpected end of JSON input"
+     ],
+     "badResponses": [
+      "400 GET /_next/image?url=%2Flogo.png&w=48&q=75",
+      "404 GET /api/auth/users"
+     ]
+    },
+    {
+     "route": "/audit-log",
+     "idle": true,
+     "status": 200,
+     "finalPath": "/audit-log",
+     "ms": 1378,
+     "lang": "ar",
+     "latin": [
+      "AN",
+      "QA Employee",
+      "EMPLOYEE",
+      "English",
+      "QA"
+     ],
+     "layout": {
+      "overflow": 0,
+      "unlabeledButtons": 3,
+      "unlabeledInputs": 0,
+      "h1": [
+       "سجل التدقيق"
+      ]
+     },
+     "consoleErrors": [
+      "Failed to load resource: the server responded with a status of 400 (Bad Request)",
+      "Failed to load resource: the server responded with a status of 403 (Forbidden)"
+     ],
+     "badResponses": [
+      "400 GET /_next/image?url=%2Flogo.png&w=48&q=75",
+      "403 GET /api/audit-log"
+     ]
+    },
+    {
+     "route": "/conflict-check",
+     "idle": true,
+     "status": 200,
+     "finalPath": "/conflict-check",
+     "ms": 1181,
+     "lang": "ar",
+     "latin": [
+      "AN",
+      "QA Employee",
+      "EMPLOYEE",
+      "English",
+      "QA"
+     ],
+     "layout": {
+      "overflow": 0,
+      "unlabeledButtons": 3,
+      "unlabeledInputs": 1,
+      "h1": [
+       "فحص التعارض"
+      ]
+     },
+     "consoleErrors": [
+      "Failed to load resource: the server responded with a status of 400 (Bad Request)"
+     ],
+     "badResponses": [
+      "400 GET /_next/image?url=%2Flogo.png&w=48&q=75"
+     ]
+    },
+    {
+     "route": "/notifications",
+     "idle": true,
+     "status": 200,
+     "finalPath": "/notifications",
+     "ms": 1197,
+     "lang": "ar",
+     "latin": [
+      "AN",
+      "QA Employee",
+      "EMPLOYEE",
+      "English",
+      "QA",
+      "Mark all read"
+     ],
+     "layout": {
+      "overflow": 0,
+      "unlabeledButtons": 3,
+      "unlabeledInputs": 0,
+      "h1": [
+       "الإشعارات"
+      ]
+     },
+     "consoleErrors": [
+      "Failed to load resource: the server responded with a status of 400 (Bad Request)"
+     ],
+     "badResponses": [
+      "400 GET /_next/image?url=%2Flogo.png&w=48&q=75"
+     ]
+    },
+    {
+     "route": "/settings",
+     "idle": true,
+     "status": 200,
+     "finalPath": "/settings",
+     "ms": 1217,
+     "lang": "ar",
+     "latin": [
+      "AN",
+      "QA Employee",
+      "EMPLOYEE",
+      "English",
+      "QA"
+     ],
+     "layout": {
+      "overflow": 0,
+      "unlabeledButtons": 3,
+      "unlabeledInputs": 0,
+      "h1": [
+       "الإعدادات",
+       "الإعدادات"
+      ]
+     },
+     "consoleErrors": [
+      "Failed to load resource: the server responded with a status of 400 (Bad Request)"
+     ],
+     "badResponses": [
+      "400 GET /_next/image?url=%2Flogo.png&w=48&q=75"
+     ]
+    },
+    {
+     "route": "/settings/users",
+     "idle": true,
+     "status": 200,
+     "finalPath": "/settings/users",
+     "ms": 1356,
+     "lang": "ar",
+     "latin": [
+      "AN",
+      "QA Employee",
+      "EMPLOYEE",
+      "English",
+      "QA"
+     ],
+     "layout": {
+      "overflow": 0,
+      "unlabeledButtons": 3,
+      "unlabeledInputs": 0,
+      "h1": [
+       "لوحة التحكم",
+       "الإعدادات"
+      ]
+     },
+     "consoleErrors": [
+      "Failed to load resource: the server responded with a status of 400 (Bad Request)"
+     ],
+     "badResponses": [
+      "400 GET /_next/image?url=%2Flogo.png&w=48&q=75"
+     ]
+    },
+    {
+     "route": "/settings/permissions",
+     "idle": true,
+     "status": 200,
+     "finalPath": "/settings/permissions",
+     "ms": 1272,
+     "lang": "",
+     "latin": [],
+     "layout": {
+      "overflow": 0,
+      "unlabeledButtons": 0,
+      "unlabeledInputs": 0,
+      "h1": []
+     },
+     "consoleErrors": [
+      "Failed to load resource: the server responded with a status of 400 (Bad Request)",
+      "Failed to load resource: the server responded with a status of 403 (Forbidden)",
+      "TypeError: Cannot read properties of undefined (reading 'map')\n    at u (http://localhost:3340/_next/static/chunks/app/(dashboard)/settings/permissions/page-5ffc4aa89409c990.js:1:4509)\n    at rE (http"
+     ],
+     "badResponses": [
+      "400 GET /_next/image?url=%2Flogo.png&w=48&q=75",
+      "403 GET /api/permissions/matrix"
+     ]
+    },
+    {
+     "route": "/settings/departments",
+     "idle": true,
+     "status": 200,
+     "finalPath": "/settings/departments",
+     "ms": 1229,
+     "lang": "ar",
+     "latin": [
+      "AN",
+      "QA Employee",
+      "EMPLOYEE",
+      "English",
+      "QA"
+     ],
+     "layout": {
+      "overflow": 0,
+      "unlabeledButtons": 3,
+      "unlabeledInputs": 0,
+      "h1": [
+       "لوحة التحكم",
+       "الإعدادات"
+      ]
+     },
+     "consoleErrors": [
+      "Failed to load resource: the server responded with a status of 400 (Bad Request)"
+     ],
+     "badResponses": [
+      "400 GET /_next/image?url=%2Flogo.png&w=48&q=75"
+     ]
+    },
+    {
+     "route": "/users",
+     "idle": true,
+     "status": 200,
+     "finalPath": "/users",
+     "ms": 1189,
+     "lang": "ar",
+     "latin": [
+      "AN",
+      "QA Employee",
+      "EMPLOYEE",
+      "English",
+      "QA"
+     ],
+     "layout": {
+      "overflow": 0,
+      "unlabeledButtons": 3,
+      "unlabeledInputs": 0,
+      "h1": [
+       "المستخدمون"
+      ]
+     },
+     "consoleErrors": [
+      "Failed to load resource: the server responded with a status of 400 (Bad Request)"
+     ],
+     "badResponses": [
+      "400 GET /_next/image?url=%2Flogo.png&w=48&q=75"
+     ]
+    },
+    {
+     "route": "/tasks/cmx27zeo0012hv27o5y1t9gxz",
+     "idle": true,
+     "status": 200,
+     "finalPath": "/tasks/cmx27zeo0012hv27o5y1t9gxz",
+     "ms": 1277,
+     "lang": "ar",
+     "latin": [
+      "AN",
+      "QA Employee",
+      "EMPLOYEE",
+      "English",
+      "QA",
+      "توقيت الرياض (UTC+3)"
+     ],
+     "layout": {
+      "overflow": 0,
+      "unlabeledButtons": 3,
+      "unlabeledInputs": 0,
+      "h1": [
+       "المهام",
+       "مهمة حجم 1"
+      ]
+     },
+     "consoleErrors": [
+      "Failed to load resource: the server responded with a status of 400 (Bad Request)"
+     ],
+     "badResponses": [
+      "400 GET /_next/image?url=%2Flogo.png&w=48&q=75"
+     ]
+    }
+   ]
+  },
+  {
+   "role": "EMPLOYEE",
+   "lang": "en",
+   "viewport": {
+    "width": 390,
+    "height": 844
+   },
+   "landing": {
+    "path": "/"
+   },
+   "sidebar": [
+    "/",
+    "/clients",
+    "/cases",
+    "/matters",
+    "/tasks",
+    "/work-logs",
+    "/calendar",
+    "/files",
+    "/notifications"
+   ],
+   "pages": [
+    {
+     "route": "/",
+     "idle": true,
+     "status": 200,
+     "finalPath": "/",
+     "ms": 1306,
+     "lang": "en",
+     "latin": [],
+     "layout": {
+      "overflow": 0,
+      "unlabeledButtons": 3,
+      "unlabeledInputs": 0,
+      "h1": [
+       "Dashboard"
+      ]
+     },
+     "consoleErrors": [
+      "Failed to load resource: the server responded with a status of 400 (Bad Request)"
+     ],
+     "badResponses": [
+      "400 GET /_next/image?url=%2Flogo.png&w=48&q=75"
+     ]
+    },
+    {
+     "route": "/clients",
+     "idle": true,
+     "status": 200,
+     "finalPath": "/clients",
+     "ms": 1230,
+     "lang": "en",
+     "latin": [],
+     "layout": {
+      "overflow": 0,
+      "unlabeledButtons": 3,
+      "unlabeledInputs": 1,
+      "h1": [
+       "Clients"
+      ]
+     },
+     "consoleErrors": [
+      "Failed to load resource: the server responded with a status of 400 (Bad Request)"
+     ],
+     "badResponses": [
+      "400 GET /_next/image?url=%2Flogo.png&w=48&q=75"
+     ]
+    },
+    {
+     "route": "/cases",
+     "idle": true,
+     "status": 200,
+     "finalPath": "/cases",
+     "ms": 1262,
+     "lang": "en",
+     "latin": [],
+     "layout": {
+      "overflow": 0,
+      "unlabeledButtons": 3,
+      "unlabeledInputs": 0,
+      "h1": [
+       "Cases"
+      ]
+     },
+     "consoleErrors": [
+      "Failed to load resource: the server responded with a status of 400 (Bad Request)",
+      "Failed to load resource: the server responded with a status of 403 (Forbidden)"
+     ],
+     "badResponses": [
+      "400 GET /_next/image?url=%2Flogo.png&w=48&q=75",
+      "403 GET /api/users"
+     ]
+    },
+    {
+     "route": "/matters",
+     "idle": true,
+     "status": 200,
+     "finalPath": "/matters",
+     "ms": 1294,
+     "lang": "en",
+     "latin": [],
+     "layout": {
+      "overflow": 0,
+      "unlabeledButtons": 3,
+      "unlabeledInputs": 1,
+      "h1": [
+       "Matters",
+       "Matters"
+      ]
+     },
+     "consoleErrors": [
+      "Failed to load resource: the server responded with a status of 400 (Bad Request)"
+     ],
+     "badResponses": [
+      "400 GET /_next/image?url=%2Flogo.png&w=48&q=75"
+     ]
+    },
+    {
+     "route": "/tasks",
+     "idle": true,
+     "status": 200,
+     "finalPath": "/tasks",
+     "ms": 3069,
+     "lang": "en",
+     "latin": [],
+     "layout": {
+      "overflow": 0,
+      "unlabeledButtons": 3,
+      "unlabeledInputs": 0,
+      "h1": [
+       "Tasks",
+       "Tasks"
+      ]
+     },
+     "consoleErrors": [
+      "Failed to load resource: the server responded with a status of 400 (Bad Request)"
+     ],
+     "badResponses": [
+      "400 GET /_next/image?url=%2Flogo.png&w=48&q=75"
+     ]
+    },
+    {
+     "route": "/approvals",
+     "idle": true,
+     "status": 200,
+     "finalPath": "/approvals",
+     "ms": 1272,
+     "lang": "en",
+     "latin": [],
+     "layout": {
+      "overflow": 0,
+      "unlabeledButtons": 3,
+      "unlabeledInputs": 0,
+      "h1": [
+       "Dashboard"
+      ]
+     },
+     "consoleErrors": [
+      "Failed to load resource: the server responded with a status of 400 (Bad Request)"
+     ],
+     "badResponses": [
+      "400 GET /_next/image?url=%2Flogo.png&w=48&q=75"
+     ]
+    },
+    {
+     "route": "/work-logs",
+     "idle": true,
+     "status": 200,
+     "finalPath": "/work-logs",
+     "ms": 1268,
+     "lang": "en",
+     "latin": [],
+     "layout": {
+      "overflow": 0,
+      "unlabeledButtons": 3,
+      "unlabeledInputs": 6,
+      "h1": [
+       "Work logs"
+      ]
+     },
+     "consoleErrors": [
+      "Failed to load resource: the server responded with a status of 400 (Bad Request)"
+     ],
+     "badResponses": [
+      "400 GET /_next/image?url=%2Flogo.png&w=48&q=75"
+     ]
+    },
+    {
+     "route": "/work-logs/my-logs",
+     "idle": true,
+     "status": 200,
+     "finalPath": "/work-logs/my-logs",
+     "ms": 1261,
+     "lang": "en",
+     "latin": [],
+     "layout": {
+      "overflow": 0,
+      "unlabeledButtons": 3,
+      "unlabeledInputs": 0,
+      "h1": [
+       "Dashboard"
+      ]
+     },
+     "consoleErrors": [
+      "Failed to load resource: the server responded with a status of 400 (Bad Request)"
+     ],
+     "badResponses": [
+      "400 GET /_next/image?url=%2Flogo.png&w=48&q=75"
+     ]
+    },
+    {
+     "route": "/work-logs/dashboard",
+     "idle": true,
+     "status": 200,
+     "finalPath": "/work-logs/dashboard",
+     "ms": 1441,
+     "lang": "en",
+     "latin": [],
+     "layout": {
+      "overflow": 0,
+      "unlabeledButtons": 3,
+      "unlabeledInputs": 0,
+      "h1": [
+       "Dashboard"
+      ]
+     },
+     "consoleErrors": [
+      "Failed to load resource: the server responded with a status of 400 (Bad Request)",
+      "Failed to load resource: the server responded with a status of 403 (Forbidden)"
+     ],
+     "badResponses": [
+      "400 GET /_next/image?url=%2Flogo.png&w=48&q=75",
+      "403 GET /api/reports?type=employee"
+     ]
+    },
+    {
+     "route": "/calendar",
+     "idle": true,
+     "status": 200,
+     "finalPath": "/calendar",
+     "ms": 1321,
+     "lang": "en",
+     "latin": [],
+     "layout": {
+      "overflow": 0,
+      "unlabeledButtons": 3,
+      "unlabeledInputs": 0,
+      "h1": [
+       "Calendar"
+      ]
+     },
+     "consoleErrors": [
+      "Failed to load resource: the server responded with a status of 400 (Bad Request)"
+     ],
+     "badResponses": [
+      "400 GET /_next/image?url=%2Flogo.png&w=48&q=75"
+     ]
+    },
+    {
+     "route": "/files",
+     "idle": true,
+     "status": 200,
+     "finalPath": "/files",
+     "ms": 1325,
+     "lang": "en",
+     "latin": [],
+     "layout": {
+      "overflow": 0,
+      "unlabeledButtons": 3,
+      "unlabeledInputs": 0,
+      "h1": [
+       "Files"
+      ]
+     },
+     "consoleErrors": [
+      "Failed to load resource: the server responded with a status of 400 (Bad Request)"
+     ],
+     "badResponses": [
+      "400 GET /_next/image?url=%2Flogo.png&w=48&q=75"
+     ]
+    },
+    {
+     "route": "/services",
+     "idle": true,
+     "status": 200,
+     "finalPath": "/services",
+     "ms": 1314,
+     "lang": "en",
+     "latin": [],
+     "layout": {
+      "overflow": 0,
+      "unlabeledButtons": 3,
+      "unlabeledInputs": 0,
+      "h1": [
+       "Work types"
+      ]
+     },
+     "consoleErrors": [
+      "Failed to load resource: the server responded with a status of 400 (Bad Request)"
+     ],
+     "badResponses": [
+      "400 GET /_next/image?url=%2Flogo.png&w=48&q=75"
+     ]
+    },
+    {
+     "route": "/hr-reports",
+     "idle": true,
+     "status": 200,
+     "finalPath": "/",
+     "ms": 1286,
+     "lang": "en",
+     "latin": [],
+     "layout": {
+      "overflow": 0,
+      "unlabeledButtons": 3,
+      "unlabeledInputs": 0,
+      "h1": [
+       "Dashboard"
+      ]
+     },
+     "consoleErrors": [
+      "Failed to load resource: the server responded with a status of 400 (Bad Request)",
+      "Failed to load resource: the server responded with a status of 404 (Not Found)",
+      "pageerror: Failed to execute 'json' on 'Response': Unexpected end of JSON input"
+     ],
+     "badResponses": [
+      "400 GET /_next/image?url=%2Flogo.png&w=48&q=75",
+      "404 GET /api/auth/users"
+     ]
+    },
+    {
+     "route": "/audit-log",
+     "idle": true,
+     "status": 200,
+     "finalPath": "/audit-log",
+     "ms": 1189,
+     "lang": "en",
+     "latin": [],
+     "layout": {
+      "overflow": 0,
+      "unlabeledButtons": 3,
+      "unlabeledInputs": 0,
+      "h1": [
+       "Audit log"
+      ]
+     },
+     "consoleErrors": [
+      "Failed to load resource: the server responded with a status of 400 (Bad Request)",
+      "Failed to load resource: the server responded with a status of 403 (Forbidden)"
+     ],
+     "badResponses": [
+      "400 GET /_next/image?url=%2Flogo.png&w=48&q=75",
+      "403 GET /api/audit-log"
+     ]
+    },
+    {
+     "route": "/conflict-check",
+     "idle": true,
+     "status": 200,
+     "finalPath": "/conflict-check",
+     "ms": 1214,
+     "lang": "en",
+     "latin": [],
+     "layout": {
+      "overflow": 0,
+      "unlabeledButtons": 3,
+      "unlabeledInputs": 1,
+      "h1": [
+       "Conflict check"
+      ]
+     },
+     "consoleErrors": [
+      "Failed to load resource: the server responded with a status of 400 (Bad Request)"
+     ],
+     "badResponses": [
+      "400 GET /_next/image?url=%2Flogo.png&w=48&q=75"
+     ]
+    },
+    {
+     "route": "/notifications",
+     "idle": true,
+     "status": 200,
+     "finalPath": "/notifications",
+     "ms": 1478,
+     "lang": "en",
+     "latin": [],
+     "layout": {
+      "overflow": 0,
+      "unlabeledButtons": 3,
+      "unlabeledInputs": 0,
+      "h1": [
+       "Notifications"
+      ]
+     },
+     "consoleErrors": [
+      "Failed to load resource: the server responded with a status of 400 (Bad Request)"
+     ],
+     "badResponses": [
+      "400 GET /_next/image?url=%2Flogo.png&w=48&q=75"
+     ]
+    },
+    {
+     "route": "/settings",
+     "idle": true,
+     "status": 200,
+     "finalPath": "/settings",
+     "ms": 1199,
+     "lang": "en",
+     "latin": [],
+     "layout": {
+      "overflow": 0,
+      "unlabeledButtons": 3,
+      "unlabeledInputs": 0,
+      "h1": [
+       "Settings",
+       "Settings"
+      ]
+     },
+     "consoleErrors": [
+      "Failed to load resource: the server responded with a status of 400 (Bad Request)"
+     ],
+     "badResponses": [
+      "400 GET /_next/image?url=%2Flogo.png&w=48&q=75"
+     ]
+    },
+    {
+     "route": "/settings/users",
+     "idle": true,
+     "status": 200,
+     "finalPath": "/settings/users",
+     "ms": 1209,
+     "lang": "en",
+     "latin": [],
+     "layout": {
+      "overflow": 0,
+      "unlabeledButtons": 3,
+      "unlabeledInputs": 0,
+      "h1": [
+       "Dashboard",
+       "Settings"
+      ]
+     },
+     "consoleErrors": [
+      "Failed to load resource: the server responded with a status of 400 (Bad Request)"
+     ],
+     "badResponses": [
+      "400 GET /_next/image?url=%2Flogo.png&w=48&q=75"
+     ]
+    },
+    {
+     "route": "/settings/permissions",
+     "idle": true,
+     "status": 200,
+     "finalPath": "/settings/permissions",
+     "ms": 1329,
+     "lang": "",
+     "latin": [],
+     "layout": {
+      "overflow": 0,
+      "unlabeledButtons": 0,
+      "unlabeledInputs": 0,
+      "h1": []
+     },
+     "consoleErrors": [
+      "Failed to load resource: the server responded with a status of 400 (Bad Request)",
+      "Failed to load resource: the server responded with a status of 403 (Forbidden)",
+      "TypeError: Cannot read properties of undefined (reading 'map')\n    at u (http://localhost:3340/_next/static/chunks/app/(dashboard)/settings/permissions/page-5ffc4aa89409c990.js:1:4509)\n    at rE (http"
+     ],
+     "badResponses": [
+      "400 GET /_next/image?url=%2Flogo.png&w=48&q=75",
+      "403 GET /api/permissions/matrix"
+     ]
+    },
+    {
+     "route": "/settings/departments",
+     "idle": true,
+     "status": 200,
+     "finalPath": "/settings/departments",
+     "ms": 1193,
+     "lang": "en",
+     "latin": [],
+     "layout": {
+      "overflow": 0,
+      "unlabeledButtons": 3,
+      "unlabeledInputs": 0,
+      "h1": [
+       "Dashboard",
+       "Settings"
+      ]
+     },
+     "consoleErrors": [
+      "Failed to load resource: the server responded with a status of 400 (Bad Request)"
+     ],
+     "badResponses": [
+      "400 GET /_next/image?url=%2Flogo.png&w=48&q=75"
+     ]
+    },
+    {
+     "route": "/users",
+     "idle": true,
+     "status": 200,
+     "finalPath": "/users",
+     "ms": 1163,
+     "lang": "en",
+     "latin": [],
+     "layout": {
+      "overflow": 0,
+      "unlabeledButtons": 3,
+      "unlabeledInputs": 0,
+      "h1": [
+       "Users"
+      ]
+     },
+     "consoleErrors": [
+      "Failed to load resource: the server responded with a status of 400 (Bad Request)"
+     ],
+     "badResponses": [
+      "400 GET /_next/image?url=%2Flogo.png&w=48&q=75"
+     ]
+    },
+    {
+     "route": "/tasks/cmx27zeo0012hv27o5y1t9gxz",
+     "idle": true,
+     "status": 200,
+     "finalPath": "/tasks/cmx27zeo0012hv27o5y1t9gxz",
+     "ms": 1298,
+     "lang": "en",
+     "latin": [],
+     "layout": {
+      "overflow": 0,
+      "unlabeledButtons": 3,
+      "unlabeledInputs": 0,
+      "h1": [
+       "Tasks",
+       "Volume task 1"
+      ]
+     },
+     "consoleErrors": [
+      "Failed to load resource: the server responded with a status of 400 (Bad Request)"
+     ],
+     "badResponses": [
+      "400 GET /_next/image?url=%2Flogo.png&w=48&q=75"
+     ]
+    }
+   ]
+  }
+ ],
+ "noBasicAuth": {
+  "status": 401,
+  "body": "{\"error\":\"Unauthorized\"}",
+  "wwwAuthenticate": "Basic realm=\"A&N staging\", charset=\"UTF-8\""
+ }
+}

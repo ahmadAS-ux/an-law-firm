@@ -92,3 +92,9 @@ Final results: 52 unit tests, TypeScript and lint passed. Build isolation used a
 Run explicit Node Prisma migrate deploy against a fresh disposable PostgreSQL database on 127.0.0.1:55437. scripts/test-v090-integration.ts seeds reference/demo fixtures, starts an isolated production server, and checks six-role decisions, unchanged proposals, concurrency, stale revisions, DB uniqueness, audit rollback, transition validation, soft-delete consumers and report scopes. It must never run against staging. The test's audit-failure trigger exists only in its disposable database and is disabled after the rollback check.
 
 Evidence: 65 Vitest tests; 17 v0.9 HTTP integration groups; 16 v0.8 authentication/authorization groups rerun against v0.9; 316-key parity; lint/typecheck and isolated production build. Browser visual acceptance is a separate checklist in LAST_SESSION.md, not claimed by these API tests.
+
+## v0.10.0 acceptance and QA verification
+
+- Unit: 92 Vitest tests (27 new in src/lib/__tests__/v0100-qa-fixes.test.ts).
+- HTTP integration on fresh disposable databases: v0.8 16/16, v0.9 17/17 (docs/verification/v0100-after-v0*-integration.log). The v0.7 harness is obsolete at check 7 (retired picker login, BUG-060).
+- Browser: scripts/qa-browser-sweep.cjs (six roles × AR/EN × 1366/390, console/HTTP/overflow/English-in-Arabic/a11y scan; docs/qa/evidence/before|after) and scripts/qa-acceptance-flows.cjs (client requirements 1–6, onboarding, session expiry, notifications, files, Render storage guard, performance; docs/acceptance/evidence). Both refuse non-local URLs; fixture: scripts/qa-local-fixture.ts with QA_PASSWORD from the process environment.

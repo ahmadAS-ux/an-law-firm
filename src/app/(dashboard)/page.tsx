@@ -11,7 +11,7 @@ import { Skeleton } from "@/components/ui/skeleton";
 import { Briefcase, ListTodo, Clock, Bell } from "lucide-react";
 
 export default function DashboardPage() {
-  const { t } = useI18n();
+  const { t, lang } = useI18n();
   const { user } = useAuth();
   const [data, setData] = React.useState<{
     activeCases: number;
@@ -22,7 +22,7 @@ export default function DashboardPage() {
 
   React.useEffect(() => {
     void fetch("/api/dashboard/summary")
-      .then((r) => r.json())
+      .then((r) => (r.ok ? r.json() : Promise.reject()))
       .then(setData)
       .catch(() => setData(null));
   }, []);
@@ -41,7 +41,7 @@ export default function DashboardPage() {
     <div className="space-y-6">
       <div className="flex flex-wrap items-center justify-between gap-3">
         <p className="text-muted-foreground">
-          {user?.name} — {user?.roleName}
+          <bdi dir="auto">{lang === "ar" ? user?.nameAr || user?.name : user?.name}</bdi> — {user?.roleName ? t("roles." + user.roleName) : ""}
         </p>
         <Link
           href="/work-logs"
