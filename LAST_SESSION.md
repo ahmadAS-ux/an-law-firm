@@ -28,6 +28,17 @@ Evidence: `docs/acceptance/task-management-acceptance-2026-11.md` (matrix), `doc
 13. **One deletion of my own output.** One screenshot from a stalled first sweep run of this session was deleted before the re-run that regenerated it. No other file was deleted.
 14. **Commit scope:** the pre-existing `.env.example` edit stays uncommitted. Files are staged by explicit path.
 
+### Staging deployment — 2026-11-29
+
+- Commit `1673bda` was pushed to `main`; Render auto-deployed it. The new build was serving about 270 s after the push.
+- Checked without credentials only:
+  - `/login` → 401, Basic challenge kept, and the new bilingual site-access page. That page exists only in v0.10.0, so this proves the new build is live.
+  - `/api/tasks` → 401 JSON.
+- No migration was in the release; the pre-deploy `npm run release` (migrate deploy + reference seed) has nothing new to apply.
+- **Not verified on staging (needs a login — Ahmad's action 3):**
+  - the six-requirement matrix;
+  - the files "uploads paused" banner. It depends on Render's `RENDER` environment variable, which Render documents as set on every service. If uploads are still accepted on staging, set `UPLOAD_STORAGE_DURABLE` only after attaching a disk, and report it.
+
 ### Defects
 
 Found 40 · fixed 24 · mitigated 1 (Critical, gate 5 open) · deferred 15 (v0.10.1).
