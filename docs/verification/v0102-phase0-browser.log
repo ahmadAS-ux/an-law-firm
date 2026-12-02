@@ -1,0 +1,24 @@
+PASS AN-01a — Employee without the grant sees no "Add client" button and the API answers 403
+PASS AN-13a — Ticking a client/case permission shows a scope picker that starts at "own records"
+PASS AN-13b — Partner saves the change from Settings › Permissions
+PASS AN-01b — Employee adds a client with an Arabic name only; dialog title is "إضافة عميل"
+PASS BUG-069 — A second client with no English/Arabic counterpart name is accepted (duplicate check skips empty names)
+PASS AN-05a — A bad phone number gives a plain Arabic message and keeps the form open
+PASS AN-05b — A duplicate name is refused with a plain message, no raw server word
+PASS AN-03a — Both new clients are listed by their Arabic names
+PASS AN-05c — No raw "Forbidden" on the Clients page
+PASS AN-01c — Employee adds a case for their client; the list shows Arabic title and client name under "عنوان القضية"
+PASS AN-05d — Case status options are translated (no "OPEN")
+PASS AN-04a — Chosen client and case show their names, never a record id
+PASS AN-04b — Dropdowns span the form width
+PASS AN-04c — Confirmation line names the client and the case before saving
+PASS AN-05e — Date is also written in Arabic under the date field
+PASS AN-05f — "قابل للفوترة" appears once (button only); the label reads "الفوترة"
+PASS AN-04d — Success message names the client and the case
+PASS AN-03b — My previous logs show the Arabic client name and case title
+PASS AN-05g — Sidebar no longer repeats the language button or Notifications (header keeps both)
+PASS console — No unexpected browser console errors in the Employee session (the deliberate duplicate 409 excluded)
+PASS AN-05h — At 390 px the Clients page shows its own search box (header search is hidden there)
+PASS AN-13c — Changing Employee "View clients" scope to All widens the list at once; back to Own narrows it, no code change
+
+22/22 passed

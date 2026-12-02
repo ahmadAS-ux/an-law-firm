@@ -3,6 +3,7 @@ import {access,safeJson} from "@/lib/api-access";
 import {clientScope} from "@/lib/scope";
 import {getPermissionSnapshot} from "@/lib/permissions.server";
 import { hasPermissionDb } from "@/lib/permissions.server";
+import { validateClientInput } from "@/lib/client-input";
 import { prisma } from "@/lib/prisma";
 import { getCurrentUser } from "@/lib/auth";
 import { createAuditLog } from "@/lib/audit";
@@ -58,18 +59,22 @@ async function handlePUT(request: Request, ctx: Ctx) {
   const { id } = await ctx.params;
   const body = await request.json().catch(() => ({}));
 
-  const prev = await prisma.client.findUnique({ where: {id,AND:clientScope(user,gate.snapshot.keys[gate.key])} });
+  const prev = await prisma.client.findUnique({ where: {id,AND:clientScope(user,gate.snapshot.keys[gate.key],"manage")} });
   if (!prev) {
     return safeJson({ error: "Not found" }, { status: 404 });
   }
+  // Validate the record as it will be after the edit (AN-05): at least one name, well-formed email and phone.
+  const merged = { name: body.name ?? prev.name, nameAr: body.nameAr ?? prev.nameAr, email: body.email ?? prev.email, phone: body.phone ?? prev.phone };
+  const check = validateClientInput(merged);
+  if (!check.ok) return safeJson({ error: "Invalid client", code: check.code }, { status: 400 });
 
   const client = await prisma.client.update({
-    where: {id,AND:clientScope(user,gate.snapshot.keys[gate.key])},
+    where: {id,AND:clientScope(user,gate.snapshot.keys[gate.key],"manage")},
     data: {
-      name: body.name ?? prev.name,
-      nameAr: body.nameAr ?? prev.nameAr,
-      email: body.email ?? prev.email,
-      phone: body.phone ?? prev.phone,
+      name: check.data.name,
+      nameAr: check.data.nameAr,
+      email: check.data.email,
+      phone: check.data.phone,
       address: body.address ?? prev.address,
       addressAr: body.addressAr ?? prev.addressAr,
       notes: body.notes ?? prev.notes,

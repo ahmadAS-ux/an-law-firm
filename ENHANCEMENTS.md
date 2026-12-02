@@ -23,6 +23,25 @@ Copy this template and paste at the top of the relevant section:
 
 ## 🔴 High Priority
 
+### Client feedback round — 8 points, 2 December 2026
+- **Reported by:** The firm (8 written points + 4 screenshots from an Employee account), turned into plan `AN-LawFirm-Fix-Plan.md` v2 by Ahmad
+- **Date:** 2026-12-02
+- **Module:** Clients, Cases, Matters, Tasks, Work logs, Calendar, Settings
+- **Description:** Make the client the starting point; fewer sections and clicks; names instead of codes. Code check of every plan item: `docs/plans/AN-fix-plan-code-check.md`.
+- **Priority:** High
+- **Status by plan item:**
+    - **AN-01** Employee can add clients — **Done in v0.10.2** (BUG-071; default template grants Employee own clients/cases; staging needs the two ticks in Settings › Permissions).
+    - **AN-03** Names follow the UI language — **Done in v0.10.2** (BUG-072). Client form labels now read "الاسم بالعربية" / "الاسم بالإنجليزية"; one of the two is enough.
+    - **AN-04** Work logs show names — **Done in v0.10.2** (BUG-070), with confirmation line and success message. Not done: type-to-search inside the dropdown (Radix select only jumps by first letter); prefill from a client or case page waits for AN-07.
+    - **AN-05** Screenshot polish — **Done in v0.10.2**: plain error messages, Save locked while sending, Add hidden without permission, "إضافة عميل" title, name/email/phone checks in browser and server, email autofill off, empty states, "عنوان القضية" column, one search box (header on desktop, page box on phones), "الفوترة" label, the date written in Arabic under the date field, one language button and one notifications entry. The date field itself still follows the browser's format.
+    - **AN-13** Visibility scope per role — **Done in v0.10.2**: scope picker under client, case, task and file permissions in Settings › Permissions (newly ticked rows start at "own records"); "own" now also counts cases and clients reached through an **approved** task assigned to the user (viewing only, never editing).
+    - **AN-02** Client approval — **Scheduled for v0.11.0** (needs a status column, hence a migration and staging backup).
+    - **AN-06 / AN-07 / AN-08 / AN-09** Merge matters and cases, client file as hub, sidebar 9 → 6, work types into Settings — **Phase 1, pending** decision D1.
+    - **AN-10** Tasks — **blocked**: the firm's Tasks screenshots did not arrive (D5).
+    - **AN-11 / AN-12** Manual calendar, then Outlook — **Phase 2/3, pending**.
+    - **AN-14** User guide — **pending**; to be started with Phase 1.
+    - **AN-15 (proposed)** Firm identity from Settings — the firm name is still in code (white-label).
+
 ### i18n coverage gaps (audit findings)
 - **v0.10.0 update:** the browser sweep found and fixed the remaining English-only strings in Arabic mode on every module page (BUG-037); parity 430 keys.
 - **Reported by:** Documentation audit

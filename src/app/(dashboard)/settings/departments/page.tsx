@@ -3,6 +3,7 @@
 import * as React from "react";
 import { Building2, Plus, Pencil, Trash2 } from "lucide-react";
 import { useI18n } from "@/contexts/language-context";
+import { localName } from "@/lib/local-name";
 import { useAuth } from "@/contexts/auth-provider";
 import { Button } from "@/components/ui/button";
 import { Badge } from "@/components/ui/badge";
@@ -161,7 +162,7 @@ export default function DepartmentsPage() {
                     <p className="text-xs text-muted-foreground">
                       {t("settings.departments.manager")}:{" "}
                       {dept.manager
-                        ? (lang === "ar" ? dept.manager.nameAr : dept.manager.name)
+                        ? localName(dept.manager, lang)
                         : t("settings.departments.noManager")}
                     </p>
                   </div>
@@ -181,7 +182,7 @@ export default function DepartmentsPage() {
                 <div className="flex flex-wrap gap-1 pt-1">
                   {dept.users.slice(0, 8).map((u) => (
                     <Badge key={u.id} variant="secondary" className="text-[10px]">
-                      {lang === "ar" ? u.nameAr : u.name}
+                      {localName(u, lang)}
                     </Badge>
                   ))}
                   {dept.users.length > 8 && (

@@ -1,3 +1,57 @@
+# Session — v0.10.2 client feedback, Phase 0
+
+---
+SESSION SUMMARY — v0.10.2
+Date: 2026-12-02
+What was done: Checked Ahmad's 14-item fix plan (the firm's 8 points + 4 Employee screenshots) against the code (`docs/plans/AN-fix-plan-code-check.md`), then built Phase 0 items AN-01, AN-03, AN-04, AN-05 and AN-13 with no schema change:
+- Employees can add clients and cases (default template; staging needs two ticks).
+- Names follow the UI language everywhere, with a fallback to the other language.
+- Work Logs show names, at full width, with a confirmation line before saving.
+- Plain error messages instead of raw server words; Save locks while sending.
+- Name, email and phone checks; empty states.
+- One search box, one language button, one notifications entry.
+- Scope picker in Settings › Permissions.
+- Fixed a duplicate-check bug that refused every second client saved without an Arabic name.
+Files changed: src/lib/{local-name,api-error,client-input,format-date,fill,permission-scopes,scope}.ts; src/hooks/use-header-search.ts; src/components/{case-label.tsx,task-workflow.tsx,layout/sidebar.tsx}; pages clients, clients/[id], cases, cases/[id], work-logs, work-logs/my-logs, matters, hr-reports, settings/departments, settings/permissions; APIs clients, clients/[id], cases, cases/[id]; prisma/seed/policy.ts; scripts/test-v080-integration.ts; src/i18n/{ar,en}.ts (+45 keys, 489); src/lib/__tests__/v0102-client-feedback.test.ts; docs (plans, verification, qa/evidence/v0102, BUGFIX, ENHANCEMENTS, CHANGELOG, ROADMAP, SECURITY, TESTING, CLAUDE.md); package.json/lock 0.10.2.
+Decisions made: D8 and D9 as recommended and approved by Ahmad; see Assumptions. Version v0.10.2 (fixes and small changes, no migration). AN-02 goes to v0.11.0 with BUG-053.
+Next session should start with: Ahmad's staging steps below, then v0.11.0 (AN-02 client approval + BUG-053 task notes; migration-bearing, needs DATABASE_URL for the backup and shadow diff), and decision D1 (merge matters and cases) to open Phase 1.
+---
+
+Verification:
+- **Unit:** 126/126 (24 new). Typecheck, lint and i18n parity (489 keys) pass. Production build passes.
+- **Integration on fresh local databases:** v0.7 15/15, v0.8 17/17 (one new group for D9), v0.9 17/17 (`docs/verification/v0102-*`).
+- **Browser:** 22/22 (local production build; QA database with the old permission defaults; Arabic; 1366 and 390 px). Log: `docs/verification/v0102-phase0-browser.log`. Screenshots: `docs/qa/evidence/v0102/`.
+- **Not verified:** staging. Nothing committed or pushed.
+
+### Assumptions (v0.10.2)
+1. **"Approved task" (D9)** means status TODO, IN_PROGRESS or COMPLETED, for viewing only. A pending, rejected or cancelled task opens nothing, so the v0.8.0 invariant holds until a Partner or Admin Staff approves the task. Edit paths pass "manage" and never use the task rule.
+2. **Newly ticked scoped permission starts at "own records".** Rows created while off carry scope ALL; keeping that would have silently given Employees firm-wide edit rights.
+3. **Files on a case reached only through a task stay hidden.** File access still needs the case owner or assignee. This is stricter than the plan's "documents follow the same scope".
+4. **One search box:** the header search on desktop; the page's own box only below `md`, where the header search is hidden.
+5. **Date field:** it keeps the browser's own format; the app writes the day in the UI language under it.
+6. **Placeholder tabs removed:** the empty "Work logs" tabs on the client and case pages are gone; AN-07 will add real ones.
+
+### Ahmad's actions (v0.10.2)
+1. **Staging, after deploy:**
+   - Sign in as Partner → Settings › Permissions → column «موظف».
+   - Tick «إدارة العملاء» and «إدارة القضايا». Both start at «ما أنشأه أو كُلِّف به»; keep that.
+   - Press «حفظ التغييرات», then «تأكيد».
+2. **Check the version:** after the deploy, Settings › معلومات النظام should show v0.10.2.
+3. **BUG-074:** case numbers are fixed to `AN-2026-`. Decide the numbering format before 1 January 2027.
+4. **Open decisions:**
+   - D1: merge matters and cases.
+   - D5: ask the firm for the Tasks screenshots.
+   - BUG-068: Accountant time entry.
+5. **Commit:** all v0.10.2 files are uncommitted. Also uncommitted: `.env.example` (your edit) and the `.gitignore` onboarding line. Commit 5fb117e (onboarding message) is still unpushed.
+
+Local tooling this session:
+- **`npm run build` wiped `node_modules`.** Its `prebuild` runs `npm ci`, which fails here because cmd.exe splits the `&` in "A&N", and then left `node_modules` empty.
+  - Restored with `npm ci --include=dev --ignore-scripts`, then `prisma generate`; the lockfile is unchanged.
+  - Build with `node node_modules/next/dist/bin/next build` instead.
+- **Local Postgres needs its port passed explicitly:** `-o "-p 55437 -c listen_addresses=127.0.0.1"`.
+
+---
+
 # Session — v0.10.1 QA follow-up
 
 ---

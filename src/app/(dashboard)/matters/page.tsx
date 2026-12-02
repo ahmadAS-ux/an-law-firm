@@ -29,6 +29,7 @@ import {
   SelectValue,
 } from "@/components/ui/select-radix";
 import { useI18n } from "@/contexts/language-context";
+import { localName } from "@/lib/local-name";
 import { useAuth } from "@/contexts/auth-provider";
 
 type MatterRow = {
@@ -155,7 +156,8 @@ export default function MattersPage() {
       m.matterNumber.toLowerCase().includes(q) ||
       m.title.toLowerCase().includes(q) ||
       m.titleAr.includes(q) ||
-      m.client.name.toLowerCase().includes(q)
+      m.client.name.toLowerCase().includes(q) ||
+      (m.client.nameAr ?? "").includes(q)
     );
   });
 
@@ -228,7 +230,7 @@ export default function MattersPage() {
                 <TableRow key={m.id}>
                   <TableCell className="font-mono text-sm">{m.matterNumber}</TableCell>
                   <TableCell>{lang === "ar" && m.titleAr ? m.titleAr : m.title}</TableCell>
-                  <TableCell>{lang === "ar" ? m.client.nameAr : m.client.name}</TableCell>
+                  <TableCell><bdi dir="auto">{localName(m.client, lang)}</bdi></TableCell>
                   <TableCell>{lang === "ar" ? m.department.nameAr : m.department.name}</TableCell>
                   <TableCell>
                     <Badge className={STATUS_BADGE[m.status] ?? ""}>
@@ -289,7 +291,7 @@ export default function MattersPage() {
                 <SelectContent>
                   {clients.map((c) => (
                     <SelectItem key={c.id} value={c.id}>
-                      {lang === "ar" ? c.nameAr : c.name}
+                      {localName(c, lang)}
                     </SelectItem>
                   ))}
                 </SelectContent>

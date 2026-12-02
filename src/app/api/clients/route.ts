@@ -7,6 +7,7 @@ import { prisma } from "@/lib/prisma";
 import { getCurrentUser } from "@/lib/auth";
 import { createAuditLog } from "@/lib/audit";
 import { Prisma } from "@prisma/client";
+import { duplicateWhere, validateClientInput } from "@/lib/client-input";
 
 async function handleGET(request: Request) {
   const gate = await access("viewClients"); if (gate instanceof Response) return gate;
@@ -51,22 +52,20 @@ async function handlePOST(request: Request) {
   }
   const body = await request.json().catch(() => ({}));
 
-  const name = String(body.name ?? "").trim();
-  if (!name) {
-    return safeJson({ error: "Name required" }, { status: 400 });
+  // AN-01/AN-05: either name is enough; email and phone are checked when given.
+  const check = validateClientInput(body);
+  if (!check.ok) {
+    return safeJson({ error: "Invalid client", code: check.code }, { status: 400 });
   }
+  const { name, nameAr, email, phone } = check.data;
 
-  const dup = await prisma.client.findFirst({
-    where: {
-      OR: [
-        { name: { equals: name } },
-        { nameAr: { equals: String(body.nameAr ?? "").trim() } },
-      ],
-    },
-  });
+  // Checked firm-wide but answered without any detail of the other record, so it reveals nothing
+  // outside the caller's scope (AN-13). Empty names are never compared (duplicate-check bug).
+  const dupWhere = duplicateWhere({ name, nameAr });
+  const dup = dupWhere ? await prisma.client.findFirst({ where: dupWhere, select: { id: true } }) : null;
   if (dup) {
     return safeJson(
-      { error: "Possible duplicate client", code: "CONFLICT" },
+      { error: "Possible duplicate client", code: "clients.duplicate" },
       { status: 409 },
     );
   }
@@ -74,9 +73,9 @@ async function handlePOST(request: Request) {
   const client = await prisma.client.create({
     data: {
       name,
-      nameAr: String(body.nameAr ?? name).trim(),
-      email: String(body.email ?? ""),
-      phone: String(body.phone ?? ""),
+      nameAr,
+      email,
+      phone,
       address: String(body.address ?? ""),
       addressAr: String(body.addressAr ?? ""),
       notes: String(body.notes ?? ""),

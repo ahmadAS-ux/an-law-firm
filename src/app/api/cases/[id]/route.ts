@@ -55,7 +55,10 @@ async function handlePUT(request: Request, ctx: Ctx) {
     return safeJson({ error: "Unauthorized" }, { status: 401 });
   }
   const { id } = await ctx.params;
-  const prev = await prisma.case.findUnique({ where: { id } });
+  // Employees may hold manageCases (OWN) since v0.10.2: look the case up inside the edit scope, so a case
+  // outside it answers 404 instead of failing later inside update().
+  const manageScope = caseScope(user, gate.snapshot.keys[gate.key], "manage");
+  const prev = await prisma.case.findFirst({ where: { id, AND: manageScope } });
   if (!prev) {
     return safeJson({ error: "Not found" }, { status: 404 });
   }
@@ -82,7 +85,7 @@ async function handlePUT(request: Request, ctx: Ctx) {
   const target=await prisma.user.findFirst({where:{id:assignedToId,isActive:true,deletedAt:null}});if(!target||!await hasPermissionDb(user.id,"viewAssignableUsers",{ownerId:target.id,departmentId:target.departmentId}))return safeJson({error:"Forbidden"},{status:403});
   if(body.clientId&&!await visibleClient(user,body.clientId))return safeJson({error:"Not found"},{status:404});
   const c = await prisma.case.update({
-    where: { id, AND: caseScope(user,(await getPermissionSnapshot(user.id)).keys[gate.key]) },
+    where: { id, AND: manageScope },
     data: {
       title: body.title ?? prev.title,
       titleAr: body.titleAr ?? prev.titleAr,

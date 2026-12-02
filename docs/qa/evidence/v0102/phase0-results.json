@@ -1,0 +1,174 @@
+[
+  {
+    "id": "AN-01a",
+    "what": "Employee without the grant sees no \"Add client\" button and the API answers 403",
+    "ok": true,
+    "detail": "button=0 api=403",
+    "shots": [
+      "docs/qa/evidence/v0102/01-employee-clients-before-grant-ar.png"
+    ]
+  },
+  {
+    "id": "AN-13a",
+    "what": "Ticking a client/case permission shows a scope picker that starts at \"own records\"",
+    "ok": true,
+    "detail": "إدارة العملاء:OWN, إدارة القضايا:OWN",
+    "shots": [
+      "docs/qa/evidence/v0102/02-partner-permissions-scope-ar.png"
+    ]
+  },
+  {
+    "id": "AN-13b",
+    "what": "Partner saves the change from Settings › Permissions",
+    "ok": true,
+    "detail": "",
+    "shots": []
+  },
+  {
+    "id": "AN-01b",
+    "what": "Employee adds a client with an Arabic name only; dialog title is \"إضافة عميل\"",
+    "ok": true,
+    "detail": "{\"title\":\"إضافة عميل\",\"open\":0,\"alert\":\"\"}",
+    "shots": []
+  },
+  {
+    "id": "BUG-069",
+    "what": "A second client with no English/Arabic counterpart name is accepted (duplicate check skips empty names)",
+    "ok": true,
+    "detail": "{\"title\":\"إضافة عميل\",\"open\":0,\"alert\":\"\"}",
+    "shots": []
+  },
+  {
+    "id": "AN-05a",
+    "what": "A bad phone number gives a plain Arabic message and keeps the form open",
+    "ok": true,
+    "detail": "{\"title\":\"إضافة عميل\",\"open\":1,\"alert\":\"رقم الهاتف غير صحيح. استخدم من ٧ إلى ١٥ رقماً، ويمكن أن يبدأ بعلامة +.\"}",
+    "shots": [
+      "docs/qa/evidence/v0102/03-employee-client-phone-error-ar.png"
+    ]
+  },
+  {
+    "id": "AN-05b",
+    "what": "A duplicate name is refused with a plain message, no raw server word",
+    "ok": true,
+    "detail": "{\"title\":\"إضافة عميل\",\"open\":1,\"alert\":\"يوجد عميل بالاسم نفسه. ابحث عنه في القائمة، أو راجع مدير النظام إن لم يظهر لك.\"}",
+    "shots": []
+  },
+  {
+    "id": "AN-03a",
+    "what": "Both new clients are listed by their Arabic names",
+    "ok": true,
+    "detail": "",
+    "shots": [
+      "docs/qa/evidence/v0102/04-employee-clients-list-ar.png"
+    ]
+  },
+  {
+    "id": "AN-05c",
+    "what": "No raw \"Forbidden\" on the Clients page",
+    "ok": true,
+    "detail": "",
+    "shots": []
+  },
+  {
+    "id": "AN-01c",
+    "what": "Employee adds a case for their client; the list shows Arabic title and client name under \"عنوان القضية\"",
+    "ok": true,
+    "detail": "closed=true header=true",
+    "shots": [
+      "docs/qa/evidence/v0102/05-employee-cases-list-ar.png"
+    ]
+  },
+  {
+    "id": "AN-05d",
+    "what": "Case status options are translated (no \"OPEN\")",
+    "ok": true,
+    "detail": "مفتوحة",
+    "shots": []
+  },
+  {
+    "id": "AN-04a",
+    "what": "Chosen client and case show their names, never a record id",
+    "ok": true,
+    "detail": "شركة اختبار المرحلة صفر jqvo | AN-2026-0004 — قضية اختبار jqvo",
+    "shots": [
+      "docs/qa/evidence/v0102/06-employee-work-log-confirm-ar.png"
+    ]
+  },
+  {
+    "id": "AN-04b",
+    "what": "Dropdowns span the form width",
+    "ok": true,
+    "detail": "width=512",
+    "shots": []
+  },
+  {
+    "id": "AN-04c",
+    "what": "Confirmation line names the client and the case before saving",
+    "ok": true,
+    "detail": "سيُسجَّل 1 ساعة على: شركة اختبار المرحلة صفر jqvo ← AN-2026-0004 — قضية اختبار jqvo",
+    "shots": []
+  },
+  {
+    "id": "AN-05e",
+    "what": "Date is also written in Arabic under the date field",
+    "ok": true,
+    "detail": "الأربعاء، ٢ ديسمبر ٢٠٢٦",
+    "shots": []
+  },
+  {
+    "id": "AN-05f",
+    "what": "\"قابل للفوترة\" appears once (button only); the label reads \"الفوترة\"",
+    "ok": true,
+    "detail": "exact=1 label=1",
+    "shots": []
+  },
+  {
+    "id": "AN-04d",
+    "what": "Success message names the client and the case",
+    "ok": true,
+    "detail": "تم تسجيل 1 ساعة على شركة اختبار المرحلة صفر jqvo ← AN-2026-0004 — قضية اختبار jqvo.",
+    "shots": [
+      "docs/qa/evidence/v0102/07-employee-work-log-saved-ar.png"
+    ]
+  },
+  {
+    "id": "AN-03b",
+    "what": "My previous logs show the Arabic client name and case title",
+    "ok": true,
+    "detail": "",
+    "shots": [
+      "docs/qa/evidence/v0102/08-employee-my-logs-ar.png"
+    ]
+  },
+  {
+    "id": "AN-05g",
+    "what": "Sidebar no longer repeats the language button or Notifications (header keeps both)",
+    "ok": true,
+    "detail": "لوحة التحكمالعملاءالقضاياالمسائلالمهامسجلات العملالتقويمالملفاتعبدالرحمن بن عبدالعزيز بن محمد الفلاني (مختبر الموظف)موظف",
+    "shots": []
+  },
+  {
+    "id": "console",
+    "what": "No unexpected browser console errors in the Employee session (the deliberate duplicate 409 excluded)",
+    "ok": true,
+    "detail": "",
+    "shots": []
+  },
+  {
+    "id": "AN-05h",
+    "what": "At 390 px the Clients page shows its own search box (header search is hidden there)",
+    "ok": true,
+    "detail": "",
+    "shots": [
+      "docs/qa/evidence/v0102/09-employee-clients-390-ar.png"
+    ]
+  },
+  {
+    "id": "AN-13c",
+    "what": "Changing Employee \"View clients\" scope to All widens the list at once; back to Own narrows it, no code change",
+    "ok": true,
+    "detail": "own=9 all=10 back=9",
+    "shots": []
+  }
+]

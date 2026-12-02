@@ -270,3 +270,16 @@ No schema, dependency, role-policy or approval-invariant change. Server authoriz
 - **v0.7 harness** now proves that the retired picker body `{userId, devSecret}` is refused (401) even with the old shared secret.
 
 Open security-relevant item: **BUG-068** (Accountant time-entry permissions are inconsistent). It is not a data leak (the APIs refuse), but the firm must decide which way to resolve it.
+
+## v0.10.2 — 2026-12-02
+
+No schema or dependency change. Authorization changes, all server-enforced:
+
+- **OWN visibility now includes approved assigned tasks (D9).** `caseScope`/`clientScope` in "view" use (the default) add cases where the user holds a task in TODO, IN_PROGRESS or COMPLETED, and those cases' clients. A task awaiting approval, rejected, cancelled or soft-deleted grants nothing, so an Employee cannot widen another Employee's view by creating a task. Nested data on such a case is still filtered per kind by the response sanitizer (other people's tasks, work logs and files stay hidden), and file downloads still need the case owner/assignee rule in `file-access.ts`.
+- **Edit paths never use the task rule.** `PUT /api/clients/[id]` and `PUT /api/cases/[id]` pass "manage"; the case update now looks the record up inside the edit scope first (404 instead of a later update failure). Proven by the v0.8 harness (approved task → view 200, edit 404, record unchanged).
+- **Default template (D8):** Employee `manageClients` and `manageCases` on OWN. The reference seed never rewrites an existing unlocked row, so live databases change only when a Partner ticks them.
+- **Scope picker** sends only ALL / OWN_DEPARTMENT / OWN (the API already refused anything else); a newly ticked scoped permission starts at OWN, because rows created while off carry `scope = ALL`.
+- **Client duplicate check** stays firm-wide but answers only `clients.duplicate`, with no detail of the other record.
+- **Input validation on the server:** client name (one of two), email and phone format; case title (one of two), status and priority from fixed lists.
+
+Open: BUG-068 (Accountant time entry), BUG-074 (case-number prefix and year in code).

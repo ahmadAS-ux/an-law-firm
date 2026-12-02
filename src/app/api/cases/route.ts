@@ -66,7 +66,18 @@ async function handlePOST(request: Request) {
   const body = await request.json().catch(() => ({}));
   const clientId = String(body.clientId ?? "");
   if (!clientId) {
-    return safeJson({ error: "clientId required" }, { status: 400 });
+    return safeJson({ error: "clientId required", code: "cases.clientRequired" }, { status: 400 });
+  }
+  // AN-03: an English or an Arabic title is enough; status and priority come from fixed lists.
+  const title = typeof body.title === "string" ? body.title.trim() : "";
+  const titleAr = typeof body.titleAr === "string" ? body.titleAr.trim() : "";
+  if (!title && !titleAr) {
+    return safeJson({ error: "Title required", code: "cases.titleRequired" }, { status: 400 });
+  }
+  const status = String(body.status ?? "OPEN");
+  const priority = String(body.priority ?? "MEDIUM");
+  if (!["OPEN", "ACTIVE", "CLOSED"].includes(status) || !["LOW", "MEDIUM", "HIGH", "URGENT"].includes(priority)) {
+    return safeJson({ error: "Invalid case", code: "errors.invalid" }, { status: 400 });
   }
 
   let assignedToId = String(body.assignedToId ?? user.id);
@@ -89,12 +100,12 @@ async function handlePOST(request: Request) {
   const c = await prisma.case.create({
     data: {
       caseNumber,
-      title: String(body.title ?? "Untitled"),
-      titleAr: String(body.titleAr ?? ""),
+      title,
+      titleAr,
       description: String(body.description ?? ""),
       descriptionAr: String(body.descriptionAr ?? ""),
-      status: String(body.status ?? "OPEN"),
-      priority: String(body.priority ?? "MEDIUM"),
+      status,
+      priority,
       openDate: body.openDate ? new Date(body.openDate) : new Date(),
       closeDate: body.closeDate ? new Date(body.closeDate) : null,
       clientId,

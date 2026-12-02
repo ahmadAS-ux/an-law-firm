@@ -9,6 +9,7 @@ import {Textarea} from '@/components/ui/textarea';
 import {Dialog,DialogContent,DialogHeader,DialogTitle} from '@/components/ui/dialog';
 import {Select,SelectContent,SelectItem,SelectTrigger,SelectValue} from '@/components/ui/select-radix';
 import {BidiStr} from '@/components/bidi';
+import {localName} from '@/lib/local-name';
 export type Person={id:string;name:string;nameAr:string};
 export type TaskView={id:string;title:string;titleAr:string;description:string;descriptionAr:string;status:string;priority:string;dueDate:string|null;assignedToId:string;caseId:string|null;revision:number;createdAt:string;createdBy:Person;assignedTo:Person;approvedBy?:Person|null;rejectedBy?:Person|null;approvedAt?:string|null;rejectedAt?:string|null;rejectionNote?:string|null;case?:{caseNumber:string;title:string;titleAr:string}|null;client?:{name:string;nameAr:string}|null};
 export type ChangeView={id:string;taskId:string;task?:TaskView;status:string;previousValues:Record<string,unknown>;newValues:Record<string,unknown>;requestedById:string;requestedBy:Person;createdAt?:string;reviewedBy?:Person;reviewedAt?:string;reviewNote?:string};
@@ -16,7 +17,7 @@ export type HistoryView={id:string;action:string;at:string;actor:Person|null;cha
 export const statuses=['PENDING_APPROVAL','TODO','IN_PROGRESS','COMPLETED','REJECTED','CANCELLED'];
 export async function taskFetch(path:string,method='GET',body?:unknown){const r=await fetch('/api/tasks'+path,{method,headers:body?{'Content-Type':'application/json'}:undefined,body:body?JSON.stringify(body):undefined});if(r.status===401)throw new Error('auth.sessionExpired');const b=await r.json().catch(()=>({}));if(!r.ok)throw new Error(typeof b.error==='string'&&b.error.startsWith('tasks.')?b.error:'tasks.failed');return b;}
 export function useApprover(){const {user,can}=useAuth();return !!user&&['PARTNER','ADMIN_STAFF'].includes(user.roleName??'')&&can('approveTasks');}
-export const personName=(p:Person|null|undefined,lang:string)=>p?(lang==='ar'?p.nameAr||p.name:p.name||p.nameAr):'';
+export const personName=(p:Person|null|undefined,lang:string)=>localName(p,lang);
 export function TaskBadge({status}:{status:string}){const {t}=useI18n();return <span className="inline-block rounded-full border px-2 py-1 text-xs" style={{color:status==='REJECTED'?'var(--destructive)':status==='PENDING_APPROVAL'?'var(--task-pending)':'var(--muted-foreground)',borderColor:status==='PENDING_APPROVAL'?'var(--task-pending)':'var(--border)'}}>{t('tasks.status.'+status)}</span>;}
 export function TaskDate({value}:{value?:string|null}){const {lang,t}=useI18n();return value?<bdi dir="ltr">{new Intl.DateTimeFormat(lang==='ar'?'ar-SA':'en-GB',{dateStyle:'medium',timeStyle:'short',timeZone:'Asia/Riyadh'}).format(new Date(value))}</bdi>:<span>{t('tasks.none')}</span>;}
 // Title in the reader's language, falling back to the other language; dir="auto" keeps Arabic and English text ordered correctly.

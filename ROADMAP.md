@@ -204,3 +204,14 @@ Next: v0.10.1 for the deferred Medium/Low items (calendar of task due dates, tas
 - **BUG-053 (task notes)** moves to **v0.11.0**, the next migration-bearing release. It needs the per-version staging backup and shadow diff, which require `DATABASE_URL` in the executing process.
 - **BUG-068 (Accountant time-entry permissions contradict each other)** waits on a firm decision.
 - **Pilot gate status is unchanged from v0.10.0:** gate 4 partial; gates 5 and 6 open.
+
+## v0.10.2 — Client feedback, Phase 0 (2026-12-02)
+
+The firm sent 8 points and 4 Employee screenshots; Ahmad's plan (`AN-LawFirm-Fix-Plan.md` v2) was checked against the code first (`docs/plans/AN-fix-plan-code-check.md`). Phase 0 items that need no schema change are done (CHANGELOG v0.10.2): AN-01 Employee adds clients, AN-03 names in the UI language, AN-04 work-log names and confirmation, AN-05 screenshot polish, AN-13 scope per role in Settings › Permissions.
+
+- **On staging, a Partner must tick Employee "إدارة العملاء" and "إدارة القضايا"** in Settings › Permissions (scope "ما أنشأه أو كُلِّف به"). The reference seed never changes a stored choice, so the new default reaches only new databases.
+- **v0.11.0 (migration-bearing):** AN-02 client approval (status, `approveClients`, notifications, on/off setting) together with BUG-053 task notes; both need the per-version staging backup and shadow diff.
+- **Phase 1, after decision D1 (merge matters and cases):** AN-06 merge, AN-07 client file as hub, AN-08 sidebar 9 → 6, AN-09 work types into Settings, AN-14 user guide.
+- **Phase 2/3:** AN-10 Tasks (blocked on the firm's screenshots), AN-11 manual calendar, AN-12 Outlook.
+- **Open:** BUG-074 case numbers fixed to `AN-2026-` (year rolls over on 1 January 2027); BUG-068 Accountant time entry; proposed AN-15 firm identity from Settings.
+- Pilot gate status unchanged: gate 4 partial; gates 5 and 6 open.

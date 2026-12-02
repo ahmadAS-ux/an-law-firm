@@ -16,108 +16,123 @@ import {
 } from "@/components/ui/table";
 import { useI18n } from "@/contexts/language-context";
 import { PermissionGuard } from "@/components/role-guard";
+import { localName, localTitle } from "@/lib/local-name";
+import { apiErrorText } from "@/lib/api-error";
+
+type ClientDetail = {
+  client: {
+    id: string;
+    name: string;
+    nameAr: string;
+    email: string;
+    phone: string;
+    address: string;
+    isActive: boolean;
+    cases: { id: string; caseNumber: string; title: string; titleAr: string; status: string }[];
+  };
+  files: { id: string; name: string }[];
+};
 
 export default function ClientDetailPage() {
   const { id } = useParams<{ id: string }>();
   const { lang, t } = useI18n();
-  const [data, setData] = React.useState<{
-    client: {
-      id: string;
-      name: string;
-      nameAr: string;
-      email: string;
-      phone: string;
-      address: string;
-      notes: string;
-      isActive: boolean;
-      cases: { id: string; caseNumber: string; title: string; status: string }[];
-    };
-    files: { id: string; name: string; url: string }[];
-  } | null>(null);
+  const [data, setData] = React.useState<ClientDetail | null>(null);
+  const [error, setError] = React.useState("");
 
   React.useEffect(() => {
+    setError("");
     void fetch(`/api/clients/${id}`)
-      .then((r) => r.json())
-      .then(setData)
-      .catch(() => setData(null));
-  }, [id]);
+      .then(async (r) => {
+        const body = await r.json().catch(() => ({}));
+        if (!r.ok) setError(apiErrorText(t, r.status, body));
+        else setData(body);
+      })
+      .catch(() => setError(t("errors.generic")));
+  }, [id, t]);
 
-  if (!data?.client) {
-    return <div className="text-muted-foreground">{t("common.loading")}</div>;
-  }
+  if (error) return <p role="alert" className="text-sm text-destructive">{error}</p>;
+  if (!data?.client) return <div className="text-muted-foreground">{t("common.loading")}</div>;
 
   const c = data.client;
+  const primary = localName(c, lang);
+  const other = lang === "ar" ? c.name : c.nameAr;
 
   return (
     <div className="space-y-6">
       <div>
-        <h2 className="text-2xl font-semibold text-white">
-          {lang === "ar" ? c.nameAr : c.name}
-        </h2>
-        <p className="text-sm text-muted-foreground">{c.name}</p>
+        <h2 className="text-2xl font-semibold text-foreground"><bdi dir="auto">{primary}</bdi></h2>
+        {other && other !== primary && (
+          <p className="text-sm text-muted-foreground"><bdi dir="auto">{other}</bdi></p>
+        )}
         <Badge className="mt-2">{c.isActive ? t("status.active") : t("status.inactive")}</Badge>
       </div>
-      <Card className="border-heritage-gold/20">
-        <CardHeader>
-          <CardTitle>Contact</CardTitle>
-        </CardHeader>
-        <CardContent className="space-y-1 text-sm">
-          <div>{c.email}</div>
-          <div>{c.phone}</div>
-          <div>{c.address}</div>
-        </CardContent>
-      </Card>
+      {(c.email || c.phone || c.address) && (
+        <Card className="border-heritage-gold/20">
+          <CardHeader>
+            <CardTitle>{t("clients.contact")}</CardTitle>
+          </CardHeader>
+          <CardContent className="space-y-1 text-sm">
+            {c.email && <div><bdi dir="ltr">{c.email}</bdi></div>}
+            {c.phone && <div><bdi dir="ltr">{c.phone}</bdi></div>}
+            {c.address && <div><bdi dir="auto">{c.address}</bdi></div>}
+          </CardContent>
+        </Card>
+      )}
       <Tabs defaultValue="cases">
         <TabsList>
-          <TabsTrigger value="cases">Cases</TabsTrigger>
-          <TabsTrigger value="logs">Work logs</TabsTrigger>
-          <TabsTrigger value="files">Files</TabsTrigger>
+          <TabsTrigger value="cases">{t("nav.cases")}</TabsTrigger>
+          <TabsTrigger value="files">{t("nav.files")}</TabsTrigger>
         </TabsList>
         <TabsContent value="cases">
-          <Table>
-            <TableHeader>
-              <TableRow>
-                <TableHead>#</TableHead>
-                <TableHead>Title</TableHead>
-                <TableHead>Status</TableHead>
-              </TableRow>
-            </TableHeader>
-            <TableBody>
-              {c.cases.map((cs) => (
-                <TableRow key={cs.id}>
-                  <TableCell>
-                    <Link className="text-heritage-gold" href={`/cases/${cs.id}`}>
-                      {cs.caseNumber}
-                    </Link>
-                  </TableCell>
-                  <TableCell>{cs.title}</TableCell>
-                  <TableCell>{cs.status}</TableCell>
+          {c.cases.length === 0 ? (
+            <p className="py-4 text-sm text-muted-foreground">{t("clients.noCases")}</p>
+          ) : (
+            <Table>
+              <TableHeader>
+                <TableRow>
+                  <TableHead>{t("cases.number")}</TableHead>
+                  <TableHead>{t("cases.titleColumn")}</TableHead>
+                  <TableHead>{t("common.status")}</TableHead>
                 </TableRow>
-              ))}
-            </TableBody>
-          </Table>
-        </TabsContent>
-        <TabsContent value="logs">
-          <p className="text-sm text-muted-foreground">See work logs module</p>
+              </TableHeader>
+              <TableBody>
+                {c.cases.map((cs) => (
+                  <TableRow key={cs.id}>
+                    <TableCell>
+                      <Link className="text-heritage-gold" href={`/cases/${cs.id}`}>
+                        <bdi dir="ltr">{cs.caseNumber}</bdi>
+                      </Link>
+                    </TableCell>
+                    <TableCell><bdi dir="auto">{localTitle(cs, lang)}</bdi></TableCell>
+                    <TableCell>{t("case.status." + cs.status)}</TableCell>
+                  </TableRow>
+                ))}
+              </TableBody>
+            </Table>
+          )}
         </TabsContent>
         <TabsContent value="files">
-          <Table>
-            <TableBody>
-              {data.files.map((f) => (
-                <TableRow key={f.id}>
-                  <TableCell>
-                    <a href={f.url} className="text-heritage-gold" target="_blank" rel="noreferrer">
-                      {f.name}
-                    </a>
-                  </TableCell>
-                </TableRow>
-              ))}
-            </TableBody>
-          </Table>
+          {data.files.length === 0 ? (
+            <p className="py-4 text-sm text-muted-foreground">{t("clients.noFiles")}</p>
+          ) : (
+            <Table>
+              <TableBody>
+                {data.files.map((f) => (
+                  <TableRow key={f.id}>
+                    <TableCell>
+                      <a href={`/api/files/${f.id}/download`} className="text-heritage-gold">
+                        <bdi dir="auto">{f.name}</bdi>
+                      </a>
+                    </TableCell>
+                  </TableRow>
+                ))}
+              </TableBody>
+            </Table>
+          )}
         </TabsContent>
       </Tabs>
       <PermissionGuard permission="viewAuditLog">
-        <p className="text-xs text-muted-foreground">Audit trail available in Audit Log</p>
+        <p className="text-xs text-muted-foreground">{t("clients.auditHint")}</p>
       </PermissionGuard>
     </div>
   );

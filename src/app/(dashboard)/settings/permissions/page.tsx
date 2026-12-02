@@ -7,6 +7,7 @@ import { useI18n } from "@/contexts/language-context";
 import { useAuth } from "@/contexts/auth-provider";
 import { Button } from "@/components/ui/button";
 import { Badge } from "@/components/ui/badge";
+import { EDITABLE_SCOPES, isScoped, savableScope } from "@/lib/permission-scopes";
 
 interface RoleRow {
   id: string;
@@ -72,14 +73,29 @@ export default function PermissionsPage() {
 
   const isPartner = can("editPermissions");
 
-  function toggleGrant(roleId: string, permId: string) {
+  function toggleGrant(roleId: string, permId: string, key: string) {
+    const cell = dirty[roleId]?.[permId];
+    if (!cell || cell.isLocked) return;
+    // A scoped permission switched on starts at the narrowest scope (least privilege); the row's stored
+    // scope is often "ALL" from when it was off, which would silently grant firm-wide access.
+    const narrowed = !cell.granted && isScoped(key) && !matrix[roleId]?.[permId]?.granted ? { scope: "OWN" } : {};
+    setDirty((prev) => ({
+      ...prev,
+      [roleId]: {
+        ...prev[roleId],
+        [permId]: { ...cell, granted: !cell.granted, ...narrowed },
+      },
+    }));
+  }
+
+  function setScope(roleId: string, permId: string, scope: string) {
     const cell = dirty[roleId]?.[permId];
     if (!cell || cell.isLocked) return;
     setDirty((prev) => ({
       ...prev,
       [roleId]: {
         ...prev[roleId],
-        [permId]: { ...cell, granted: !cell.granted },
+        [permId]: { ...cell, scope },
       },
     }));
   }
@@ -94,8 +110,8 @@ export default function PermissionsPage() {
       for (const permId of Object.keys(dirty[roleId])) {
         const orig = matrix[roleId]?.[permId];
         const curr = dirty[roleId][permId];
-        if (!curr.isLocked && orig && orig.granted !== curr.granted) {
-          updates.push({ roleId, permissionId: permId, granted: curr.granted, scope: curr.scope });
+        if (!curr.isLocked && orig && (orig.granted !== curr.granted || orig.scope !== curr.scope)) {
+          updates.push({ roleId, permissionId: permId, granted: curr.granted, scope: savableScope(curr.scope) });
         }
       }
     }
@@ -209,13 +225,27 @@ export default function PermissionsPage() {
                                 <span>{isOn ? "✓" : "✗"}</span>
                               </span>
                             ) : (
+                              <div className="flex flex-col items-center gap-1">
                               <input
                                 type="checkbox"
                                 checked={cell.granted}
-                                onChange={() => toggleGrant(role.id, perm.id)}
+                                onChange={() => toggleGrant(role.id, perm.id, perm.key)}
                                 aria-label={(lang === "ar" ? perm.descriptionAr : perm.description) + " — " + (lang === "ar" ? role.nameAr : role.name.replace(/_/g, " "))}
                                 className="w-4 h-4 accent-heritage-gold cursor-pointer"
                               />
+                              {cell.granted && isScoped(perm.key) && (
+                                <select
+                                  value={savableScope(cell.scope)}
+                                  onChange={(e) => setScope(role.id, perm.id, e.target.value)}
+                                  aria-label={t("perm.scopeLabel") + " — " + (lang === "ar" ? perm.descriptionAr : perm.description) + " — " + (lang === "ar" ? role.nameAr : role.name.replace(/_/g, " "))}
+                                  className="max-w-[8.5rem] rounded border border-input bg-background px-1 py-0.5 text-[11px]"
+                                >
+                                  {EDITABLE_SCOPES.map((s) => (
+                                    <option key={s} value={s}>{t("perm.scope." + s)}</option>
+                                  ))}
+                                </select>
+                              )}
+                              </div>
                             )}
                           </td>
                         );

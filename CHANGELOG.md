@@ -182,3 +182,20 @@ Fixes 14 of the 15 items scheduled by the v0.10.0 audit. No schema change and no
 - **v0.7 integration harness (BUG-060):** moved from the retired shared-secret picker to password login, and runs green again.
 - **Arabic text with Latin words:** the shared `BidiStr` helper no longer pulls the trailing space into the left-to-right run (the Outlook banner read "Outlookستتوفر") and keeps "UTC+3" in one piece.
 - **Calendar speed:** `GET /api/tasks?from=&to=` (validated ISO dates, at most 62 days, same scope) loads only the visible six weeks. Task links no longer prefetch, so a month with 100+ tasks no longer fires 100+ background page requests. Desktop calendar load went from 3.6–8.4 s to 1.5–2.5 s locally.
+
+## v0.10.2 — Client feedback Phase 0: employees add clients, names instead of codes, scope per role (2026-12-02)
+
+First round of the firm's 8-point feedback (plan items AN-01, AN-03, AN-04, AN-05, AN-13; code check in `docs/plans/AN-fix-plan-code-check.md`). No schema change and no new dependency. Client approval (AN-02) moves to v0.11.0 with task notes, because both need a migration.
+
+### Fixed
+- **Adding clients (BUG-069, BUG-071):** the duplicate check no longer treats two empty Arabic names as a match, which had blocked every second client saved without one. The Add button shows only to users allowed to add clients, Save locks while sending, and errors read as plain Arabic or English ("ليست لديك صلاحية لهذا الإجراء") instead of the server's "Forbidden".
+- **Work logs (BUG-070):** client, case and work-type boxes show names at full width (they showed a record id), a line above Save says where the hours will be logged, and the success message names the client and case. The day is also written in the UI language under the date field.
+- **Names in the UI language (BUG-072):** one shared rule picks the Arabic or English name and falls back to the other, so no cell is blank. Applied to Clients, Cases, client and case pages, Work logs, My logs, Matters, HR reports, Departments and Tasks. Search matches both languages.
+- **Client and case pages (BUG-073):** translated labels, statuses and priorities; the client name is visible on the light theme; "Mark as active" shows only to users who may edit cases.
+
+### Changed
+- **Default permissions (D8):** the template for new databases lets Employees add and edit their own clients and cases. Existing databases keep their stored policy (Settings › Permissions).
+- **Visibility scope (AN-13):** Settings › Permissions has a scope choice (all records / own department / own records) under each client, case, task and file permission; a newly ticked row starts at "own records". "Own" now includes cases and clients where the user holds an approved task (viewing only; editing still needs the user to own or be assigned the record).
+- **Forms:** client and case forms accept an Arabic name or title, an English one, or both; email and phone are checked in the browser and on the server; email autofill is off. Case status and priority come from fixed lists on the server.
+- **Fewer duplicates:** one search box (the header box drives Clients and Cases on desktop; phones get a page box), one language button (header), and notifications only through the bell.
+- **Empty states** on Clients, Cases and My logs.

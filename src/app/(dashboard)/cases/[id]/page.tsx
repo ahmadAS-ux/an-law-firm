@@ -3,89 +3,115 @@
 import * as React from "react";
 import Link from "next/link";
 import { useParams } from "next/navigation";
+import { toast } from "sonner";
 import { Badge } from "@/components/ui/badge";
 import { Button } from "@/components/ui/button";
-import { Tabs, TabsContent, TabsList, TabsTrigger } from "@/components/ui/tabs";
 import { useI18n } from "@/contexts/language-context";
+import { useAuth } from "@/contexts/auth-provider";
+import { localName, localTitle } from "@/lib/local-name";
+import { apiErrorText } from "@/lib/api-error";
+
+type Named = { name: string; nameAr: string };
+type CaseDetail = {
+  case: {
+    caseNumber: string;
+    title: string;
+    titleAr: string;
+    status: string;
+    priority: string;
+    client: ({ id: string } & Named) | null;
+    assignedTo: Named | null;
+    tasks: { id: string; title: string; titleAr: string }[];
+  };
+};
 
 export default function CaseDetailPage() {
   const { id } = useParams<{ id: string }>();
-  const { t } = useI18n();
-  const [data, setData] = React.useState<{
-    case: {
-      caseNumber: string;
-      title: string;
-      status: string;
-      priority: string;
-      client: { id: string; name: string };
-      assignedTo: { name: string };
-      tasks: { id: string; title: string }[];
-    };
-  } | null>(null);
+  const { t, lang } = useI18n();
+  const { can } = useAuth();
+  const [data, setData] = React.useState<CaseDetail | null>(null);
+  const [error, setError] = React.useState("");
+  const [busy, setBusy] = React.useState(false);
+
+  const load = React.useCallback(() => {
+    void fetch(`/api/cases/${id}`)
+      .then(async (r) => {
+        const body = await r.json().catch(() => ({}));
+        if (!r.ok) setError(apiErrorText(t, r.status, body));
+        else { setError(""); setData(body); }
+      })
+      .catch(() => setError(t("errors.generic")));
+  }, [id, t]);
 
   React.useEffect(() => {
-    void fetch(`/api/cases/${id}`)
-      .then((r) => r.json())
-      .then(setData);
-  }, [id]);
+    load();
+  }, [load]);
 
-  if (!data?.case) {
-    return <div>{t("common.loading")}</div>;
+  async function setActive() {
+    if (busy) return;
+    setBusy(true);
+    try {
+      const res = await fetch(`/api/cases/${id}`, {
+        method: "PUT",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({ status: "ACTIVE" }),
+      });
+      const body = await res.json().catch(() => ({}));
+      if (!res.ok) toast.error(apiErrorText(t, res.status, body), { id: "case-status" });
+      else toast.success(t("cases.statusUpdated"), { id: "case-status" });
+      load();
+    } finally {
+      setBusy(false);
+    }
   }
+
+  if (error) return <p role="alert" className="text-sm text-destructive">{error}</p>;
+  if (!data?.case) return <div className="text-muted-foreground">{t("common.loading")}</div>;
 
   const c = data.case;
 
   return (
     <div className="space-y-4">
       <div className="flex flex-wrap items-center gap-2">
-        <h2 className="text-xl font-semibold text-heritage-gold">{c.caseNumber}</h2>
-        <Badge>{c.status}</Badge>
-        <Badge variant="outline">{c.priority}</Badge>
+        <h2 className="text-xl font-semibold text-heritage-gold"><bdi dir="ltr">{c.caseNumber}</bdi></h2>
+        <Badge>{t("case.status." + c.status)}</Badge>
+        <Badge variant="outline">{t("tasks.priority." + c.priority)}</Badge>
       </div>
-      <h3 className="text-lg">{c.title}</h3>
-      <p>
-        <Link href={`/clients/${c.client.id}`} className="text-heritage-gold">
-          {c.client.name}
-        </Link>
+      <h3 className="text-lg"><bdi dir="auto">{localTitle(c, lang)}</bdi></h3>
+      {c.client && (
+        <p>
+          <span className="text-muted-foreground">{t("cases.client")}: </span>
+          <Link href={`/clients/${c.client.id}`} className="text-heritage-gold">
+            <bdi dir="auto">{localName(c.client, lang)}</bdi>
+          </Link>
+        </p>
+      )}
+      <p className="text-sm text-muted-foreground">
+        {t("cases.assignedTo")}: <bdi dir="auto">{localName(c.assignedTo, lang)}</bdi>
       </p>
-      <p className="text-sm text-muted-foreground">Assigned: {c.assignedTo.name}</p>
-      <Tabs defaultValue="tasks">
-        <TabsList>
-          <TabsTrigger value="tasks">Tasks</TabsTrigger>
-          <TabsTrigger value="logs">Work logs</TabsTrigger>
-        </TabsList>
-        <TabsContent value="tasks">
+      <section className="space-y-2">
+        <h3 className="font-semibold">{t("nav.tasks")}</h3>
+        {c.tasks.length === 0 ? (
+          <p className="text-sm text-muted-foreground">{t("cases.noTasks")}</p>
+        ) : (
           <ul className="list-inside list-disc text-sm">
             {c.tasks.map((x) => (
               <li key={x.id}>
                 <Link href={`/tasks/${x.id}`} className="text-heritage-gold">
-                  {x.title}
+                  <bdi dir="auto">{localTitle(x, lang)}</bdi>
                 </Link>
               </li>
             ))}
           </ul>
-        </TabsContent>
-        <TabsContent value="logs">
-          <p className="text-sm text-muted-foreground">Filtered in work logs</p>
-        </TabsContent>
-      </Tabs>
-      <div className="flex gap-2">
-        <Button
-          variant="outline"
-          onClick={async () => {
-            await fetch(`/api/cases/${id}`, {
-              method: "PUT",
-              headers: { "Content-Type": "application/json" },
-              body: JSON.stringify({ status: "ACTIVE" }),
-            });
-            void fetch(`/api/cases/${id}`)
-              .then((r) => r.json())
-              .then(setData);
-          }}
-        >
-          Set Active
-        </Button>
-      </div>
+        )}
+      </section>
+      {can("manageCases") && c.status !== "ACTIVE" && (
+        <div className="flex gap-2">
+          <Button variant="outline" disabled={busy} onClick={() => void setActive()}>
+            {busy ? t("common.saving") : t("cases.setActive")}
+          </Button>
+        </div>
+      )}
     </div>
   );
 }

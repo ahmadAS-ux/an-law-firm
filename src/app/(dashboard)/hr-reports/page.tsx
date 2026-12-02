@@ -32,6 +32,7 @@ import { BidiStr } from "@/components/bidi";
 import { useTheme } from "next-themes";
 import { useAuth } from "@/contexts/auth-provider";
 import { useI18n } from "@/contexts/language-context";
+import { localName } from "@/lib/local-name";
 import { canUser } from "@/lib/permissions-client";
 import {
   ChevronDown,
@@ -119,7 +120,7 @@ function exportCsv(rows: EmployeeRow[], lang: "ar" | "en") {
     headers.join(","),
     ...rows.map((r) =>
       [
-        lang === "ar" ? r.nameAr : r.name,
+        localName(r, lang),
         r.role,
         r.totalHours,
         r.billableHours,
@@ -265,7 +266,7 @@ export default function HrReportsPage() {
 
   // Chart data
   const chartData = sorted.map((r) => ({
-    name: lang === "ar" ? r.nameAr : r.name,
+    name: localName(r, lang),
     [t("hr.billableHours")]: r.billableHours,
     [t("hr.nonBillableHours")]: r.nonBillableHours,
   }));
@@ -358,7 +359,7 @@ export default function HrReportsPage() {
               <SelectItem value="all">{t("hr.filterAllEmployees")}</SelectItem>
               {employees.map((e) => (
                 <SelectItem key={e.id} value={e.id}>
-                  {lang === "ar" ? e.nameAr : e.name}
+                  {localName(e, lang)}
                 </SelectItem>
               ))}
             </SelectContent>
@@ -487,7 +488,7 @@ export default function HrReportsPage() {
                     }
                   >
                     <TableCell className="font-medium text-foreground">
-                      {lang === "ar" ? row.nameAr : row.name}
+                      {localName(row, lang)}
                     </TableCell>
                     <TableCell className="text-muted-foreground text-sm">
                       {roleLabel(row.role, t)}

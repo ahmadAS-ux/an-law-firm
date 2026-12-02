@@ -1,0 +1,18 @@
+PASS 1: production email/password page, picker denial and anonymous boundaries
+PASS 2: user A cannot become B, initial password restricts business access, weak change denied
+PASS 3: password change rotates session version and invalidates old token
+PASS 4: PARTNER read route groups and task creation use DB keys
+PASS 5: SYSTEM_ADMIN read route groups and task creation use DB keys
+PASS 6: DEPARTMENT_MANAGER read route groups and task creation use DB keys
+PASS 7: EMPLOYEE read route groups and task creation use DB keys
+PASS 8: ADMIN_STAFF read route groups and task creation use DB keys
+PASS 9: ACCOUNTANT read route groups and task creation use DB keys
+PASS 10: OWN partition denies a case reached only through an unapproved task and strips the nested relation
+PASS 11: v0.10.2: an approved assigned task opens its case and client for viewing, never for editing
+PASS 12: Partner-only default-off exception exposes selectors, never case content
+PASS 13: matrix edits refresh next-request snapshot, Partner lock cannot be changed
+PASS 14: DB file policy permits assigned read/upload but denies employee delete and technical-admin read
+PASS 15: admin creates one-time password account and deactivation revokes its session
+PASS 16: five failed attempts lock account for fifteen minutes and audit lockout
+PASS 17: soft deletion and logout-everywhere invalidate signed sessions
+All 17 v0.8 integration groups passed

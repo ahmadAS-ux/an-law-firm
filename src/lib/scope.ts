@@ -11,10 +11,14 @@ export function permits(user: Actor, grant: Grant | undefined, ctx?: Context) {
   return false;
 }
 const denied = { id: { in: [] as string[] } };
-export function caseScope(user: Actor, grant?: Grant): Prisma.CaseWhereInput {
+// "view" widens OWN to cases (and their clients) where the user holds an approved task (v0.10.2, AN-13/D9).
+// "manage" keeps OWN to what the user created or is assigned to, so a task never grants edit rights.
+export type ScopeUse = "view" | "manage";
+export const APPROVED_TASK_STATUSES = ["TODO", "IN_PROGRESS", "COMPLETED"];
+export function caseScope(user: Actor, grant?: Grant, use: ScopeUse = "view"): Prisma.CaseWhereInput {
   if (!grant?.granted) return denied;
   if (grant.scope === "ALL") return { deletedAt: null };
-  if (grant.scope === "OWN") return { deletedAt: null, OR: [{ assignedToId: user.id }, { createdById: user.id }] };
+  if (grant.scope === "OWN") return { deletedAt: null, OR: [{ assignedToId: user.id }, { createdById: user.id }, ...(use === "view" ? [{ tasks: { some: { assignedToId: user.id, deletedAt: null, status: { in: APPROVED_TASK_STATUSES } } } }] : [])] };
   if (grant.scope === "OWN_DEPARTMENT" && user.departmentId) return { deletedAt: null, OR: [{ departmentId: user.departmentId }, { assignedTo: { departmentId: user.departmentId } }] };
   return denied;
 }
@@ -25,11 +29,11 @@ export function taskScope(user: Actor, grant?: Grant): Prisma.TaskWhereInput {
   if (grant.scope === "OWN_DEPARTMENT" && user.departmentId) return { deletedAt: null, OR: [{ assignedTo: { departmentId: user.departmentId } }, { case: { departmentId: user.departmentId, deletedAt: null } }] };
   return denied;
 }
-export function clientScope(user: Actor, grant?: Grant): Prisma.ClientWhereInput {
+export function clientScope(user: Actor, grant?: Grant, use: ScopeUse = "view"): Prisma.ClientWhereInput {
   if (!grant?.granted) return denied;
   if (grant.scope === "ALL") return { deletedAt: null };
-  if (grant.scope === "OWN") return { deletedAt: null, OR: [{ createdById: user.id }, { cases: { some: caseScope(user, grant) } }] };
-  if (grant.scope === "OWN_DEPARTMENT" && user.departmentId) return { deletedAt: null, OR: [{ createdBy: { departmentId: user.departmentId } }, { cases: { some: caseScope(user, grant) } }] };
+  if (grant.scope === "OWN") return { deletedAt: null, OR: [{ createdById: user.id }, { cases: { some: caseScope(user, grant, use) } }] };
+  if (grant.scope === "OWN_DEPARTMENT" && user.departmentId) return { deletedAt: null, OR: [{ createdBy: { departmentId: user.departmentId } }, { cases: { some: caseScope(user, grant, use) } }] };
   return denied;
 }
 export function matterScope(user: Actor, grant?: Grant): Prisma.MatterWhereInput {

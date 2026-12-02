@@ -17,7 +17,6 @@ import {
   BarChart3,
   ScrollText,
   GitMerge,
-  Bell,
   UserCog,
   Settings,
   LogOut,
@@ -25,7 +24,6 @@ import {
 import { cn } from "@/lib/utils";
 import { mayOpen } from "@/lib/route-permissions";
 import { useI18n } from "@/contexts/language-context";
-import { LanguageSwitcher } from "@/components/layout/language-switcher";
 import { Button } from "@/components/ui/button";
 import { useAuth } from "@/contexts/auth-provider";
 
@@ -72,7 +70,6 @@ const links: { href: string; key: string; icon: React.ComponentType<{ className?
   { href: "/hr-reports", key: "nav.hrReports", icon: BarChart3 },
   { href: "/audit-log", key: "nav.auditLog", icon: ScrollText },
   { href: "/conflict-check", key: "nav.conflictCheck", icon: GitMerge },
-  { href: "/notifications", key: "nav.notifications", icon: Bell },
   { href: "/users", key: "nav.users", icon: UserCog },
   { href: "/settings", key: "nav.settings", icon: Settings },
 ];
@@ -153,7 +150,6 @@ export function AppSidebar() {
           <div className="truncate font-medium text-sidebar-foreground"><bdi dir="auto">{lang === "ar" ? user?.nameAr || user?.name : user?.name}</bdi></div>
           <div className="text-muted-foreground">{user?.roleName ? t("roles." + user.roleName) : null}</div>
         </div>
-        <LanguageSwitcher />
         <Button
           variant="ghost"
           className="w-full justify-start gap-2 text-muted-foreground hover:bg-sidebar-accent hover:text-sidebar-accent-foreground"
