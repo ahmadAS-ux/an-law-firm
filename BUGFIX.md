@@ -1,6 +1,6 @@
 # A&N LPMS — Bug Tracker
 
-## v0.11.0 (in progress) — AN-16 messages — 2026-12-02
+## v0.10.3 — AN-16 messages and BUG-074 numbering — 2026-12-02/03
 
 Found while making every message follow the UI language. All fixed in AN-16 unless marked open.
 
@@ -8,7 +8,7 @@ Found while making every message follow the UI language. All fixed in AN-16 unle
 - **BUG-076 — A failed save on Settings › Permissions replaced the whole matrix with an English line and lost the unsaved changes.** Now the error shows above the confirm step and the matrix stays.
 - **BUG-077 — Departments: add, edit and delete ignored failures entirely, and delete used the browser's own dialog.** Now translated errors, the form stays open, and the confirmation is in the page.
 - **BUG-078 — Report refusals sent internal wording to the page** ("No viewOwnReports permission", "Cannot view other departments"). Now `errors.forbidden`; the wording stays on the server.
-- **BUG-074 (update) — matter numbers are hard-coded too:** `MTR-2026-` in `src/app/api/matters/route.ts`, besides `AN-2026-` for cases. Still **open**, deadline 1 January 2027.
+- **BUG-074 — Fixed in v0.10.3.** Case (`AN-2026-`) and matter (`MTR-2026-`) numbers were hard-coded. Now one helper (`src/lib/record-number.ts`): year from the opening date in Riyadh time, yearly restart, format as a firm option (default unchanged), simultaneous saves retried on the unique index. Verified by `scripts/test-v0103-numbering.ts`.
 - **BUG-079 — A matter saved without an English title is stored as "Untitled" (English) by the server** (`api/matters/route.ts`). The form now refuses an empty title in both languages, so new matters are not affected; the server default is unchanged. **Open, low.**
 
 ## v0.10.2 client feedback, Phase 0 — 2026-12-02

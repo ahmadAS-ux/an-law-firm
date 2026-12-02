@@ -217,3 +217,7 @@ Show any record with two names through `src/lib/local-name.ts` (`localName`, `lo
 ## v0.11.0 operating notes (AN-16)
 
 API errors return an i18n key as `error` (optionally the same key as `code`), never English text; add the key to both `src/i18n/ar.ts` and `en.ts`. Pages turn failures into text only through `src/lib/api-error.ts` (`apiErrorText(t, status, body, fallbackKey, lang)`, `responseErrorText`, `apiErrorKey` for code that stores keys); a fetch that throws means "errors.network". Forms use `noValidate` and their own checks; no native `confirm()`/`alert()`. `scripts/check-error-codes.ts` enforces this in `npm run lint` and fails `npm run build` on a missing translation. AN-15 follows `docs/specs/permissions-screen-design.md`, starting with the mapping table it requires.
+
+## v0.10.3 operating notes (BUG-074)
+
+Never build a case or matter number by hand: create the record through `createWithNumber(kind, openedAt, create)` in `src/lib/record-number.ts`. The format comes from the firm option (`SystemFlag` `CASE_NUMBER_FORMAT` / `MATTER_NUMBER_FORMAT`, tokens `{YYYY}` and `{N…}`); the year is Riyadh time. The approved plan after v0.10.3 is in `docs/plans/AN-15-mapping-table.md` §5 (v0.11.0 = permissions stage A1, v0.12.0 = approvals stage A2).

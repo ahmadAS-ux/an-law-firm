@@ -216,9 +216,20 @@ The firm sent 8 points and 4 Employee screenshots; Ahmad's plan (`AN-LawFirm-Fix
 - **Open:** BUG-074 case numbers fixed to `AN-2026-` (year rolls over on 1 January 2027); BUG-068 Accountant time entry; proposed AN-15 firm identity from Settings.
 - Pilot gate status unchanged: gate 4 partial; gates 5 and 6 open.
 
-## v0.11.0 — In progress (started 2026-12-02)
+## v0.10.3 — Messages and case numbers (2026-12-03)
 
-Scope agreed with Ahmad (split of plan v4): AN-16, AN-15, BUG-074, start of AN-14. No migration planned in the original split, but see the AN-15 note.
+AN-16 (every message in the UI language) and BUG-074 (case and matter numbers by year). No migration. See CHANGELOG.
+
+## Next — approved plan (AN-15 mapping table, 2026-12-03)
+
+| Release | Content | Migration |
+|---|---|---|
+| v0.11.0 = stage A1 | Permissions registry and new screen, firm options tab, key splits, role-name checks replaced, task approver by permission, no self-approval, permission versions and stamps, user guide `06-admin` | Yes (backup + shadow diff first) |
+| v0.12.0 = stage A2 | AN-02 client and case approval with "without approval" switches, task notes (BUG-053) | Yes |
+
+### Superseded: the first v0.11.0 split (2026-12-02)
+
+That split (AN-16, AN-15, BUG-074, AN-14 start, no migration) was replaced by the plan above.
 
 | Item | Status |
 |---|---|

@@ -1,3 +1,31 @@
+# Session — v0.10.3: messages in the UI language (AN-16) and case numbers by year (BUG-074)
+
+---
+SESSION SUMMARY — v0.10.3
+Date: 2026-12-03
+What was done: Ahmad approved the AN-15 mapping table and all recommended decisions (D16–D24). Per D16, v0.10.3 ships AN-16 (already on main as 81c5832, first labelled "v0.11.0 part 1") together with BUG-074: case and matter numbers now take the year from the opening date in Riyadh time, restart each year, and use a stored firm format (default unchanged: AN-YYYY-NNNN / MTR-YYYY-NNNN). Simultaneous saves can no longer collide.
+Files changed: src/lib/record-number.ts (new); src/app/api/{cases,matters}/route.ts; src/lib/__tests__/v0103-record-number.test.ts (new); scripts/test-v0103-numbering.ts (new); package.json + package-lock.json (0.10.3); docs/plans/AN-15-mapping-table.md (approved); CHANGELOG, BUGFIX, ENHANCEMENTS, ROADMAP, TESTING, SECURITY, CLAUDE.md, LAST_SESSION.
+Decisions made: D16–D24 approved as recommended. D25 had no recommendation: the default kept is today's numbering style, stored as a firm option and changeable from the firm options tab in v0.11.0 (assumption below).
+Next session should start with: v0.11.0 = permissions stage A1 (`docs/plans/AN-15-mapping-table.md` §5). Its migration needs the staging backup and shadow diff first, so Ahmad either gives Claude Code access to DATABASE_URL for that step or runs it himself.
+---
+
+Verification:
+- **Unit:** 136/136 (5 new). Typecheck, lint, parity (507 keys), error-code check (605 references) pass. Production build passes (steps run by hand).
+- **Integration on fresh local databases:** v0.7 15/15, v0.8 17/17, v0.9 17/17, new numbering harness 6/6 (`docs/verification/v0103-*`).
+- **Not verified:** staging; the real 1 January change (covered by the Riyadh-boundary unit test and the opening-date harness group).
+
+### Assumptions (v0.10.3)
+- D25: Ahmad's "Approve all" covered the recommendations; D25 offered two examples and no recommendation, so the existing style stays the default. The firm can switch to e.g. `{YYYY}/{NNNN}` once the firm options tab exists (v0.11.0), or now by setting `SystemFlag` `CASE_NUMBER_FORMAT`.
+- The default prefix `AN` remains in code as the default value only (white-label: a new firm sets its own format in the firm options tab).
+- AN-16's changelog entry moved from "v0.11.0 part 1" to v0.10.3, matching the approved plan; the commit message of 81c5832 keeps its original label.
+
+### Ahmad's actions (v0.10.3)
+1. Decide commit/push of v0.10.3 (uncommitted). Your `.env.example` edit stays out.
+2. After deploy: Settings › معلومات النظام should show v0.10.3. Adding a case should give the next `AN-2026-NNNN` number now and `AN-2027-0001` for the first case opened in 2027.
+3. For v0.11.0: provide DATABASE_URL access for the backup and shadow diff, or run them yourself.
+
+---
+
 # Session — v0.11.0 (in progress): AN-16 messages in the UI language
 
 ---
@@ -17,7 +45,7 @@ Verification:
 
 ### Handoff — v0.11.0 stop points
 1. ✅ AN-16 — done locally. **STOP: Ahmad decides commit/push.**
-2. ⏸ AN-15 — write the mapping table only (what exists / what is missing / conflicts with `docs/specs/permissions-screen-design.md`). **STOP: no code until Ahmad approves the table.** Known conflict: design stage A includes numbered permission versions and action stamps (§13.1) → new tables → a migration in v0.11.0.
+2. ⏸ AN-15 — mapping table **written** (`docs/plans/AN-15-mapping-table.md`, decisions D16–D25; it proposes v0.10.3 = BUG-074, v0.11.0 = stage A1, v0.12.0 = stage A2). Original step: write the mapping table only (what exists / what is missing / conflicts with `docs/specs/permissions-screen-design.md`). **STOP: no code until Ahmad approves the table.** Known conflict: design stage A includes numbered permission versions and action stamps (§13.1) → new tables → a migration in v0.11.0.
 3. ⏸ BUG-074 — case and matter number format (both hard-coded with 2026). **Deadline 1 January 2027.** Needs Ahmad's format choice; design §6 puts it in the "Firm options" tab.
 4. ⏸ AN-14 — `docs/user-guide/` text pages (no screenshots until firm identity, AN-17).
 

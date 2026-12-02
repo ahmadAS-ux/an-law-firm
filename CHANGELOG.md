@@ -200,9 +200,18 @@ First round of the firm's 8-point feedback (plan items AN-01, AN-03, AN-04, AN-0
 - **Fewer duplicates:** one search box (the header box drives Clients and Cases on desktop; phones get a page box), one language button (header), and notifications only through the bell.
 - **Empty states** on Clients, Cases and My logs.
 
-## v0.11.0 — in progress: AN-16 done (every message in the UI language) (2026-12-02)
+## v0.10.3 — Messages in the UI language (AN-16) and case numbers by year (BUG-074) (2026-12-03)
 
-Part 1 of v0.11.0 (AN-16, AN-15, BUG-074, AN-14 start). Not released yet; version stays 0.10.2 until the release is complete.
+AN-16 was committed on 2026-12-02 as "v0.11.0 part 1" (`81c5832`). On 2026-12-03 Ahmad approved the AN-15 mapping table, which moves the permissions screen to v0.11.0 and ships AN-16 with BUG-074 as v0.10.3 (`docs/plans/AN-15-mapping-table.md` §5).
+
+### BUG-074 — case and matter numbers no longer stuck in 2026
+- One numbering helper (`src/lib/record-number.ts`) for cases and matters. The year is the opening date's year in Riyadh time (a case opened at 01:00 on 1 January is numbered with the new year); for matters, which have no opening date, the creation moment.
+- The count restarts at 0001 each year. Deleted records keep their numbers, so a number is never reused.
+- The format is a firm option stored in `SystemFlag` (`CASE_NUMBER_FORMAT`, `MATTER_NUMBER_FORMAT`) with tokens `{YYYY}` and `{NNNN}`. The default is the style used so far (`AN-{YYYY}-{NNNN}`, `MTR-{YYYY}-{NNNN}`); an invalid stored value falls back to it. The firm options tab (v0.11.0) will make it editable. Existing numbers never change.
+- Two cases saved at the same moment can no longer collide: the unique index rejects the second and it takes the next free number.
+- An invalid opening or closing date on a new case answers 400 `errors.invalid` instead of a server error.
+
+### AN-16 — every message in the UI language
 
 - **One error contract.** Every API error now carries an i18n key as `error` (the key is the code). 98 English strings in 32 route and library files were replaced, including the shared access checks ("Unauthorized" → `errors.sessionExpired`, "Forbidden" → `errors.forbidden`) and report scope reasons, which were internal wording and are no longer sent.
 - **Refusals say which permission is missing.** `requirePermission` adds the permission's label in both languages, so the page shows «ليست لديك صلاحية «إدارة العملاء». راجع مدير النظام.» instead of a generic refusal.

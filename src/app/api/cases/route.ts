@@ -7,16 +7,7 @@ import { prisma } from "@/lib/prisma";
 import { getCurrentUser } from "@/lib/auth";
 import { createAuditLog } from "@/lib/audit";
 import { Prisma } from "@prisma/client";
-
-async function nextCaseNumber(): Promise<string> {
-  const rows = await prisma.case.findMany({ select: { caseNumber: true } });
-  let max = 0;
-  for (const r of rows) {
-    const p = r.caseNumber.match(/AN-2026-(\d+)/);
-    if (p) max = Math.max(max, parseInt(p[1], 10));
-  }
-  return `AN-2026-${String(max + 1).padStart(4, "0")}`;
-}
+import { createWithNumber } from "@/lib/record-number";
 
 async function handleGET(request: Request) {
   const gate = await access("viewCases"); if (gate instanceof Response) return gate;
@@ -96,8 +87,13 @@ async function handlePOST(request: Request) {
 
   if(!await visibleClient(user,clientId))return safeJson({error:"errors.notFound"},{status:404});
   const target=await prisma.user.findFirst({where:{id:assignedToId,isActive:true,deletedAt:null}});if(!target || !await hasPermissionDb(user.id,"viewAssignableUsers",{ownerId:target.id,departmentId:target.departmentId}))return safeJson({error:"errors.forbidden"},{status:403});
-  const caseNumber = await nextCaseNumber();
-  const c = await prisma.case.create({
+  // BUG-074: the number's year is the opening date's year (Riyadh time), so it can no longer stay 2026.
+  const openDate = body.openDate ? new Date(body.openDate) : new Date();
+  const closeDate = body.closeDate ? new Date(body.closeDate) : null;
+  if (Number.isNaN(openDate.getTime()) || (closeDate && Number.isNaN(closeDate.getTime()))) {
+    return safeJson({ error: "errors.invalid", code: "errors.invalid" }, { status: 400 });
+  }
+  const c = await createWithNumber("case", openDate, (caseNumber) => prisma.case.create({
     data: {
       caseNumber,
       title,
@@ -106,16 +102,16 @@ async function handlePOST(request: Request) {
       descriptionAr: String(body.descriptionAr ?? ""),
       status,
       priority,
-      openDate: body.openDate ? new Date(body.openDate) : new Date(),
-      closeDate: body.closeDate ? new Date(body.closeDate) : null,
+      openDate,
+      closeDate,
       clientId,
       assignedToId,
       createdById: user.id,
       departmentId: target.departmentId,
     },
-  });
+  }));
 
-  await createAuditLog(user.id, "CREATE", "Case", c.id, { caseNumber });
+  await createAuditLog(user.id, "CREATE", "Case", c.id, { caseNumber: c.caseNumber });
 
   const full = await prisma.case.findUnique({
     where: { id: c.id },

@@ -109,7 +109,7 @@ Evidence: 65 Vitest tests; 17 v0.9 HTTP integration groups; 16 v0.8 authenticati
 
 Local build note: run `node node_modules/next/dist/bin/next build`, not `npm run build`. Its `prebuild` runs `npm ci`, which fails in this folder because cmd.exe splits the `&` in "A&N" during a package install script, and then leaves `node_modules` empty. Recovery: `npm ci --include=dev --ignore-scripts`, then `node node_modules/prisma/build/index.js generate`. Start the local Postgres with `-o "-p 55437 -c listen_addresses=127.0.0.1"`; without it, it tries 5432, which the installed Postgres service holds ("Permission denied" on bind).
 
-## v0.11.0 verification (AN-16, in progress)
+## v0.10.3 verification — part 1: AN-16 (2026-12-02)
 
 - **Unit:** 131/131 (5 new in `src/lib/__tests__/v0110-error-messages.test.ts`: the coverage check passes, key/status fallbacks, the named-permission refusal in both languages, Arabic shared messages contain no Latin, each shared message has a "what to do" sentence). Typecheck and lint pass.
 - **New check:** `scripts/check-error-codes.ts` (603 message references). It runs in `npm run lint` and first in `npm run build`. Proven to fail on a missing key (a route edited to `errors.doesNotExist` exits 1; the file was restored).
@@ -117,3 +117,9 @@ Local build note: run `node node_modules/next/dist/bin/next build`, not `npm run
 - **Integration on fresh local databases:** v0.7 15/15, v0.8 17/17, v0.9 17/17 (`docs/verification/v0110-*-integration.log`). No harness asserted on English error text.
 - **Browser:** 13/13 on the local QA database, Arabic, 1366 px (`docs/verification/v0110-an16-browser.log`, screenshots `docs/qa/evidence/v0110/`): empty and wrong sign-in, permission withdrawn while the employee fills the client form (message names «إدارة العملاء», typed values kept), the same refusal from the API in both languages, invalid hours, offline save, department validation and in-page delete confirmation, permissions page. The Employee "Manage clients" grant was restored to its starting state afterwards.
 - **Not verified:** staging.
+
+## v0.10.3 verification — part 2: BUG-074 numbering (2026-12-03)
+
+- **Unit:** 136/136 (5 new in `src/lib/__tests__/v0103-record-number.test.ts`: default style, Riyadh year boundary at 21:00 UTC on 31 December, yearly restart and other formats ignored, exact pattern matching, pattern validation).
+- **New HTTP harness:** `scripts/test-v0103-numbering.ts` (fresh local database, own production server on port 3331): today's case number, year from the opening date with restart (2031-0001, 2031-0002, 2032-0001), five simultaneous saves (2033-0001…0005, no gaps), stored format `{YYYY}/{NNNN}` and fallback from an invalid one, earlier numbers unchanged and invalid opening date → `errors.invalid`, matter numbers.
+- Run it like the others: `DATABASE_URL=postgresql://postgres@127.0.0.1:55437/<fresh db>` after `prisma migrate deploy`, then `node node_modules/tsx/dist/cli.mjs scripts/test-v0103-numbering.ts`.

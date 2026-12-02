@@ -40,7 +40,7 @@ Copy this template and paste at the top of the relevant section:
     - **AN-10** Tasks — **blocked**: the firm's Tasks screenshots did not arrive (D5).
     - **AN-11 / AN-12** Manual calendar, then Outlook — **Phase 2/3, pending**.
     - **AN-14** User guide — **pending**; to be started with Phase 1.
-    - **AN-16** Messages in the UI language — **Done in v0.11.0 (in progress, not released)**: one error contract (i18n keys), refusals name the missing permission, no browser-made text, a coverage check in lint and build.
+    - **AN-16** Messages in the UI language — **Done in v0.10.3**: one error contract (i18n keys), refusals name the missing permission, no browser-made text, a coverage check in lint and build.
     - **AN-15** Permissions screen and operating options (plan v4; design `docs/specs/permissions-screen-design.md`) — **next in v0.11.0**, mapping table first.
     - **AN-17 (proposed)** Firm identity from Settings — the firm name is still in code (white-label). Was "AN-15 (proposed)" before plan v4 used that number.
 

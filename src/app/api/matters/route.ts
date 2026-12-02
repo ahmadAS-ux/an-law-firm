@@ -7,16 +7,7 @@ import { prisma } from "@/lib/prisma";
 import { getCurrentUser } from "@/lib/auth";
 import { createAuditLog } from "@/lib/audit";
 import { Prisma } from "@prisma/client";
-
-async function nextMatterNumber(): Promise<string> {
-  const rows = await prisma.matter.findMany({ select: { matterNumber: true } });
-  let max = 0;
-  for (const r of rows) {
-    const p = r.matterNumber.match(/MTR-2026-(\d+)/);
-    if (p) max = Math.max(max, parseInt(p[1], 10));
-  }
-  return `MTR-2026-${String(max + 1).padStart(4, "0")}`;
-}
+import { createWithNumber } from "@/lib/record-number";
 
 async function handleGET(request: Request) {
   const gate = await access("viewMatterContent"); if (gate instanceof Response) return gate;
@@ -76,8 +67,8 @@ async function handlePOST(request: Request) {
   }
 
   if(!await visibleClient(user,clientId)||!await hasPermissionDb(user.id,"createMatter",{ownerId:user.id,departmentId}))return safeJson({error:"errors.forbidden"},{status:403});
-  const matterNumber = await nextMatterNumber();
-  const matter = await prisma.matter.create({
+  // BUG-074: matters have no opening date field, so the year is the creation moment's (Riyadh time).
+  const matter = await createWithNumber("matter", new Date(), (matterNumber) => prisma.matter.create({
     data: {
       matterNumber,
       title: String(body.title ?? "Untitled"),
@@ -93,9 +84,9 @@ async function handlePOST(request: Request) {
       department: true,
       assignedTo: { select: { id: true, name: true, nameAr: true } },
     },
-  });
+  }));
 
-  await createAuditLog(user.id, "CREATE", "Matter", matter.id, { matterNumber });
+  await createAuditLog(user.id, "CREATE", "Matter", matter.id, { matterNumber: matter.matterNumber });
 
   return safeJson({ matter });
 }
