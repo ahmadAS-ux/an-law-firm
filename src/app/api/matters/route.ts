@@ -23,7 +23,7 @@ async function handleGET(request: Request) {
 
   const user = await getCurrentUser();
   if (!user) {
-    return safeJson({ error: "Unauthorized" }, { status: 401 });
+    return safeJson({ error: "errors.sessionExpired" }, { status: 401 });
   }
   const { searchParams } = new URL(request.url);
   const search = searchParams.get("search") ?? "";
@@ -63,19 +63,19 @@ async function handlePOST(request: Request) {
 
   const user = await getCurrentUser();
   if (!user || !(await hasPermissionDb(user.id, "createMatter", {ownerId:user.id,departmentId:user.departmentId}))) {
-    return safeJson({ error: "Forbidden" }, { status: 403 });
+    return safeJson({ error: "errors.forbidden" }, { status: 403 });
   }
   const body = await request.json().catch(() => ({}));
   const clientId = String(body.clientId ?? "");
   const departmentId = String(body.departmentId ?? "");
   if (!clientId || !departmentId) {
     return safeJson(
-      { error: "clientId and departmentId required" },
+      { error: "matter.clientDepartmentRequired" },
       { status: 400 },
     );
   }
 
-  if(!await visibleClient(user,clientId)||!await hasPermissionDb(user.id,"createMatter",{ownerId:user.id,departmentId}))return safeJson({error:"Forbidden"},{status:403});
+  if(!await visibleClient(user,clientId)||!await hasPermissionDb(user.id,"createMatter",{ownerId:user.id,departmentId}))return safeJson({error:"errors.forbidden"},{status:403});
   const matterNumber = await nextMatterNumber();
   const matter = await prisma.matter.create({
     data: {

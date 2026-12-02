@@ -41,7 +41,7 @@ export async function reportGuard(
 ): Promise<GuardResult> {
   const user = await getCurrentUser();
   if (!user || !user.isActive) {
-    return { ok: false, response: json({ error: "Unauthorized" }, 401) };
+    return { ok: false, response: json({ error: "errors.sessionExpired" }, 401) };
   }
 
   const permissions = await buildPermissionSnapshot(user.id);
@@ -54,7 +54,7 @@ export async function reportGuard(
 
   const scopeResult = await resolveReportScope(reportUser, requestedScope, requestedDepartmentId);
   if (!scopeResult.allowed) {
-    return { ok: false, response: json({ error: scopeResult.reason ?? "Forbidden" }, 403) };
+    return { ok: false, response: json({ error: "errors.forbidden" }, 403) };
   }
 
   const userResult = enforceUserIdInScope(scopeResult.userIds, requestedUserId);
@@ -74,7 +74,7 @@ export async function reportGuard(
         }),
       },
     });
-    return { ok: false, response: json({ error: "Forbidden — user out of scope" }, 403) };
+    return { ok: false, response: json({ error: "reports.outOfScope" }, 403) };
   }
 
   return {

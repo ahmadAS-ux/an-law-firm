@@ -1,3 +1,37 @@
+# Session — v0.11.0 (in progress): AN-16 messages in the UI language
+
+---
+SESSION SUMMARY — v0.11.0 (part 1 of 4: AN-16)
+Date: 2026-12-02
+What was done: Checked plan v4 against v0.10.2 (`docs/plans/AN-fix-plan-code-check.md` §6) and agreed the split with Ahmad: v0.11.0 = AN-16, AN-15, BUG-074, start of AN-14; v0.12.0 = AN-02 + BUG-053 (migrations). Built AN-16: every API error is an i18n key, refusals name the missing permission, every page uses one error helper, no browser-made text, and a coverage check that fails lint and build on a missing translation.
+Files changed: 32 API/lib files (error keys); src/lib/{api-error,permissions.server}.ts; src/lib/reports/{index,route-guard}.ts; src/middleware.ts; pages login, change-password, users, files, matters, services, settings/permissions, settings/departments, clients, clients/[id], cases, cases/[id], work-logs; src/contexts/auth-provider.tsx; src/components/task-workflow.tsx; src/i18n/{ar,en}.ts; scripts/check-error-codes.ts (new); package.json (lint and build run the check); src/lib/__tests__/v0110-error-messages.test.ts (new); docs/specs/permissions-screen-design.md (Ahmad's AN-15 design, saved as given); docs.
+Decisions made: D15 error codes are i18n keys (no second code list). Version stays 0.10.2 until v0.11.0 is complete. A refusal carries the permission label in both languages. Department deletion confirms in the page.
+Next session should start with: the AN-15 mapping table (design §0: read-only, wait for Ahmad's approval), then BUG-074 (deadline 1 January 2027).
+---
+
+Verification:
+- **Unit:** 131/131 (5 new). Typecheck, lint, parity (507 keys) and the new check (603 references) pass. Production build passes (steps run by hand; see TESTING.md).
+- **Integration on fresh local databases:** v0.7 15/15, v0.8 17/17, v0.9 17/17 (`docs/verification/v0110-*`).
+- **Browser:** 13/13 on the local QA database (`docs/verification/v0110-an16-browser.log`, `docs/qa/evidence/v0110/`).
+- **Not verified:** staging. Nothing committed or pushed.
+
+### Handoff — v0.11.0 stop points
+1. ✅ AN-16 — done locally. **STOP: Ahmad decides commit/push.**
+2. ⏸ AN-15 — write the mapping table only (what exists / what is missing / conflicts with `docs/specs/permissions-screen-design.md`). **STOP: no code until Ahmad approves the table.** Known conflict: design stage A includes numbered permission versions and action stamps (§13.1) → new tables → a migration in v0.11.0.
+3. ⏸ BUG-074 — case and matter number format (both hard-coded with 2026). **Deadline 1 January 2027.** Needs Ahmad's format choice; design §6 puts it in the "Firm options" tab.
+4. ⏸ AN-14 — `docs/user-guide/` text pages (no screenshots until firm identity, AN-17).
+
+### Assumptions (v0.11.0, AN-16)
+- Error codes are the i18n keys themselves (recommended as D15 in the code-check doc; Ahmad approved starting AN-16 on that basis).
+- `npm run build` now runs the check first. Render's build command (`npm ci && npm run build`) therefore runs it too; dev dependencies (tsx) are installed by the existing `prebuild`.
+- The developer-only hook guards ("useAuth must be used within AuthProvider") are exempt from the check; they never reach a user.
+
+### Ahmad's actions (v0.11.0 so far)
+1. Decide whether to commit (and push) AN-16 now or with the rest of v0.11.0. Uncommitted besides AN-16: your `.env.example` edit (never committed by Claude).
+2. Choose the case-number format before 1 January 2027 (BUG-074).
+
+---
+
 # Session — v0.10.2 client feedback, Phase 0
 
 ---

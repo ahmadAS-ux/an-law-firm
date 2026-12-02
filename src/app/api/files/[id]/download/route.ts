@@ -12,7 +12,7 @@ export const dynamic = "force-dynamic";
 export const runtime = "nodejs";
 async function handleGET(_request: Request, ctx: { params: { id: string } }) {
   const user = await getCurrentUser();
-  if (!user) return NextResponse.json({ error: "Unauthorized" }, { status: 401 });
+  if (!user) return NextResponse.json({ error: "errors.sessionExpired" }, { status: 401 });
   const file = await prisma.file.findFirst({ where: { id: ctx.params.id, deletedAt: null }, include: { case: true } });
   if (!file || !await canReadFile(user, file)) return new NextResponse(null, { status: 404 });
   let disk: string;

@@ -13,7 +13,9 @@ const requestSnapshots=new AsyncLocalStorage<Map<string,Promise<Snapshot>>>();
 export function withPermissionCache<A extends unknown[],R>(fn:(...args:A)=>R){return (...args:A)=>requestSnapshots.run(new Map(),()=>fn(...args));}
 export function getPermissionSnapshot(userId:string){const cache=requestSnapshots.getStore();if(!cache)return loadSnapshot(userId);let pending=cache.get(userId);if(!pending){pending=loadSnapshot(userId);cache.set(userId,pending);}return pending;}
 export async function hasPermissionDb(userId:string,key:string,ctx?:Context){const u=await prisma.user.findUnique({where:{id:userId},select:{id:true,departmentId:true}});return !!u&&permits(u,(await getPermissionSnapshot(userId)).keys[key],ctx);}
-export async function requirePermission(user:Actor,key:string,ctx?:Context){ return permits(user,(await getPermissionSnapshot(user.id)).keys[key],ctx)?null:NextResponse.json({error:"Forbidden"},{status:403}); }
+export async function requirePermission(user:Actor,key:string,ctx?:Context){ return permits(user,(await getPermissionSnapshot(user.id)).keys[key],ctx)?null:forbiddenFor(key); }
+// AN-16: a refusal names the missing permission in both languages, so the page can say which one to ask for.
+async function forbiddenFor(key:string){const p=await prisma.permission.findUnique({where:{key},select:{description:true,descriptionAr:true}}).catch(()=>null);return NextResponse.json({error:"errors.forbidden",...(p?{permission:{key,label:p.description,labelAr:p.descriptionAr}}:{})},{status:403});}
 export async function getPermissionId(key:string){return (await prisma.permission.findUnique({where:{key},select:{id:true}}))?.id??"";}
 export async function getRolePermissions(roleId:string){return prisma.rolePermission.findMany({where:{roleId},include:{permission:true}});}
 export async function buildPermissionSnapshot(userId:string){const s=await getPermissionSnapshot(userId); const entries=Object.entries(s.keys).filter(([,g])=>g.granted && ["ALL","OWN","OWN_DEPARTMENT"].includes(g.scope));return {granted:new Set(entries.map(([k])=>k)),scopes:new Map(entries.map(([k,g])=>[k,g.scope]))};}

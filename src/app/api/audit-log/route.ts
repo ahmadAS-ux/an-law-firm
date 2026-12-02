@@ -9,7 +9,7 @@ async function handleGET(request: Request) {
 
   const user = await getCurrentUser();
   if (!user || !(await hasPermissionDb(user.id, "viewAuditLog", {ownerId:user.id,departmentId:user.departmentId}))) {
-    return safeJson({ error: "Forbidden" }, { status: 403 });
+    return safeJson({ error: "errors.forbidden" }, { status: 403 });
   }
   const { searchParams } = new URL(request.url);
   const page = Math.max(1, Number(searchParams.get("page") ?? "1"));

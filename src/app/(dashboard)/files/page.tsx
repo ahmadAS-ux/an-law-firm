@@ -9,11 +9,12 @@ import { Button, buttonVariants } from "@/components/ui/button";
 import { ConfirmDialog } from "@/components/confirm-dialog";
 import { TaskDate, TaskSelect, personName, type Person } from "@/components/task-workflow";
 import { cn } from "@/lib/utils";
+import { apiErrorKey, apiErrorText } from "@/lib/api-error";
 
 type FileRow = { id: string; name: string; originalName: string; size: number; version: number; createdAt: string; caseId: string | null; uploadedBy: Person | null; case: { caseNumber: string; title: string; titleAr: string; client: { name: string; nameAr: string } | null } | null };
 type CaseOption = { id: string; caseNumber: string; title: string; titleAr: string };
 const ACCEPT = ".pdf,.docx,.xlsx,.jpg,.jpeg,.png,application/pdf,application/vnd.openxmlformats-officedocument.wordprocessingml.document,application/vnd.openxmlformats-officedocument.spreadsheetml.sheet,image/jpeg,image/png";
-const errorKey = (value: unknown) => (typeof value === "string" && value.startsWith("files.") ? value : "files.error.failed");
+// AN-16: failures are turned into text by apiErrorKey / apiErrorText (src/lib/api-error.ts).
 const size = (bytes: number) => (bytes >= 1048576 ? (bytes / 1048576).toFixed(1) + " MB" : Math.max(1, Math.round(bytes / 1024)) + " KB");
 
 export default function FilesPage() {
@@ -63,18 +64,19 @@ export default function FilesPage() {
       body.set("file", chosen);
       const r = await fetch("/api/files", { method: "POST", body });
       const d = await r.json().catch(() => ({}));
-      if (!r.ok) { setUploadError(r.status === 401 ? "auth.sessionExpired" : errorKey(d.error)); if (d.error === "files.storageNotDurable") setUploadsEnabled(false); return; }
+      if (!r.ok) { setUploadError(apiErrorKey(r.status, d, "files.error.failed")); if (d.error === "files.storageNotDurable") setUploadsEnabled(false); return; }
       toast.success(t("files.uploaded"));
       setChosen(null);
       if (inputRef.current) inputRef.current.value = "";
       await load();
-    } catch { setUploadError("files.error.failed"); } finally { setBusy(false); }
+    } catch { setUploadError("errors.network"); } finally { setBusy(false); }
   }
 
   async function remove(file: FileRow) {
-    const r = await fetch(`/api/files/${file.id}`, { method: "DELETE" });
+    let r: Response;
+    try { r = await fetch(`/api/files/${file.id}`, { method: "DELETE" }); } catch { toast.error(t("errors.network"), { id: "file-delete" }); return; }
     const d = await r.json().catch(() => ({}));
-    if (!r.ok) { toast.error(t(r.status === 401 ? "auth.sessionExpired" : errorKey(d.error))); return; }
+    if (!r.ok) { toast.error(apiErrorText(t, r.status, d, "files.error.failed", lang), { id: "file-delete" }); return; }
     toast.success(t("files.deleted"));
     await load();
   }

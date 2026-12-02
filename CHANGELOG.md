@@ -199,3 +199,16 @@ First round of the firm's 8-point feedback (plan items AN-01, AN-03, AN-04, AN-0
 - **Forms:** client and case forms accept an Arabic name or title, an English one, or both; email and phone are checked in the browser and on the server; email autofill is off. Case status and priority come from fixed lists on the server.
 - **Fewer duplicates:** one search box (the header box drives Clients and Cases on desktop; phones get a page box), one language button (header), and notifications only through the bell.
 - **Empty states** on Clients, Cases and My logs.
+
+## v0.11.0 — in progress: AN-16 done (every message in the UI language) (2026-12-02)
+
+Part 1 of v0.11.0 (AN-16, AN-15, BUG-074, AN-14 start). Not released yet; version stays 0.10.2 until the release is complete.
+
+- **One error contract.** Every API error now carries an i18n key as `error` (the key is the code). 98 English strings in 32 route and library files were replaced, including the shared access checks ("Unauthorized" → `errors.sessionExpired`, "Forbidden" → `errors.forbidden`) and report scope reasons, which were internal wording and are no longer sent.
+- **Refusals say which permission is missing.** `requirePermission` adds the permission's label in both languages, so the page shows «ليست لديك صلاحية «إدارة العملاء». راجع مدير النظام.» instead of a generic refusal.
+- **One page pipeline** (`src/lib/api-error.ts`): `apiErrorKey` / `apiErrorText` / `responseErrorText`. Tasks, Files, Users, Matters, Work Types, Permissions, Departments, sign-in, change password and session renewal now use it; the four older mappings are gone. A request that never reaches the server shows "تعذّر الاتصال بالخادم…" (Tasks used to show the browser's English "Failed to fetch").
+- **No browser-made text.** Forms that relied on the browser's own "required" bubbles (sign-in, change password, users, matters, work types, departments) validate themselves (`noValidate`). Department deletion asks inside the page instead of the browser's dialog.
+- **A refused save keeps what was typed** (permissions design §13.2 #6): the Permissions page keeps the matrix and unsaved changes on a failed save; Departments keeps the form open.
+- **Messages rewritten as "what happened + what to do"** in both languages; 18 new keys, 11 rewritten (507 keys, parity holds).
+- **Coverage check** `scripts/check-error-codes.ts`: every `error`/`code` value a route can return, every TaskError code, every literal `t()` key, error-setter key and fallback key must exist in both dictionaries, and no toast may carry raw text. Runs in `npm run lint` **and first in `npm run build`**, so a missing translation fails the deploy.
+- Permissions design file saved at `docs/specs/permissions-screen-design.md` for AN-15.

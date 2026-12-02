@@ -37,11 +37,11 @@ export default function CaseDetailPage() {
     void fetch(`/api/cases/${id}`)
       .then(async (r) => {
         const body = await r.json().catch(() => ({}));
-        if (!r.ok) setError(apiErrorText(t, r.status, body));
+        if (!r.ok) setError(apiErrorText(t, r.status, body, "errors.generic", lang));
         else { setError(""); setData(body); }
       })
-      .catch(() => setError(t("errors.generic")));
-  }, [id, t]);
+      .catch(() => setError(t("errors.network")));
+  }, [id, t, lang]);
 
   React.useEffect(() => {
     load();
@@ -57,7 +57,7 @@ export default function CaseDetailPage() {
         body: JSON.stringify({ status: "ACTIVE" }),
       });
       const body = await res.json().catch(() => ({}));
-      if (!res.ok) toast.error(apiErrorText(t, res.status, body), { id: "case-status" });
+      if (!res.ok) toast.error(apiErrorText(t, res.status, body, "errors.generic", lang), { id: "case-status" });
       else toast.success(t("cases.statusUpdated"), { id: "case-status" });
       load();
     } finally {

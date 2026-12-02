@@ -23,7 +23,7 @@ async function handleGET(request: Request) {
 
   const user = await getCurrentUser();
   if (!user) {
-    return safeJson({ error: "Unauthorized" }, { status: 401 });
+    return safeJson({ error: "errors.sessionExpired" }, { status: 401 });
   }
   const { searchParams } = new URL(request.url);
   const search = searchParams.get("search") ?? "";
@@ -61,23 +61,23 @@ async function handlePOST(request: Request) {
 
   const user = await getCurrentUser();
   if (!user || !(await hasPermissionDb(user.id, "manageCases", {ownerId:user.id,departmentId:user.departmentId}))) {
-    return safeJson({ error: "Forbidden" }, { status: 403 });
+    return safeJson({ error: "errors.forbidden" }, { status: 403 });
   }
   const body = await request.json().catch(() => ({}));
   const clientId = String(body.clientId ?? "");
   if (!clientId) {
-    return safeJson({ error: "clientId required", code: "cases.clientRequired" }, { status: 400 });
+    return safeJson({ error: "cases.clientRequired", code: "cases.clientRequired" }, { status: 400 });
   }
   // AN-03: an English or an Arabic title is enough; status and priority come from fixed lists.
   const title = typeof body.title === "string" ? body.title.trim() : "";
   const titleAr = typeof body.titleAr === "string" ? body.titleAr.trim() : "";
   if (!title && !titleAr) {
-    return safeJson({ error: "Title required", code: "cases.titleRequired" }, { status: 400 });
+    return safeJson({ error: "cases.titleRequired", code: "cases.titleRequired" }, { status: 400 });
   }
   const status = String(body.status ?? "OPEN");
   const priority = String(body.priority ?? "MEDIUM");
   if (!["OPEN", "ACTIVE", "CLOSED"].includes(status) || !["LOW", "MEDIUM", "HIGH", "URGENT"].includes(priority)) {
-    return safeJson({ error: "Invalid case", code: "errors.invalid" }, { status: 400 });
+    return safeJson({ error: "errors.invalid", code: "errors.invalid" }, { status: 400 });
   }
 
   let assignedToId = String(body.assignedToId ?? user.id);
@@ -94,8 +94,8 @@ async function handlePOST(request: Request) {
     }
   }
 
-  if(!await visibleClient(user,clientId))return safeJson({error:"Not found"},{status:404});
-  const target=await prisma.user.findFirst({where:{id:assignedToId,isActive:true,deletedAt:null}});if(!target || !await hasPermissionDb(user.id,"viewAssignableUsers",{ownerId:target.id,departmentId:target.departmentId}))return safeJson({error:"Forbidden"},{status:403});
+  if(!await visibleClient(user,clientId))return safeJson({error:"errors.notFound"},{status:404});
+  const target=await prisma.user.findFirst({where:{id:assignedToId,isActive:true,deletedAt:null}});if(!target || !await hasPermissionDb(user.id,"viewAssignableUsers",{ownerId:target.id,departmentId:target.departmentId}))return safeJson({error:"errors.forbidden"},{status:403});
   const caseNumber = await nextCaseNumber();
   const c = await prisma.case.create({
     data: {

@@ -10,7 +10,7 @@ async function handleGET() {
   const gate = await access("viewWorkTypes"); if (gate instanceof Response) return gate;
 
   const user = await getCurrentUser();
-  if (!user || !user.isActive) return safeJson({ error: "Unauthorized" }, { status: 401 });
+  if (!user || !user.isActive) return safeJson({ error: "errors.sessionExpired" }, { status: 401 });
 
   const cfg = await prisma.reportConfig.findUnique({ where: { id: "default" } });
   return safeJson(cfg ?? { id: "default" });
@@ -20,10 +20,10 @@ async function handlePATCH(request: Request) {
   const gate = await access("systemSettings"); if (gate instanceof Response) return gate;
 
   const user = await getCurrentUser();
-  if (!user || !user.isActive) return safeJson({ error: "Unauthorized" }, { status: 401 });
+  if (!user || !user.isActive) return safeJson({ error: "errors.sessionExpired" }, { status: 401 });
 
   const allowed = await hasPermissionDb(user.id, "systemSettings");
-  if (!allowed) return safeJson({ error: "Forbidden" }, { status: 403 });
+  if (!allowed) return safeJson({ error: "errors.forbidden" }, { status: 403 });
 
   const body = await request.json();
   const {

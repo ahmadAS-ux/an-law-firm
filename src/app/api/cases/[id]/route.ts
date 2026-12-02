@@ -14,7 +14,7 @@ async function handleGET(_request: Request, ctx: Ctx) {
 
   const user = await getCurrentUser();
   if (!user) {
-    return safeJson({ error: "Unauthorized" }, { status: 401 });
+    return safeJson({ error: "errors.sessionExpired" }, { status: 401 });
   }
   const { id } = await ctx.params;
   const c = await prisma.case.findUnique({
@@ -33,7 +33,7 @@ async function handleGET(_request: Request, ctx: Ctx) {
     },
   });
   if (!c) {
-    return safeJson({ error: "Not found" }, { status: 404 });
+    return safeJson({ error: "errors.notFound" }, { status: 404 });
   }
   
 
@@ -52,7 +52,7 @@ async function handlePUT(request: Request, ctx: Ctx) {
 
   const user = await getCurrentUser();
   if (!user) {
-    return safeJson({ error: "Unauthorized" }, { status: 401 });
+    return safeJson({ error: "errors.sessionExpired" }, { status: 401 });
   }
   const { id } = await ctx.params;
   // Employees may hold manageCases (OWN) since v0.10.2: look the case up inside the edit scope, so a case
@@ -60,7 +60,7 @@ async function handlePUT(request: Request, ctx: Ctx) {
   const manageScope = caseScope(user, gate.snapshot.keys[gate.key], "manage");
   const prev = await prisma.case.findFirst({ where: { id, AND: manageScope } });
   if (!prev) {
-    return safeJson({ error: "Not found" }, { status: 404 });
+    return safeJson({ error: "errors.notFound" }, { status: 404 });
   }
   
 
@@ -82,8 +82,8 @@ async function handlePUT(request: Request, ctx: Ctx) {
   const statusChanged =
     body.status && body.status !== prev.status ? String(body.status) : null;
 
-  const target=await prisma.user.findFirst({where:{id:assignedToId,isActive:true,deletedAt:null}});if(!target||!await hasPermissionDb(user.id,"viewAssignableUsers",{ownerId:target.id,departmentId:target.departmentId}))return safeJson({error:"Forbidden"},{status:403});
-  if(body.clientId&&!await visibleClient(user,body.clientId))return safeJson({error:"Not found"},{status:404});
+  const target=await prisma.user.findFirst({where:{id:assignedToId,isActive:true,deletedAt:null}});if(!target||!await hasPermissionDb(user.id,"viewAssignableUsers",{ownerId:target.id,departmentId:target.departmentId}))return safeJson({error:"errors.forbidden"},{status:403});
+  if(body.clientId&&!await visibleClient(user,body.clientId))return safeJson({error:"errors.notFound"},{status:404});
   const c = await prisma.case.update({
     where: { id, AND: manageScope },
     data: {

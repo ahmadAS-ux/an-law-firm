@@ -14,7 +14,7 @@ export async function middleware(request: NextRequest) {
     } catch { /* malformed credentials deny */ }
     if (!await secretMatches(credentials, process.env.STAGING_BASIC_AUTH)) {
       const challenge = { "WWW-Authenticate": 'Basic realm="A&N staging", charset="UTF-8"', "Cache-Control": "no-store" };
-      if (pathname.startsWith("/api/")) return NextResponse.json({ error: "Unauthorized" }, { status: 401, headers: challenge });
+      if (pathname.startsWith("/api/")) return NextResponse.json({ error: "errors.sessionExpired" }, { status: 401, headers: challenge });
       return new NextResponse(siteAccessPage(), { status: 401, headers: { ...challenge, "Content-Type": "text/html; charset=utf-8" } });
     }
   }
@@ -27,7 +27,7 @@ export async function middleware(request: NextRequest) {
   }
   const uid = await verifySession(request.cookies.get(AUTH_COOKIE_NAME)?.value, process.env.NEXTAUTH_SECRET);
   if (!uid) {
-    if (pathname.startsWith("/api/")) return NextResponse.json({ error: "Unauthorized" }, { status: 401 });
+    if (pathname.startsWith("/api/")) return NextResponse.json({ error: "errors.sessionExpired" }, { status: 401 });
     const url = request.nextUrl.clone();
     url.pathname = "/login";
     url.search = "";

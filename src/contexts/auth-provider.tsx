@@ -4,6 +4,7 @@ import * as React from "react";
 import type { ClientUserDTO } from "@/types/auth";
 import { useRouter } from "next/navigation";
 import { useI18n } from "@/contexts/language-context";
+import { isMessageKey } from "@/lib/api-error";
 import { Dialog, DialogContent, DialogHeader, DialogTitle, DialogDescription } from "@/components/ui/dialog";
 import { Button } from "@/components/ui/button";
 import { safeNextPath } from "@/lib/safe-next";
@@ -62,13 +63,22 @@ export function AuthProvider({ children }: { children: React.ReactNode }) {
 
   const login = React.useCallback(
     async (email: string, password: string, next?: string | null) => {
-      const res = await fetch("/api/auth/login", {
-        method: "POST",
-        headers: { "Content-Type": "application/json" },
-        credentials: "include",
-        body: JSON.stringify({ email, password }),
-      });
-      if (!res.ok) throw new Error("Login failed");
+      let res: Response;
+      try {
+        res = await fetch("/api/auth/login", {
+          method: "POST",
+          headers: { "Content-Type": "application/json" },
+          credentials: "include",
+          body: JSON.stringify({ email, password }),
+        });
+      } catch {
+        throw new Error("errors.network");
+      }
+      // AN-16: the thrown message is an i18n key the login page shows; sign-in failures stay generic.
+      if (!res.ok) {
+        const b = (await res.json().catch(() => ({}))) as { error?: unknown };
+        throw new Error(isMessageKey(b.error) ? b.error : "auth.failed");
+      }
       const data = await res.json();
       setUser(data.user);
       router.replace(data.user.mustChangePassword ? "/change-password" : safeNextPath(next) ?? "/");
@@ -112,7 +122,7 @@ function SessionExpiredDialog({ email, userId, onRenewed, onSwitch }: { email: s
       const data = await res.json().catch(() => ({}));
       if (!res.ok || data.user?.id !== userId) { setError(t("auth.failed")); return; }
       onRenewed(data.user);
-    } catch { setError(t("auth.failed")); } finally { setPassword(""); setBusy(false); }
+    } catch { setError(t("errors.network")); } finally { setPassword(""); setBusy(false); }
   }
   return (
     <Dialog open onOpenChange={() => { /* stays open until renewed or switched */ }}>

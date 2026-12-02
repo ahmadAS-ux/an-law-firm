@@ -32,11 +32,11 @@ async function handlePATCH(request: NextRequest) {
 
   const canEdit = await hasPermissionDb(user.id, "editPermissions");
   if (!canEdit) {
-    return safeJson({ error: "Forbidden" }, { status: 403 });
+    return safeJson({ error: "errors.forbidden" }, { status: 403 });
   }
 
   const body:unknown=await request.json().catch(()=>null);
-  if(!Array.isArray(body)||body.length>500||body.some(u=>!u||typeof u.roleId!=="string"||typeof u.permissionId!=="string"||typeof u.granted!=="boolean"||!["ALL","OWN","OWN_DEPARTMENT"].includes(u.scope)))return safeJson({error:"Invalid policy update"},{status:400});
+  if(!Array.isArray(body)||body.length>500||body.some(u=>!u||typeof u.roleId!=="string"||typeof u.permissionId!=="string"||typeof u.granted!=="boolean"||!["ALL","OWN","OWN_DEPARTMENT"].includes(u.scope)))return safeJson({error:"perm.invalidUpdate"},{status:400});
   const changes=body as Array<{roleId:string;permissionId:string;granted:boolean;scope:string}>;
   const outcome=await prisma.$transaction(async tx=>{
     const before=await tx.rolePermission.findMany({where:{OR:changes.map(u=>({roleId:u.roleId,permissionId:u.permissionId}))}});
@@ -45,7 +45,7 @@ async function handlePATCH(request: NextRequest) {
     for(const u of changes){const result=await tx.rolePermission.updateMany({where:{roleId:u.roleId,permissionId:u.permissionId,isLocked:false},data:{granted:u.granted,scope:u.scope}});if(result.count!==1)throw new Error("Policy changed concurrently");}
     await tx.auditLog.create({data:{userId:user.id,action:"UPDATE",entityType:"RolePermission",entityId:"matrix",category:"PERMISSION",details:JSON.stringify({before,after:changes})}});return 200;
   },{isolationLevel:"Serializable"});
-  return safeJson(outcome===200?{ok:true}:{error:"Policy update rejected"},{status:outcome});
+  return safeJson(outcome===200?{ok:true}:{error:"perm.updateRejected"},{status:outcome});
 }
 
 export const GET=withPermissionCache(handleGET);

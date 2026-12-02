@@ -27,7 +27,7 @@ async function handleGET(request: Request) {
  const gate=await access("viewFiles");if(gate instanceof Response)return gate;
   const user = await getCurrentUser();
   if (!user) {
-    return safeJson({ error: "Unauthorized" }, { status: 401 });
+    return safeJson({ error: "errors.sessionExpired" }, { status: 401 });
   }
   const { searchParams } = new URL(request.url);
   const caseId = searchParams.get("caseId");
@@ -49,7 +49,7 @@ async function handlePOST(request: Request) {
  const gate=await access("uploadFiles");if(gate instanceof Response)return gate;
   const user = await getCurrentUser();
   if (!user) {
-    return safeJson({ error: "Unauthorized" }, { status: 401 });
+    return safeJson({ error: "errors.sessionExpired" }, { status: 401 });
   }
   if (!uploadStorageDurable()) return safeJson({ error: "files.storageNotDurable" }, { status: 503 });
   const form = await request.formData();

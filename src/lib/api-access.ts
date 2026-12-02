@@ -6,7 +6,7 @@ import { caseScope, clientScope, matterScope, taskScope, workScope } from "./sco
 export const identitySelect = { id: true, name: true, nameAr: true, departmentId: true, isActive: true } as const;
 export async function access(key: string) {
   const user = await getCurrentUser();
-  if (!user) return NextResponse.json({ error: "Unauthorized" }, { status: 401 });
+  if (!user) return NextResponse.json({ error: "errors.sessionExpired" }, { status: 401 });
   // A collection grant authorizes only the actor's partition; callers must apply scope predicates.
   const error = await requirePermission(user, key, { ownerId: user.id, departmentId: user.departmentId });
   if (error) return error;

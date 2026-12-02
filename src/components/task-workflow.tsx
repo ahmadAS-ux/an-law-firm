@@ -2,6 +2,7 @@
 import {useEffect,useState} from 'react';
 import Link from 'next/link';
 import {useI18n} from '@/contexts/language-context';
+import {apiErrorKey} from '@/lib/api-error';
 import {useAuth} from '@/contexts/auth-provider';
 import {Button} from '@/components/ui/button';
 import {Input} from '@/components/ui/input';
@@ -15,7 +16,7 @@ export type TaskView={id:string;title:string;titleAr:string;description:string;d
 export type ChangeView={id:string;taskId:string;task?:TaskView;status:string;previousValues:Record<string,unknown>;newValues:Record<string,unknown>;requestedById:string;requestedBy:Person;createdAt?:string;reviewedBy?:Person;reviewedAt?:string;reviewNote?:string};
 export type HistoryView={id:string;action:string;at:string;actor:Person|null;changes:{field:string;previous:unknown;next:unknown}[];note:string|null};
 export const statuses=['PENDING_APPROVAL','TODO','IN_PROGRESS','COMPLETED','REJECTED','CANCELLED'];
-export async function taskFetch(path:string,method='GET',body?:unknown){const r=await fetch('/api/tasks'+path,{method,headers:body?{'Content-Type':'application/json'}:undefined,body:body?JSON.stringify(body):undefined});if(r.status===401)throw new Error('auth.sessionExpired');const b=await r.json().catch(()=>({}));if(!r.ok)throw new Error(typeof b.error==='string'&&b.error.startsWith('tasks.')?b.error:'tasks.failed');return b;}
+export async function taskFetch(path:string,method='GET',body?:unknown){let r:Response;try{r=await fetch('/api/tasks'+path,{method,headers:body?{'Content-Type':'application/json'}:undefined,body:body?JSON.stringify(body):undefined});}catch{throw new Error('errors.network');}const b=await r.json().catch(()=>({}));if(!r.ok)throw new Error(apiErrorKey(r.status,b,'tasks.failed'));return b;}
 export function useApprover(){const {user,can}=useAuth();return !!user&&['PARTNER','ADMIN_STAFF'].includes(user.roleName??'')&&can('approveTasks');}
 export const personName=(p:Person|null|undefined,lang:string)=>localName(p,lang);
 export function TaskBadge({status}:{status:string}){const {t}=useI18n();return <span className="inline-block rounded-full border px-2 py-1 text-xs" style={{color:status==='REJECTED'?'var(--destructive)':status==='PENDING_APPROVAL'?'var(--task-pending)':'var(--muted-foreground)',borderColor:status==='PENDING_APPROVAL'?'var(--task-pending)':'var(--border)'}}>{t('tasks.status.'+status)}</span>;}

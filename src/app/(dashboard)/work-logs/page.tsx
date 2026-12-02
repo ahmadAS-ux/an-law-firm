@@ -90,7 +90,7 @@ export default function WorkLogsEntryPage() {
       });
       const body = await res.json().catch(() => ({}));
       if (!res.ok) {
-        setError(apiErrorText(t, res.status, body));
+        setError(apiErrorText(t, res.status, body, "errors.generic", lang));
         return;
       }
       toast.success(
@@ -102,7 +102,7 @@ export default function WorkLogsEntryPage() {
       setDate(new Date().toISOString().slice(0, 10));
       setBillable(true);
     } catch {
-      setError(t("errors.generic"));
+      setError(t("errors.network"));
     } finally {
       setSaving(false);
     }

@@ -8,6 +8,7 @@ import { useAuth } from "@/contexts/auth-provider";
 import { Button } from "@/components/ui/button";
 import { Badge } from "@/components/ui/badge";
 import { EDITABLE_SCOPES, isScoped, savableScope } from "@/lib/permission-scopes";
+import { responseErrorText } from "@/lib/api-error";
 
 interface RoleRow {
   id: string;
@@ -46,11 +47,18 @@ export default function PermissionsPage() {
   const [showConfirm, setShowConfirm] = React.useState(false);
   const [loading, setLoading] = React.useState(true);
   const [error, setError] = React.useState<string | null>(null);
+  // A failed save keeps the matrix and the unsaved changes on screen (permissions design §13.2 #6).
+  const [saveError, setSaveError] = React.useState("");
 
   React.useEffect(() => {
     fetch("/api/permissions/matrix")
-      .then((r) => r.json())
-      .then((data: { roles: RoleRow[]; permissions: PermissionRow[]; rolePermissions: RolePermRow[] }) => {
+      .then(async (r) => {
+        if (r.ok) return r.json();
+        setError(await responseErrorText(t, r, "perm.loadFailed", lang));
+        return null;
+      })
+      .then((data: { roles: RoleRow[]; permissions: PermissionRow[]; rolePermissions: RolePermRow[] } | null) => {
+        if (!data) { setLoading(false); return; }
         setRoles(data.roles);
         setPermissions(data.permissions);
 
@@ -68,8 +76,8 @@ export default function PermissionsPage() {
         setDirty(JSON.parse(JSON.stringify(m)));
         setLoading(false);
       })
-      .catch(() => { setError("Failed to load permissions"); setLoading(false); });
-  }, []);
+      .catch(() => { setError(t("errors.network")); setLoading(false); });
+  }, []); // eslint-disable-line react-hooks/exhaustive-deps
 
   const isPartner = can("editPermissions");
 
@@ -118,22 +126,26 @@ export default function PermissionsPage() {
 
     if (updates.length === 0) { setSaving(false); return; }
 
-    const res = await fetch("/api/permissions/matrix", {
-      method: "PATCH",
-      headers: { "Content-Type": "application/json" },
-      body: JSON.stringify(updates),
-    });
-
-    if (res.ok) {
-      setMatrix(JSON.parse(JSON.stringify(dirty)));
-      await refresh();
-      setSaved(true);
-      setTimeout(() => setSaved(false), 3000);
-    } else {
-      const err = await res.json();
-      setError(err.error ?? "Save failed");
+    setSaveError("");
+    try {
+      const res = await fetch("/api/permissions/matrix", {
+        method: "PATCH",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify(updates),
+      });
+      if (res.ok) {
+        setMatrix(JSON.parse(JSON.stringify(dirty)));
+        await refresh();
+        setSaved(true);
+        setTimeout(() => setSaved(false), 3000);
+      } else {
+        setSaveError(await responseErrorText(t, res, "errors.generic", lang));
+      }
+    } catch {
+      setSaveError(t("errors.network"));
+    } finally {
+      setSaving(false);
     }
-    setSaving(false);
   }
 
   const categories = Array.from(new Set(permissions.map((p) => p.category))).sort();
@@ -165,6 +177,7 @@ export default function PermissionsPage() {
         </div>
       </div>
 
+      {saveError && <p role="alert" className="text-sm text-destructive">{saveError}</p>}
       {showConfirm && (
         <div className="rounded-md border border-heritage-gold/40 bg-heritage-gold/5 p-4 space-y-3">
           <p className="text-sm font-medium">{t("settings.permissions.confirmTitle")}</p>

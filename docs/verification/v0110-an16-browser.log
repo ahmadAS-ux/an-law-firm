@@ -1,0 +1,16 @@
+PASS AN16-A1 — Empty sign-in shows the Arabic "enter email and password" message (form has novalidate)
+PASS AN16-A2 — Wrong password shows the Arabic sign-in failure, nothing in English
+PASS AN16-B — Setup: Employee holds "Manage clients" (own records)
+PASS AN16-C1 — Refused save names the missing permission in Arabic
+PASS AN16-C2 — The form stays open with what the employee typed
+PASS AN16-C3 — No raw English or code on the page after the refusal
+PASS AN16-C4 — The API refusal carries a key and the permission label in both languages
+PASS AN16-D — Invalid hours: the server code shows as the Arabic message (no browser bubble)
+PASS AN16-E — Offline save shows the Arabic connection message
+PASS AN16-E2 — No browser-native dialog was opened for the employee
+PASS AN16-F1 — Empty department save shows the Arabic "both names" message
+PASS AN16-F2 — Delete asks inside the page; the browser dialog never opens
+PASS AN16-G — Permissions page loads in Arabic with no raw English or codes
+restored Employee manageClients to granted=true scope=OWN: status 200
+
+13/13 passed

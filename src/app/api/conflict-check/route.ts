@@ -16,12 +16,12 @@ async function handlePOST(request: Request) {
 
   const user = await getCurrentUser();
   if (!user) {
-    return safeJson({ error: "Unauthorized" }, { status: 401 });
+    return safeJson({ error: "errors.sessionExpired" }, { status: 401 });
   }
   const body = await request.json().catch(() => ({}));
   const term = String(body.searchTerm ?? "").trim();
   if (!term) {
-    return safeJson({ error: "searchTerm required" }, { status: 400 });
+    return safeJson({ error: "conflict.searchRequired" }, { status: 400 });
   }
 
   const clients = await prisma.client.findMany({

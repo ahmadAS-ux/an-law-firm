@@ -16,7 +16,7 @@ async function handlePATCH(request: NextRequest, ctx: Ctx) {
   const user = userOrErr;
 
   if (!(await hasPermissionDb(user.id,"manageDepartments"))) {
-    return safeJson({ error: "Forbidden — Partner only" }, { status: 403 });
+    return safeJson({ error: "errors.partnerOnly" }, { status: 403 });
   }
 
   const { id } = await ctx.params;
@@ -43,7 +43,7 @@ async function handleDELETE(_request: NextRequest, ctx: Ctx) {
   const user = userOrErr;
 
   if (!(await hasPermissionDb(user.id,"manageDepartments"))) {
-    return safeJson({ error: "Forbidden — Partner only" }, { status: 403 });
+    return safeJson({ error: "errors.partnerOnly" }, { status: 403 });
   }
 
   const { id } = await ctx.params;

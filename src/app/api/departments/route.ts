@@ -34,7 +34,7 @@ async function handlePOST(request: NextRequest) {
   const user = userOrErr;
 
   if (!(await hasPermissionDb(user.id,"manageDepartments"))) {
-    return safeJson({ error: "Forbidden — Partner only" }, { status: 403 });
+    return safeJson({ error: "errors.partnerOnly" }, { status: 403 });
   }
 
   const { name, nameAr, managerId } = await request.json() as {
@@ -42,7 +42,7 @@ async function handlePOST(request: NextRequest) {
   };
 
   if (!name || !nameAr) {
-    return safeJson({ error: "name and nameAr are required" }, { status: 400 });
+    return safeJson({ error: "settings.departments.namesRequired" }, { status: 400 });
   }
 
   const dept = await prisma.department.create({

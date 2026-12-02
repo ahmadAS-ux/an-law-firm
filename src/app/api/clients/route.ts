@@ -14,7 +14,7 @@ async function handleGET(request: Request) {
 
   const user = await getCurrentUser();
   if (!user) {
-    return safeJson({ error: "Unauthorized" }, { status: 401 });
+    return safeJson({ error: "errors.sessionExpired" }, { status: 401 });
   }
   const { searchParams } = new URL(request.url);
   const search = searchParams.get("search") ?? "";
@@ -48,14 +48,14 @@ async function handlePOST(request: Request) {
 
   const user = await getCurrentUser();
   if (!user || !(await hasPermissionDb(user.id, "manageClients", {ownerId:user.id,departmentId:user.departmentId}))) {
-    return safeJson({ error: "Forbidden" }, { status: 403 });
+    return safeJson({ error: "errors.forbidden" }, { status: 403 });
   }
   const body = await request.json().catch(() => ({}));
 
   // AN-01/AN-05: either name is enough; email and phone are checked when given.
   const check = validateClientInput(body);
   if (!check.ok) {
-    return safeJson({ error: "Invalid client", code: check.code }, { status: 400 });
+    return safeJson({ error: check.code, code: check.code }, { status: 400 });
   }
   const { name, nameAr, email, phone } = check.data;
 
@@ -65,7 +65,7 @@ async function handlePOST(request: Request) {
   const dup = dupWhere ? await prisma.client.findFirst({ where: dupWhere, select: { id: true } }) : null;
   if (dup) {
     return safeJson(
-      { error: "Possible duplicate client", code: "clients.duplicate" },
+      { error: "clients.duplicate", code: "clients.duplicate" },
       { status: 409 },
     );
   }

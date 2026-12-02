@@ -8,7 +8,7 @@ async function handleGET(request: Request) {
 
   const user = await getCurrentUser();
   if (!user) {
-    return safeJson({ error: "Unauthorized" }, { status: 401 });
+    return safeJson({ error: "errors.sessionExpired" }, { status: 401 });
   }
   const { searchParams } = new URL(request.url);
   const limit = Math.min(
@@ -41,7 +41,7 @@ async function handlePATCH(request: Request) {
 
   const user = await getCurrentUser();
   if (!user) {
-    return safeJson({ error: "Unauthorized" }, { status: 401 });
+    return safeJson({ error: "errors.sessionExpired" }, { status: 401 });
   }
   const body = await request.json().catch(() => ({}));
   const ids = body.ids as string[] | undefined;

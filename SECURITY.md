@@ -283,3 +283,10 @@ No schema or dependency change. Authorization changes, all server-enforced:
 - **Input validation on the server:** client name (one of two), email and phone format; case title (one of two), status and priority from fixed lists.
 
 Open: BUG-068 (Accountant time entry), BUG-074 (case-number prefix and year in code).
+
+## v0.11.0 (in progress) — 2026-12-02
+
+- **403 bodies now include the missing permission** (`{ error: "errors.forbidden", permission: { key, label, labelAr } }`). The label is the same text the Permissions page shows; no record data is included. Scope refusals on records (`clientScope` / `caseScope` 404s) are unchanged, so a refusal still never reveals whether a record exists.
+- **Report scope reasons are no longer sent** to the browser; they were internal wording about the permission model.
+- **Sign-in stays generic:** the login page shows only the server's key (`auth.failed` / `auth.unavailable`) or the connection message; nothing distinguishes an unknown email from a wrong password.
+- `npm run build` now runs `scripts/check-error-codes.ts` first (reads source files only; no network, no secrets).

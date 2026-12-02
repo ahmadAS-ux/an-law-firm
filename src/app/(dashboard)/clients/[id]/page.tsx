@@ -44,11 +44,11 @@ export default function ClientDetailPage() {
     void fetch(`/api/clients/${id}`)
       .then(async (r) => {
         const body = await r.json().catch(() => ({}));
-        if (!r.ok) setError(apiErrorText(t, r.status, body));
+        if (!r.ok) setError(apiErrorText(t, r.status, body, "errors.generic", lang));
         else setData(body);
       })
-      .catch(() => setError(t("errors.generic")));
-  }, [id, t]);
+      .catch(() => setError(t("errors.network")));
+  }, [id, t, lang]);
 
   if (error) return <p role="alert" className="text-sm text-destructive">{error}</p>;
   if (!data?.client) return <div className="text-muted-foreground">{t("common.loading")}</div>;

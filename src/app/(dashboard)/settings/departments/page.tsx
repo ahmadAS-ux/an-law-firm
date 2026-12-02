@@ -8,6 +8,8 @@ import { useAuth } from "@/contexts/auth-provider";
 import { Button } from "@/components/ui/button";
 import { Badge } from "@/components/ui/badge";
 import { Input } from "@/components/ui/input";
+import { toast } from "sonner";
+import { responseErrorText } from "@/lib/api-error";
 
 interface DeptUser { id: string; name: string; nameAr: string; role: string }
 interface Department {
@@ -30,49 +32,70 @@ export default function DepartmentsPage() {
   const [editId, setEditId] = React.useState<string | null>(null);
   const [form, setForm] = React.useState({ name: "", nameAr: "" });
   const [submitting, setSubmitting] = React.useState(false);
+  // AN-16: deletion is confirmed in the page, not with the browser's own dialog (its buttons follow the browser language).
+  const [pendingDelete, setPendingDelete] = React.useState<Department | null>(null);
 
   async function load() {
-    const res = await fetch("/api/departments");
-    const data = await res.json();
-    setDepartments(data.departments ?? []);
-    setLoading(false);
+    try {
+      const res = await fetch("/api/departments");
+      if (!res.ok) { toast.error(await responseErrorText(t, res, "errors.generic", lang), { id: "departments" }); return; }
+      const data = await res.json();
+      setDepartments(data.departments ?? []);
+    } catch {
+      toast.error(t("errors.network"), { id: "departments" });
+    } finally {
+      setLoading(false);
+    }
   }
 
-  React.useEffect(() => { load(); }, []);
+  React.useEffect(() => { void load(); }, []); // eslint-disable-line react-hooks/exhaustive-deps
+
+  // Sends the form; on failure the form stays open with what was typed.
+  async function save(url: string, method: "POST" | "PATCH", successKey: string) {
+    if (!form.name.trim() || !form.nameAr.trim()) {
+      toast.error(t("settings.departments.namesRequired"), { id: "departments" });
+      return;
+    }
+    setSubmitting(true);
+    try {
+      const res = await fetch(url, {
+        method,
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify(form),
+      });
+      if (!res.ok) { toast.error(await responseErrorText(t, res, "errors.generic", lang), { id: "departments" }); return; }
+      toast.success(t(successKey), { id: "departments" });
+      setForm({ name: "", nameAr: "" });
+      setShowAdd(false);
+      setEditId(null);
+      void load();
+    } catch {
+      toast.error(t("errors.network"), { id: "departments" });
+    } finally {
+      setSubmitting(false);
+    }
+  }
 
   async function handleAdd(e: React.FormEvent) {
     e.preventDefault();
-    setSubmitting(true);
-    await fetch("/api/departments", {
-      method: "POST",
-      headers: { "Content-Type": "application/json" },
-      body: JSON.stringify(form),
-    });
-    setForm({ name: "", nameAr: "" });
-    setShowAdd(false);
-    setSubmitting(false);
-    load();
+    await save("/api/departments", "POST", "settings.departments.addSuccess");
   }
 
   async function handleEdit(e: React.FormEvent) {
     e.preventDefault();
     if (!editId) return;
-    setSubmitting(true);
-    await fetch(`/api/departments/${editId}`, {
-      method: "PATCH",
-      headers: { "Content-Type": "application/json" },
-      body: JSON.stringify(form),
-    });
-    setEditId(null);
-    setForm({ name: "", nameAr: "" });
-    setSubmitting(false);
-    load();
+    await save(`/api/departments/${editId}`, "PATCH", "settings.departments.updateSuccess");
   }
 
   async function handleDelete(id: string) {
-    if (!confirm(t("settings.departments.deleteConfirm"))) return;
-    await fetch(`/api/departments/${id}`, { method: "DELETE" });
-    load();
+    setPendingDelete(null);
+    try {
+      const res = await fetch(`/api/departments/${id}`, { method: "DELETE" });
+      if (!res.ok) { toast.error(await responseErrorText(t, res, "errors.generic", lang), { id: "departments" }); return; }
+      void load();
+    } catch {
+      toast.error(t("errors.network"), { id: "departments" });
+    }
   }
 
   function startEdit(dept: Department) {
@@ -104,6 +127,7 @@ export default function DepartmentsPage() {
       {(showAdd || editId) && (
         <form
           onSubmit={editId ? handleEdit : handleAdd}
+          noValidate
           className="rounded-md border border-heritage-gold/30 p-4 space-y-3 bg-muted/20"
         >
           <div className="grid grid-cols-2 gap-3">
@@ -172,12 +196,19 @@ export default function DepartmentsPage() {
                     <Button size="icon" variant="ghost" className="h-7 w-7" onClick={() => startEdit(dept)}>
                       <Pencil className="w-3.5 h-3.5" />
                     </Button>
-                    <Button size="icon" variant="ghost" className="h-7 w-7 text-destructive hover:text-destructive" onClick={() => handleDelete(dept.id)}>
+                    <Button size="icon" variant="ghost" className="h-7 w-7 text-destructive hover:text-destructive" aria-label={t("common.delete")} onClick={() => setPendingDelete(dept)}>
                       <Trash2 className="w-3.5 h-3.5" />
                     </Button>
                   </div>
                 )}
               </div>
+              {pendingDelete?.id === dept.id && (
+                <div role="alertdialog" aria-label={t("settings.departments.deleteConfirm")} className="flex flex-wrap items-center gap-2 rounded-md border border-destructive/40 bg-destructive/5 p-3">
+                  <p className="text-sm flex-1">{t("settings.departments.deleteConfirm")}</p>
+                  <Button size="sm" variant="destructive" onClick={() => void handleDelete(dept.id)}>{t("common.delete")}</Button>
+                  <Button size="sm" variant="outline" onClick={() => setPendingDelete(null)}>{t("common.cancel")}</Button>
+                </div>
+              )}
               {dept.users.length > 0 && (
                 <div className="flex flex-wrap gap-1 pt-1">
                   {dept.users.slice(0, 8).map((u) => (

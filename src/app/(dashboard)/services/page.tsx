@@ -23,6 +23,7 @@ import {
   DialogTitle,
 } from "@/components/ui/dialog";
 import { useI18n } from "@/contexts/language-context";
+import { apiErrorText } from "@/lib/api-error";
 
 type WorkType = {
   id: string;
@@ -33,7 +34,7 @@ type WorkType = {
 };
 
 export default function ServicesPage() {
-  const { t } = useI18n();
+  const { t, lang } = useI18n();
   const [types, setTypes] = React.useState<WorkType[]>([]);
   const [open, setOpen] = React.useState(false);
   const [submitting, setSubmitting] = React.useState(false);
@@ -53,8 +54,8 @@ export default function ServicesPage() {
 
   async function onSubmit(e: React.FormEvent) {
     e.preventDefault();
-    if (!form.name) {
-      setError(t("services.addError"));
+    if (!form.name.trim()) {
+      setError(t("services.nameRequired"));
       return;
     }
     setSubmitting(true);
@@ -65,9 +66,9 @@ export default function ServicesPage() {
         headers: { "Content-Type": "application/json" },
         body: JSON.stringify(form),
       });
-      const data = await res.json();
+      const data = await res.json().catch(() => ({}));
       if (!res.ok) {
-        setError(data.error ?? t("services.addError"));
+        setError(apiErrorText(t, res.status, data, "services.addError", lang));
         return;
       }
       toast.success(t("services.addSuccess"));
@@ -75,7 +76,7 @@ export default function ServicesPage() {
       setForm(emptyForm);
       await loadTypes();
     } catch {
-      setError(t("services.addError"));
+      setError(t("errors.network"));
     } finally {
       setSubmitting(false);
     }
@@ -124,7 +125,7 @@ export default function ServicesPage() {
           <DialogHeader>
             <DialogTitle>{t("services.addWorkType")}</DialogTitle>
           </DialogHeader>
-          <form onSubmit={onSubmit} className="space-y-4">
+          <form onSubmit={onSubmit} noValidate className="space-y-4">
             <div className="space-y-1">
               <Label>{t("services.nameEn")} *</Label>
               <Input

@@ -8,9 +8,9 @@
   "scripts": {
     "prebuild": "npm ci --include=dev",
     "dev": "node node_modules/next/dist/bin/next dev",
-    "build": "node node_modules/prisma/build/index.js generate && node node_modules/next/dist/bin/next build",
+    "build": "node node_modules/tsx/dist/cli.mjs scripts/check-error-codes.ts && node node_modules/prisma/build/index.js generate && node node_modules/next/dist/bin/next build",
     "start": "node node_modules/next/dist/bin/next start",
-    "lint": "node node_modules/tsx/dist/cli.mjs scripts/check-i18n-parity.ts && node node_modules/next/dist/bin/next lint",
+    "lint": "node node_modules/tsx/dist/cli.mjs scripts/check-i18n-parity.ts && node node_modules/tsx/dist/cli.mjs scripts/check-error-codes.ts && node node_modules/next/dist/bin/next lint",
     "db:generate": "node node_modules/prisma/build/index.js generate",
     "db:seed": "npm run db:seed:reference",
     "db:studio": "node node_modules/prisma/build/index.js studio",

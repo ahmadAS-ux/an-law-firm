@@ -109,7 +109,7 @@ export default function CasesPage() {
       });
       const data = await res.json().catch(() => ({}));
       if (!res.ok) {
-        setError(apiErrorText(t, res.status, data, "cases.addError"));
+        setError(apiErrorText(t, res.status, data, "cases.addError", lang));
         return;
       }
       toast.success(t("cases.addSuccess"), { id: "case-saved" });
@@ -117,7 +117,7 @@ export default function CasesPage() {
       setForm(emptyForm);
       await loadCases();
     } catch {
-      setError(t("cases.addError"));
+      setError(t("errors.network"));
     } finally {
       setSubmitting(false);
     }

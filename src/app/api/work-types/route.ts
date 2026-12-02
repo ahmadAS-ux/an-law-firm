@@ -10,7 +10,7 @@ async function handleGET() {
 
   const user = await getCurrentUser();
   if (!user) {
-    return safeJson({ error: "Unauthorized" }, { status: 401 });
+    return safeJson({ error: "errors.sessionExpired" }, { status: 401 });
   }
   const types = await prisma.workType.findMany({
     orderBy: { name: "asc" },
@@ -24,7 +24,7 @@ async function handlePOST(request: Request) {
 
   const user = await getCurrentUser();
   if (!user || !(await hasPermissionDb(user.id,"manageWorkTypes"))) {
-    return safeJson({ error: "Forbidden" }, { status: 403 });
+    return safeJson({ error: "errors.forbidden" }, { status: 403 });
   }
   const body = await request.json().catch(() => ({}));
   const wt = await prisma.workType.create({
@@ -45,16 +45,16 @@ async function handlePUT(request: Request) {
 
   const user = await getCurrentUser();
   if (!user || !(await hasPermissionDb(user.id,"manageWorkTypes"))) {
-    return safeJson({ error: "Forbidden" }, { status: 403 });
+    return safeJson({ error: "errors.forbidden" }, { status: 403 });
   }
   const body = await request.json().catch(() => ({}));
   const id = String(body.id ?? "");
   if (!id) {
-    return safeJson({ error: "id required" }, { status: 400 });
+    return safeJson({ error: "errors.invalid" }, { status: 400 });
   }
   const prev = await prisma.workType.findUnique({ where: { id } });
   if (!prev) {
-    return safeJson({ error: "Not found" }, { status: 404 });
+    return safeJson({ error: "errors.notFound" }, { status: 404 });
   }
   const wt = await prisma.workType.update({
     where: { id },

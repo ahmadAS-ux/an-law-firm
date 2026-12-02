@@ -92,10 +92,10 @@ export async function getUtilizationReport(
   const period = buildPeriod(periodPreset, cfg.workweekDays, customFrom, customTo);
 
   const scopeResult = await resolveReportScope(user, scope, filters?.departmentId);
-  if (!scopeResult.allowed) return { error: scopeResult.reason ?? "Forbidden", status: 403 };
+  if (!scopeResult.allowed) return { error: "errors.forbidden", status: 403 };
 
   const userResult = enforceUserIdInScope(scopeResult.userIds, filters?.userId);
-  if (!userResult.allowed) return { error: "User out of scope", status: 403 };
+  if (!userResult.allowed) return { error: "reports.outOfScope", status: 403 };
 
   const { userIds } = userResult;
   const range = { userIds, from: period.utcFrom, to: period.utcTo };
@@ -141,10 +141,10 @@ export async function getPerformanceReport(
   const period = buildPeriod(periodPreset, cfg.workweekDays, customFrom, customTo);
 
   const scopeResult = await resolveReportScope(user, scope, filters?.departmentId);
-  if (!scopeResult.allowed) return { error: scopeResult.reason ?? "Forbidden", status: 403 };
+  if (!scopeResult.allowed) return { error: "errors.forbidden", status: 403 };
 
   const userResult = enforceUserIdInScope(scopeResult.userIds, filters?.userId);
-  if (!userResult.allowed) return { error: "User out of scope", status: 403 };
+  if (!userResult.allowed) return { error: "reports.outOfScope", status: 403 };
 
   const { userIds } = userResult;
   const range = { userIds, from: period.utcFrom, to: period.utcTo };

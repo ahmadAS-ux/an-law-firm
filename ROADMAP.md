@@ -215,3 +215,14 @@ The firm sent 8 points and 4 Employee screenshots; Ahmad's plan (`AN-LawFirm-Fix
 - **Phase 2/3:** AN-10 Tasks (blocked on the firm's screenshots), AN-11 manual calendar, AN-12 Outlook.
 - **Open:** BUG-074 case numbers fixed to `AN-2026-` (year rolls over on 1 January 2027); BUG-068 Accountant time entry; proposed AN-15 firm identity from Settings.
 - Pilot gate status unchanged: gate 4 partial; gates 5 and 6 open.
+
+## v0.11.0 — In progress (started 2026-12-02)
+
+Scope agreed with Ahmad (split of plan v4): AN-16, AN-15, BUG-074, start of AN-14. No migration planned in the original split, but see the AN-15 note.
+
+| Item | Status |
+|---|---|
+| AN-16 Messages in the UI language | **Done** (local verification; not committed) |
+| AN-15 Permissions screen and operating options | **Next — mapping table first.** The design (`docs/specs/permissions-screen-design.md` §0) requires a mapping table approved by Ahmad before any change. The design puts numbered permission versions and action stamps (§13.1) in stage A; those need new tables, which conflicts with "no migration in v0.11.0". To be settled in the mapping table. |
+| BUG-074 Case and matter numbering format | Pending — **deadline 1 January 2027** |
+| AN-14 User guide (text) | Pending |

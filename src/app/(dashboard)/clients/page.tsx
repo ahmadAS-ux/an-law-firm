@@ -90,14 +90,14 @@ export default function ClientsPage() {
       });
       const body = await res.json().catch(() => ({}));
       if (!res.ok) {
-        setFormError(apiErrorText(t, res.status, body));
+        setFormError(apiErrorText(t, res.status, body, "errors.generic", lang));
         return;
       }
       toast.success(t("clients.addSuccess"), { id: "client-saved" });
       setOpen(false);
       load();
     } catch {
-      setFormError(t("errors.generic"));
+      setFormError(t("errors.network"));
     } finally {
       setSaving(false);
     }

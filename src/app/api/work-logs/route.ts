@@ -13,7 +13,7 @@ async function handleGET(request: Request) {
 
   const user = await getCurrentUser();
   if (!user) {
-    return safeJson({ error: "Unauthorized" }, { status: 401 });
+    return safeJson({ error: "errors.sessionExpired" }, { status: 401 });
   }
   const { searchParams } = new URL(request.url);
   const scope = searchParams.get("scope") ?? "mine";
@@ -60,7 +60,7 @@ async function handlePOST(request: Request) {
 
   const user = await getCurrentUser();
   if (!user) {
-    return safeJson({ error: "Unauthorized" }, { status: 401 });
+    return safeJson({ error: "errors.sessionExpired" }, { status: 401 });
   }
   const body = await request.json().catch(() => ({}));
   const clientId = String(body.clientId ?? "");
@@ -70,20 +70,20 @@ async function handlePOST(request: Request) {
   const hours = Math.round(hoursRaw * 10) / 10;
   if (!clientId || !caseId || !workTypeId || !hours) {
     return safeJson(
-      { error: "clientId, caseId, workTypeId, hours required" },
+      { error: "workLog.missingFields" },
       { status: 400 },
     );
   }
   if (hours <= 0 || hours > 24 || Math.round(hours * 10) !== hours * 10) {
     return safeJson(
-      { error: "hours must be a positive multiple of 0.1, max 24" },
+      { error: "workLog.hoursInvalid" },
       { status: 400 },
     );
   }
 
   const c = await prisma.case.findUnique({ where: { id: caseId } });
   if (!c || !await visibleCase(user,caseId) || c.clientId !== clientId) {
-    return safeJson({ error: "Invalid case for client" }, { status: 400 });
+    return safeJson({ error: "workLog.caseNotForClient" }, { status: 400 });
   }
 
   const log = await prisma.workLog.create({

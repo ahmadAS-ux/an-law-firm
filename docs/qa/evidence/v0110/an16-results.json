@@ -1,0 +1,109 @@
+{
+  "base": "local",
+  "when": "2026-12-02T20:44:47.531Z",
+  "results": [
+    {
+      "id": "AN16-A1",
+      "what": "Empty sign-in shows the Arabic \"enter email and password\" message (form has novalidate)",
+      "ok": true,
+      "detail": "novalidate=1",
+      "shots": [
+        "docs/qa/evidence/v0110/01-login-empty-ar.png"
+      ]
+    },
+    {
+      "id": "AN16-A2",
+      "what": "Wrong password shows the Arabic sign-in failure, nothing in English",
+      "ok": true,
+      "detail": "",
+      "shots": []
+    },
+    {
+      "id": "AN16-B",
+      "what": "Setup: Employee holds \"Manage clients\" (own records)",
+      "ok": true,
+      "detail": "status=200",
+      "shots": []
+    },
+    {
+      "id": "AN16-C1",
+      "what": "Refused save names the missing permission in Arabic",
+      "ok": true,
+      "detail": "revoke=200",
+      "shots": [
+        "docs/qa/evidence/v0110/02-employee-permission-withdrawn-ar.png"
+      ]
+    },
+    {
+      "id": "AN16-C2",
+      "what": "The form stays open with what the employee typed",
+      "ok": true,
+      "detail": "kept=\"عميل الصلاحية gdng\"",
+      "shots": []
+    },
+    {
+      "id": "AN16-C3",
+      "what": "No raw English or code on the page after the refusal",
+      "ok": true,
+      "detail": "",
+      "shots": []
+    },
+    {
+      "id": "AN16-C4",
+      "what": "The API refusal carries a key and the permission label in both languages",
+      "ok": true,
+      "detail": "{\"error\":\"errors.forbidden\",\"permission\":{\"key\":\"manageClients\",\"label\":\"Manage clients\",\"labelAr\":\"إدارة العملاء\"}}",
+      "shots": []
+    },
+    {
+      "id": "AN16-D",
+      "what": "Invalid hours: the server code shows as the Arabic message (no browser bubble)",
+      "ok": true,
+      "detail": "عدد الساعات غير صحيح. أدخل رقماً من 0.1 إلى 24. |",
+      "shots": [
+        "docs/qa/evidence/v0110/03-work-log-hours-invalid-ar.png"
+      ]
+    },
+    {
+      "id": "AN16-E",
+      "what": "Offline save shows the Arabic connection message",
+      "ok": true,
+      "detail": "تعذّر الاتصال بالخادم. تحقّق من اتصال الإنترنت وحاول مرة أخرى. |",
+      "shots": [
+        "docs/qa/evidence/v0110/04-work-log-offline-ar.png"
+      ]
+    },
+    {
+      "id": "AN16-E2",
+      "what": "No browser-native dialog was opened for the employee",
+      "ok": true,
+      "detail": "",
+      "shots": []
+    },
+    {
+      "id": "AN16-F1",
+      "what": "Empty department save shows the Arabic \"both names\" message",
+      "ok": true,
+      "detail": "اكتب اسم الإدارة بالعربية والإنجليزية.",
+      "shots": [
+        "docs/qa/evidence/v0110/05-department-names-required-ar.png"
+      ]
+    },
+    {
+      "id": "AN16-F2",
+      "what": "Delete asks inside the page; the browser dialog never opens",
+      "ok": true,
+      "detail": "inPage=1 native=",
+      "shots": [
+        "docs/qa/evidence/v0110/06-department-delete-confirm-ar.png"
+      ]
+    },
+    {
+      "id": "AN16-G",
+      "what": "Permissions page loads in Arabic with no raw English or codes",
+      "ok": true,
+      "detail": "",
+      "shots": []
+    }
+  ]
+}

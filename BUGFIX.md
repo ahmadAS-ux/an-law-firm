@@ -1,5 +1,16 @@
 # A&N LPMS — Bug Tracker
 
+## v0.11.0 (in progress) — AN-16 messages — 2026-12-02
+
+Found while making every message follow the UI language. All fixed in AN-16 unless marked open.
+
+- **BUG-075 — Tasks showed the browser's English "Failed to fetch" when the connection dropped.** `taskFetch` passed the thrown error text to the page. Now "errors.network".
+- **BUG-076 — A failed save on Settings › Permissions replaced the whole matrix with an English line and lost the unsaved changes.** Now the error shows above the confirm step and the matrix stays.
+- **BUG-077 — Departments: add, edit and delete ignored failures entirely, and delete used the browser's own dialog.** Now translated errors, the form stays open, and the confirmation is in the page.
+- **BUG-078 — Report refusals sent internal wording to the page** ("No viewOwnReports permission", "Cannot view other departments"). Now `errors.forbidden`; the wording stays on the server.
+- **BUG-074 (update) — matter numbers are hard-coded too:** `MTR-2026-` in `src/app/api/matters/route.ts`, besides `AN-2026-` for cases. Still **open**, deadline 1 January 2027.
+- **BUG-079 — A matter saved without an English title is stored as "Untitled" (English) by the server** (`api/matters/route.ts`). The form now refuses an empty title in both languages, so new matters are not affected; the server default is unchanged. **Open, low.**
+
 ## v0.10.2 client feedback, Phase 0 — 2026-12-02
 
 Source: the firm's 8-point feedback and 4 employee screenshots (plan `AN-LawFirm-Fix-Plan.md` v2), checked against the code in `docs/plans/AN-fix-plan-code-check.md`. Items AN-01, AN-03, AN-04, AN-05 and AN-13 are in v0.10.2; AN-02 (client approval) goes to v0.11.0 because it needs a migration.

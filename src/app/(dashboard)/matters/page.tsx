@@ -30,6 +30,7 @@ import {
 } from "@/components/ui/select-radix";
 import { useI18n } from "@/contexts/language-context";
 import { localName } from "@/lib/local-name";
+import { responseErrorText } from "@/lib/api-error";
 import { useAuth } from "@/contexts/auth-provider";
 
 type MatterRow = {
@@ -109,23 +110,31 @@ export default function MattersPage() {
   }, []);
 
   async function handleApprove(id: string) {
-    const res = await fetch(`/api/matters/${id}`, {
-      method: "PATCH",
-      headers: { "Content-Type": "application/json" },
-      body: JSON.stringify({ action: "approve" }),
-    });
-    if (res.ok) {
-      toast.success(t("matter.approved"));
-      void load();
-    } else {
-      toast.error("Failed to approve");
+    try {
+      const res = await fetch(`/api/matters/${id}`, {
+        method: "PATCH",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({ action: "approve" }),
+      });
+      if (res.ok) {
+        toast.success(t("matter.approved"));
+        void load();
+      } else {
+        toast.error(await responseErrorText(t, res, "errors.generic", lang), { id: "matter-approve" });
+      }
+    } catch {
+      toast.error(t("errors.network"), { id: "matter-approve" });
     }
   }
 
   async function handleAdd(e: React.FormEvent) {
     e.preventDefault();
+    if (!form.title.trim() && !form.titleAr.trim()) {
+      toast.error(t("matter.titleRequired"), { id: "matter-add" });
+      return;
+    }
     if (!form.clientId || !form.departmentId) {
-      toast.error("Client and department are required");
+      toast.error(t("matter.clientDepartmentRequired"), { id: "matter-add" });
       return;
     }
     setSaving(true);
@@ -136,14 +145,15 @@ export default function MattersPage() {
         body: JSON.stringify(form),
       });
       if (res.ok) {
-        toast.success(t("matter.addMatter"));
+        toast.success(t("matter.addSuccess"), { id: "matter-add" });
         setAddOpen(false);
         setForm({ title: "", titleAr: "", clientId: "", departmentId: "", description: "" });
         void load();
       } else {
-        const d = await res.json() as { error?: string };
-        toast.error(d.error ?? "Failed to create");
+        toast.error(await responseErrorText(t, res, "errors.generic", lang), { id: "matter-add" });
       }
+    } catch {
+      toast.error(t("errors.network"), { id: "matter-add" });
     } finally {
       setSaving(false);
     }
@@ -262,7 +272,7 @@ export default function MattersPage() {
           <DialogHeader>
             <DialogTitle>{t("matter.addMatter")}</DialogTitle>
           </DialogHeader>
-          <form onSubmit={(e) => void handleAdd(e)} className="space-y-3">
+          <form onSubmit={(e) => void handleAdd(e)} noValidate className="space-y-3">
             <div className="space-y-1.5">
               <Label>{lang === "ar" ? "العنوان (إنجليزي)" : "Title (English)"}</Label>
               <Input

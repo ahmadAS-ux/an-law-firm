@@ -15,7 +15,7 @@ async function handleGET(_request: Request, ctx: Ctx) {
 
   const user = await getCurrentUser();
   if (!user) {
-    return safeJson({ error: "Unauthorized" }, { status: 401 });
+    return safeJson({ error: "errors.sessionExpired" }, { status: 401 });
   }
   const { id } = await ctx.params;
   const client = await prisma.client.findUnique({
@@ -30,12 +30,12 @@ async function handleGET(_request: Request, ctx: Ctx) {
     },
   });
   if (!client) {
-    return safeJson({ error: "Not found" }, { status: 404 });
+    return safeJson({ error: "errors.notFound" }, { status: 404 });
   }
   if (!(await hasPermissionDb(user.id, "viewClients", {ownerId:user.id,departmentId:user.departmentId}))) {
     const allowed = client.cases.some((c) => c.assignedToId === user.id);
     if (!allowed) {
-      return safeJson({ error: "Forbidden" }, { status: 403 });
+      return safeJson({ error: "errors.forbidden" }, { status: 403 });
     }
   }
 
@@ -54,19 +54,19 @@ async function handlePUT(request: Request, ctx: Ctx) {
 
   const user = await getCurrentUser();
   if (!user || !(await hasPermissionDb(user.id, "manageClients", {ownerId:user.id,departmentId:user.departmentId}))) {
-    return safeJson({ error: "Forbidden" }, { status: 403 });
+    return safeJson({ error: "errors.forbidden" }, { status: 403 });
   }
   const { id } = await ctx.params;
   const body = await request.json().catch(() => ({}));
 
   const prev = await prisma.client.findUnique({ where: {id,AND:clientScope(user,gate.snapshot.keys[gate.key],"manage")} });
   if (!prev) {
-    return safeJson({ error: "Not found" }, { status: 404 });
+    return safeJson({ error: "errors.notFound" }, { status: 404 });
   }
   // Validate the record as it will be after the edit (AN-05): at least one name, well-formed email and phone.
   const merged = { name: body.name ?? prev.name, nameAr: body.nameAr ?? prev.nameAr, email: body.email ?? prev.email, phone: body.phone ?? prev.phone };
   const check = validateClientInput(merged);
-  if (!check.ok) return safeJson({ error: "Invalid client", code: check.code }, { status: 400 });
+  if (!check.ok) return safeJson({ error: check.code, code: check.code }, { status: 400 });
 
   const client = await prisma.client.update({
     where: {id,AND:clientScope(user,gate.snapshot.keys[gate.key],"manage")},

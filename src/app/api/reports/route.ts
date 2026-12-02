@@ -9,14 +9,14 @@ import { getCurrentUser } from "@/lib/auth";
 export const dynamic = "force-dynamic";
 
 async function handleGET(request: Request) {
-  const signed=await getCurrentUser();if(!signed)return safeJson({error:"Unauthorized"},{status:401});
+  const signed=await getCurrentUser();if(!signed)return safeJson({error:"errors.sessionExpired"},{status:401});
   const snapshot=await getPermissionSnapshot(signed.id);
   const reportKey=snapshot.keys.viewAllReports?.granted?"viewAllReports":"viewDepartmentReports";
   const gate=await access(reportKey);if(gate instanceof Response)return gate;
 
   const user = await getCurrentUser();
   if (!user || !(await hasPermissionDb(user.id, reportKey, {ownerId:user.id,departmentId:user.departmentId}))) {
-    return safeJson({ error: "Forbidden" }, { status: 403 });
+    return safeJson({ error: "errors.forbidden" }, { status: 403 });
   }
 
   const { searchParams } = new URL(request.url);
