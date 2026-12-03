@@ -104,7 +104,7 @@ function NavLink({
 export function AppSidebarNav({ mobile }: { mobile?: boolean }) {
   const pathname = usePathname();
   const {user,can}=useAuth();
-  const approver=!!user&&['PARTNER','ADMIN_STAFF'].includes(user.roleName??'')&&can('approveTasks');
+  const approver=!!user&&can('approveTasks')&&user.permissions.keys.approveTasks?.scope==='ALL';
   const [pending,setPending]=React.useState(0);
   React.useEffect(()=>{if(!approver)return;const refresh=()=>fetch('/api/tasks/approvals').then(r=>r.ok?r.json():null).then(b=>b&&setPending(b.total)).catch(()=>{});refresh();window.addEventListener('tasks-updated',refresh);const timer=setInterval(refresh,60000);return()=>{clearInterval(timer);window.removeEventListener('tasks-updated',refresh);};},[approver,pathname]);
   const { t } = useI18n();

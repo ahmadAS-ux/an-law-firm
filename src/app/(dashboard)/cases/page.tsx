@@ -123,7 +123,7 @@ export default function CasesPage() {
     }
   }
 
-  const canCreate = user ? canUser(user, "manageCases") : false;
+  const canCreate = user ? canUser(user, "createCases") : false;
   const shown = (cases ?? []).filter((c) =>
     matchesQuery([c.caseNumber, c.title, c.titleAr, c.client?.name, c.client?.nameAr], q),
   );

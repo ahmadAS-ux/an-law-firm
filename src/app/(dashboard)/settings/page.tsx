@@ -3,7 +3,7 @@ import packageInfo from "../../../../package.json";
 
 import * as React from "react";
 import { useI18n } from "@/contexts/language-context";
-import { RoleGuard } from "@/components/role-guard";
+import { PermissionGuard } from "@/components/role-guard";
 import { Badge } from "@/components/ui/badge";
 import { Button } from "@/components/ui/button";
 import { BidiStr } from "@/components/bidi";
@@ -37,7 +37,7 @@ export default function SettingsPage() {
       : t("settings.envStaging");
 
   return (
-    <RoleGuard roles={["PARTNER", "SYSTEM_ADMIN"]}>
+    <PermissionGuard permission="systemSettings">
       <div className="max-w-2xl space-y-6" style={{ marginTop: 0 }}>
         {/* Section 1 — Firm Information */}
         <SectionCard title={t("settings.firmInfo")}>
@@ -117,6 +117,6 @@ export default function SettingsPage() {
           <p className="text-xs text-muted-foreground"><BidiStr text={t("settings.m365Helper")} /></p>
         </SectionCard>
       </div>
-    </RoleGuard>
+    </PermissionGuard>
   );
 }

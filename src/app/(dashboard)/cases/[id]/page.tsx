@@ -10,6 +10,7 @@ import { useI18n } from "@/contexts/language-context";
 import { useAuth } from "@/contexts/auth-provider";
 import { localName, localTitle } from "@/lib/local-name";
 import { apiErrorText } from "@/lib/api-error";
+import { RecordedActions } from "@/components/recorded-actions";
 
 type Named = { name: string; nameAr: string };
 type CaseDetail = {
@@ -105,13 +106,15 @@ export default function CaseDetailPage() {
           </ul>
         )}
       </section>
-      {can("manageCases") && c.status !== "ACTIVE" && (
+      {can("manageCases") && c.status !== "ACTIVE" && (c.status !== "CLOSED" || can("closeCases")) && (
         <div className="flex gap-2">
           <Button variant="outline" disabled={busy} onClick={() => void setActive()}>
             {busy ? t("common.saving") : t("cases.setActive")}
           </Button>
         </div>
       )}
+      {/* v0.11.0: who closed or reopened the case, their role then and the permission version. */}
+      <RecordedActions entityType="Case" entityId={id} refreshKey={c.status} />
     </div>
   );
 }

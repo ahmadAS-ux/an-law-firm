@@ -221,3 +221,26 @@ AN-16 was committed on 2026-12-02 as "v0.11.0 part 1" (`81c5832`). On 2026-12-03
 - **Messages rewritten as "what happened + what to do"** in both languages; 18 new keys, 11 rewritten (507 keys, parity holds).
 - **Coverage check** `scripts/check-error-codes.ts`: every `error`/`code` value a route can return, every TaskError code, every literal `t()` key, error-setter key and fallback key must exist in both dictionaries, and no toast may carry raw text. Runs in `npm run lint` **and first in `npm run build`**, so a missing translation fails the deploy.
 - Permissions design file saved at `docs/specs/permissions-screen-design.md` for AN-15.
+
+## v0.11.0 — Permissions screen and operating options, stage A1 (AN-15) (2026-12-03)
+
+Built to the approved AN-15 mapping table (`docs/plans/AN-15-mapping-table.md`, D16–D24) and the design in `docs/specs/permissions-screen-design.md`. **Contains a migration** (`20261203000000_v0110_permission_history`): it must not reach staging before a fresh staging backup and a shadow diff.
+
+### For the firm
+- **New Settings › Permissions screen:** role list with user counts; one card per section (clients, cases, matters, tasks, work logs, documents, reports, administration); a switch per option with a line saying what "on" and "off" do; sub-options shown only while their parent is on; scope choice where the server applies it; warning badge on risky options; lock icon on locked rows; phone layout with a role dropdown.
+- **No surprises on save:** a save bar counts unsaved changes (with Undo); "Save changes" opens a review list (role → option → from / to) with an optional reason; leaving the page with unsaved changes asks first.
+- **Numbered permission history:** every confirmed save is a new version (who, when, reason, changes, full snapshot). Versions are append-only; any past version can be opened read-only.
+- **Protection on save:** a save made on an older page is refused ("someone else changed the permissions…"); a save that would leave the person saving, or the firm, without permission management, or nobody able to approve tasks, is refused with a plain message.
+- **Firm options tab:** case and matter number format (a choice with a live example) and whether the count restarts each year; the System Admin task-details switch moved here.
+- **Recorded actions:** task approval/rejection, change-request approval/rejection, closing/reopening a case and deleting a work log are stamped with the person, their role at the time, the permission used and the permission version; case and task pages show a readable line.
+- **Separate permissions** (split from bundled ones): add clients, add cases, close and reopen cases, delete own work logs, delete others' work logs. On the live database each copies the old bundled value, so nobody gains or loses anything on deploy (Employees keep closing their cases and deleting their logs, D22). New databases get the design's conservative defaults.
+- **Task approvers by permission (D19):** whoever holds "approve tasks" with scope all can approve, whatever the role; only the Partner row stays locked. **Nobody approves or rejects what they created (D20).**
+- **Access by permission, not role name (C6):** Approvals, Users, Departments settings, Work Types, HR report filters and the settings tabs now follow permissions. Kept as named exceptions: System Admin cannot change the switch about its own access to task details; the System Admin task-context and audit-redaction data rules.
+- User guide page `docs/user-guide/06-admin.md` (Arabic, white-label).
+
+### Technical
+- `src/lib/permission-registry.ts` (one list the screen is drawn from; 11 permissions the server never checks are not shown), `src/lib/permission-versions.ts` (versions, snapshot, save rules, stamps), `/api/permissions/versions`, `/api/stamps`, `/api/firm-options`, `src/lib/record-number-format.ts` (pure number patterns, usable on screens).
+- Matrix PATCH takes `{ baseVersion, reason, changes }`; a bare array is still accepted (no stale check) for older clients and test harnesses.
+- Permission refusals name the option from the registry translations (`permOpt.<key>`), with the database description as fallback.
+- Case update accepts only OPEN / ACTIVE / CLOSED (it accepted any text).
+- 151 new strings in each language (658 keys).

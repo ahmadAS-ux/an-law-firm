@@ -62,6 +62,8 @@ model User {
   invoicesCreated  Invoice[]      @relation("InvoiceCreator")
   paymentsRecorded Payment[]      @relation("PaymentRecorder")
   billingRates     BillingRate[]
+  permissionVersions PermissionVersion[] @relation("PermissionVersionActor")
+  actionStamps     ActionStamp[]  @relation("ActionStampUser")
 
   @@index([deletedAt])
 }
@@ -590,4 +592,36 @@ model AuthenticationEvent {
  id String @id @default(cuid())
  action String
  createdAt DateTime @default(now())
+}
+
+// v0.11.0 (permissions design §13.1): every confirmed change to role permissions is a numbered version.
+// Append-only: nothing in the app updates or deletes a row. `snapshot` holds every role's grants after the
+// version, so any past version can be shown read-only; `changes` lists role, permission, from and to.
+model PermissionVersion {
+  id        String   @id @default(cuid())
+  number    Int      @unique
+  kind      String   @default("CHANGE")
+  actorId   String?
+  actor     User?    @relation("PermissionVersionActor", fields: [actorId], references: [id])
+  reason    String?
+  changes   Json
+  snapshot  Json
+  createdAt DateTime @default(now())
+}
+
+// v0.11.0 (permissions design §13.1 #2): evidence stored with an important action: who acted, their role at
+// that moment, the permission that allowed it and the permission version in force. Append-only.
+model ActionStamp {
+  id                String   @id @default(cuid())
+  entityType        String
+  entityId          String
+  action            String
+  userId            String
+  user              User     @relation("ActionStampUser", fields: [userId], references: [id])
+  roleName          String
+  permissionKey     String
+  permissionVersion Int
+  createdAt         DateTime @default(now())
+
+  @@index([entityType, entityId])
 }

@@ -1,0 +1,12 @@
+PASS 1: first read records version 1 (baseline); matrix returns version and user counts
+PASS 2: a confirmed change creates version 2 with reason, from/to and a full snapshot; a no-op save creates none
+PASS 3: a save based on an older version answers 409 perm.staleVersion and changes nothing
+PASS 4: locked Partner rows refuse changes; nobody can remove permission management from their own role
+PASS 5: createClients decides who adds clients; the refusal names the option in both languages
+PASS 6: closing needs closeCases and is stamped (role then, key, version); editing stays with manageCases; unknown status refused
+PASS 7: a Partner cannot approve their own task; a Department Manager given approveTasks can, and it is stamped
+PASS 8: work-log deletion needs deleteOwnTimeEntries and is stamped
+PASS 9: firm options: only offered formats; without yearly restart the count continues (2040/0001, 2041/0002); audited
+PASS 10: user management follows manageUsers for any role; System Admin cannot change the switch about its own access
+PASS 11: version history lists 1…12 newest first, one per confirmed change
+All 11 v0.11.0 permissions groups passed

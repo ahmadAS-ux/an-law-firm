@@ -224,7 +224,7 @@ AN-16 (every message in the UI language) and BUG-074 (case and matter numbers by
 
 | Release | Content | Migration |
 |---|---|---|
-| v0.11.0 = stage A1 | Permissions registry and new screen, firm options tab, key splits, role-name checks replaced, task approver by permission, no self-approval, permission versions and stamps, user guide `06-admin` | Yes (backup + shadow diff first) |
+| v0.11.0 = stage A1 — **built and verified locally 2026-12-03, not committed, not deployed** | Permissions registry and new screen, firm options tab, key splits, role-name checks replaced, task approver by permission, no self-approval, permission versions and stamps, user guide `06-admin` | Yes (backup + shadow diff first) |
 | v0.12.0 = stage A2 | AN-02 client and case approval with "without approval" switches, task notes (BUG-053) | Yes |
 
 ### Superseded: the first v0.11.0 split (2026-12-02)

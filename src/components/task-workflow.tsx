@@ -17,7 +17,8 @@ export type ChangeView={id:string;taskId:string;task?:TaskView;status:string;pre
 export type HistoryView={id:string;action:string;at:string;actor:Person|null;changes:{field:string;previous:unknown;next:unknown}[];note:string|null};
 export const statuses=['PENDING_APPROVAL','TODO','IN_PROGRESS','COMPLETED','REJECTED','CANCELLED'];
 export async function taskFetch(path:string,method='GET',body?:unknown){let r:Response;try{r=await fetch('/api/tasks'+path,{method,headers:body?{'Content-Type':'application/json'}:undefined,body:body?JSON.stringify(body):undefined});}catch{throw new Error('errors.network');}const b=await r.json().catch(()=>({}));if(!r.ok)throw new Error(apiErrorKey(r.status,b,'tasks.failed'));return b;}
-export function useApprover(){const {user,can}=useAuth();return !!user&&['PARTNER','ADMIN_STAFF'].includes(user.roleName??'')&&can('approveTasks');}
+// v0.11.0 (D19): an approver is whoever holds approveTasks with scope ALL, whatever the role.
+export function useApprover(){const {user,can}=useAuth();return !!user&&can('approveTasks')&&user.permissions.keys.approveTasks?.scope==='ALL';}
 export const personName=(p:Person|null|undefined,lang:string)=>localName(p,lang);
 export function TaskBadge({status}:{status:string}){const {t}=useI18n();return <span className="inline-block rounded-full border px-2 py-1 text-xs" style={{color:status==='REJECTED'?'var(--destructive)':status==='PENDING_APPROVAL'?'var(--task-pending)':'var(--muted-foreground)',borderColor:status==='PENDING_APPROVAL'?'var(--task-pending)':'var(--border)'}}>{t('tasks.status.'+status)}</span>;}
 export function TaskDate({value}:{value?:string|null}){const {lang,t}=useI18n();return value?<bdi dir="ltr">{new Intl.DateTimeFormat(lang==='ar'?'ar-SA':'en-GB',{dateStyle:'medium',timeStyle:'short',timeZone:'Asia/Riyadh'}).format(new Date(value))}</bdi>:<span>{t('tasks.none')}</span>;}

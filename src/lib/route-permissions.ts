@@ -1,12 +1,13 @@
 // Permission each dashboard section needs: the same key its page's API checks. Shared by the sidebar (hide links)
 // and the dashboard layout (show "no permission" instead of an empty page when a URL is opened directly).
-export type RouteRule = { prefix: string; perm?: string; roles?: string[] };
+// v0.11.0 (AN-15 C6): every rule is a permission; role names no longer open or close a section.
+export type RouteRule = { prefix: string; perm?: string };
 export const ROUTE_RULES: RouteRule[] = [
   { prefix: "/clients", perm: "viewClients" },
   { prefix: "/cases", perm: "viewCases" },
   { prefix: "/matters", perm: "viewMatterContent" },
   { prefix: "/tasks", perm: "viewTasks" },
-  { prefix: "/approvals", perm: "approveTasks", roles: ["PARTNER", "ADMIN_STAFF"] },
+  { prefix: "/approvals", perm: "approveTasks" },
   { prefix: "/work-logs/dashboard", perm: "viewAllReports" },
   { prefix: "/work-logs", perm: "viewOwnTimeEntries" },
   { prefix: "/calendar", perm: "viewTasks" },
@@ -16,10 +17,10 @@ export const ROUTE_RULES: RouteRule[] = [
   { prefix: "/audit-log", perm: "viewAuditLog" },
   { prefix: "/conflict-check", perm: "runConflictChecks" },
   { prefix: "/notifications", perm: "viewNotifications" },
-  { prefix: "/users", perm: "manageUsers", roles: ["PARTNER", "SYSTEM_ADMIN"] },
-  { prefix: "/settings/users", perm: "manageUsers", roles: ["PARTNER", "SYSTEM_ADMIN"] },
+  { prefix: "/users", perm: "manageUsers" },
+  { prefix: "/settings/users", perm: "manageUsers" },
   { prefix: "/settings/permissions", perm: "viewPermissions" },
-  { prefix: "/settings/departments", perm: "viewDepartments", roles: ["PARTNER", "SYSTEM_ADMIN"] },
+  { prefix: "/settings/departments", perm: "systemSettings" },
   { prefix: "/settings", perm: "systemSettings" },
 ];
 
@@ -33,6 +34,5 @@ export function mayOpen(pathname: string, user: { roleName: string | null; permi
   const rule = ruleFor(pathname);
   if (!rule) return true;
   if (rule.perm && !user.permissions.keys[rule.perm]?.granted) return false;
-  if (rule.roles && !rule.roles.includes(user.roleName ?? "")) return false;
   return true;
 }

@@ -1,3 +1,28 @@
+# Session — v0.11.0: permissions screen and operating options, stage A1 (AN-15)
+
+---
+SESSION SUMMARY — v0.11.0
+Date: 2026-12-03
+What was done: Built stage A1 of the approved AN-15 plan: a migration for numbered permission versions and action stamps, five split permissions (copied from the bundled ones on the live database), task approvers by permission and no self-approval, role-name checks replaced by permissions, a registry-driven permissions screen with review before save and version history, a firm options tab, recorded-action lines on case and task pages, and the admin user-guide page.
+Files changed: prisma/schema.prisma; prisma/migrations/20261203000000_v0110_permission_history; prisma/seed/policy.ts; src/lib/{permission-registry,permission-versions,record-number-format,record-number,task-workflow,route-permissions,permission-scopes,permissions.server}.ts; src/app/api/{permissions/matrix,permissions/versions,permissions/task-context,stamps,firm-options,cases,cases/[id],clients,work-logs/[id],users,departments}/…; pages settings/{permissions,layout,page,departments}, services, hr-reports, cases, cases/[id], clients, tasks/[id]; components firm-options, recorded-actions, task-context-setting, role-guard, sidebar, task-workflow; i18n (151 strings each); tests and harnesses; docs/user-guide/06-admin.md; docs.
+Decisions made: D16–D24 as approved (mapping table). Two test expectations corrected (a non-approver is refused with errors.forbidden naming the permission). Departments settings keeps the settings-area permission because every role can view departments.
+Next session should start with: Ahmad's decision on committing to a separate branch; then STOP B (staging backup + shadow diff) before anything reaches main; then v0.12.0 (stage A2: AN-02 approvals with "without approval" switches, task notes BUG-053).
+---
+
+Verification: unit 146/146; typecheck, lint, parity 658, error-code check; production build; HTTP v0.7 15/15, v0.8 17/17, v0.9 17/17, v0.10.3 6/6, v0.11.0 11/11; browser 9/9 (Arabic, 1366 and 390 px). Not verified: staging.
+
+### Assumptions (v0.11.0)
+- Approve all (2026-12-03) covered D16–D24. Where the design and the code differed, the mapping table's recommendations were applied (keys kept and split only where needed; three scope values kept).
+- The Departments settings page stays behind `systemSettings` (not `viewDepartments`, which every role holds), so opening it to everyone was avoided.
+- System Admin cannot change the switch that controls its own access to task details (named exception).
+
+### Ahmad's actions (v0.11.0)
+1. Decide where to commit: plan v5 recommends a separate branch, not `main` (a push to `main` deploys staging before the backup).
+2. STOP B before merging to `main`: fresh staging `pg_dump` and a shadow diff (needs your database access, or you run them).
+3. After deploy: open Settings › Permissions as Partner and check the Employee role shows the same grants as before.
+
+---
+
 # Session — v0.10.3: messages in the UI language (AN-16) and case numbers by year (BUG-074)
 
 ---

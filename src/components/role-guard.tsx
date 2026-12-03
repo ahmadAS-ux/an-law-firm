@@ -4,7 +4,6 @@ import * as React from "react";
 import { useAuth } from "@/contexts/auth-provider";
 import type { Role } from "@/lib/permissions";
 import {canUser} from "@/lib/permissions-client";
-import type {Permission} from "@/lib/permissions";
 
 export function RoleGuard({
   roles,
@@ -22,7 +21,7 @@ export function PermissionGuard({
   permission,
   children,
 }: {
-  permission: Permission;
+  permission: string;
   children: React.ReactNode;
 }) {
   const { user } = useAuth();

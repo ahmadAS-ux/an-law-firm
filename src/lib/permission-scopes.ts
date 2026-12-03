@@ -1,6 +1,6 @@
 // AN-13: permissions whose scope the server enforces through clientScope / caseScope / taskScope,
 // so the scope chosen in Settings › Permissions changes what the role can see or edit.
-export const SCOPED_PERMISSIONS = ["viewClients", "manageClients", "viewCases", "manageCases", "viewTasks", "viewFiles"] as const;
+export const SCOPED_PERMISSIONS = ["viewClients", "manageClients", "viewCases", "manageCases", "closeCases", "viewTasks", "viewFiles"] as const;
 export const EDITABLE_SCOPES = ["ALL", "OWN_DEPARTMENT", "OWN"] as const;
 
 export function isScoped(key: string): boolean {

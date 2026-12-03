@@ -5,6 +5,7 @@ import { access, safeJson, identitySelect } from "./api-access";
 import { taskScope } from "./scope";
 import { validateTaskInput } from "./task-input";
 import { createAuditLog } from "./audit";
+import { stampAction } from "./permission-versions";
 import { en } from "@/i18n/en";
 import { ar } from "@/i18n/ar";
 
@@ -12,7 +13,8 @@ type Gate = Exclude<Awaited<ReturnType<typeof access>>, Response>;
 type Tx = Prisma.TransactionClient;
 export class TaskError extends Error { constructor(public status: number, key: string) { super(key); } }
 export const taskInclude = {assignedTo:{select:identitySelect},createdBy:{select:identitySelect},approvedBy:{select:identitySelect},rejectedBy:{select:identitySelect},case:true} as const;
-export function isTaskApprover(a: Gate) { return ["PARTNER","ADMIN_STAFF"].includes(a.snapshot.roleName) && a.snapshot.keys.approveTasks?.granted === true && a.snapshot.keys.approveTasks.scope === "ALL"; }
+// v0.11.0 (D19): an approver is whoever holds approveTasks with scope ALL; no role names (design §7, §9).
+export function isTaskApprover(a: Gate) { return a.snapshot.keys.approveTasks?.granted === true && a.snapshot.keys.approveTasks.scope === "ALL"; }
 export function validateTransition(task: Pick<Task,"status">, next: unknown) {
  if (["REJECTED","CANCELLED"].includes(task.status)) throw new TaskError(409,"tasks.final");
  if (next === undefined || next === task.status) return;
@@ -26,7 +28,8 @@ async function lockedTask(tx: Tx,id:string,a:Gate,key:string) {
 }
 async function audit(tx:Tx,a:Gate,action:string,id:string,details:unknown) { await createAuditLog(a.user.id,action,"Task",id,details,null,"TASK",tx); }
 async function notify(tx:Tx,task:Task,type:string,ids?:string[]) {
- const users=ids?await tx.user.findMany({where:{id:{in:Array.from(new Set(ids))},isActive:true,deletedAt:null},select:{id:true}}):await tx.user.findMany({where:{isActive:true,deletedAt:null,dbRole:{name:{in:["PARTNER","ADMIN_STAFF"]},permissions:{some:{permission:{key:"approveTasks"},granted:true,scope:"ALL"}}}},select:{id:true}});
+ // Approvers are found by permission. The creator is left out of "waiting for approval": they cannot approve it (D20).
+ const users=ids?await tx.user.findMany({where:{id:{in:Array.from(new Set(ids))},isActive:true,deletedAt:null},select:{id:true}}):await tx.user.findMany({where:{isActive:true,deletedAt:null,...(type==='TASK_PENDING_APPROVAL'?{id:{not:task.createdById}}:{}),dbRole:{permissions:{some:{permission:{key:"approveTasks"},granted:true,scope:"ALL"}}}},select:{id:true}});
  const key='tasks.notification.'+type;
  // The message names the task so a list of notifications is readable without opening each one.
  const label=task.title||task.titleAr;const labelAr=task.titleAr||task.title;
@@ -47,8 +50,10 @@ export async function decideTask(a:Gate,id:string,approve:boolean,note:unknown){
  if(!isTaskApprover(a))throw new TaskError(403,'tasks.forbidden');
  if(!approve&&(typeof note!=='string'||!note.trim()||note.length>2000))throw new TaskError(400,'tasks.noteRequired');
  return prisma.$transaction(async tx=>{const prev=await lockedTask(tx,id,a,'approveTasks');if(prev.status!=='PENDING_APPROVAL')throw new TaskError(409,'tasks.invalidTransition');
+ // v0.11.0 (D20): nobody approves or rejects what they created.
+ if(prev.createdById===a.user.id)throw new TaskError(403,'tasks.selfApproval');
  const task=await tx.task.update({where:{id},data:approve?{status:'TODO',approvedById:a.user.id,approvedAt:new Date(),revision:{increment:1}}:{status:'REJECTED',rejectedById:a.user.id,rejectedAt:new Date(),rejectionNote:String(note).trim(),revision:{increment:1}}});
- await audit(tx,a,approve?'TASK_APPROVED':'TASK_REJECTED',id,{before:prev,after:task});await notify(tx,task,approve?'TASK_APPROVED':'TASK_REJECTED',approve?[task.createdById,task.assignedToId]:[task.createdById]);return task;
+ await audit(tx,a,approve?'TASK_APPROVED':'TASK_REJECTED',id,{before:prev,after:task});await stampAction(tx,{entityType:'Task',entityId:id,action:approve?'TASK_APPROVED':'TASK_REJECTED',userId:a.user.id,roleName:a.snapshot.roleName,permissionKey:'approveTasks'});await notify(tx,task,approve?'TASK_APPROVED':'TASK_REJECTED',approve?[task.createdById,task.assignedToId]:[task.createdById]);return task;
  });
 }
 export async function patchTask(a:Gate,id:string,body:Record<string,unknown>){
@@ -70,6 +75,7 @@ export async function reviewChange(a:Gate,id:string,action:'approve'|'reject'|'w
  const task=await lockedTask(tx,initial.taskId,a,action==='withdraw'?'editTasks':'approveTasks');const request=await tx.taskChangeRequest.findUniqueOrThrow({where:{id}});
  if(action==='withdraw'&&request.requestedById!==a.user.id)throw new TaskError(403,'tasks.forbidden');
  if(request.status!=='PENDING')throw new TaskError(409,'tasks.changeRequest.closed');
+ if(action!=='withdraw'&&request.requestedById===a.user.id)throw new TaskError(403,'tasks.selfApproval');
  if(action!=='withdraw'&&task.revision!==request.baseRevision)throw new TaskError(409,'tasks.changeRequest.stale');
  if(action==='approve'){
  if(request.payloadVersion!==1||!request.newValues||Array.isArray(request.newValues)||typeof request.newValues!=='object')throw new TaskError(400,'tasks.invalidField');
@@ -79,7 +85,7 @@ export async function reviewChange(a:Gate,id:string,action:'approve'|'reject'|'w
  }
  const result=await tx.taskChangeRequest.update({where:{id},data:{status:action==='approve'?'APPROVED':action==='reject'?'REJECTED':'WITHDRAWN',reviewedById:a.user.id,reviewedAt:new Date(),reviewNote:typeof note==='string'?note.trim():null}});
  await audit(tx,a,'TASK_CHANGE_'+result.status,task.id,{changeRequestId:id,previousValues:request.previousValues,newValues:request.newValues,reviewNote:result.reviewNote});
- if(action!=='withdraw')await notify(tx,task,'TASK_CHANGE_'+result.status,[request.requestedById,task.assignedToId]);return result;
+ if(action!=='withdraw'){await stampAction(tx,{entityType:'Task',entityId:task.id,action:'TASK_CHANGE_'+result.status,userId:a.user.id,roleName:a.snapshot.roleName,permissionKey:'approveTasks'});await notify(tx,task,'TASK_CHANGE_'+result.status,[request.requestedById,task.assignedToId]);}return result;
  });
 }
 export async function deleteTask(a:Gate,id:string){return prisma.$transaction(async tx=>{const task=await lockedTask(tx,id,a,'deleteTasks');await tx.task.update({where:{id},data:{deletedAt:new Date(),revision:{increment:1}}});await audit(tx,a,'TASK_DELETED',id,{before:task});return {ok:true};});}

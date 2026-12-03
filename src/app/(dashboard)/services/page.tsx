@@ -2,7 +2,7 @@
 
 import * as React from "react";
 import { toast } from "sonner";
-import { RoleGuard } from "@/components/role-guard";
+import { PermissionGuard } from "@/components/role-guard";
 import {
   Table,
   TableBody,
@@ -83,7 +83,7 @@ export default function ServicesPage() {
   }
 
   return (
-    <RoleGuard roles={["SYSTEM_ADMIN"]}>
+    <PermissionGuard permission="manageWorkTypes">
       <div className="space-y-4">
         <div className="flex justify-end">
           <Button
@@ -170,6 +170,6 @@ export default function ServicesPage() {
           </form>
         </DialogContent>
       </Dialog>
-    </RoleGuard>
+    </PermissionGuard>
   );
 }

@@ -23,8 +23,9 @@ interface Department {
 
 export default function DepartmentsPage() {
   const { t, lang } = useI18n();
-  const { user } = useAuth();
-  const isPartner = user?.roleName === "PARTNER";
+  const { can } = useAuth();
+  // v0.11.0 (AN-15 C6): editing follows manageDepartments, viewing follows the settings-area permission.
+  const isPartner = can("manageDepartments");
 
   const [departments, setDepartments] = React.useState<Department[]>([]);
   const [loading, setLoading] = React.useState(true);
@@ -104,7 +105,7 @@ export default function DepartmentsPage() {
     setShowAdd(false);
   }
 
-  if (!isPartner && user?.roleName !== "SYSTEM_ADMIN") {
+  if (!can("systemSettings")) {
     return <p className="text-sm text-muted-foreground">{t("common.noData")}</p>;
   }
 

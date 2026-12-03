@@ -44,10 +44,10 @@ async function handleGET(request: Request) {
 }
 
 async function handlePOST(request: Request) {
-  const gate = await access("manageClients"); if (gate instanceof Response) return gate;
+  const gate = await access("createClients"); if (gate instanceof Response) return gate;
 
   const user = await getCurrentUser();
-  if (!user || !(await hasPermissionDb(user.id, "manageClients", {ownerId:user.id,departmentId:user.departmentId}))) {
+  if (!user || !(await hasPermissionDb(user.id, "createClients", {ownerId:user.id,departmentId:user.departmentId}))) {
     return safeJson({ error: "errors.forbidden" }, { status: 403 });
   }
   const body = await request.json().catch(() => ({}));

@@ -1,0 +1,82 @@
+{
+  "base": "local",
+  "when": "2026-12-03T13:24:19.021Z",
+  "restoreNeeded": null,
+  "results": [
+    {
+      "id": "P1",
+      "what": "Screen shows the role list with user counts and section cards drawn from the registry; no dead options",
+      "ok": true,
+      "detail": "roles=6 sections=9 dead=",
+      "shots": [
+        "docs/qa/evidence/v0110/10-permissions-screen-ar.png"
+      ]
+    },
+    {
+      "id": "P2",
+      "what": "Save bar counts the change; review lists role → option → from/to; confirm saves a numbered version",
+      "ok": true,
+      "detail": "النسخة الحالية: 8",
+      "shots": [
+        "docs/qa/evidence/v0110/11-permissions-review-ar.png"
+      ]
+    },
+    {
+      "id": "P3",
+      "what": "History shows the reason; a past version opens read-only with every switch disabled",
+      "ok": true,
+      "detail": "enabledSwitches=0",
+      "shots": [
+        "docs/qa/evidence/v0110/12-permissions-history-readonly-ar.png"
+      ]
+    },
+    {
+      "id": "P4",
+      "what": "Turning a parent off hides its sub-options; Undo brings them back",
+      "ok": true,
+      "detail": "1/0/1",
+      "shots": []
+    },
+    {
+      "id": "P5",
+      "what": "A save from an older page is refused with the Arabic \"someone else changed it\" message and a refresh button",
+      "ok": true,
+      "detail": "",
+      "shots": [
+        "docs/qa/evidence/v0110/13-permissions-stale-ar.png"
+      ]
+    },
+    {
+      "id": "P6",
+      "what": "Firm options: choosing a format shows a live example and saves; the task-details switch is on this tab",
+      "ok": true,
+      "detail": "",
+      "shots": [
+        "docs/qa/evidence/v0110/14-firm-options-ar.png"
+      ]
+    },
+    {
+      "id": "P7",
+      "what": "No raw codes or English errors on the screen",
+      "ok": true,
+      "detail": "",
+      "shots": []
+    },
+    {
+      "id": "P8",
+      "what": "At 390 px the role list is a dropdown and the page does not scroll sideways",
+      "ok": true,
+      "detail": "overflow=0",
+      "shots": [
+        "docs/qa/evidence/v0110/15-permissions-390-ar.png"
+      ]
+    },
+    {
+      "id": "P9",
+      "what": "No console errors on the Partner pages",
+      "ok": true,
+      "detail": "",
+      "shots": []
+    }
+  ]
+}

@@ -6,6 +6,8 @@ import { hasPermissionDb } from "@/lib/permissions.server";
 import { prisma } from "@/lib/prisma";
 import { getCurrentUser } from "@/lib/auth";
 import { createAuditLog } from "@/lib/audit";
+import { requirePermission } from "@/lib/permissions.server";
+import { stampAction } from "@/lib/permission-versions";
 
 type Ctx = { params: Promise<{ id: string }> };
 
@@ -79,8 +81,17 @@ async function handlePUT(request: Request, ctx: Ctx) {
     }
   }
 
+  if (body.status !== undefined && !["OPEN", "ACTIVE", "CLOSED"].includes(String(body.status))) {
+    return safeJson({ error: "errors.invalid", code: "errors.invalid" }, { status: 400 });
+  }
   const statusChanged =
     body.status && body.status !== prev.status ? String(body.status) : null;
+  // v0.11.0 (AN-15 C1/C8): closing or reopening a case is its own permission, split from "edit cases".
+  const closing = statusChanged === "CLOSED" ? "CASE_CLOSED" : statusChanged && prev.status === "CLOSED" ? "CASE_REOPENED" : null;
+  if (closing) {
+    const denied = await requirePermission(user, "closeCases", { ownerIds: [prev.assignedToId, prev.createdById], departmentId: prev.departmentId });
+    if (denied) return denied;
+  }
 
   const target=await prisma.user.findFirst({where:{id:assignedToId,isActive:true,deletedAt:null}});if(!target||!await hasPermissionDb(user.id,"viewAssignableUsers",{ownerId:target.id,departmentId:target.departmentId}))return safeJson({error:"errors.forbidden"},{status:403});
   if(body.clientId&&!await visibleClient(user,body.clientId))return safeJson({error:"errors.notFound"},{status:404});
@@ -104,6 +115,7 @@ async function handlePUT(request: Request, ctx: Ctx) {
   });
 
   await createAuditLog(user.id, "UPDATE", "Case", c.id, { before: prev, after: c });
+  if (closing) await stampAction(prisma, { entityType: "Case", entityId: c.id, action: closing, userId: user.id, roleName: gate.snapshot.roleName, permissionKey: "closeCases" });
 
   if (statusChanged && c.assignedToId) {
     await prisma.notification.create({

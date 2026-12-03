@@ -274,7 +274,8 @@ export default function HrReportsPage() {
   if (isLoading || !user) return null;
   if (!canUser(user, "viewAllReports")) return null;
 
-  const isPartnerOrAdmin = user.roleName === "PARTNER" || user.roleName === "SYSTEM_ADMIN";
+  // v0.11.0 (AN-15 C6): anyone who may see firm-wide reports may pick an employee.
+  const isPartnerOrAdmin = canUser(user, "viewAllReports");
 
   const SortIcon = ({ col }: { col: SortableKey }) =>
     sortKey !== col ? (

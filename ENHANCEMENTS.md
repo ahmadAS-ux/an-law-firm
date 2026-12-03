@@ -41,7 +41,7 @@ Copy this template and paste at the top of the relevant section:
     - **AN-11 / AN-12** Manual calendar, then Outlook — **Phase 2/3, pending**.
     - **AN-14** User guide — **pending**; to be started with Phase 1.
     - **AN-16** Messages in the UI language — **Done in v0.10.3**: one error contract (i18n keys), refusals name the missing permission, no browser-made text, a coverage check in lint and build.
-    - **AN-15** Permissions screen and operating options (plan v4; design `docs/specs/permissions-screen-design.md`) — **next in v0.11.0**, mapping table first.
+    - **AN-15** Permissions screen and operating options (design `docs/specs/permissions-screen-design.md`) — **stage A1 built in v0.11.0** (verified locally 2026-12-03; not committed or deployed). Stage A2 (client/case approval with "without approval" switches, AN-02) is v0.12.0.
     - **AN-17 (proposed)** Firm identity from Settings — the firm name is still in code (white-label). Was "AN-15 (proposed)" before plan v4 used that number.
 
 ### i18n coverage gaps (audit findings)

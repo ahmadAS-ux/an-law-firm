@@ -45,7 +45,7 @@ const EMPTY_FORM = { name: "", nameAr: "", email: "", phone: "" };
 export default function ClientsPage() {
   const { lang, t } = useI18n();
   const { can } = useAuth();
-  const canAdd = can("manageClients");
+  const canAdd = can("createClients");
   const [q, setQ] = useHeaderSearch();
   const [clients, setClients] = React.useState<ClientRow[] | null>(null);
   const [open, setOpen] = React.useState(false);

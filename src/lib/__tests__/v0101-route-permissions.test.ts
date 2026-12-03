@@ -4,11 +4,12 @@ import {ruleFor,mayOpen} from "../route-permissions";
 const user=(roleName:string,keys:string[])=>({roleName,permissions:{keys:Object.fromEntries(keys.map(k=>[k,{granted:true}]))}});
 
 describe("route permission rules",()=>{
-  it("uses the most specific rule",()=>{expect(ruleFor("/work-logs/dashboard")?.perm).toBe("viewAllReports");expect(ruleFor("/work-logs/my-logs")?.perm).toBe("viewOwnTimeEntries");expect(ruleFor("/settings/users")?.roles).toEqual(["PARTNER","SYSTEM_ADMIN"]);expect(ruleFor("/settings")?.perm).toBe("systemSettings");});
+  it("uses the most specific rule",()=>{expect(ruleFor("/work-logs/dashboard")?.perm).toBe("viewAllReports");expect(ruleFor("/work-logs/my-logs")?.perm).toBe("viewOwnTimeEntries");expect(ruleFor("/settings/users")?.perm).toBe("manageUsers");expect(ruleFor("/settings")?.perm).toBe("systemSettings");});
   it("does not match on a shared prefix that is not a path segment",()=>{expect(ruleFor("/tasksx")).toBeNull();expect(ruleFor("/clients-archive")).toBeNull();});
   it("dashboard is open to every signed-in user, closed when signed out",()=>{expect(mayOpen("/",user("ACCOUNTANT",[]))).toBe(true);expect(mayOpen("/",null)).toBe(false);});
   it("System Admin and Accountant cannot open client, case, matter or file pages",()=>{for(const role of ["SYSTEM_ADMIN","ACCOUNTANT"])for(const p of ["/clients","/cases/abc","/matters","/files"])expect(mayOpen(p,user(role,["viewTasks","viewNotifications"]))).toBe(false);});
-  it("Approvals needs the grant and the Partner/Admin Staff role together",()=>{expect(mayOpen("/approvals",user("PARTNER",["approveTasks"]))).toBe(true);expect(mayOpen("/approvals",user("SYSTEM_ADMIN",["approveTasks"]))).toBe(false);expect(mayOpen("/approvals",user("ADMIN_STAFF",[]))).toBe(false);});
+  // v0.11.0 (D19): the permission decides, whatever the role.
+  it("Approvals follows the approveTasks grant, not the role",()=>{expect(mayOpen("/approvals",user("PARTNER",["approveTasks"]))).toBe(true);expect(mayOpen("/approvals",user("DEPARTMENT_MANAGER",["approveTasks"]))).toBe(true);expect(mayOpen("/approvals",user("ADMIN_STAFF",[]))).toBe(false);});
   it("task pages follow viewTasks",()=>{expect(mayOpen("/tasks/t1",user("EMPLOYEE",["viewTasks"]))).toBe(true);expect(mayOpen("/calendar",user("EMPLOYEE",[]))).toBe(false);});
 });
 

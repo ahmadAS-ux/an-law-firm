@@ -290,3 +290,12 @@ Open: BUG-068 (Accountant time entry), BUG-074 (case-number prefix and year in c
 - **Report scope reasons are no longer sent** to the browser; they were internal wording about the permission model.
 - **Sign-in stays generic:** the login page shows only the server's key (`auth.failed` / `auth.unavailable`) or the connection message; nothing distinguishes an unknown email from a wrong password.
 - `npm run build` now runs `scripts/check-error-codes.ts` first (reads source files only; no network, no secrets).
+
+## v0.11.0 — 2026-12-03
+
+- **Task approvals:** the Partner/Admin Staff role invariant of v0.9.0 is replaced by the permission (D19, approved): approvers are holders of `approveTasks` with scope ALL; only the Partner row is locked, so the firm always keeps an approver. Nobody approves or rejects a task or change request they created (D20).
+- **Permission history is append-only:** `PermissionVersion` and `ActionStamp` rows are only ever created by the app; there is no update or delete route. Saves run in a serializable transaction with a version check, so two administrators cannot silently overwrite each other.
+- **Save rules enforced on the server:** the actor's own role keeps `editPermissions`; at least one role with active users keeps `editPermissions` and `approveTasks` (ALL).
+- **Role-name checks removed** from access decisions. Effects on today's grants: none for the default template, except that Work Types now opens for every `manageWorkTypes` holder (Partner included, not only System Admin). The Departments settings page keeps the settings-area permission (`systemSettings`) because every role holds `viewDepartments`.
+- **Named exceptions kept:** System Admin cannot change `SYSTEM_ADMIN_TASK_CONTEXT` (separation of duty, server and page); the System Admin task-context data rule and audit redaction are unchanged.
+- **Closing/reopening a case and deleting a work log** now need their own permissions; the migration copies today's values so no one gains access.

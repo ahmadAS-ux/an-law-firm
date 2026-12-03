@@ -15,8 +15,8 @@ export default function SettingsLayout({ children }: { children: React.ReactNode
 
   const tabs = [
     { key: "general",     label: t("settings.tabGeneral"),     href: "/settings",                 show: true },
-    { key: "permissions", label: t("settings.tabPermissions"), href: "/settings/permissions",     show: user ? canUser(user, "manageUsers") || user.roleName === "PARTNER" : false },
-    { key: "departments", label: t("settings.tabDepartments"), href: "/settings/departments",     show: user?.roleName === "PARTNER" || user?.roleName === "SYSTEM_ADMIN" },
+    { key: "permissions", label: t("settings.tabPermissions"), href: "/settings/permissions",     show: user ? canUser(user, "viewPermissions") : false },
+    { key: "departments", label: t("settings.tabDepartments"), href: "/settings/departments",     show: user ? canUser(user, "systemSettings") : false },
     { key: "users",       label: t("settings.tabUsers"),       href: "/settings/users",                    show: user ? canUser(user, "manageUsers") : false },
   ].filter((t) => t.show);
 

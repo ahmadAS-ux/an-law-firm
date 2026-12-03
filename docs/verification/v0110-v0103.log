@@ -1,0 +1,7 @@
+PASS 1: a case opened today is numbered AN-2026-NNNN (AN-2026-0001)
+PASS 2: opening date sets the year; each year starts again at 0001 (2031-0001, 2031-0002, 2032-0001)
+PASS 3: five simultaneous saves get 2033-0001…0005, no duplicates, no gaps
+PASS 4: a stored format ({YYYY}/{NNNN} → 2034/0001) is used; an invalid one falls back to AN-YYYY-NNNN
+PASS 5: earlier numbers stay as they were; an invalid opening date answers 400 errors.invalid
+PASS 6: a matter created today is numbered MTR-2026-NNNN (MTR-2026-0001)
+All 6 v0.10.3 numbering groups passed

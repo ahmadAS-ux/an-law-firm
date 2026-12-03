@@ -2,7 +2,7 @@ import {withPermissionCache} from "@/lib/permissions.server";
 import { NextResponse } from "next/server";import { randomBytes } from "node:crypto";import { prisma } from "@/lib/prisma";import { access,identitySelect } from "@/lib/api-access";import { hashPassword } from "@/lib/password";
 export const dynamic="force-dynamic";
 const select={...identitySelect,email:true,roleId:true,dbRole:true,mustChangePassword:true,teamId:true};
-async function guard(){const a=await access("manageUsers");if(a instanceof Response)return a;return ["PARTNER","SYSTEM_ADMIN"].includes(a.snapshot.roleName)?a:NextResponse.json({error:"errors.forbidden"},{status:403});}
+async function guard(){const a=await access("manageUsers");return a;}
 async function handleGET(){const a=await guard();if(a instanceof Response)return a;const [users,roles,departments]=await Promise.all([prisma.user.findMany({where:{deletedAt:null},select,orderBy:{name:"asc"}}),prisma.role.findMany(),prisma.department.findMany({where:{deletedAt:null}})]);return NextResponse.json({users,roles,departments},{headers:{"Cache-Control":"no-store"}});}
 async function handlePOST(request:Request){const a=await guard();if(a instanceof Response)return a;const b=await request.json().catch(()=>null);if(!b||typeof b.email!=="string"||!/^\S+@\S+\.\S+$/.test(b.email)||typeof b.name!=="string"||!b.name.trim()||typeof b.nameAr!=="string"||!b.nameAr.trim())return NextResponse.json({error:"users.error.invalid"},{status:400});
  const role=await prisma.role.findUnique({where:{id:String(b.roleId)}});const dept=await prisma.department.findFirst({where:{id:String(b.departmentId),deletedAt:null}});if(!role||!dept)return NextResponse.json({error:"users.error.roleDepartment"},{status:400});

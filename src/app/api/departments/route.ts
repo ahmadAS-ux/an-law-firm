@@ -34,7 +34,7 @@ async function handlePOST(request: NextRequest) {
   const user = userOrErr;
 
   if (!(await hasPermissionDb(user.id,"manageDepartments"))) {
-    return safeJson({ error: "errors.partnerOnly" }, { status: 403 });
+    return safeJson({ error: "errors.forbidden" }, { status: 403 });
   }
 
   const { name, nameAr, managerId } = await request.json() as {
