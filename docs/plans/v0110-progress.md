@@ -39,4 +39,17 @@ hand (never `npm run build`, whose prebuild runs `npm ci`).
 
 - 2026-12-03 (resumed) — five suites pass (v0.7 15/15, v0.8 17/17, v0.9 17/17 after correcting two expectations to `errors.forbidden`, v0.10.3 6/6, v0.11.0 11/11); migration applied to the local QA database; browser check 9/9 (off-switch track made visible); docs and version 0.11.0 done. **At STOP A:** waiting for Ahmad on commit. Plan v5 asks for a separate branch (not `main`), because a push to `main` deploys staging before the backup.
 
-- 2026-12-03 — committed as `13fc04d` on `release/v0.11.0` and pushed (main untouched). Then fix plan v6 / design v4 (client data boundary): all four recommendations approved and applied (documents off behind `DOCUMENTS_ENABLED`, D12 client fields, help line, September dump deleted); verified (unit 148, five suites, browser 7/7 + 9/9). **Uncommitted on the branch.** STOP B still pending: the staging address file `docs/backups/.staging-database-url.local` is not there yet.
+- 2026-12-03 — committed as `13fc04d` on `release/v0.11.0` and pushed (main untouched). Then fix plan v6 / design v4 (client data boundary): all four recommendations approved and applied (documents off behind `DOCUMENTS_ENABLED`, D12 client fields, help line, September dump deleted); verified (unit 148, five suites, browser 7/7 + 9/9). Committed as `ed66b0c` on `release/v0.11.0` and pushed.
+
+## Decision 2026-12-04 (Ahmad) — STOP B replaced
+
+Staging holds no important data and the site is not launched, so **no staging backup and no rehearsal on a copy** for v0.11.0; the migration was already tried on a fresh database and on a copy of the QA database. This waives, for this release only, the CLAUDE.md v0.8.0 rule "no staging migration without the version-specific dump plus shadow diff". No staging database address is needed.
+
+**How the migration reaches staging:** the Render service was last verified on 2026-09-10 through Render's API with Build `npm run build`, **Pre-Deploy `npm run release`** (`prisma migrate deploy` + reference seed) and auto-deploy from `main`. Merging `release/v0.11.0` into `main` therefore builds, migrates and seeds, then starts v0.11.0. Check that the Pre-Deploy Command is still `npm run release` before merging: without it, v0.11.0 would start without its tables and permissions (adding clients and cases, closing cases, approvals and the permissions page would fail).
+
+**If the migration fails:**
+1. Render cancels the deploy and keeps v0.10.3 running (Render docs: a failed pre-deploy command fails the deploy; the last successful deploy keeps serving). The migration only adds, so v0.10.3 keeps working even if it stopped part-way.
+2. Read the pre-deploy log of that deploy in Render for the error.
+3. Prisma marks the migration as failed and refuses later deploys until it is cleared: run `docs/rollback/v0110-undo.sql` (tried twice on a QA copy; removes only what the migration adds; declares UTF-8 so the Arabic labels survive `psql` on Windows) and then `prisma migrate resolve --rolled-back 20261203000000_v0110_permission_history`, from the Render Shell or with the database address. Fix on the branch and deploy again.
+
+**If the deploy succeeds but v0.11.0 misbehaves:** Render → service → Deploys → previous (v0.10.3) deploy → Rollback; the migrated schema stays and v0.10.3 works on it. Then revert the merge on `main` so the next push does not bring v0.11.0 back.
