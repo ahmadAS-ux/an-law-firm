@@ -22,6 +22,7 @@ export default function FilesPage() {
   const { can } = useAuth();
   const [files, setFiles] = React.useState<FileRow[]>([]);
   const [uploadsEnabled, setUploadsEnabled] = React.useState(true);
+  const [uploadsNotice, setUploadsNotice] = React.useState("files.disabled");
   const [loading, setLoading] = React.useState(true);
   const [error, setError] = React.useState("");
   const [cases, setCases] = React.useState<CaseOption[]>([]);
@@ -45,6 +46,7 @@ export default function FilesPage() {
       if (!r.ok) throw new Error();
       setFiles(d.files ?? []);
       setUploadsEnabled(d.uploadsEnabled !== false);
+      if (typeof d.uploadsNotice === "string") setUploadsNotice(d.uploadsNotice);
     } catch { setError("files.loadFailed"); } finally { setLoading(false); }
   }, []);
   React.useEffect(() => { void load(); }, [load]);
@@ -64,7 +66,7 @@ export default function FilesPage() {
       body.set("file", chosen);
       const r = await fetch("/api/files", { method: "POST", body });
       const d = await r.json().catch(() => ({}));
-      if (!r.ok) { setUploadError(apiErrorKey(r.status, d, "files.error.failed")); if (d.error === "files.storageNotDurable") setUploadsEnabled(false); return; }
+      if (!r.ok) { setUploadError(apiErrorKey(r.status, d, "files.error.failed")); if (d.error === "files.storageNotDurable" || d.error === "files.disabled") { setUploadsEnabled(false); setUploadsNotice(d.error); } return; }
       toast.success(t("files.uploaded"));
       setChosen(null);
       if (inputRef.current) inputRef.current.value = "";
@@ -88,7 +90,7 @@ export default function FilesPage() {
         <section className="space-y-3 rounded border p-4">
           <h2 className="text-lg font-semibold">{t("files.upload")}</h2>
           {!uploadsEnabled ? (
-            <p role="status" className="rounded border border-heritage-gold/50 p-3">{t("files.storageNotDurable")}</p>
+            <p role="status" className="rounded border border-heritage-gold/50 p-3">{t(uploadsNotice)}</p>
           ) : cases.length === 0 ? (
             <p>{t("files.noCases")}</p>
           ) : (

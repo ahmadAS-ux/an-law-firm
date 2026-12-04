@@ -244,3 +244,9 @@ Built to the approved AN-15 mapping table (`docs/plans/AN-15-mapping-table.md`, 
 - Permission refusals name the option from the registry translations (`permOpt.<key>`), with the database description as fallback.
 - Case update accepts only OPEN / ACTIVE / CLOSED (it accepted any text).
 - 151 new strings in each language (658 keys).
+
+### Client data boundary (fix plan v6 principle 2, design v4 principle 14; approved 2026-12-03)
+- **Document upload is off.** Uploads are refused (`files.disabled`) unless `DOCUMENTS_ENABLED=true` is set on purpose after a separate decision to connect the firm's document store (`src/lib/documents.ts`). Files are gone from the menu, the header search and the permissions screen; the client page shows a files tab only when files were stored before (they stay downloadable); an old link to the Files page explains why.
+- **D12:** client routes store only name (Arabic/English), email and phone; `address` and `notes` are no longer accepted (the columns stay; stored values are untouched).
+- **Help line** under work-log notes and task descriptions: "Describe the work done. Don't copy content from client files." Same rule in `docs/user-guide/06-admin.md` and in `CLAUDE.md` ("Client data boundary").
+- The September staging backup (`pre-v0.8.0-2026-09-10…dump`) was deleted as approved.

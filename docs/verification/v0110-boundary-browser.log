@@ -1,0 +1,9 @@
+PASS B1 — The menu has no Files link
+PASS B2 — An old Files link explains that uploads are not available, and offers no upload
+PASS B3 — The upload API refuses with files.disabled
+PASS B4 — Work-log notes show the help line
+PASS B5 — The task form shows the help line under both description fields
+PASS B6 — A client with no stored files has no files tab
+PASS B7 — The help line is in English in the English UI
+
+7/7 passed

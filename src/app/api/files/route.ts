@@ -12,6 +12,7 @@ import { createAuditLog } from "@/lib/audit";
 
 import { canReadFile } from "@/lib/file-access";
 import { newStorageKey, resolveStorageKey, prepareStorageParent, uploadStorageDurable } from "@/lib/file-storage";
+import { documentsEnabled } from "@/lib/documents";
 import { identitySelect } from "@/lib/api-access";
 export const dynamic = "force-dynamic";
 const MAX_BYTES = 10 * 1024 * 1024;
@@ -42,7 +43,8 @@ async function handleGET(request: Request) {
     take: 200,
     include: { case: { select: { id: true, caseNumber: true, title: true, titleAr: true, assignedToId: true, createdById: true, departmentId: true, client: { select: { id: true, name: true, nameAr: true } } } }, uploadedBy: { select: identitySelect } },
   });
-  return safeJson({ uploadsEnabled: uploadStorageDurable(), files: (await Promise.all(files.map(async file=>await canReadFile(user,file)?file:null))).filter((file):file is NonNullable<typeof file>=>file!==null).map(({ storageKey: _key, url: _url, ...file }) => { void _key; void _url; return file; }) });
+  // Client data boundary: uploads stay off unless DOCUMENTS_ENABLED=true (src/lib/documents.ts).
+  return safeJson({ uploadsEnabled: documentsEnabled() && uploadStorageDurable(), uploadsNotice: documentsEnabled() ? "files.storageNotDurable" : "files.disabled", files: (await Promise.all(files.map(async file=>await canReadFile(user,file)?file:null))).filter((file):file is NonNullable<typeof file>=>file!==null).map(({ storageKey: _key, url: _url, ...file }) => { void _key; void _url; return file; }) });
 }
 
 async function handlePOST(request: Request) {
@@ -51,6 +53,7 @@ async function handlePOST(request: Request) {
   if (!user) {
     return safeJson({ error: "errors.sessionExpired" }, { status: 401 });
   }
+  if (!documentsEnabled()) return safeJson({ error: "files.disabled" }, { status: 403 });
   if (!uploadStorageDurable()) return safeJson({ error: "files.storageNotDurable" }, { status: 503 });
   const form = await request.formData();
   const file = form.get("file");

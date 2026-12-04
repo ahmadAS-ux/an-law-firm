@@ -17,7 +17,7 @@ function pass(message: string) { checks++; console.log(`PASS ${checks}: ${messag
 const children: ChildProcess[] = [];
 async function start(port: number, overrides: Record<string, string> = {}) {
   const server = spawn(process.execPath, ["node_modules/next/dist/bin/next", "start", "-p", String(port), "-H", "127.0.0.1"], {
-    env: { ...process.env, NODE_ENV: "production", NEXTAUTH_SECRET: secret, DEV_LOGIN_SECRET: "test-secret", DEV_LOGIN_PICKER_ENABLED: "true", STAGING_BASIC_AUTH: "test:test", UPLOAD_DIR: path.resolve(".local-test/uploads"), ...overrides }, stdio: ["ignore", "pipe", "pipe"], windowsHide: true,
+    env: { ...process.env, NODE_ENV: "production", NEXTAUTH_SECRET: secret, DEV_LOGIN_SECRET: "test-secret", DEV_LOGIN_PICKER_ENABLED: "true", STAGING_BASIC_AUTH: "test:test", UPLOAD_DIR: path.resolve(".local-test/uploads"), DOCUMENTS_ENABLED: "true", ...overrides }, stdio: ["ignore", "pipe", "pipe"], windowsHide: true,
   });
   children.push(server);
   server.stderr?.on("data", (b) => { const message = b.toString(); if (message.includes("Error")) console.error(message); });

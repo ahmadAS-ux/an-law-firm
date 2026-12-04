@@ -299,3 +299,10 @@ Open: BUG-068 (Accountant time entry), BUG-074 (case-number prefix and year in c
 - **Role-name checks removed** from access decisions. Effects on today's grants: none for the default template, except that Work Types now opens for every `manageWorkTypes` holder (Partner included, not only System Admin). The Departments settings page keeps the settings-area permission (`systemSettings`) because every role holds `viewDepartments`.
 - **Named exceptions kept:** System Admin cannot change `SYSTEM_ADMIN_TASK_CONTEXT` (separation of duty, server and page); the System Admin task-context data rule and audit redaction are unchanged.
 - **Closing/reopening a case and deleting a work log** now need their own permissions; the migration copies today's values so no one gains access.
+
+### v0.11.0 — client data boundary (2026-12-03)
+
+- Client confidential data and client documents are not stored in this system and nothing connects to the firm's client-data server (checked: no outbound requests, mail service or external SDK in `src/`). Findings: `docs/plans/client-data-boundary-check.md`.
+- Document upload is refused unless `DOCUMENTS_ENABLED=true`; **do not set it on Render** without an explicit integration decision. `UPLOAD_STORAGE_DURABLE` alone no longer enables uploads.
+- Client routes no longer accept `address` / `notes` (D12). Whether staging rows hold values there is checked once database access exists.
+- Staging backups hold user accounts (password hashes) and operational data: kept in git-ignored `docs/backups/` on a local (not cloud-synced) folder, deleted once their purpose is served.

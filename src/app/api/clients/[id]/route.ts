@@ -75,10 +75,7 @@ async function handlePUT(request: Request, ctx: Ctx) {
       nameAr: check.data.nameAr,
       email: check.data.email,
       phone: check.data.phone,
-      address: body.address ?? prev.address,
-      addressAr: body.addressAr ?? prev.addressAr,
-      notes: body.notes ?? prev.notes,
-      notesAr: body.notesAr ?? prev.notesAr,
+      // D12 (client data boundary): address and notes are no longer accepted; stored values are left as they are.
       isActive: body.isActive ?? prev.isActive,
     },
   });

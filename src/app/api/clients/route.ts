@@ -76,10 +76,7 @@ async function handlePOST(request: Request) {
       nameAr,
       email,
       phone,
-      address: String(body.address ?? ""),
-      addressAr: String(body.addressAr ?? ""),
-      notes: String(body.notes ?? ""),
-      notesAr: String(body.notesAr ?? ""),
+      // D12 (client data boundary): only name, email and phone are stored; address and notes are not accepted.
       isActive: body.isActive !== false,
       createdById: user.id,
     },

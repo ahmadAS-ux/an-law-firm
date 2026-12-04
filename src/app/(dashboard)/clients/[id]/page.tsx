@@ -81,7 +81,8 @@ export default function ClientDetailPage() {
       <Tabs defaultValue="cases">
         <TabsList>
           <TabsTrigger value="cases">{t("nav.cases")}</TabsTrigger>
-          <TabsTrigger value="files">{t("nav.files")}</TabsTrigger>
+          {/* Client data boundary: documents are not uploaded here; the tab shows only files stored before. */}
+          {data.files.length > 0 && <TabsTrigger value="files">{t("nav.files")}</TabsTrigger>}
         </TabsList>
         <TabsContent value="cases">
           {c.cases.length === 0 ? (

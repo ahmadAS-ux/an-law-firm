@@ -1,13 +1,13 @@
 {
   "base": "local",
-  "when": "2026-12-03T13:24:19.021Z",
+  "when": "2026-12-03T14:22:14.580Z",
   "restoreNeeded": null,
   "results": [
     {
       "id": "P1",
       "what": "Screen shows the role list with user counts and section cards drawn from the registry; no dead options",
       "ok": true,
-      "detail": "roles=6 sections=9 dead=",
+      "detail": "roles=6 sections=8 dead=",
       "shots": [
         "docs/qa/evidence/v0110/10-permissions-screen-ar.png"
       ]
@@ -16,7 +16,7 @@
       "id": "P2",
       "what": "Save bar counts the change; review lists role → option → from/to; confirm saves a numbered version",
       "ok": true,
-      "detail": "النسخة الحالية: 8",
+      "detail": "النسخة الحالية: 10",
       "shots": [
         "docs/qa/evidence/v0110/11-permissions-review-ar.png"
       ]

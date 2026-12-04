@@ -239,7 +239,9 @@ export default function WorkLogsEntryPage() {
           onChange={(e) => setNotes(e.target.value)}
           rows={3}
           className="resize-none"
+          aria-describedby="wl-notes-hint"
         />
+        <p id="wl-notes-hint" className="text-xs text-muted-foreground">{t("common.workNotesHint")}</p>
       </div>
 
       {/* AN-04: always say where the hours go before they are saved. */}

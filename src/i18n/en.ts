@@ -676,3 +676,9 @@ Object.assign(en, {
   "firm.formatInvalid": "That format isn't valid. Choose one from the list.",
   "firm.tasksContext": "System Admin and tasks"
 });
+
+// v0.11.0 — client data boundary (fix plan v6, principle 2)
+Object.assign(en, {
+  "files.disabled": "Uploading documents is not available in this system. Client files stay in the firm's own document system.",
+  "common.workNotesHint": "Describe the work done. Don't copy content from client files."
+});

@@ -76,3 +76,17 @@ describe("v0.11.0 numbering without yearly restart", () => {
     for (const p of [...NUMBER_FORMAT_PRESETS.case, ...NUMBER_FORMAT_PRESETS.matter]) expect([p, isValidNumberFormat(p)]).toEqual([p, true]);
   });
 });
+
+import { documentsEnabled } from "../documents";
+describe("v0.11.0 client data boundary", () => {
+  it("document upload stays off unless DOCUMENTS_ENABLED is exactly true", () => {
+    expect(documentsEnabled({})).toBe(false);
+    expect(documentsEnabled({ DOCUMENTS_ENABLED: "yes" })).toBe(false);
+    expect(documentsEnabled({ DOCUMENTS_ENABLED: "true" })).toBe(true);
+  });
+  it("the permissions screen does not offer document options", () => {
+    const keys = PERMISSION_REGISTRY.map((e) => e.key);
+    for (const k of ["viewFiles", "uploadFiles", "deleteFiles"]) expect(keys).not.toContain(k);
+    expect(PERMISSION_SECTIONS as readonly string[]).not.toContain("documents");
+  });
+});

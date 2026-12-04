@@ -3,7 +3,8 @@
 // Only permissions the server actually checks are listed (design rule 13); the database may hold others.
 import { isScoped } from "@/lib/permission-scopes";
 
-export const PERMISSION_SECTIONS = ["clients", "cases", "matters", "tasks", "worklogs", "documents", "reports", "admin", "other"] as const;
+// "documents" is left out on purpose: client documents are not stored in this system (design v4, principle 14).
+export const PERMISSION_SECTIONS = ["clients", "cases", "matters", "tasks", "worklogs", "reports", "admin", "other"] as const;
 export type PermissionSection = (typeof PERMISSION_SECTIONS)[number];
 
 export type RegistryEntry = {
@@ -48,10 +49,6 @@ export const PERMISSION_REGISTRY: RegistryEntry[] = [
   { key: "deleteOthersTimeEntries", section: "worklogs", parent: "viewOthersTimeEntries", risk: true },
   { key: "approveTimeEntries", section: "worklogs", parent: "viewOthersTimeEntries" },
   { key: "rejectTimeEntries", section: "worklogs", parent: "viewOthersTimeEntries" },
-
-  { key: "viewFiles", section: "documents" },
-  { key: "uploadFiles", section: "documents", parent: "viewFiles" },
-  { key: "deleteFiles", section: "documents", parent: "viewFiles", risk: true },
 
   { key: "viewDashboard", section: "reports" },
   { key: "viewOwnReports", section: "reports" },

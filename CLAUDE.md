@@ -67,6 +67,19 @@ Full version naming table: see **ROADMAP.md → Version Naming Rules**.
 
 ---
 
+## Client data boundary (governing rule)
+Client (موكّلين) data lives on a separate server with NO integration to this system.
+- Never store client confidential data or client documents in this system.
+- Never add code that connects to, reads from, or writes to the client-data server.
+- Any feature that would bring client data in (document upload, email/attachment import,
+  external lookup) is out of scope until an explicit, separate integration decision.
+- Notes fields describe work done; they are not for copying client file contents.
+If a task seems to need client data, stop and ask.
+
+Source: fix plan v6, "governing principle 2", and `docs/specs/permissions-screen-design.md` principle 14 (added 2026-12-03). Current findings and open decisions: `docs/plans/client-data-boundary-check.md`.
+
+---
+
 ## Product Rules
 
 - **Bilingual:** Arabic + English strings in `src/i18n/ar.ts` and `src/i18n/en.ts`
@@ -224,4 +237,4 @@ Never build a case or matter number by hand: create the record through `createWi
 
 ## v0.11.0 operating notes (AN-15 stage A1)
 
-Supersedes the v0.9.0 "Partner/Admin Staff role invariant": approvers are holders of `approveTasks` with scope ALL, and nobody approves what they created. Do not decide access by role name; the only named exceptions are listed in SECURITY.md v0.11.0. The permissions screen is drawn from `src/lib/permission-registry.ts`: a new option = a registry line + `permOpt.<key>` and `permOpt.<key>.help` in both dictionaries, and the server must check it before it is listed. Permission saves go through `PATCH /api/permissions/matrix` with `baseVersion`; every confirmed save writes a `PermissionVersion`. Stamp important actions with `stampAction` from `src/lib/permission-versions.ts`. Firm-wide options live in `SystemFlag` behind `/api/firm-options` (`systemSettings`). Migration `20261203000000_v0110_permission_history` must not reach staging before a fresh backup and shadow diff.
+Supersedes the v0.9.0 "Partner/Admin Staff role invariant": approvers are holders of `approveTasks` with scope ALL, and nobody approves what they created. Do not decide access by role name; the only named exceptions are listed in SECURITY.md v0.11.0. The permissions screen is drawn from `src/lib/permission-registry.ts`: a new option = a registry line + `permOpt.<key>` and `permOpt.<key>.help` in both dictionaries, and the server must check it before it is listed. Permission saves go through `PATCH /api/permissions/matrix` with `baseVersion`; every confirmed save writes a `PermissionVersion`. Stamp important actions with `stampAction` from `src/lib/permission-versions.ts`. Firm-wide options live in `SystemFlag` behind `/api/firm-options` (`systemSettings`). Migration `20261203000000_v0110_permission_history` must not reach staging before a fresh backup and shadow diff. Client data boundary: document upload needs `DOCUMENTS_ENABLED=true` (never set without an explicit integration decision); client routes take only name, email and phone (D12).

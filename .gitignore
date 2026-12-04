@@ -58,3 +58,4 @@ docs/backups/*.dump
 docs/backups/.partner-temp-password.local
 docs/backups/.staging-basic-auth.local
 docs/backups/onboarding-nawaf.local
+docs/backups/.staging-database-url.local

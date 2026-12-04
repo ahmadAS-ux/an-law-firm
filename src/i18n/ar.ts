@@ -674,3 +674,9 @@ Object.assign(ar, {
   "firm.formatInvalid": "الصيغة غير صالحة. اختر صيغة من القائمة.",
   "firm.tasksContext": "مهام مدير النظام"
 });
+
+// v0.11.0 — client data boundary (fix plan v6, principle 2)
+Object.assign(ar, {
+  "files.disabled": "رفع المستندات غير متاح في هذا النظام. تبقى ملفات الموكّلين في نظام المكتب الخاص بها.",
+  "common.workNotesHint": "صف العمل المنجز. لا تنسخ محتوى من ملفات الموكّل."
+});
